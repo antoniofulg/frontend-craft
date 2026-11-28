@@ -222,10 +222,10 @@ for that.
 | Centered hero, two equal buttons, then three equal icon cards; every section the same label, heading, subtitle and grid | A composition chosen from the content; section density and width that vary with each section's job |
 | A bento grid or nested cards used because they are fashionable | Tiles only for real, different content; group with space before adding a box |
 | Stickers, "New" pills, version labels, scroll cues or avatar stacks on the hero; a label above every heading; decorative 01/02/03 | One job for the first viewport; announcements as a plain link; numbers only where order matters |
-| A row of large unsourced numbers, invented logos or testimonials | Real, attributable [proof](#make-each-element-earn-its-place), or omit the section |
+| A row of large unsourced numbers, invented logos or testimonials | Real, attributable [proof](#make-each-element-earn-its-place), or omit the section; on an existing page, [repair it](review.md#repair-a-generated-looking-screen) instead of dropping it quietly |
 | Emoji as bullets or badges; an icon tile above every feature heading | Real list markers, typography or screenshots; icons where they speed recognition |
 | A fake product interface built from styled boxes | The actual product, or a truthful [demonstration](imagery.md) |
-| "Unlock", "Supercharge", "Seamless", "Elevate"; "Get started" as the only CTA | What the product does, for whom; a CTA naming the action and its object |
+| "Unlock", "Supercharge", "Seamless", "Elevate"; "Get started" as the only CTA; an arrow after every CTA | What the product does, for whom; a CTA naming the action and its object; an arrow only where it [carries meaning](review.md#check-generated-interface-defaults) |
 | One radius and shadow on everything; a hairline border with a wide shadow | Radius by role, elevation only for floating layers |
 | One-word italic serif in the headline; crushed display tracking; weightless display weights | Emphasis from the sentence; tracking and weight tuned per [display typography](visual-details.md#display-typography-and-optical-alignment) |
 

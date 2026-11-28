@@ -18,7 +18,7 @@ forecasts. If exact lookup matters more than a pattern, a table may be the best 
 | Show parts of a whole | Stacked bars; pie only for a few distinct parts | State the denominator; close proportions are easier to compare with bars |
 | Explain change between totals | Waterfall | Components must reconcile; distinguish opening/closing totals from deltas |
 | Scan a matrix | Heatmap | Color needs a scale and exact-value access; use a table for precise lookup |
-| Show geographic variation | Map when location is relevant | Normalize rates appropriately; area size can overwhelm population or count |
+| Show geographic variation | Map when location is relevant | Normalize rates appropriately; area size can overwhelm population or count. A pannable map also follows [interactive maps](#interactive-maps) |
 
 These are starting choices, not categorical rules. For a less familiar question,
 consult an installed UI/UX Pro Max chart-domain reference selectively, or a
@@ -57,6 +57,35 @@ focus and appropriate names for interactive marks/controls. Do not put thousands
 of points in the tab order; use the library's documented accessible navigation
 or an equivalent table/filter path. Preserve a useful static view when animation
 is reduced, and verify series remain distinguishable in forced colors.
+
+## Interactive maps
+
+Use when a page embeds a map the visitor pans, zooms or selects from. Reuse the
+project's map library and its documented controls.
+
+- **Attribution** for data and tiles stays visible on load, as the tile
+  provider's terms require, with the provider's logo where those terms demand
+  it. It may collapse to a findable control after interaction.
+- **Text alternative.** A map canvas exposes nothing to a screen reader. Name
+  the map region, summarize what it shows, and give a list or table of the
+  features that follows the active filters.
+- **Keyboard and no dragging.** Pan, zoom and feature selection work from the
+  keyboard and without a drag gesture
+  ([2.1.1 A](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
+  [2.5.7 AA](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)):
+  zoom buttons, focusable markers that open their details, and a search to reach
+  a place.
+- **Encoding.** Pair color with an icon, shape, pattern or label. Fill regions
+  by rate, density or share, and show raw totals as sized symbols. Continuous
+  data takes an ordered ramp, diverging only around a meaningful midpoint, over
+  a muted basemap.
+- **Popup content** is rendered as text, never interpolated into HTML: feature
+  attributes come from data sources or uploads and can carry script.
+- **Scale.** Cluster dense points at low zoom with a count, and serve a large
+  dataset as vector tiles instead of one large file parsed in the browser.
+- **Camera motion** such as flights and spinning globes follows
+  [reduced motion](motion.md#handle-interruption-and-alternatives): jump instead
+  of flying.
 
 Report the selected encoding, the data caveat that matters, the accessible
 alternative and checks performed. Chart selection does not authorize inventing

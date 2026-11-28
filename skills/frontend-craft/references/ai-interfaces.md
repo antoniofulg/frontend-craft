@@ -28,6 +28,8 @@ without reading documentation.
 
 ## Make invocation, dismissal and correction cheap
 
+- **Send** on Enter only outside an input-method composition; see
+  [forms and feedback](interaction-accessibility.md#forms-and-feedback).
 - **Invoke** from a predictable place and, where the product has shortcuts, a key.
   Do not interrupt focused work with unsolicited suggestions; offer them at a
   natural pause or on request.

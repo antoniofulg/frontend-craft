@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.27.6"
+  version: "0.28.0"
 ---
 
 # Frontend Craft
@@ -89,7 +89,7 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Build or review an AI, chat, streaming, copilot, autocomplete, generated-action or agent surface | [AI interfaces](references/ai-interfaces.md) | Expectations, correction, every streaming and failure state, sources, honest uncertainty, memory and off controls, and accessible streamed output |
 | Add or fix a dark theme, theme tokens, theme toggle or dark-mode contrast | [design a dark theme](references/visual-details.md#design-a-dark-theme), with [change a shared style](references/shared-ui-patterns.md#change-a-shared-style) for the owner | Semantic roles remapped per theme at the owner, lightness-based elevation, retuned accents, per-theme contrast and focus, assets handled, no flash |
 | Refine nested corners, display typography, font features, mixed-direction text, or advanced color | [visual details](references/visual-details.md) | A scoped technical refinement within the existing design |
-| Choose or review a chart | [charts](references/charts.md) | A truthful encoding and accessible access to the data |
+| Choose or review a chart or an interactive map | [charts](references/charts.md), with [interactive maps](references/charts.md#interactive-maps) | A truthful encoding and accessible access to the data |
 | Repair, polish or de-template a whole screen | [agentic screen repair](references/review.md#repair-a-generated-looking-screen), plus applicable surface/lens routes | A scoped repair grounded in before/after observations, existing owners and a product-specific brief; preserved contracts and rendered/behavioral evidence |
 | Turn the user's corrections into rules for future sessions ("learn from my corrections", "record my taste", "remember this for next time"), or prune those rules | [learn from corrections](references/learn-from-corrections.md) | Proposed rules, each traced to the user's words or edit with a confirmed reason, a destination and check candidates; nothing written until approved |
 | Review a page, component, journey, change, or consistency; audit an interface that looks generated or templated | [review](references/review.md), following its cumulative surface and lens routes and its [generated-interface defaults](references/review.md#check-generated-interface-defaults) | Evidence-backed findings and verification limits |

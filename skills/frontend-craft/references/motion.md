@@ -156,6 +156,13 @@ owner: solid surfaces and stronger borders replace blur and tint. See
 [MDN prefers-reduced-transparency](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency)
 and [prefers-contrast](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-contrast).
 
+Continuous decoration (a pulse, a drifting background, a status glow) runs only
+while someone can see it: pause it when its element leaves the viewport
+(`IntersectionObserver`) and when the tab is hidden (`visibilitychange`), stop
+its timers on unmount and rest in a static state under reduced motion. Why: a
+loop nobody sees still spends battery and frame time, and timers and canvas
+loops keep working off screen.
+
 Restrict hover-only motion to `@media (hover: hover) and (pointer: fine)` and
 keep the action usable on touch and keyboard. Essential meaning must remain when
 animation is disabled, interrupted or unavailable.
@@ -184,10 +191,9 @@ expresses the same intent as a long slow drag. Project the rest position from
 the release velocity under a constant deceleration (the platform scroll decay,
 about 0.998 per millisecond, is a reference), then snap to the nearest target
 from there; a flick of roughly 0.1 px/ms is a common starting threshold, tuned on
-the device. The velocity's sign decides between commit and return. When a
-release reverses an animation in flight, seed the new spring with the current
-velocity instead of cutting to zero, and run two-dimensional motion as
-independent X and Y springs so each axis settles on its own. See Apple's
+the device. When a release reverses an animation in flight, seed the new spring
+with the current velocity instead of cutting to zero, and run two-dimensional
+motion as independent X and Y springs so each axis settles on its own. See Apple's
 [Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/)
 for the projection and interruption model.
 
@@ -202,7 +208,9 @@ settles without bounce.
 
 Derive linked values (overlay opacity, a background scale) from the dragged
 value rather than animating them separately, so they stay in step through
-reversal and interruption. Anything a gesture can grab uses transitions or
+reversal and interruption. Actions revealed as a row is dragged appear one
+threshold at a time and stay `inert` until visible, because an invisible
+control is still focusable and clickable. Anything a gesture can grab uses transitions or
 springs that retarget from the current state; `@keyframes` restart from their
 first frame. A press-and-hold fill progresses linearly because it shows elapsed
 time; releasing early reverses it quickly. In general, let time stretch while the
@@ -221,9 +229,10 @@ Budget a frame at 16.7 ms on 60 Hz displays and 8.3 ms on 120 Hz ones, and judge
 on a mid-range phone, since a fast laptop hides most of these causes. Work down
 the list in order, which runs roughly from most to least common:
 
-1. **Property cost.** `transform` and `opacity` skip layout and paint. `filter`,
-   `clip-path` and `background-color` may also composite, with uneven browser
-   support. `box-shadow`, `border-radius` and `color` repaint every frame; `width`,
+1. **Property cost.** `transform` and `opacity` skip layout and paint, and they
+   are the only two to rely on for it. Chrome also composites `filter`; other
+   engines may repaint it, and `clip-path` and `background-color` composite
+   unreliably, so measure before treating any of the three as cheap. `box-shadow`, `border-radius` and `color` repaint every frame; `width`,
    `height`, `padding`, `margin`, `top` and `left` also re-run layout, which can
    move surrounding content. Swap to an equivalent cheaper property: `scale()`
    for size changes, `translate()` for position, `opacity` for visibility and
@@ -249,7 +258,12 @@ the list in order, which runs roughly from most to least common:
 6. **Layer hand-off.** A one-pixel shift at the start or end of a transform can
    come from the browser promoting the element mid-animation. Only then add
    `will-change: transform` to the animating element itself; each promoted layer
-   costs memory, and the hint fixes none of the causes above.
+   costs memory, and the hint fixes none of the causes above. Naming a
+   transform property or `filter` also makes the element the containing block
+   for its `position: fixed` descendants, and any promoting value creates a
+   stacking context: check a fixed tooltip or dialog inside it and its `z-index`
+   order against siblings. See
+   [MDN will-change](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change).
 
 Confirm with a recording: the Performance panel for dropped frames and long
 tasks, remote debugging on a real phone for device cost (desktop CPU throttling
@@ -295,6 +309,13 @@ Choreography rules:
   `AnimatePresence mode="popLayout"`, whose exiting child forwards its ref inside
   a positioned parent; or absolute positioning at its current place), so siblings
   close the gap while it fades rather than after.
+- In a shared-element move (Motion's `layoutId`), each pair has its own id.
+  Derive list ids from the item key and name two groups on one page
+  differently, or elements never meant to pair will morph into one another.
+  Leave `initial` and `exit` off the shared element: both play during the move,
+  so an opacity exit makes it vanish halfway. Position and size come from each
+  state's own layout; a value interpolated through the move, such as the
+  radius, goes through `animate`.
 - Swapping views in one container crossfades: the old view exits while the new
   one enters. A blur of a few pixels on both layers softens the moment both are
   half visible, at the cost noted under [dropped frames](#diagnose-dropped-frames).

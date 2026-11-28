@@ -61,6 +61,8 @@ acting on them.
 | Close | An identified visit to pricing, comparison or integration pages, where lawful and expected by the visitor | A day or two; never mention the visit |
 | Medium | Public engagement with the problem: a comment on your or a competitor's post, a community question | A week or two |
 | Medium | Hiring for, or a new leader in, the function you serve | While the post is open, or the first 90 days of the leader |
+| Medium | A leader of the buying function left with no replacement named, or a role companies of this size usually have that nobody holds | Until a replacement starts, or while the gap stays true; re-check before every touch |
+| Medium | A priority the person stated on a podcast or in a talk | About 90 days from the air date; after that it is background |
 | Weaker | Funding, a launch, an expansion, a tool added or dropped near yours | Weeks; old news reads as scraped |
 | Weakest | Generic third-party intent feeds | Treat as a hint, never as a reason to write |
 
@@ -69,6 +71,27 @@ your own from reply data. One signal alone rarely justifies a sequence, but a
 fit score above your bar plus a hiring signal plus a relevant tool in the stack
 does. Record the signal date on every row, because a list without dates cannot
 be prioritized.
+
+Three kinds of signal need their own care:
+
+- **Subprocessor and DPA pages.** A company that handles customer data
+  publishes the vendors that process it, usually linked from its data
+  processing agreement, privacy policy or trust page. The company wrote the
+  list itself, so it is reliable for the vendors it names and silent on the
+  rest: it covers tools near the product and rarely the company's own sales or
+  marketing tools, so a missing vendor proves nothing.
+  Names are often legal entities or parents; search for both. Record the URL
+  and the date read. Let it choose the angle and never open with the lookup,
+  for the same reason as a tracked visit.
+- **Team shape.** A missing role can be another title, a contractor or an
+  agency, so treat it as a guess until a second signal backs it and ask who
+  owns the work instead of asserting that nobody does. Growth needs two dated
+  headcounts. Leave the person who departed out of the message entirely, and
+  address whoever now runs the function about the work in front of the team.
+- **A podcast or talk.** Confirm the guest, company, air date and quote on the
+  episode page, because transcripts mislabel speakers and hosts paraphrase.
+  The person chose to publish it, so naming the episode is welcome: one
+  accurate reference, then their problem.
 
 Do not infer or target sensitive traits (health, finances, politics, religion,
 sexuality) even when a public post reveals them, and keep personal-distress
@@ -359,7 +382,7 @@ What to verify, each tied to a decision:
 | Area | What to check |
 | --- | --- |
 | United States, CAN-SPAM | Applies to business-to-business email too. Accurate header and subject information, the message identified as an advertisement, a valid physical postal address, and a working opt-out honored within 10 business days and kept working for 30 days after the send. You remain liable for anyone sending on your behalf, and harvested or dictionary-generated addresses aggravate a violation. Penalties run per email (up to $53,088 when checked on 2026-11-11; the FTC adjusts it yearly) |
-| EU and UK, GDPR and ePrivacy | A lawful basis. Legitimate interest can support business-to-business outreach only where the national email law allows sending without consent; the ePrivacy Directive (Art. 13(5)) leaves business recipients to each member state. It needs a written balancing test and a clear opt-out. When the data did not come from the person, tell them the source by the first message and within one month at most. UK: companies, LLPs and Scottish partnerships may be emailed without consent; sole traders and some partnerships need consent; the ICO marks this guidance as under review after the Data (Use and Access) Act 2025. Germany (UWG §7) requires prior express consent for advertising email even to businesses, with a narrow existing-customer exception |
+| EU and UK, GDPR and ePrivacy | A lawful basis. Legitimate interest can support business-to-business outreach only where the national email law allows sending without consent; the ePrivacy Directive (Art. 13(5)) leaves business recipients to each member state. It needs a written balancing test and a clear opt-out. When the data did not come from the person, tell them the source by the first message and within one month at most. UK: companies, LLPs and Scottish partnerships may be emailed without consent; sole traders and some partnerships need consent; the ICO marks this guidance as under review after the Data (Use and Access) Act 2025. Germany (UWG §7) requires prior express consent for advertising email even to businesses, with a narrow existing-customer exception. Austria (TKG 2021 §174) likewise requires prior consent for direct-marketing email to businesses; its existing-customer exception covers your own similar products sold to that customer, never a cold contact. Italy's privacy code (Art. 130, d.lgs. 196/2003) requires prior consent for unsolicited commercial email and the Garante applies it to companies; treat Italian business recipients as consent-required until a lawyer confirms otherwise. The Austrian and Italian entries come from a secondary source read on 2026-11-27, not from the statutes |
 | Brazil, LGPD | Legitimate interest is an available basis for a concrete purpose, using only the data needed, with transparency and a way for the person to object. Confirm the current regulator guidance for prospecting |
 | Canada, CASL | Express or implied consent. Implied consent has narrow routes, such as a recent business relationship, an address the person gave you directly, or a conspicuously published address with no no-contact notice, relevant to the person's role |
 | Australia | A consent-based regime with inferred consent under conditions; address harvesting is prohibited; unsubscribes are honored within 5 working days |
