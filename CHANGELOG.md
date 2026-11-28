@@ -5,6 +5,43 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.28.0 — 2026-11-27
+
+A refresh against the upstream sources recorded in
+[SOURCES.md](skills/frontend-craft/SOURCES.md#upstream-refresh).
+
+- [Generated-interface defaults](skills/frontend-craft/references/review.md#check-generated-interface-defaults)
+  gain two rows: a colored stripe on one edge of a card, row, quote or alert,
+  and an arrow after the text of every link or button. Both keep the cases that
+  carry meaning. The CTA row of
+  [generated marketing defaults](skills/frontend-craft/references/landing-pages.md#question-generated-marketing-defaults)
+  points at the arrow rule.
+- [Screen repair](skills/frontend-craft/references/review.md#repair-a-generated-looking-screen)
+  repairs proof and announcement elements instead of removing them quietly: an
+  unverifiable claim goes to the owner, and invented content comes out with the
+  report asking for the real input.
+- [Forms and feedback](skills/frontend-craft/references/interaction-accessibility.md#forms-and-feedback):
+  the submit control stays enabled before submission, an error clears when its
+  field passes, and Enter does not submit during an input-method composition.
+  [AI interfaces](skills/frontend-craft/references/ai-interfaces.md) points at
+  the Enter rule.
+- New section [interactive maps](skills/frontend-craft/references/charts.md#interactive-maps):
+  attribution, a text alternative, keyboard and drag-free navigation, encoding,
+  safe popup content, clustering and camera motion.
+- [Motion](skills/frontend-craft/references/motion.md): continuous decoration
+  pauses off screen and in a hidden tab; a shared-element move pairs two
+  elements under one id with no `initial` or `exit`; actions revealed by a drag
+  stay `inert` until visible; `will-change` changes the containing block and
+  stacking of the element.
+- Corrected in motion: only `transform` and `opacity` are relied on to skip
+  layout and paint (`filter`, `clip-path` and `background-color` are measured
+  first), and the sentence that let the velocity's sign alone decide between
+  commit and return is removed; the projected rest position decides.
+- [Outbound](skills/frontend-craft/references/outbound.md): Austria and Italy
+  join Germany as consent-required for cold business email, from a secondary
+  source; subprocessor and DPA pages, team-shape gaps and podcast appearances
+  join the signals, each with its own rules.
+
 ## frontend-craft 0.27.6 — 2026-11-20
 
 - [Mobile web](skills/frontend-craft/references/interaction-accessibility.md#mobile-web)

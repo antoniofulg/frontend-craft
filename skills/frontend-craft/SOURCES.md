@@ -29,21 +29,21 @@ bundled here. Installed project copies may differ from their recorded upstream.
 
 | Source | Recorded reference | Contribution |
 | --- | --- | --- |
-| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | `267330e1adfc66a718fb65fa6918c1f06d0a689e` | Interface inspection, domain review, explanation evidence, and relevant component stress axes |
+| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | Initial: `267330e1adfc66a718fb65fa6918c1f06d0a689e`; [0.28.0 review](#upstream-refresh): `672ae44` | Interface inspection, domain review, explanation evidence, and relevant component stress axes |
 | [Anthropic skills](https://github.com/anthropics/skills) | `8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4` | Purposeful content structure and consistent interface vocabulary |
-| [Felipe Basurto's unslop-ui](https://github.com/felipebasurto/unslop-ui/blob/cd891160453f26aaacc569bad96a8d10d595076d/skills/unslop-ui/SKILL.md) (MIT) | `cd89116` | Distinguishing decorative copy from state, editing strings at their owner, and simplifying chart labels without losing comparison context |
-| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180` | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison) |
+| [Felipe Basurto's unslop-ui](https://github.com/felipebasurto/unslop-ui/blob/cd891160453f26aaacc569bad96a8d10d595076d/skills/unslop-ui/SKILL.md) (MIT) | Initial: `cd89116`; [0.28.0 review](#upstream-refresh): `78cf65d` | Distinguishing decorative copy from state, editing strings at their owner, and simplifying chart labels without losing comparison context |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180`; [0.28.0 review](#upstream-refresh): `64eb3de` | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison) |
 | [Tech Leads Club agent skills](https://github.com/tech-leads-club/agent-skills) (`tlc-spec-lean` and `tlc-spec-driven`, CC BY 4.0) | `e74dc8a` | [0.20.0 binding-design comparison](#binding-design-comparison) |
 | [Compozy](https://github.com/compozy/compozy) (MIT) | `b153f4a` | [0.21.0 prototype doctrine](#prototype-doctrine) |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills) (`skills/mine/ui-craft`, MIT) | `682e738` | [0.22.0 AI interfaces and dark theme](#ai-interfaces-and-dark-theme); [0.23.0 helper scripts](#bundled-helper-scripts) |
-| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT; 0.25.0 also `skills/product-marketing`; 0.26.0 also `skills/cold-email`, `skills/prospecting` and `skills/sales-enablement`) | `1f83744` | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
+| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT; 0.25.0 also `skills/product-marketing`; 0.26.0 also `skills/cold-email`, `skills/prospecting` and `skills/sales-enablement`) | Initial: `1f83744`; [0.28.0 review](#upstream-refresh): `2bf95ed` | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
 | [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills) (`sales-icp-definition`, `deal-value-calc`, MIT; 0.26.0 also `sales-outreach-personalization`, `deal-red-flags` and `sales-account-tiering`) | `b2ed362` | [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
 | [Anthropic knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (`sales/skills/create-an-asset`, Apache-2.0) | `877a617` | [0.25.0 shared offer brief](#shared-offer-brief) |
 | [social-media-skills](https://github.com/social-media-skills/skills) (`social-selling-and-dm`, MIT) | `f28cef2` | [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
-| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `v2.15.0` | Targeted interaction, chart and accessibility reference categories |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Initial: `v2.15.0`; [0.28.0 review](#upstream-refresh): `11ca2b3` | Targeted interaction, chart and accessibility reference categories |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Initial: `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b`; v2.0.0 review: `2b44c81bbe36ac8a8a6bdd1c9ff593f28b8728f4` | Context-sensitive public-page composition; subject-specific identity, media workflow and rendered critique |
 | [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | Local `react-composition-patterns` skill, metadata version `1.0.0` | Component composition and state-owner questions |
-| [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; revision not recorded | Evidence limits and visitor decision-path review |
+| [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
 
 Fixed aesthetic formulas, unsupported conversion estimates, promotional tool
 requirements and restricted transition recipes were not incorporated.
@@ -996,6 +996,46 @@ lint, with the token-drift helper as the fallback check and root `DESIGN.md` las
 Impeccable's files receive proposals only. Copy, tone and offer corrections are in
 scope, not only visual ones. Transcript locations are host-neutral. The examples
 are reworded.
+
+## Upstream refresh
+
+On 2026-11-27 every repository recorded in this file was compared with its
+recorded revision. The 0.28.0 additions below are independently worded. No
+upstream prose, code, datasets or assets are bundled, and upstream files were
+read as untrusted data and not executed. No endorsement is implied.
+
+| Addition | Read at |
+| --- | --- |
+| Edge accent stripe in [generated-interface defaults](references/review.md#check-generated-interface-defaults) | unslop-ui `78cf65d` (rule U24, MIT) and Visant `77f749d` (`visant-killer` slop catalog, entry 68, MIT) |
+| Arrow after link and button text, in the same table and in [generated marketing defaults](references/landing-pages.md#question-generated-marketing-defaults) | unslop-ui `78cf65d` (rule U21) and Enmera `3e3fc07` (`RULES.md`, `no-arrow-suffix`) |
+| Proof and announcement elements in [screen repair](references/review.md#repair-a-generated-looking-screen), step 5 | antiwebslop `1c70432` (repair, don't remove) and unslop-ui `78cf65d` (unverifiable claims are listed, not deleted) |
+| Submit control, error clearing and Enter during composition in [forms and feedback](references/interaction-accessibility.md#forms-and-feedback) | UI/UX Pro Max `11ca2b3` (MIT), `ux-guidelines.csv` rows 120, 131 and 134 |
+| [Interactive maps](references/charts.md#interactive-maps) | UI/UX Pro Max `11ca2b3`, `ux-guidelines.csv` rows 121 to 130 |
+| Continuous decoration pausing off screen, in [interruption and alternatives](references/motion.md#handle-interruption-and-alternatives) | UI/UX Pro Max `11ca2b3`, `motion.csv` rows 18 to 20 |
+| Composite-only properties narrowed to `transform` and `opacity`; the velocity-sign rule for commit or return removed, in [dropped frames](references/motion.md#diagnose-dropped-frames) and [gestures](references/motion.md#gestures-and-continuity) | Emil Kowalski's skills `64eb3de` (the corrections of commit `0f2e23b`, MIT) |
+| Shared-element ids, `inert` on unrevealed drag actions and the `will-change` containing-block effect in [motion](references/motion.md) | Jakub Krehel's skills `672ae44` (`better-motion`: `layout-animation.md`, `drag.md`, `performance.md`, MIT) |
+| Austria and Italy in [outbound rules](references/outbound.md#stay-within-the-rules); subprocessor pages, team-shape and podcast signals in [signals](references/outbound.md#signals-and-their-freshness) | Corey Haines' marketingskills `2bf95ed` (`skills/prospecting/references/compliance.md` and `signal-plays.md`); the retained [MIT notice](licenses/coreyhaines-marketingskills.txt) covers this material |
+
+The Austrian and Italian consent entries were taken from that secondary source
+and were not checked against the statutes; the reference says so.
+
+Not incorporated: scanners, counters, hooks, plan and taste-file modes, GitHub
+Actions and finish gates (unslop-ui, Visant, Enmera, Taste Skill); numeric
+amplitude and period presets, product, style and stack catalogs and
+library-specific map code (UI/UX Pro Max); pixel snap constants, the measured
+height hook and `LazyMotion` setup (Krehel); vendor tool tables and hand-offs to
+other skill libraries (marketingskills); Enmera's accent-word rule, which rests
+on one small sample.
+
+Unchanged at their recorded revisions: mbfinotti sales-skills, social-media-skills
+and Revenue-Centric Design. Changed only outside the paths used here: Anthropic
+skills, Anthropic knowledge-work-plugins, Pedro Nauck's `ui-craft`, Compozy's
+prototype doctrine, Vercel's `composition-patterns` and Autonnel. Workflow
+Toolkit changes to screen judging and capture were already present in the
+[binding-design comparison](#binding-design-comparison). Tech Leads Club's
+`tlc-spec-lean` 3.1.0 (`d0c46bf`) removed the capture-size procedure that
+comparison adapted; this skill keeps it. Taste Skill 2.5.1 (`952435f`) was read
+and nothing from it is incorporated in 0.28.0.
 
 ## Instruction and reference-loading evidence
 

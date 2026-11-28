@@ -263,7 +263,19 @@ correction suggestions unless security or purpose would be jeopardized
 [3.3.3 AA](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html)).
 Choose validation timing for the task; avoid scolding untouched fields or
 disrupting composition. Keep submitted values after recoverable failure and
-focus errors deliberately.
+focus errors deliberately. Remove an error as soon as its field passes, and
+recheck fields that depend on it, such as a confirmation.
+
+Keep the submit control enabled before submission and let validation show what
+is missing: a control disabled until every field passes hides the reason and
+often fails contrast. Guard it only while the request is in flight, so a
+repeated press creates one record.
+
+When Enter submits from a text field (chat, search, a comment box), an Enter
+that confirms an input-method composition (Japanese, Chinese, Korean) only
+confirms the text: check `isComposing`, and the legacy `keyCode` 229 that some
+engines report for that key, before submitting, and keep a visible submit
+control. See [MDN isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing).
 
 Use meaningful input types and autocomplete where applicable. Support paste
 and password managers. Use the [locale-sensitive value contract](#locale-sensitive-values-and-messages)

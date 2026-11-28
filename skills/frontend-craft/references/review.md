@@ -456,7 +456,13 @@ design checker, token generator, editor hook or finding-count target.
    [parity table](#prove-redesign-parity). Check before/after wording, names, figures,
    links, section/reading order and features, including controls revealed only
    after interaction. Preserve them unless their change was requested or is
-   needed to fix the stated defect. Keep the approved identity; if a brand
+   needed to fix the stated defect. Repair proof and announcement elements
+   (customer logos, testimonials, figures, a launch pill) instead of removing
+   them quietly: a claim the project cannot verify stays as written and goes to
+   the owner as an open item, and content known to be invented comes out with
+   the report naming it and asking for the real input, using the
+   [missing-fact placeholder](copywriting.md#decline-claims-with-an-unlock-path)
+   where its slot remains. Keep the approved identity; if a brand
    treatment conflicts with accessibility, show the measured conflict and resolve
    a supported accessible treatment rather than freezing a known access failure
    or silently rebranding. Adapt reference techniques to this product instead of
@@ -544,6 +550,8 @@ exception. Record that reason beside the code or in the finding.
 | Hover growth over neighboring content | Hover runs over text instead of revealing | Reserve the space at rest and grow inside it |
 | Best state (glow, preview, open menu) only on hover | Absent on touch, keyboard and screenshots | Render the useful state at rest; hover intensifies it |
 | Text arrows (`→`) or hand-drawn SVG as interface icons | Glyphs drift with font metrics and have no weight or size control | The project's icon library |
+| An arrow glyph or icon after the text of every link or button | The text already says where the control leads, assistive technology announces the glyph as noise, and a mark repeated on every action distinguishes none | The label alone. Keep an arrow that carries meaning: an outbound mark on a link that leaves the site, an icon-only previous/next control with an accessible name, a breadcrumb or step separator |
+| A thick colored stripe on one edge of a card, row, quote or alert | The stripe looks like a status code, so readers search for a meaning the color does not have | Selection from background and weight, or a full one-pixel outline; an alert with a full border in its state color. Keep a stripe that encodes real state or follows an established quote convention. Test: remove it; if the selected item no longer reads as selected, design the selection |
 | Transitions of all properties | Animates layout and properties nobody chose | List the animated properties; timing follows [motion](motion.md) |
 | Blur or translucency on ordinary cards | Compositing cost with nothing behind to read through | A solid surface token; keep blur for overlays on content |
 | Emphasis token used for hover, borders or chrome | Emphasis becomes noise; check the token's role first | The neutral hover/border role from [shared owners](shared-ui-patterns.md#ownership-contract) |
