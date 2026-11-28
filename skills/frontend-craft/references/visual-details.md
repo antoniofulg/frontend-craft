@@ -72,8 +72,11 @@ wider surface needs a stronger blur to stay readable; never stack two light
 translucent layers; and keep text and controls on the surface above the
 contrast threshold against the worst content that can scroll behind it. Prefer
 a scroll-edge fade or tint over a hard divider at a translucent bar's edge.
-Translucency is costly to animate (see [dropped frames](motion.md#diagnose-dropped-frames))
-and falls back to a solid surface under `prefers-reduced-transparency`,
+Translucency is costly to animate (see [dropped frames](motion.md#diagnose-dropped-frames)),
+and a blurred bar over scrolling content fails the surface row of the
+[frame budget](motion.md#build-inside-the-frame-budget): keep the bar small and
+fixed, measure the scroll on a phone and use a solid surface where it stutters.
+Translucency falls back to a solid surface under `prefers-reduced-transparency`,
 `prefers-contrast: more` and forced colors. Ordinary cards and panels stay opaque.
 
 ## Wide gamut with a usable fallback

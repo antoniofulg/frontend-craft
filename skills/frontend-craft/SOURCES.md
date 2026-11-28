@@ -1087,6 +1087,32 @@ The detail.design skill
 nothing from it is incorporated. Emil Kowalski's `interaction-details` skill is
 course material outside his public repository and was not read.
 
+## Frame budget for animations
+
+The 0.30.0 [frame budget](references/motion.md#build-inside-the-frame-budget)
+answers a maintainer report: animations built with this skill in a consuming app
+stuttered and needed a separate performance pass; the case named was a drawer
+that rendered several times while opening and closing. Most causes were already in
+[dropped frames](references/motion.md#diagnose-dropped-frames), reached only
+when a stutter was reported; the budget applies them while the animation is
+written. Product names and code are not bundled.
+
+The added causes and the measurement steps are written from sources read on
+2026-11-28: React's documentation for [`memo`](https://react.dev/reference/react/memo),
+[`useContext`](https://react.dev/reference/react/useContext) and
+[`<Profiler>`](https://react.dev/reference/react/Profiler); web.dev on [layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+and on [compositor-only properties and layer count](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count);
+Chrome's [scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
+guide and [Performance panel reference](https://developer.chrome.com/docs/devtools/performance/reference);
+and MDN on `animation-timeline` and
+[long animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing).
+The statement that a `backdrop-filter` surface is filtered again when its
+backdrop changes, the list of effects that repaint on every frame, and the
+frame sampler with its 25 ms threshold, are this skill's own; the reference asks for a measurement beside both. Emil Kowalski's
+`animation-performance` skill (`64eb3de`) was read again and adds nothing beyond
+the [0.18.0 port](#motion-coordination-performance-and-mobile-web). This
+guidance retains CC BY 4.0 with the other technical guidance.
+
 ## Instruction and reference-loading evidence
 
 Research and official format/host documentation were consulted on 2026-10-28:

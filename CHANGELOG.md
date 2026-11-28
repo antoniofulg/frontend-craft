@@ -5,6 +5,30 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.30.0 — 2026-11-28
+
+Animation performance moves from a diagnosis read after a stutter to a budget
+applied while the animation is written.
+
+- New section [build inside the frame budget](skills/frontend-craft/references/motion.md#build-inside-the-frame-budget):
+  five decisions before writing an animation (property, driver, count, moment,
+  surface). A row that cannot pass is measured or reported as a risk. The
+  [delivery checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  and the motion row of the routing table point at it.
+- [Dropped frames](skills/frontend-craft/references/motion.md#diagnose-dropped-frames)
+  gains four causes: renders around an open or close (a drawer that renders
+  several times as it moves), layout read after a write, scroll-linked work on
+  the main thread and paint on every frame. A `backdrop-filter` surface over or
+  under moving content joins expensive filters, and layer count joins the cost
+  that grows with content.
+- The same section names three ways to confirm, strongest first: a real phone,
+  the Performance panel with CPU throttling, and a frame sampler for a scripted
+  browser, with its limit stated. Reports say how each finding was confirmed.
+- [Translucent surfaces](skills/frontend-craft/references/visual-details.md#translucent-surfaces),
+  continuous decoration and the recipe table point at the budget.
+
+No changes to `video-craft`.
+
 ## frontend-craft 0.29.0 — 2026-11-28
 
 Behavior of layered and composite controls, written from WCAG, the WAI-ARIA

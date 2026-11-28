@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.29.0"
+  version: "0.30.0"
 ---
 
 # Frontend Craft
@@ -65,12 +65,12 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Change deep links, Back/Forward behavior, restored views or unsaved drafts | [navigation resilience](references/interaction-accessibility.md#navigation-and-draft-resilience) | Useful restoration with protected drafts and current authorization |
 | Change localized numbers, currencies, messages, dates or scheduled times | [locale-sensitive values](references/interaction-accessibility.md#locale-sensitive-values-and-messages) | Correct display, input round trips and explicit time/currency contracts |
 | Clarify labels, instructions, empty states or errors; cut AI slop from interface copy, badges or decorative cues | [content restraint](references/interaction-accessibility.md#content-restraint); for charts, [labels and comparisons](references/charts.md#preserve-truthful-comparisons); Impeccable's `clarify`, when available, for wording | Remove only cues that add no information; preserve real state, accessible feedback and recovery |
-| Add, change, or review motion/gestures; choose a transition recipe | [motion](references/motion.md), including optional transitions-dev routing | Purposeful, interruptible movement or an intentional static response |
+| Add, change, or review motion/gestures; choose a transition recipe | [motion](references/motion.md), including its [frame budget](references/motion.md#build-inside-the-frame-budget) and optional transitions-dev routing | Purposeful, interruptible movement that holds its frame budget on a phone, or an intentional static response |
 | Find animation opportunities or assess where a page/application should remain static | [opportunity discovery](references/motion.md#find-animation-opportunities) | Prioritized source-located proposals, rejected candidates and coverage limits; discovery remains read-only |
 | Identify a described animation, name a motion effect or clarify motion terminology | [motion vocabulary](references/motion-vocabulary.md) | The best matching term and concise explanation, with distinctions or uncertainty when needed |
 | Coordinate several elements that animate together: staggers, view swaps, exits, multi-step transitions | [choreography](references/motion.md#coordinate-several-moving-elements) | A role-based timeline in which the group reads as one motion and nothing blocks input |
 | Subtract animation the user or owner finds excessive (reduced-motion handling stays in [motion](references/motion.md#handle-interruption-and-alternatives)) | [remove or reduce motion](references/motion.md#remove-or-reduce-motion) | Subtractive edits with dependent code and orphans cleaned up, and the kept motion with its purpose |
-| Diagnose a specific animation that stutters or drops frames (page-level responsiveness stays in performance) | [dropped frames](references/motion.md#diagnose-dropped-frames) | A named cause per finding, a cheaper property or driver, and device-recording limits |
+| Diagnose an animation that stutters, lags the scroll or drops frames (page-level responsiveness stays in performance) | [dropped frames](references/motion.md#diagnose-dropped-frames) | A named cause per finding, a cheaper property or driver, and device-recording limits |
 | Write, edit, refresh or rewrite marketing copy, headlines or CTAs; improve brand voice or naturalness | [marketing copy](references/copywriting.md#write-edit-and-refresh-marketing-copy), following only its relevant brief and claim routes | Usable copy within the requested editing scope, with consistent voice and supported claims |
 | Recover or check the audience, offer, ICP, buying trigger, current alternative, objections or proof behind commercial copy, a page, a demo or a prospecting script | [offer brief](references/offer-brief.md), then [copywriting](references/copywriting.md#commercial-brief-and-claim-inventory) for claim wording | A sourced one-page brief with account fit, persona and trigger kept separate, and every number labeled buyer-supplied, named benchmark or seller-assumed |
 | Create or assess a marketing/landing page; redesign a public page | [landing pages](references/landing-pages.md), including its commercial and review routing | A persuasive decision path or prioritized conversion findings, preserving public contracts |
