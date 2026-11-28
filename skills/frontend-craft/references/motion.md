@@ -88,11 +88,8 @@ behavior for the chosen mechanism; do not assume every CSS animation runs off th
 main thread. See [MDN @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style)
 and [transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior).
 
-Prefer properties that avoid unnecessary layout/paint when they fit the effect.
-For content-driven expansion where layout change is required, keep its scope
-bounded and inspect responsiveness. Specify transitioned properties rather than
-animating every property changed by a state update. When an animation stutters,
-use [diagnose dropped frames](#diagnose-dropped-frames).
+Specify transitioned properties rather than animating every property changed by
+a state update, and build each animation [inside the frame budget](#build-inside-the-frame-budget).
 
 Tie anchored surfaces to their trigger: a popover or menu grows from the
 trigger's side (its `transform-origin`), while a centered dialog has no trigger
@@ -103,6 +100,24 @@ which are relative to the element's own size, so a drawer or toast needs no
 hardcoded pixel distance. Preserve understandable entry and exit paths. Do not
 let hidden/exiting controls remain focusable or intercept input. Coordinate
 visual state with accessible visibility and interaction state.
+
+### Build inside the frame budget
+
+Decide five things before writing an animation and state them in the delivery
+report. Why: each cause below costs a line to avoid while writing and a
+profiling session to find afterwards.
+
+| Decide | Passes when |
+| --- | --- |
+| **Property** | Only `transform` and `opacity` change per frame. A layout property (a size, `grid-template-rows`, an offset) is for content that has to push its neighbors, and passes when what reflows on each frame is small: a field group, a card, a row. When it would reflow a page or a long list (a sidebar pushing the main area), the layout changes in one step and the panel moves by `transform`, or the panel overlays the content; where the content has to follow the panel, it moves by `transform` too, at its final width |
+| **Driver** | A CSS transition or animation, the Web Animations API or the library's accelerated path moves it. Code that runs every frame (a `requestAnimationFrame` loop, a scroll or pointer handler) is for gestures, and it writes to the element or a motion value, not to component state |
+| **Count** | The report states how many elements move at once. A stagger covers the first few items, and a long list moves as one container |
+| **Moment** | What else runs when it starts is named: mount, hydration, a fetch resolving, a route change. Motion that overlaps heavy work is carried by CSS or WAAPI, or starts once the work is done. A surface that opens or closes does it in one state change held by that surface, so the page does not render with it |
+| **Surface** | What moves, and what it moves over, is cheap to draw: no animated blur beyond the few pixels of a [crossfade](#coordinate-several-moving-elements), no animated shadow or gradient, no `backdrop-filter` layer over or under the moving content, no promoted layer larger than the viewport |
+
+A row that cannot pass is a decision, not a ban. Keep the effect, name the row
+it fails and [measure it](#diagnose-dropped-frames) on a throttled CPU or a
+phone before delivery; an unmeasured failing row goes in the report as a risk.
 
 ### Reveal conditional content smoothly
 
@@ -161,7 +176,10 @@ while someone can see it: pause it when its element leaves the viewport
 (`IntersectionObserver`) and when the tab is hidden (`visibilitychange`), stop
 its timers on unmount and rest in a static state under reduced motion. Why: a
 loop nobody sees still spends battery and frame time, and timers and canvas
-loops keep working off screen.
+loops keep working off screen. A loop runs for as long as the screen is open,
+so a skeleton shimmer, a pulse or a glow has to pass the
+[frame budget](#build-inside-the-frame-budget) first: it moves a pre-drawn
+element with `transform` or `opacity` and repaints nothing.
 
 Restrict hover-only motion to `@media (hover: hover) and (pointer: fine)` and
 keep the action usable on touch and keyboard. Essential meaning must remain when
@@ -232,8 +250,9 @@ real device; trackpad simulation and device emulation misrepresent it.
 
 Name the cause before changing code; each fix states which cause it addresses.
 Budget a frame at 16.7 ms on 60 Hz displays and 8.3 ms on 120 Hz ones, and judge
-on a mid-range phone, since a fast laptop hides most of these causes. Work down
-the list in order, which runs roughly from most to least common:
+on a mid-range phone, since a fast laptop hides most of these causes. The same
+list is the reference for the [frame budget](#build-inside-the-frame-budget) at
+build time. Work down it in order:
 
 1. **Property cost.** `transform` and `opacity` skip layout and paint, and they
    are the only two to rely on for it. Chrome also composites `filter`; other
@@ -256,12 +275,59 @@ the list in order, which runs roughly from most to least common:
 3. **Re-render per frame.** State updates inside `requestAnimationFrame`, pointer,
    scroll or drag handlers re-render the component every frame. Write to a motion
    value or the element's style through a ref.
-4. **Cost that grows with content.** A CSS custom property changed on a parent
+4. **Renders around an open or close.** A drawer, sheet or dialog that renders
+   several times as it opens or closes spends those frames in script. Four
+   things cause it: the open flag sits high in the tree, in a context or in the
+   URL, so everything that reads it renders too
+   ([React context](https://react.dev/reference/react/useContext)); effects or
+   a transition-end callback set more state after the first render (open, then
+   mounted, then visible, then measured); the content mounts, fetches or
+   measures as the motion starts; an inline object or function used as a
+   context value, a `memo` prop or an effect dependency changes on each render,
+   which defeats the skip or runs the effect again. Hold the flag in the
+   component that owns the surface. Pass the page and the surface's content as
+   `children`, which a state change in the wrapper
+   [does not re-render](https://react.dev/reference/react/memo). Make one state
+   change per open or close and derive the rest. Mount heavy content before the
+   motion or after it ends, or keep it mounted and `inert` while closed. Count
+   commits in a development build with the React Profiler, or an `onRender`
+   callback on a [`<Profiler>`](https://react.dev/reference/react/Profiler)
+   around a node that stays mounted. Expect about one commit for the toggle,
+   plus one when the exit unmounts the element; each commit beyond that is one
+   of the causes above.
+5. **Layout read after a write.** Reading geometry (`offsetHeight`,
+   `getBoundingClientRect()`) after changing a style makes the browser run
+   layout at once, and doing it per element in a loop repeats that for each
+   one. Read every value first, then write; measure once before the animation
+   starts, not on each frame. See
+   [web.dev on layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing).
+6. **Scroll-linked work on the main thread.** A `scroll` listener that writes
+   styles runs on the main thread while the page scrolls on another, so the
+   effect lags the scroll and stutters under load. Drive progress with a CSS
+   scroll-driven animation (`animation-timeline: scroll()` or `view()`), which
+   [can run off the main thread](https://developer.chrome.com/docs/css-ui/scroll-driven-animations);
+   check its support in the project's browsers and leave the element static
+   where it is missing. When scrolling only starts an animation, use
+   `IntersectionObserver` and no scroll listener.
+7. **Cost that grows with content.** A CSS custom property changed on a parent
    recalculates style for every descendant that inherits it; set `transform` on
-   the moving element instead. Also check how many elements animate at once.
-5. **Expensive filters.** Animated `blur()` becomes costly quickly, especially in
-   Safari; keep it small (a few pixels is enough to soften a crossfade).
-6. **Layer hand-off.** A one-pixel shift at the start or end of a transform can
+   the moving element instead. Count the elements animating at once and the
+   layers they create: each promoted layer costs memory, and a phone runs out
+   long before a laptop does. See
+   [web.dev on layer count](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count).
+8. **Paint on every frame.** A loading shimmer moved with `background-position`,
+   an animated gradient, an SVG stroke or filter and a pulsing `box-shadow` all
+   repaint each frame. Draw the look once on its own element and animate that
+   element's `transform` or `opacity`: a gradient strip translated across a
+   clipped box, a shadow layer faded in. Paint flashing in DevTools shows what
+   repaints.
+9. **Expensive filters.** Animated `blur()` becomes costly quickly, especially in
+   Safari; keep it small (a few pixels is enough to soften a crossfade). A
+   `backdrop-filter` surface is filtered again whenever what lies behind it
+   changes, so content scrolling or animating under a blurred bar, or the bar
+   itself moving, pays for the blur on each frame. Keep the blurred area small
+   and still, and measure it on a phone.
+10. **Layer hand-off.** A one-pixel shift at the start or end of a transform can
    come from the browser promoting the element mid-animation. Only then add
    `will-change: transform` to the animating element itself; each promoted layer
    costs memory, and the hint fixes none of the causes above. Naming a
@@ -271,11 +337,42 @@ the list in order, which runs roughly from most to least common:
    order against siblings. See
    [MDN will-change](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change).
 
-Confirm with a recording: the Performance panel for dropped frames and long
-tasks, remote debugging on a real phone for device cost (desktop CPU throttling
-does not model a weak GPU). Report each finding with its location, cause, before
-and after, and whether it was verified from code or still needs a device
-recording. For page-level responsiveness, use [performance](performance.md).
+Confirm with a measurement, in this order of strength:
+
+- **A real phone** over remote debugging, for device cost. Desktop CPU
+  throttling does not model a weak GPU.
+- **The Performance panel with CPU throttling.** Its Frames section marks
+  dropped and partially presented frames, and its main-thread track shows the
+  long tasks under them. Throttling is relative to the machine, so
+  [calibrate a preset](https://developer.chrome.com/docs/devtools/performance/reference)
+  or say which slowdown was used.
+- **A frame sampler**, when only a scripted browser is available. Start it,
+  play the animation, then read the counts:
+
+  ```js
+  const f = (window.__frames = { n: 0, slow: 0, worst: 0 });
+  let last = performance.now();
+  (function tick(now) {
+    const d = now - last; last = now;
+    f.n++; if (d > 25) f.slow++; f.worst = Math.max(f.worst, d);
+    f.id = requestAnimationFrame(tick);
+  })(last);
+  // afterwards: cancelAnimationFrame(window.__frames.id)
+  ```
+
+  25 ms is one and a half frames at 60 Hz; halve it for 120 Hz. The sampler
+  sees main-thread frames only: an animation carried by the compositor can stay
+  smooth through a long task that the sampler counts as slow, so read it for
+  script-driven motion and as a sign of a busy main thread otherwise. Run it
+  in a visible, focused page, since a hidden tab pauses the callbacks. In
+  Chromium, `long-animation-frame` entries from a `PerformanceObserver` name
+  the scripts behind each frame delayed past 50 ms
+  ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing)).
+
+Report each finding with its location, cause, before and after, and how it was
+confirmed: measured (device or slowdown, slow frames out of total), read from
+code, or still needing a device recording. For page-level responsiveness, use
+[performance](performance.md).
 
 ## Coordinate several moving elements
 
@@ -384,6 +481,7 @@ below; do not claim the catalog was consulted or recreate its library.
 ## Recipes by interaction
 
 Use these as starting suggestions only when the project lacks a matching token.
+Each recipe still goes through the [frame budget](#build-inside-the-frame-budget).
 Durations are not accessibility thresholds or universal aesthetic requirements.
 Choose by distance, size, frequency and input method, then inspect the real result.
 
@@ -507,7 +605,8 @@ reported; a visually preferred effect is not automatically more usable.
 - Do dynamic content and resize preserve legibility and spatial continuity?
 - Does a group of moving elements read as one motion, with exiting elements out
   of the layout and every visible control usable at once?
-- If smoothness or responsiveness is claimed, was it inspected/measured under
-  representative load rather than inferred from the animated property?
+- Does each animation pass the five [frame-budget](#build-inside-the-frame-budget)
+  rows, with a failing row measured under a throttled CPU or on a phone, and is
+  any smoothness claim backed by that measurement, not by the property name?
 
 Reuse the shared review pass and stop after the requested behavior is verified.
