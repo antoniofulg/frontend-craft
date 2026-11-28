@@ -154,25 +154,41 @@ Cover the shapes that apply to the component's values:
 - **People**: a one-letter or two-letter name, a name made of emoji with joiners,
   surrounding whitespace, a missing name with only an email, two identical names
   (needs a disambiguator), the current user in the list, and CJK or single-word
-  names whose initials cannot be derived from spaces. Derive initials from
+  names whose initials cannot be derived from spaces; a generational suffix
+  (Jr, III) or a lowercase particle ("van der Berg") that initials code turns into
+  the wrong letters. Derive initials from
   grapheme clusters, not string index 0; fall back to an icon when no initials
   exist, and to initials when the avatar image fails to load. Size avatars with
   `object-fit: cover` and `flex-shrink: 0`.
 - **Identifiers and text**: a plus-addressed email, a UUID, a long URL or path,
-  a camera-style file name, a newline inside a single-line field, and a string
-  that looks like markup or a template, which must render literally.
+  a camera-style file name, a newline inside a single-line field, a string
+  that looks like markup or a template, which must render literally, an
+  unbroken compound word of about 30 characters, a translated label about a
+  third longer than its source, and a title that is empty or only spaces,
+  which leaves a zero-height heading or row.
 - **Numbers**: 0, 1 and 1,000,000; a float artifact such as `0.1 + 0.2`; a
   percentage past its bounds; `null` and `NaN`; one value ten times larger than
-  its siblings; and a live value crossing a digit boundary (99 to 100) while
-  aligned or animated.
+  its siblings; a live value crossing a digit boundary (99 to 100) while
+  aligned or animated; a negative amount, checked for how the minus or the
+  parentheses and the color rule render; and a count in a badge that needs
+  compact notation.
 - **Time**: a relative time at "now", in the future and across a day or
   time-zone boundary; a zero or missing timestamp; a duration that never rolls
   up into the next unit.
 - **Media**: a panoramic and a very tall image, a transparent logo on both
   themes, a dark logo on a dark surface, and a slow image with no reserved
   aspect ratio.
-- **Collections**: partial data across rows, every enum status at once, and a
-  record whose optional sections are all empty.
+- **Collections**: partial data across rows, every enum status at once, a
+  record whose optional sections are all empty, a dozen tags on one item (the
+  row needs a limit and a count of the rest) and one tag wider than its
+  container.
+- **Errors**: a failure whose message is the raw exception or server text; the
+  screen shows what happened and what to do in the product's words.
+- **Direction**: render the component under `dir="rtl"`. Icons that point
+  along the reading direction (back, forward, disclosure) mirror; spacing and
+  offsets written with [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values)
+  such as `margin-inline-start` follow; and an action placed at the end of a
+  row lands on the left.
 
 ### Failure signatures
 

@@ -174,7 +174,11 @@ track the active `pointerId`, ignore pointers that arrive after the drag starts,
 and use `setPointerCapture` when the drag must continue outside the hit area. Clean up on `pointerup`, `pointercancel`, `lostpointercapture` and
 unmount; cancellation must not accidentally commit a dismissal. Choose scoped
 `touch-action` behavior before the gesture starts, retaining native scrolling and
-zoom where possible. See [MDN pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events).
+zoom where possible. A press that starts on a button, link or field inside the
+draggable surface belongs to that control, so the drag handler returns early for
+an interactive target. Set `user-select: none` on the root element when the
+drag starts and clear it on each of those end paths; this temporary suppression
+is the one exception to the controls-only rule in [mobile web](interaction-accessibility.md#mobile-web). See [MDN pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events).
 
 Keep the initial contact offset relative to the element so it does not jump to
 center under the pointer. When grabbing a moving surface, continue from its
@@ -204,7 +208,9 @@ resistance (rubber-banding) rather than a hard stop. On release, physics takes
 over from that velocity. Commit a dismissal on distance **or**
 velocity so a short fast flick counts. A failed threshold snaps back quickly.
 Overshoot usually belongs to a released drag; the same surface closed by a button
-settles without bounce.
+settles without bounce. A drag that follows the finger is not decorative
+motion, so it stays under reduced motion; the release loses its flourish instead
+(the throw, the overshoot, any effect layered on the gesture).
 
 Derive linked values (overlay opacity, a background scale) from the dragged
 value rather than animating them separately, so they stay in step through
@@ -295,7 +301,14 @@ Relate each pair deliberately:
   cause and effect. In product UI, keep steps around 30–80 ms and the whole group
   near 300 ms or less; stagger the first few items and let the rest arrive
   together. Vary distance and treatment by role; identical delays read as
-  mechanical. Public first-visit moments can take longer steps.
+  mechanical. Public first-visit moments can take longer steps. A CSS stagger
+  built on `animation-delay` needs `animation-fill-mode: backwards` (or `both`):
+  without it each item shows its resting style through its delay, then jumps to
+  the first keyframe
+  ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-fill-mode)).
+  A virtualized list unmounts and remounts rows during scrolling, so an
+  entrance tied to mount plays again each time; run the entrance on the list
+  as a whole, or only for rows that are new to the data.
 - **Sequence** only when showing both at once looks broken: two dense views in a
   container that resizes in both dimensions, or an element that would visibly
   pass through another. Start the second just before the first ends.

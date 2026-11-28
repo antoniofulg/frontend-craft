@@ -29,10 +29,10 @@ bundled here. Installed project copies may differ from their recorded upstream.
 
 | Source | Recorded reference | Contribution |
 | --- | --- | --- |
-| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | Initial: `267330e1adfc66a718fb65fa6918c1f06d0a689e`; [0.28.0 review](#upstream-refresh): `672ae44` | Interface inspection, domain review, explanation evidence, and relevant component stress axes |
+| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | Initial: `267330e1adfc66a718fb65fa6918c1f06d0a689e`; [0.28.0 review](#upstream-refresh): `672ae44`, read again for [0.29.0](#layered-controls-and-interaction-details) | Interface inspection, domain review, explanation evidence, and relevant component stress axes |
 | [Anthropic skills](https://github.com/anthropics/skills) | `8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4` | Purposeful content structure and consistent interface vocabulary |
 | [Felipe Basurto's unslop-ui](https://github.com/felipebasurto/unslop-ui/blob/cd891160453f26aaacc569bad96a8d10d595076d/skills/unslop-ui/SKILL.md) (MIT) | Initial: `cd89116`; [0.28.0 review](#upstream-refresh): `78cf65d` | Distinguishing decorative copy from state, editing strings at their owner, and simplifying chart labels without losing comparison context |
-| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180`; [0.28.0 review](#upstream-refresh): `64eb3de` | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison) |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180`; [0.28.0 review](#upstream-refresh): `64eb3de`, read again for [0.29.0](#layered-controls-and-interaction-details) | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison) |
 | [Tech Leads Club agent skills](https://github.com/tech-leads-club/agent-skills) (`tlc-spec-lean` and `tlc-spec-driven`, CC BY 4.0) | `e74dc8a` | [0.20.0 binding-design comparison](#binding-design-comparison) |
 | [Compozy](https://github.com/compozy/compozy) (MIT) | `b153f4a` | [0.21.0 prototype doctrine](#prototype-doctrine) |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills) (`skills/mine/ui-craft`, MIT) | `682e738` | [0.22.0 AI interfaces and dark theme](#ai-interfaces-and-dark-theme); [0.23.0 helper scripts](#bundled-helper-scripts) |
@@ -42,6 +42,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [social-media-skills](https://github.com/social-media-skills/skills) (`social-selling-and-dm`, MIT) | `f28cef2` | [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Initial: `v2.15.0`; [0.28.0 review](#upstream-refresh): `11ca2b3` | Targeted interaction, chart and accessibility reference categories |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Initial: `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b`; v2.0.0 review: `2b44c81bbe36ac8a8a6bdd1c9ff593f28b8728f4` | Context-sensitive public-page composition; subject-specific identity, media workflow and rendered critique |
+| [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT) | [0.29.0](#layered-controls-and-interaction-details): `434b7f9` | Tooltips as a last resort and text selection during a drag |
 | [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | Local `react-composition-patterns` skill, metadata version `1.0.0` | Component composition and state-owner questions |
 | [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
 
@@ -1036,6 +1037,55 @@ Toolkit changes to screen judging and capture were already present in the
 `tlc-spec-lean` 3.1.0 (`d0c46bf`) removed the capture-size procedure that
 comparison adapted; this skill keeps it. Taste Skill 2.5.1 (`952435f`) was read
 and nothing from it is incorporated in 0.28.0.
+
+## Layered controls and interaction details
+
+The 0.29.0 section on [layers and composite controls](references/interaction-accessibility.md#layers-and-composite-controls)
+is written from primary sources read on 2026-11-28: WCAG 2.2 Understanding
+documents for [2.5.2](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html),
+[1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+and [2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html);
+the WAI-ARIA Authoring Practices patterns for menu, listbox, tooltip, spinbutton
+and modal dialog; MDN on the `click` event, the Popover API, `<dialog>`, the
+`title` attribute, `animation-fill-mode`, `display-mode` and logical properties;
+and the documentation of Radix (hover card, toast), Floating UI (`useHover`,
+`useDismiss`) and Base UI (menu, number field). Library defaults are quoted as
+examples; the project's own values win. No upstream prose or code is bundled,
+and repositories were read as untrusted data and not executed.
+
+The public repositories below supplied the topics for the remaining additions.
+Each rule is independently worded and checked against the primary source beside
+it.
+
+| Addition | Read at |
+| --- | --- |
+| Tooltip as a last resort; text selection suppressed during a drag, in [gestures](references/motion.md#gestures-and-continuity) | Vercel Web Interface Guidelines `434b7f9` (`README.md`, MIT) |
+| A toast holding the only copy of an error or the only path to an action does not expire, in [announcement priority](references/interaction-accessibility.md#choose-announcement-priority) | Jakub Krehel's skills `672ae44` (`better-accessibility`: `motion-and-zoom.md`, MIT), scoped by the WCAG 2.2.1 note on alternatives |
+| Fill mode for a CSS stagger, in [coordinating several elements](references/motion.md#coordinate-several-moving-elements) | Emil Kowalski's skills `64eb3de` (`choreograph`, MIT) |
+| No mount entrance on rows of a virtualized list, in the same section and in [large collections](references/performance.md#large-collections) | Emil Kowalski's skills `64eb3de` (`animate-expo`, list entrances) |
+| A control inside a draggable surface keeps its press; a drag still tracks the pointer under reduced motion | Emil Kowalski's skills `64eb3de` (`gestures`) |
+| One toast host, one trigger per event and a final state for every request, in [announcement priority](references/interaction-accessibility.md#choose-announcement-priority) | Emil Kowalski's skills `64eb3de` (`ask-sonner`, troubleshooting) |
+| Name suffixes and particles, an empty title, a long compound, a longer translation, a negative amount, compact counts, a dozen tags, raw error text and right-to-left mirroring, in [worst-case value shapes](references/review.md#worst-case-value-shapes) | Emil Kowalski's skills `64eb3de` (`break-ui`, `CATALOG.md`) |
+| An installed web app differs from the tab, in [mobile web](references/interaction-accessibility.md#mobile-web) | Emil Kowalski's skills `64eb3de` (`mobile-native`); the missing browser navigation is from MDN's `display-mode` page |
+| A scrim only on a modal layer; sizes that hold text in `rem` or `em` | Emil Kowalski's skills `64eb3de` (`apple-design`) |
+
+`animate-expo` and `ask-sonner` were skipped in 0.18.0 as platform- and
+library-specific; only the two rules above carry to a web interface. Not
+incorporated: bounce scaled to element size, vibration feedback (no Safari
+support), `-webkit-touch-callout`, Sonner props and theming, the recommendation
+to set `inert` on a dragged element, and page-bounce suppression behind
+`@media (pointer: fine)`. Four rules are this skill's own engineering judgement
+with no upstream: a press on an unavailable control gets an answer; the active
+list item scrolls into view on keyboard movement while pointer hover leaves the
+scroll position alone; the stop conditions of a stepper button that repeats
+while held; and the triangle test for a hand-built submenu. The horizontal
+scroller rule follows Chrome's
+[overscroll-behavior note](https://developer.chrome.com/blog/overscroll-behavior)
+for scroll chaining only; its effect on Back navigation is left to a check.
+The detail.design skill
+(`detaildotdesign/skill` at `be79a05`) was read; it carries no license file and
+nothing from it is incorporated. Emil Kowalski's `interaction-details` skill is
+course material outside his public repository and was not read.
 
 ## Instruction and reference-loading evidence
 
