@@ -29,8 +29,8 @@ A refresh against the upstream sources recorded in
   attribution, a text alternative, keyboard and drag-free navigation, encoding,
   safe popup content, clustering and camera motion.
 - [Motion](skills/frontend-craft/references/motion.md): continuous decoration
-  pauses off screen and in a hidden tab; a shared-element move pairs two
-  elements under one id with no `initial` or `exit`; actions revealed by a drag
+  pauses off screen and in a hidden tab; each pair in a shared-element move
+  has its own id, with no `initial` or `exit`; actions revealed by a drag
   stay `inert` until visible; `will-change` changes the containing block and
   stacking of the element.
 - Corrected in motion: only `transform` and `opacity` are relied on to skip
