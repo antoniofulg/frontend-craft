@@ -5,7 +5,7 @@ cooperate when both are present.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.28.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.28.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.29.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.29.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.1.0** | Social videos, landing-page loops, product demos, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.1.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
@@ -677,6 +677,9 @@ keyboard, input and Back rows of the mobile web reference on a login screen.
 
 The [0.28.0 verification record](evals/verification-0.28.0.md) covers the
 additions taken from a refresh of the recorded upstream sources.
+
+The [0.29.0 verification record](evals/verification-0.29.0.md) covers layers and
+composite controls, toast behavior and the motion and stress-test additions.
 
 ## License and sources
 

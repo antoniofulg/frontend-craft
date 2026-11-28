@@ -5,6 +5,40 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.29.0 — 2026-11-28
+
+Behavior of layered and composite controls, written from WCAG, the WAI-ARIA
+Authoring Practices and primitive documentation, plus a second pass over
+[recorded sources](skills/frontend-craft/SOURCES.md#layered-controls-and-interaction-details).
+
+- New section [layers and composite controls](skills/frontend-craft/references/interaction-accessibility.md#layers-and-composite-controls):
+  a committing press acts on release; content shown on hover or focus is
+  dismissible, hoverable and persistent; a tooltip is a last resort; hover-card
+  delays; the pointer path into a submenu and its arrow keys; typeahead and the
+  active item in view; one dismissal closes one layer, decided from where the
+  press started; a scrim only on a modal layer; spinbutton keys on a stepper.
+- [Announcement priority](skills/frontend-craft/references/interaction-accessibility.md#choose-announcement-priority):
+  a toast holding the only copy of an error or the only path to an action stays
+  until dismissed, and three causes of missing or duplicate toasts are named.
+- [Unavailable actions](skills/frontend-craft/references/interaction-accessibility.md#unavailable-actions):
+  a press on an `aria-disabled` control gets an answer.
+- [Layout](skills/frontend-craft/references/interaction-accessibility.md#layout-typography-and-color):
+  sizes that hold text use `rem` or `em`.
+  [Mobile web](skills/frontend-craft/references/interaction-accessibility.md#mobile-web):
+  `overscroll-behavior-x` on horizontal scrollers, and an installed web app
+  supplies its own way back.
+- [Motion](skills/frontend-craft/references/motion.md): a CSS stagger needs a
+  backwards fill mode; no mount entrance on rows of a virtualized list; a press
+  on a control inside a draggable surface belongs to the control; text selection
+  is suppressed during a drag; a drag still tracks the pointer under reduced
+  motion.
+- [Worst-case value shapes](skills/frontend-craft/references/review.md#worst-case-value-shapes):
+  name suffixes and particles, an empty title, a long compound word, a longer
+  translation, a negative amount, compact counts, a dozen tags, a raw error
+  message and right-to-left mirroring.
+
+No changes to `video-craft`.
+
 ## frontend-craft 0.28.0 — 2026-11-27
 
 A refresh against the upstream sources recorded in

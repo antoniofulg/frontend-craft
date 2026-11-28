@@ -124,6 +124,25 @@ the same event twice. Keep essential errors available after transient feedback
 disappears. See [WAI status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 and [alert guidance](https://www.w3.org/WAI/ARIA/apg/patterns/alert/).
 
+A toast that holds the only copy of an error, or the only path to an action such
+as Undo, stays until dismissed. A toast may expire when the same information and
+action remain reachable elsewhere; otherwise its timer is a time limit the user
+cannot extend
+([2.2.1 A](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)).
+When a toast is missing, cut off, doubled or stuck, check three things in
+order:
+
+- **Where the toast region is mounted.** It belongs above every other layer,
+  once per document. Mounted within a modal, or below an element that creates
+  a containing block or clips its children, it is hidden or cropped; mounted
+  in two places, each message appears in both.
+- **What raises the toast.** The user's action raises it. Code that the
+  framework may run more than once for one action (an effect, a render) raises
+  it more than once, unless the toast has an id that replaces the earlier one.
+- **How a pending toast ends.** One that reports a request in progress is
+  replaced when the request succeeds, fails or is aborted; a path that skips
+  the replacement leaves "Saving…" on screen for good.
+
 ## Controls and navigation
 
 - Use native semantics or the actual library's accessible primitive. Verify
@@ -201,7 +220,90 @@ activation, change focusability, or remove form values. Implement click, keyboar
 and submit guards as applicable; CSS `pointer-events` alone is insufficient.
 Scope the attribute to the actual control rather than unintentionally disabling
 all focusable descendants. Provide an explanation reachable without hovering a
-disabled element. See [MDN aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled).
+disabled element. A press on such a control gets an answer: move focus to the
+first missing field or state the reason in the existing status region, because a
+press that does nothing reads as a broken control. See [MDN aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled).
+
+### Layers and composite controls
+
+Menus, popovers, hover cards, tooltips, comboboxes and steppers carry behavior
+that a styled container does not. Use the installed primitive, the `popover`
+attribute or `<dialog>`, and keep its dismissal, focus and pointer handling. The
+rules below are what to check in a primitive and what a hand-built control has
+to reproduce.
+
+- **A committing press acts on release.** A control that submits, deletes, sends
+  or navigates highlights on the down event and acts on the up event, so sliding
+  off it before releasing cancels the action. Acting on the down event is for
+  the cases where releasing reverses the result or the timing is essential, as
+  for an on-screen keyboard key
+  ([2.5.2 A](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html)).
+- **Content shown on hover or focus** (a tooltip, hover card, submenu or custom
+  popover) meets three conditions
+  ([1.4.13 AA](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)):
+  Escape or another control dismisses it without moving the pointer or focus;
+  when hover opens it, the pointer can travel from the trigger onto it without
+  closing it; and it stays until the trigger loses hover or focus, the user
+  dismisses it or its content stops being valid, so no timer closes it sooner.
+- **A tooltip is a last resort.** It names an icon-only control or adds a hint
+  the task does not depend on. It holds no links or buttons, since focus stays
+  on the trigger ([APG tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)),
+  and touch has no hover, so text the task needs goes in the layout. The
+  browser's own `title` tooltip is outside the three conditions and fails
+  [keyboard and touch users](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title#accessibility_concerns).
+- **A hover card is a pointer preview.** It opens after a delay and closes after
+  a shorter one, so a pointer crossing the link does not flash it and the gap
+  between link and card does not close it. Radix defaults to 700 ms and 300 ms;
+  the project's values win. Keyboard users
+  [never reach it](https://www.radix-ui.com/primitives/docs/components/hover-card#accessibility)
+  and touch has no hover, so everything in it is also at the link's destination.
+- **A submenu survives the diagonal.** Moving from a parent item to its open
+  submenu crosses sibling items, and the submenu stays open along that path.
+  Primitives compute a safe area for it, such as Floating UI's
+  [`safePolygon`](https://floating-ui.com/docs/useHover#safepolygon); keep it on
+  in place of a longer close delay. A hand-built menu keeps the submenu open
+  while the pointer stays inside the triangle from the point where it left the
+  parent item to the two near corners of the submenu. From the keyboard, Right Arrow opens the
+  submenu on its first item, Left Arrow closes it and returns to the parent
+  item, and Escape closes the menu that holds focus and returns focus to what
+  opened it ([APG menu](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)).
+- **Typing finds an item.** In a menu, listbox or select, a typed character
+  moves to the next item whose name starts with it, and characters typed in
+  quick succession match as one string. APG recommends this for every listbox,
+  most of all past seven options
+  ([APG listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)). A list that
+  opens with a selection starts on the selected option, the active item scrolls
+  into view when the keyboard moves it, and pointer hover leaves the scroll
+  position alone.
+- **One dismissal closes one layer.** Escape or an outside press closes the
+  topmost layer only: a tooltip inside a dialog goes first and the dialog takes
+  a second press. Nested `popover="auto"` elements keep that stack
+  ([MDN nested popovers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using#nested_popovers)),
+  and the [multi-step flow](#multi-step-keyboard-flow) applies the same order to
+  steps. A layer rendered through a portal still belongs to its parent, so a
+  press inside it is not an outside press for the parent; neither is a press on
+  a toast. Decide an outside press from where the press started. A `click`
+  handler on a backdrop that wraps the dialog also fires when a text selection
+  starts inside the dialog and ends outside it, because `click` goes to the
+  nearest element that contains both points
+  ([MDN click](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event)).
+- **A scrim means modal.** A layer that blocks the page dims it and makes the
+  rest inert, as `showModal()` does with `::backdrop`. A panel the user works
+  beside (a non-modal dialog, a popover, an inspector) leaves the page undimmed
+  and operable.
+- **A stepper follows the spinbutton keys.** In the field, Up and Down Arrow
+  step the value, Page Up and Page Down may take a larger step, and Home and End
+  go to the minimum and maximum when they exist
+  ([APG spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/)). A
+  button that repeats while held stops on release, on `pointercancel`, when the
+  pointer leaves it and at a limit.
+
+Check: press a committing control, slide off it and release; nothing happens.
+Open a tooltip, a hover card and a submenu: each closes on Escape, stays open
+under the pointer and has no timeout. Put a menu inside a popover inside a
+dialog and press Escape three times, then repeat with outside presses; each
+press closes one layer. Select text inside a dialog and release outside it; the
+dialog stays open. In a long list, type the first letters of an item.
 
 ### Tables and interactive grids
 
@@ -393,6 +495,10 @@ into a universal CSS-pixel rule. See
 ## Layout, typography and color
 
 Verify long labels/names, localization, text scaling, zoom and narrow containers.
+A visitor who raises the browser's default font size gets larger text only
+where sizes are relative: give container heights, gaps and breakpoints around
+text `rem` or `em` values, or a pixel-high box clips the taller lines. Browser
+zoom scales pixels as well, so check the font-size setting separately.
 Decide truncation per field: wrap text that identifies the record; end-truncate
 secondary metadata; middle-truncate values that differ at the end, such as file
 names, emails on one domain, paths and hashes; clamp card previews to a line
@@ -447,7 +553,7 @@ width-based touch detection. Apply each fix where its reason applies:
 | Full-height layout overflows or hides bottom actions | `100vh` is the largest viewport. Use `100dvh` for app shells, drawers and bottom-pinned UI; `100svh` for heroes, which should not resize while scrolling. |
 | Page zooms into a focused input | iOS zooms inputs whose font size is below 16 px; set inputs to at least 16 px. Keep pinch zoom: never `user-scalable=no` or `maximum-scale=1`. |
 | Tap feels slow | Show feedback on pointer-down. A `width=device-width` viewport already removes the classic tap delay; `touch-action: manipulation` on controls covers remaining double-tap-zoom handling. |
-| Pull-to-refresh or scroll chaining fights the app | `overscroll-behavior` on the scroll container, or on `html, body` for an app shell where the browser's pull-to-refresh is unwanted; avoid `touchmove` with `preventDefault()`. |
+| Pull-to-refresh or scroll chaining fights the app | `overscroll-behavior` on the scroll container, or on `html, body` for an app shell where the browser's pull-to-refresh is unwanted; avoid `touchmove` with `preventDefault()`. On a horizontal scroller (carousel, wide table, tab strip), `overscroll-behavior-x: contain` keeps a scroll that reaches its end from chaining to the page ([Chrome](https://developer.chrome.com/blog/overscroll-behavior)); check in the supported browsers whether a horizontal swipe at that end still navigates Back. |
 | Content hidden by the notch or home indicator | `viewport-fit=cover` in the viewport meta, then `env(safe-area-inset-*)` padding; without the meta the insets resolve to zero. In landscape the notch moves to a side, so pad `left` and `right` as well as `top` and `bottom`. |
 | Keyboard opens and covers the primary action, or the whole screen slides up | The layout gives way in order: the free space between the content and the action shrinks first, then only the content area scrolls; the primary action stays visible just above the keyboard and nothing else moves. Build the screen as a column sized to the visible area: content in a region with `flex: 1; min-height: 0; overflow-y: auto`, the action outside it, and the flexible gap as `margin-top: auto` on the action rather than a fixed spacing. On Chromium and Firefox for Android, `interactive-widget=resizes-content` in the viewport meta plus `height: 100dvh` shrinks the column. Safari on iOS ignores that value, only shrinks the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport) and pans the whole page to reveal the focused field; make the column `position: fixed` with `top` and `height` following `visualViewport.offsetTop` and `visualViewport.height`, updated on its `resize` and `scroll` events, so it tracks the visible area. After it shrinks, bring the focused field into the content region with `scrollIntoView({ block: "nearest" })`. Short and long forms use the same pattern. |
 | Phone keyboard is wrong for the field, or typing needs extra steps | Set the matching `type` (`email`, `tel`, `url`), `inputmode` for digits that are not numbers (codes, document IDs), `enterkeyhint` (`next`, `go`, `send`, `search`), `autocomplete` (`email`, `one-time-code` for SMS codes) and `autocapitalize="off"` with `spellcheck="false"` on emails, usernames and codes. |
@@ -461,6 +567,7 @@ width-based touch detection. Apply each fix where its reason applies:
 | Taps miss small targets or fire while the finger is already scrolling | Extend the hit area about 10 px beyond the visual target through padding or a pseudo-element, cancel a tap when the finger leaves the target before release, and treat contact as a tap until it has travelled about 10 px (see [gestures](motion.md#gestures-and-continuity)). |
 | Custom horizontal gesture blocks vertical scroll | `touch-action: pan-y` on the horizontal gesture surface (the value names what the browser keeps); prefer native `scroll-snap` carousels, which need none. |
 | Browser chrome color mismatches the theme | One `theme-color` meta per `prefers-color-scheme`, matching the top of the page; update it on a class-based theme toggle. |
+| Installed web app has no way back or to reload | In [`display-mode: standalone`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/display-mode) the browser removes its navigation controls, so every screen supplies its own way back and its own refresh. Run the installed app itself before release: its window size, inset areas and status bar are not the tab's. Applies when the project ships a web app manifest. |
 
 Verify on real hardware over the LAN with remote inspection (Safari Web
 Inspector, `chrome://inspect`): sticky hover, tap highlight, viewport units, input
