@@ -5,6 +5,71 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## video-craft 0.3.0 — 2026-12-03
+
+Major production, visual-craft, frame-by-frame reference analysis and closed-loop
+QA upgrade for `video-craft`, combining maintainer production lessons from
+`plaaay` with independently authored 2025–2026 AI video workflows. No changes to
+`frontend-craft`.
+
+- New reference [visual style catalog](skills/video-craft/references/style-catalog.md):
+  ten engine-agnostic, pickable video styles (*Studio 3D Cinema*, *2.5D UI Glass
+  SaaS Reveal*, *Editorial Collage*, *Chalk & Blackboard*, *Kinetic Typography*,
+  *Flat Vector*, *Archival Documentary*, *Stop-Motion 12 fps*, *Terminal &
+  Dev-Tool Diagram*, *Editorial Talking-Head + Cutaway*) with a quick chooser,
+  7-field specs, style-frame approval gate and custom `styles/<name>.md`
+  extension schema.
+- New reference [long-form 16:9](skills/video-craft/references/long-form.md):
+  five YouTube/long-form formats, retention visual grammar, chapter-by-chapter
+  production with lossless `ffmpeg -f concat -c copy` stitching, Public Domain /
+  CC0 archival `CREDITS.txt` provenance and 9:16 vertical spin-offs.
+- New local helper script
+  [`skills/video-craft/scripts/analyze_video.py`](skills/video-craft/scripts/analyze_video.py)
+  (zero pip dependencies, local `ffmpeg`/`ffprobe` only, never fetches URLs):
+  `analyze` (rotation-aware `ffprobe`, flash-debounced cuts, `blackdetect`/
+  `freezedetect`/`silencedetect`/`ebur128`, labeled overview contact sheet,
+  6-frame cut-straddle strips, 12 fps micro-windows, deterministic 8x8 hex
+  sampler, optional Whisper speech-pause inference), `compare` (stacked 8-frame
+  proportional `compare.jpg` + rhythm tolerance gates) and `qa` (full-stream
+  decode, VTT secret/OTP leak scan, duration drift, multi-timestamp `qa_sheet.jpg`
+  with optional 9:16 safe-zone guides and 0.2 s `motion-delta.jpg`).
+- [Style guide](skills/video-craft/references/style-guide.md) and
+  [workspace](skills/video-craft/references/workspace.md): curated browser-only
+  reference galleries, two-pass Triage -> Micro-Slice frame analysis, structured
+  Motion Spec, disable-defaults checklist, honest limits, closed-loop
+  reference-vs-output comparison, reusable Style Pack schema, optional
+  `CHANNEL_BIBLE.md`, character/series continuity sheet and shipped-feature
+  truthfulness audit ("Only what is live").
+- [Motion](skills/video-craft/references/motion.md),
+  [product demos](skills/video-craft/references/demo.md) and
+  [storyboard](skills/video-craft/references/storyboard.md): studio craft rules
+  ("zero HTML look" Pause Test, damped springs, reading-hold math, 60–80 ms
+  early kinetic type, lighting-world continuity, style-frame + single-draft
+  approval gates), five visual grammar archetypes, optional deterministic
+  Three.js WebGL craft, battle-tested HyperFrames/SVG production gotchas, 3x DPR
+  scripted UI capture, 2.5D staging and curved human cursors, color-matched
+  2–4 s B-roll cutaways, compact 30 s 7-act and 10–15 s 3-act formats,
+  word-anchored timing, A/B hook compilation and 3-file multi-language dubbing.
+- [Audio](skills/video-craft/references/audio.md),
+  [captions](skills/video-craft/references/captions.md),
+  [hooks and scripts](skills/video-craft/references/hooks-and-scripts.md) and
+  [rights and disclosure](skills/video-craft/references/rights-and-disclosure.md):
+  lookahead sidechain ducking, multi-section music crossfading, calibrated
+  micro-SFX (`-12` to `-18 dB` clicks, 2–4 frame pre-cut whooshes, `adelay` +
+  `amix=normalize=0`, local pure-FFmpeg procedural SFX), optional beat/onset
+  cue sheets, opt-in synthetic audio workflow (consent, budget gate, Keychain
+  hygiene, by-ear brand pronunciation + STT caveat), pre-narration spoken-script
+  linter and post-narration script-vs-audio Whisper diff, quantitative script
+  sizing and skeptic-character objection structure.
+- [Editing](skills/video-craft/references/editing.md) and
+  [publish checklist](skills/video-craft/references/publish-checklist.md):
+  presenter rough-cut heuristics (last retake wins, alternating 100%/110%
+  punch-ins, post-cut duplicate-phrase check), Messaging/WhatsApp `< 10 MB`
+  preset (`720p` + light `hqdn3d` + 2-pass), and 3-tier closed-loop visual QA
+  (full-stream decode, VTT leak scan, event-anchored stills, 0.2 s motion-delta
+  pair, device-mask corner check, independent read-only reviewer pass,
+  stale-approval invalidation and side-by-side HTML review sheet).
+
 ## frontend-craft 0.32.0 — 2026-12-03
 
 Adds real-brand truth and SSRF-safe extraction, visitor-job page anatomy,

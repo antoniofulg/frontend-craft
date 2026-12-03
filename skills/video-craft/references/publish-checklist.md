@@ -20,33 +20,96 @@ files and the post text, and the user does the rest.
 
 ## Pre-export QA
 
-Do these on the project before the final render, and again on the rendered file.
+Run this 3-tier closed-loop visual QA ("watch your own render") before asking
+the user to approve a preview, and again on the final rendered file.
 
-- Hook: frame 0 and the first sentence are the hook, not a logo slate or a
-  silent title; the muted version still makes sense. See
-  [hooks-and-scripts](hooks-and-scripts.md).
-- Safe zones: headline, captions and faces inside the conservative box; checked
-  on a contact sheet with overlays. See [social](social.md#safe-zones).
-- Cover: the headline survives the 3:4 grid crop (y 240 to 1680 on 1080x1920) and
-  reads at thumbnail size.
-- Captions: proofread against the audio, product names and jargon correct, no
-  typos, readable lines, timing in sync, placed above the bottom UI band. See
-  [captions](captions.md).
-- Loudness: measured, speech clear over music, no clipping. Working target is
-  about -14 LUFS integrated and -1 dBTP true peak (hypothesis; no platform
-  publishes a target). See [audio](audio.md).
-- Duration: chosen on purpose; 60 s or less if the music is not owned or cleared.
-- Format: `ffprobe` shows the expected dimensions, constant frame rate, H.264
-  High, yuv420p, AAC stereo, `moov` atom at the front for the delivery master.
-  Web files: no audio stream on loops, the AV1 and H.264 ladder, poster equals
-  frame 0. See [web](web.md).
-- Flashes and motion: no strobing or hard white cuts; sped-up sections tagged.
-- Sensitive content: contact sheet scanned for personal data, secrets, tabs,
-  notifications and real customer data. See [demo](demo.md).
-- Text and graphics: no clipped, tiny or low-contrast text on any aspect ratio;
-  deterministic render (the same frame at the same time every run).
-- Files: named by destination and ratio, with captions, transcript, cover and
-  chapters where relevant.
+### Tier 1 — Deterministic scan (zero vision tokens)
+
+Run local automated checks first so structural defects are caught before any
+visual review:
+
+- **Stream and container probe (`ffprobe`):** verify dimensions, constant frame
+  rate (`r_frame_rate == avg_frame_rate`), H.264 High, `yuv420p`, AAC stereo
+  48 kHz and `moov` before `mdat` for delivery masters. For web loops: no audio
+  stream, AV1 and H.264 ladder present, poster equals frame 0 ([web](web.md)).
+- **Full-stream decode and frame-defect scans:** run a full decode pass
+  (`ffmpeg -v error -i <file> -c:v rawvideo -f null -`), `blackdetect=d=0.1:pix_th=0.10`
+  and `freezedetect=n=-60dB:d=2` (tuned to any deliberate holds) to catch
+  corrupt, blank or frozen frames ([editing](editing.md)), and confirm no
+  unintended strobing or hard white cuts.
+- **Loudness (`ebur128`):** measure integrated loudness and true peak; confirm
+  speech sits cleanly above music with no clipping. Working target is about
+  `-14 LUFS` integrated and `-1 dBTP` true peak (hypothesis; no platform
+  publishes a target; see [audio](audio.md)).
+- **Duration drift:** confirm rendered duration matches the planned storyboard
+  runtime within `< 0.6 s`, and stays `<= 60 s` whenever music is not owned or
+  cleared.
+- **VTT/caption secret and leak scan:** run a regex pass over `.vtt`, `.srt`
+  and transcript files for database URLs (`postgres://`, `mongodb://`,
+  `redis://`), `localhost`, `127.0.0.1`, API tokens/secrets and 6-digit OTP
+  codes. Proofread captions against audio for product names, timing sync and
+  line breaks ([captions](captions.md)).
+- **Deterministic staging check (when applicable):** run layer or 3D bounding-box
+  overlap checks on scripted scenes ([motion](motion.md),
+  [web-presentation](web-presentation.md)) and confirm deterministic renders
+  (the same frame at the same timestamp on re-run).
+- **Local helper:** optionally run [`analyze_video.py`](../scripts/analyze_video.py)
+  in `qa` mode to execute Tier 1 scans and generate Tier 2 stills locally.
+
+### Tier 2 — Diagnostic visual artifacts
+
+Render targeted stills from the encoded output and inspect them directly:
+
+- **Multi-timestamp QA contact sheet:** extract frames at `0%, 10%, 25%, 50%,
+  75%, 90%, last`, plus cut boundaries (`±0.2 s` around edits) and an
+  event-anchored CTA still. Overlay the conservative 9:16 safe-zone guide for
+  vertical exports ([social](social.md#safe-zones)) and verify the 3:4 grid
+  cover crop (`y 240` to `1680` on `1080x1920`) reads at thumbnail size.
+- **0.2 s motion-delta pair:** render a two-frame side-by-side strip
+  (`-vf "select='eq(n,0)+eq(n,6)',tile=2x1"` at 30 fps) to verify opening
+  motion or lip-sync is alive rather than frozen.
+- **Device-bezel, corner and cutout mask inspection:** when product UI is
+  framed inside a phone, tablet or browser bezel, inspect zoomed crops of the
+  encoded frames around corners, notches and cutouts to catch edge bleed or
+  mask misalignment.
+
+### Tier 3 — Independent read-only director review & iteration discipline
+
+Inspect the Tier 2 artifacts against a 6-point rubric before showing the render
+to the user:
+
+1. **Frame-0 thumbnail and hook clarity:** frame 0 and the first sentence carry
+   the hook—not a logo slate or dead title—and the muted cut still makes sense
+   ([hooks-and-scripts](hooks-and-scripts.md)).
+2. **Safe-zone collisions:** no headline, caption, face or key UI hidden under
+   platform top bars, bottom caption blocks or right-hand action rails.
+3. **Text truncation, overflow and legibility:** zero clipped words, tiny labels
+   or wrapping errors on every target aspect ratio.
+4. **Contrast on the brightest frame:** subtitles, lower thirds and CTAs stay
+   legible over the lightest frame in the sequence.
+5. **Dead or half-transition frames at cuts:** no stray flash frames, mid-fade
+   glitches or stalled transitions around edit seams; sped-up beats tagged.
+6. **Privacy and PII leaks:** no exposed emails, real customer records, secrets,
+   extra browser tabs, OS notifications or local hostnames ([demo](demo.md)).
+
+Apply strict review and versioning hygiene across every fix round:
+
+- **Separate read-only reviewer pass:** when an independent read-only review
+  pass is available, have it emit structured `timestamp | defect | owner`
+  findings (capped at **2 fix loops** before escalating unresolved issues to the
+  user) and explicitly name **the 2 weakest shots**.
+- **Append-only revision log and living checklist:** record every pass
+  append-only (`## Revision round N`: what to keep + timestamped fixes). Promote
+  every user-caught defect into a living project checklist so it never recurs.
+- **Approval invalidation and versioned previews:** any re-render automatically
+  invalidates prior approval—never silently replace an approved file. Version
+  preview and export filenames/URLs (`preview_v2.mp4`, `<slug>_v2_1080x1920.mp4`)
+  so an older draft is never handed off.
+- **Local A/B review sheet:** when presenting A/B hook, pacing or cover
+  variants, optionally build a local side-by-side HTML review sheet
+  (`work/review.html` or `work/revisao.html`) pointing to the versioned files.
+- **Deliverable files:** named by destination, version and ratio, with captions,
+  transcript, cover, chapters and `CREDITS.txt` where relevant.
 
 ## Pre-post QA
 

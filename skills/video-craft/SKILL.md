@@ -1,10 +1,10 @@
 ---
 name: video-craft
-description: Plan, edit and prepare video that sells. Use for social videos (Instagram Reels, TikTok, YouTube Shorts), landing-page background and hero loops, product demo videos, recordable 16:9 web presentations, editing raw recordings and screen captures, transcripts and captions, storyboards, style guides built from reference videos, video scripts and hooks for prospecting, motion graphics and audio cleanup. Works with FFmpeg, Whisper and HyperFrames, asks before installing anything, keeps approval gates before each render, and never publishes for the user.
+description: Plan, edit and prepare video that sells. Use for social videos (Instagram Reels, TikTok, YouTube Shorts), long-form 16:9 YouTube and archival documentaries, landing-page background and hero loops, product demo videos, recordable 16:9 web presentations, editing raw recordings and screen captures, transcripts, captions and script-vs-audio verification, storyboards, word-anchored A/B hooks and dubbing, visual style catalogs, frame-by-frame reference analysis and reference-versus-output comparison, studio motion graphics, sound design, beat-sync and audio cleanup. Works locally with FFmpeg, Whisper and HyperFrames, asks before installing or spending credits, keeps approval gates before each render, and never publishes for the user.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Video Craft
@@ -58,12 +58,14 @@ existing workspace, brief or style guide before proposing a new one.
 | --- | --- | --- |
 | Start a video job: workspace layout, tool checks, installs, HyperFrames safety defaults | [workspace and preflight](references/workspace.md) | A workspace that keeps raw files untouched, a report of present and missing tools, and install proposals awaiting consent |
 | Reels, TikTok or Shorts: specs, duration, covers, safe zones, export master | [social video](references/social.md) | A vertical master and cover checked against the platform figures, with the check date and any unverified number named |
+| Long-form 16:9 YouTube essays, archival documentaries, timelines, rankings or chaptered lessons | [long-form 16:9](references/long-form.md) | Chapter-one style anchor, independent verified chapters stitched losslessly, archival `CREDITS.txt` and optional 9:16 spin-offs |
 | Plan or review a channel: profile, content intent, search, cadence, cross-posting, replies to interest, testing | [social channel](references/social-channel.md) | A channel plan judged by profile visits, messages and leads, with an outcome log the user owns |
 | Write or review the opening, structure or script of a short video | [hooks and scripts](references/hooks-and-scripts.md), with the [offer brief](references/offer-brief.md) | Hooks with visual, spoken and caption parts, a bridge, and a script table whose claims have sources |
 | Landing-page hero or background loop, section clip, embedded player, poster | [web video](references/web.md) | Encoded files, a poster that equals frame 0, captions where needed and a delivery manifest for the page owner |
 | Product demo or walkthrough video, with or without voice | [product demos](references/demo.md) | A script written to real product actions, a clean recording, aligned narration and per-aspect exports |
 | Turn an article, talk, lesson or walkthrough into a recordable 16:9 browser presentation | [web presentations](references/web-presentation.md) | A step-driven 16:9 web stage approved from outline through chapter one, verified with a short test capture before full recording |
-| Make videos feel like admired references | [style guide](references/style-guide.md) | A `STYLE_GUIDE.md` describing technique, with metrics and signature moves, and nothing copied |
+| Find video references, analyze them frame by frame, write a style guide, or compare a cut back against its reference | [style guide](references/style-guide.md) | Two-pass frame-by-frame analysis, a `STYLE_GUIDE.md` with Motion Spec, signature moves and honest limits, and closed-loop visual comparison against the reference |
+| Pick a visual style without reference videos, or save a reusable house style | [style catalog](references/style-catalog.md) | A chosen style from the 10-style library paired with brand tokens, locked by a 1-still-per-act style-frame approval gate |
 | Plan scenes before cutting | [storyboard](references/storyboard.md) | A scene table the user can scan, mapped to HyperFrames' storyboard format when motion is needed |
 | Cut, remove silence, join, reframe 16:9 to 9:16, preview, export or verify a file | [editing](references/editing.md) | A rough cut from an edit list, a preview, and a verified export |
 | Transcribe, fix names, build or fix captions, design for sound off | [captions](references/captions.md) | A corrected transcript and caption files placed inside the safe band |

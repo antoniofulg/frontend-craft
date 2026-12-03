@@ -99,23 +99,40 @@ after. Each scene is one row; keep it executable.
 
 ## Record the product
 
-- Record at a logical viewport sized for the output, at 2x device pixel ratio.
-  For 16:9 use 1280x720 or 1440x810 CSS pixels, giving 2560x1440 or 2880x1620
-  masters. They downscale cleanly to 1080p and leave room for 1.5 to 2x zooms
-  (rule of thumb). Do not record a 4K desktop at 1x and zoom afterward; text
-  turns soft.
+- Capture the real production UI. Never redraw product screens in fake HTML/CSS
+  and never leave mock or test-data banners/modes turned on for marketing
+  captures.
+- Record at a logical viewport sized for the output, at **2x desktop DPR** or
+  **3x mobile DPR**. For 16:9 desktop use 1280x720 or 1440x810 CSS pixels at
+  2x, giving 2560x1440 or 2880x1620 masters that downscale cleanly to 1080p and
+  leave room for 1.5 to 2x zooms (rule of thumb). Do not record a 4K desktop at
+  1x and zoom afterward; text turns soft.
 - Legibility (rule of thumb): UI text at least about 16 px in a 1080p export, and
   about 28 to 32 px in a 1080x1920 export viewed on a phone. If it is smaller,
   zoom into the active region.
 - Clean environment: a dedicated browser profile with no extensions, bookmarks
   bar or personal tabs; Do Not Disturb on; a neutral wallpaper; hide anything
   that dates the video, such as the menu-bar clock; notifications off.
-- Scripted capture (Playwright or similar) gives repeatable takes when a flow
-  must be re-recorded after a UI change. Seed the data in code so each run is
-  identical.
+- Scripted capture hygiene (Playwright or similar) keeps retakes repeatable
+  after UI changes:
+  - Hide `fixed` and `sticky` bars when capturing tall scrolling panels so
+    floating headers or footers do not repeat or cover content.
+  - Force eager image loading (`loading="eager"`) and wait until every image
+    reports `img.complete` (and fonts are ready) before capturing so lazy
+    placeholders never flash in.
+  - Disable incidental UI CSS animations and transitions (pulsing badges,
+    blinking carets, ambient hover fades) during clean static grabs.
+  - Pin live clocks and animated data streams to a deterministic clock so
+    timestamps, charts and tickers match across runs.
+  - Slice deterministic sub-crops from high-DPI masters via FFmpeg when
+    isolating single panels, cards or detail views.
+- Seed consistent, realistic fixture data in code. For localized versions,
+  **localize generic fixture names and benchmark illustrative local prices**
+  against the target market—never just swap a currency symbol on unchanged
+  numbers.
 - Prefer re-recording with clean data over repairing a bad take.
-- If the product has a mobile interface, record that at 9:16 instead of
-  reframing desktop footage.
+- If the product has a mobile interface, record that at 9:16 (3x DPR) instead
+  of reframing desktop footage.
 
 ### Privacy and redaction
 
@@ -137,23 +154,36 @@ ffmpeg -i rec.mp4 -filter_complex \
 
 ## Cursor, clicks, zoom and pace
 
-- Cursor: enlarge it, move it slowly and deliberately, park it when idle, and
-  show a click ripple or highlight. Recorders that log cursor events let you
-  smooth, enlarge or hide the cursor in post. In HyperFrames, render a synthetic
-  cursor and ripple from logged coordinates so it is deterministic.
-- Zoom: ease in and out over about 400 to 600 ms, hold during the action, and
-  zoom out to re-orient between tasks. Keep the count low; constant zooming
-  disorients (rule of thumb). Animate zooms in HyperFrames with a CSS transform on
-  the video inside a fixed stage, keyframed for deterministic easing.
+- **2.5D spatial staging:** when presenting UI inside a motion stage
+  ([motion](motion.md)), give the frame a subtle perspective tilt, a soft
+  contact shadow and a clean, distraction-free backdrop. Move in clear
+  three-step camera beats: establishing context → focal push-in → pull-back to
+  re-orient before the next task.
+- **Curved human cursor trajectories:** enlarge the cursor, move it
+  deliberately, and park it when idle. Avoid robotic straight-line jumps: in
+  HyperFrames or scripted post, route a synthetic cursor along a gentle arc
+  (quadratic Bezier path or separate x and y easing curves) from logged target
+  coordinates, and pair every click with a secondary reaction such as a subtle
+  button press (`scale 0.96 -> 1.0`), a click ripple or the real UI state
+  change.
+- **Zoom:** ease in and out over about 400 to 600 ms, hold during the action,
+  and zoom out to re-orient between tasks. Keep the count low; constant zooming
+  disorients (rule of thumb). Animate zooms in HyperFrames with a CSS transform
+  on the video inside a fixed stage, keyframed for deterministic easing.
 
 ```bash
 # Static punch-in on a region for one segment (x:y offset 900:400)
 ffmpeg -i rec.mp4 -vf "crop=1280:720:900:400,scale=1920:1080:flags=lanczos" -ss 12 -to 18 zoom.mp4
 ```
 
-- Pace: one action per beat. Hold each result 1.5 to 2 s so it can be read
-  (rule of thumb). Cut loading and waiting, or speed it up honestly. Do not type
-  in real time; paste or accelerate.
+- **Color-matched product B-roll cutaways:** break up longer UI stretches with
+  brief 2 to 4 s product B-roll cutaways (a macro interaction, card detail or
+  output preview). Match the cutaway's opening frame in luminance and color
+  tone to the outgoing scene, and keep narration continuous across the cut so
+  the edit feels seamless rather than restarted.
+- **Pace:** one action per beat. Hold each result 1.5 to 2 s so it can be read
+  (rule of thumb). Cut loading and waiting, or speed it up honestly. Do not
+  type in real time; paste or accelerate.
 
 ## Align narration to actions with Whisper
 

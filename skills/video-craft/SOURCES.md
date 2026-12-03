@@ -125,6 +125,40 @@ stray fragment, which the bundled copy omits.
 | [social-media-skills](https://github.com/social-media-skills/skills), `social-selling-and-dm` | MIT | `f28cef2b7067ec64e79c9d85421c022c06659e03` (`f28cef2`) | The consent-first rule: message only people who signaled interest, reply fast with no link in the first message, move to an owned channel. No text, statistics or product references copied. Used in [social channel](references/social-channel.md) |
 | [bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft), `fec-web-video-presentation` | MIT | `54a7f70673b19804b319782edc8c105503495046` (`54a7f70`) | Step-driven 16:9 browser-recordable web presentation workflow: input triage, beat-to-step visual relationships, chapter-one anchor approval, hidden recording chrome, manual versus auto-timed progression, provider-neutral audio and sample-capture verification. Independently expressed in [web presentations](references/web-presentation.md); no starter themes, prose or scaffolding scripts bundled |
 
+## Maintainer production lessons and independently authored 0.3.0 additions
+
+The 0.3.0 additions are independently authored technical guidance under CC BY 4.0:
+
+- Maintainer production lessons from the `plaaay` project (`motion-cinema` workflow,
+  multi-reel HyperFrames builds, `scripts/landing-video/verify.ts` and
+  `.adaptive-guidelines/ledger.md`, inspected 2026-12-03; provenance identifiers
+  only, no project branding, mascots, voice IDs, assets or code bundled):
+  style-frame approval gate and single-draft-first rule, "zero HTML look" pause
+  test, 3x DPR scripted UI capture and deterministic sub-crops, optional
+  deterministic Three.js WebGL craft, HyperFrames production gotchas (`?v=N`
+  cache-busting, `render.lock`, GPU/timeout flags, pre-baked 48 kHz `.wav`
+  voice), word-anchored timing and A/B hook compilation, compact 30 s 7-act and
+  10–15 s 3-act formats, shipped-feature truthfulness audits, full-stream decode
+  and VTT secret-leak verification, device-mask close-up QA, WhatsApp `< 10 MB`
+  preset (`hqdn3d` + 2-pass), and opt-in synthetic audio safeguards.
+- Independently authored reference-discovery, frame-by-frame analysis, visual
+  style catalog, audio mixing and long-form guidance: curated browser-only
+  reference galleries, two-pass Triage -> Micro-Slice extraction (`drawtext`
+  timestamps, per-shot strips, 6-frame cut-straddle and 12–15 fps easing
+  slices, deterministic 8x8 hex sampler, speech-pause vs `silencedetect`
+  inference, closed-loop 8-frame `vstack` reference-vs-output comparison via
+  the original stdlib helper [`scripts/analyze_video.py`](scripts/analyze_video.py)),
+  ten engine-agnostic visual style specs in [style catalog](references/style-catalog.md),
+  five visual grammar archetypes, lookahead sidechain ducking, calibrated
+  micro-SFX and procedural FFmpeg SFX synthesis, script-vs-audio Whisper diff
+  and pre-narration spoken-script checks, 3-file word-anchored dubbing,
+  presenter rough-cut heuristics, 3-tier closed-loop QA with 0.2 s motion-delta
+  checks, optional `CHANNEL_BIBLE.md` / cast continuity sheet, and chaptered
+  16:9 [long-form](references/long-form.md) production. Proprietary course
+  kits inspected during comparison carry no open-source license; zero prose,
+  code, JS rigs, fonts, audio or example assets from them are bundled or
+  reproduced.
+
 ## Platform, tool and benchmark facts
 
 Specs, safe zones, loudness, labels, music rules and codec support were taken

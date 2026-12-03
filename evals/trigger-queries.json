@@ -37,6 +37,8 @@
       "Create a 16:9 recordable web presentation deck with timed scene transitions in HyperFrames that I can capture cleanly as a launch video.",
       "Clean up mic hiss in this raw interview video, add subtle music ducking under speech, and run two-pass loudness normalization.",
       "Analyze pacing, cut cadence, and caption styling from these three reference videos to produce a reusable STYLE_GUIDE.md and scene storyboard.",
+      "Pick a visual style from the catalog for a 30-second product launch film, compare our rendered cut frame by frame against a reference, and export a WhatsApp preview under 10 MB.",
+      "Plan and stitch a chaptered 10-minute 16:9 archival documentary for YouTube with Public Domain CREDITS.txt and two 9:16 vertical spin-offs.",
       "Write a 30-second outbound prospecting video script with visual, spoken, and caption hooks tailored to our ICP offer brief."
     ],
     "should_not_trigger": [

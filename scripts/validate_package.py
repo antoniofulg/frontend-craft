@@ -33,6 +33,9 @@ REQUIRED_SCRIPTS = {
         "scripts/detect-token-drift.mjs",
         "scripts/check-redesign-parity.mjs",
     ],
+    "video-craft": [
+        "scripts/analyze_video.py",
+    ],
 }
 # License notices a skill must bundle for adapted material, keyed by skill name.
 REQUIRED_LICENSES = {

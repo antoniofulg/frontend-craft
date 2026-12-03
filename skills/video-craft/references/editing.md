@@ -78,6 +78,21 @@ For many ranges, use the EDL below. [auto-editor](https://github.com/WyattBlue/a
 cut every second or two hides pauses but also removes natural breath; listen
 to the result and restore a beat before a punchline or a number.
 
+### Presenter rough-cut heuristics
+
+When assembling a single-camera talking head from raw takes:
+
+- **Last complete retake wins:** when a speaker restarts or stumbles mid-thought,
+  drop the false starts and keep the final clean delivery.
+- **Alternating punch-in zoom (`100% / 110%`):** alternate a subtle crop/scale
+  bump across consecutive jump cuts (`scale=iw*1.1:ih*1.1,crop=iw/1.1:ih/1.1`)
+  so single-camera cuts look intentional rather than glitchy.
+- **Cut on energy troughs:** place every cut point inside a low-energy silence
+  trough, never mid-word or mid-plosive.
+- **Post-cut duplicate-phrase check:** re-transcribe the rough cut and flag any
+  phrase repeated within a 10-second window to catch missed retakes before
+  locking the timeline.
+
 ## EDL CSV to commands
 
 Keep the cut list in a file the user can read and edit. One row per kept
@@ -176,6 +191,24 @@ Landing-page loops and embedded players use different codecs, no audio,
 posters and size budgets; hand those to [web](web.md). Feed variants (4:5,
 1:1) use the same timeline with a different crop or layout.
 
+### Messaging / WhatsApp preset (`< 10 MB`)
+
+Use this 2-pass size-capped preset when sharing previews or ad cuts over
+WhatsApp, Slack or Telegram. Scale the minor edge to `720p`, apply light
+denoising (`hqdn3d=1.5:1.5:4:4`) so film grain does not blow up the bitrate,
+and budget video bitrate for `~9.5 MB` total with `96k` AAC audio:
+`video_kbps = floor((9.5 * 8192 / duration_s) - 96)`.
+
+```bash
+# Replace <DUR_S> with ffprobe duration in seconds and <V_KBPS> with (9.5 * 8192 / DUR_S) - 96
+VF="scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)',hqdn3d=1.5:1.5:4:4,format=yuv420p"
+ffmpeg -y -i <final-mix.mp4> -vf "$VF" -c:v libx264 -b:v <V_KBPS>k -pass 1 \
+  -passlogfile work/wa2pass -an -f null /dev/null
+ffmpeg -y -i <final-mix.mp4> -vf "$VF" -c:v libx264 -b:v <V_KBPS>k -pass 2 \
+  -passlogfile work/wa2pass -c:a aac -b:a 96k -ar 48000 -movflags +faststart \
+  exports/<slug>_msg_720p.mp4
+```
+
 ## Verify the file
 
 ```bash
@@ -184,16 +217,24 @@ ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,width,height,r_
 # moov before mdat means faststart worked
 ffmpeg -v trace -i exports/<file>.mp4 2>&1 | grep -m2 -E "type:'(moov|mdat)'"
 
+# Tier 1 deterministic defect scans: full decode, dead black frames and freezes
+ffmpeg -v error -i exports/<file>.mp4 -c:v rawvideo -f null -
+ffmpeg -i exports/<file>.mp4 -vf "blackdetect=d=0.1:pix_th=0.10,freezedetect=n=-60dB:d=2" -an -f null - 2>&1 | grep -E "black_|freeze_"
+
 # Frame 0 and a mid frame, to look at
 ffmpeg -i exports/<file>.mp4 -frames:v 1 work/check_first.png
 ffmpeg -ss 00:00:05 -i exports/<file>.mp4 -frames:v 1 work/check_mid.png
 ```
 
 Expect h264 High, `yuv420p`, 1080x1920, `r_frame_rate` equal to
-`avg_frame_rate`, aac at 48000 Hz, and a duration within a frame of the
-approved preview. Check loudness with the commands in [audio](audio.md).
-Open the first frame (it is the hook and the thumbnail), and watch the whole
-file once on a phone-sized window. The full pre-publish list is
+`avg_frame_rate`, aac at 48000 Hz, zero full-stream decode errors, no
+unintended `blackdetect` or `freezedetect` hits (tune `freezedetect` duration
+when deliberate static holds exist), and duration drift within `< 0.6 s` of the
+planned storyboard runtime (and within a frame of the approved preview). Check
+loudness with the commands in [audio](audio.md), or run the optional local
+helper [`analyze_video.py`](../scripts/analyze_video.py) (`qa` mode). Open the
+first frame (it is the hook and the thumbnail), and watch the whole file once
+on a phone-sized window. The full 3-tier QA and pre-publish list is
 [publish-checklist](publish-checklist.md); the agent never publishes.
 
 Check: the probe matches the preset, frame 0 is the hook, and the export is

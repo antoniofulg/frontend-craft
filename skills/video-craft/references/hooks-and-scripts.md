@@ -117,6 +117,15 @@ promise or CTA.
 | Result-first tutorial | Show the finished result, then the steps to get it | Skills, workflows, how-tos |
 | Story | Hook with the outcome, set the stakes, what happened, the result, one lesson | Case studies, founder stories |
 | Screen demo | Hook with the outcome in the real product, one task, visible result, next step | Product walk-throughs (see [demo](demo.md)) |
+| Skeptic / objection voice | Persona A states the problem or promise, a skeptic voice interrupts with the buyer's exact objection, Persona A answers with proof and CTA | High-friction offers, crowded categories |
+
+For the **skeptic / objection-voice** structure, let one persona or voice
+introduce the situation, then bring in a skeptic voice (split cut, over-the-shoulder
+cutaway, or contrasting voice cue) to ask the buyer's exact real objection
+verbatim from [offer-brief](offer-brief.md) right before the proof and CTA.
+Prefer empathetic, buyer-routine-accurate openings ("You open the dashboard
+Monday morning and...") over accusatory ("You're doing X wrong") or
+product-jargon hooks.
 
 Story arc as a rough 45 to 60 s guide: hook 0 to 3 s, setup to 15 s, journey to
 about 45 s, resolution, then lesson and call to action. These timings are a
@@ -131,6 +140,22 @@ Rules for all structures:
 - Cut breaths and dead air; keep the pace the topic needs, not a fixed cut rate.
 - Show the viewer's job, not your process, unless the process is the point.
 
+### Testable retention hypotheses
+
+Treat the patterns below strictly as **testable hypotheses**, never as
+guaranteed reach laws. Test one variable at a time and log outcomes in
+[social-channel](social-channel.md#test-and-learn):
+
+- **Early hook-connected CTA vs end-only CTA:** test placing a brief,
+  context-matched call to action right after the first proof beat against an
+  end-only CTA, watching completion rate and conversion separately.
+- **Visible sequence counters for multi-step lists:** on 3-to-5-step tutorials
+  or checklists, test a clean on-screen progress marker (`1/4`, `2/4`, ...) so
+  viewers can see how far along the payoff is.
+- **Late-third "overlooked insight" beat:** on longer explainers (roughly
+  45–90 s), test holding one genuinely useful caveat or edge-case fix for the
+  final third so late viewers get real value rather than filler.
+
 ## Record in flow, then move the best line first
 
 Do not script every word. Record the idea in one natural pass of two or three
@@ -139,6 +164,21 @@ minutes, in a setting that matches the topic, then transcribe it
 promise or the surprise. Move it to the start, cut what it makes redundant, and
 rewrite the bridge. Read the final script aloud and replace any line you would
 not say in conversation. Do not delay a direct answer just to build suspense.
+
+## Size the script to speaking rate
+
+Before locking a draft, size the word count quantitatively to a measured
+speaking rate instead of guessing length:
+
+- Measure `ref_wps` (words per second) from the speaker's own prior clips or a
+  reference track (`total_spoken_words / spoken_seconds`). Do not assume a
+  universal rate—conversational delivery varies widely by speaker and language.
+- Set the total draft budget to **`target_words = ref_wps * target_duration`
+  (±10%)**. Trim before recording if the draft runs over budget; speeding up
+  speech in post hurts clarity.
+- When matching a reference's opening pace, also set a dedicated **`0–3 s` hook
+  word budget** (`hook_words = round(ref_wps * 3)`) so the opening sentence
+  lands cleanly inside the first beat without cramming.
 
 ## Script template per beat
 

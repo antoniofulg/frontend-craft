@@ -44,10 +44,17 @@ For this skill:
 
 - HyperFrames motion graphics, Whisper captions, screen recordings and ordinary
   grading do not trigger a label. A cloned voice, AI footage of a realistic scene,
-  or a face or body swap does. v0.1 does not produce AI voice; if the user
-  supplies such material, flag the label and ask them to set it.
-- If unsure whether something is realistic enough to need a label, say so and
-  let the user decide; label when in doubt.
+  or a face or body swap does.
+- Synthetic voice, AI music, AI SFX and AI-generated visuals are **strictly
+  opt-in**, never default. Require explicit user consent and **budget/credit
+  confirmation before any paid render, TTS, music or SFX generation call**
+  ([audio](audio.md#opt-in-synthetic-audio-only-when-requested)).
+- Keep all API credentials in environment variables or the OS Keychain; never
+  print, echo, log or commit keys.
+- Whenever realistic synthetic voice or visuals are generated or supplied by
+  the user, flag the required platform disclosure in the post draft and have
+  the user set the label. If unsure whether something is realistic enough to
+  need a label, say so and let the user decide; label when in doubt.
 
 ## Own brand versus paid partnership
 
@@ -83,6 +90,11 @@ include other apps' watermarks or usernames. Remix only what the user may reuse.
   need explicit permission and extra caution. Ask the user before including them.
 - Redact personal data and secrets in screen recordings before rendering
   (see [demo](demo.md)).
+- Any paid cloud render or synthetic generation (TTS, AI music, AI SFX or AI
+  visuals) requires explicit user consent and **budget/credit confirmation
+  before the call runs**; read API keys only from environment variables or the
+  OS Keychain (never print them in logs), and disclose synthetic voice or
+  visuals per platform rules (see [AI labels](#ai-labels)).
 - The agent does not decide that consent exists; it asks and records the answer.
 
 ## Reference downloads

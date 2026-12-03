@@ -69,6 +69,57 @@ when footage, captions or audio still need work. A website as the subject can
 be captured with `npx hyperframes capture <url>`; use it only on the user's own
 site or one they have rights to, and expect network access.
 
+## Studio motion craft (no HTML look)
+
+Graphics-first compositions should read as finished motion design, never as a
+browser window animating DOM nodes.
+
+- **The Pause Test:** freeze on any frame and judge it as a still poster. Reject
+  raw 1 px CSS boxes, flat default cards, generic system fonts, unbranded
+  neon-grid templates and idle bobbing decorations that add motion without
+  meaning.
+- **Physics, timing and reading holds:** avoid linear easing on UI and
+  typography entrances (reserve linear for continuous scrolls and tickers).
+  Scale duration to visual mass: micro-toasts around 150–250 ms, cards around
+  350–500 ms, hero reveals around 600–900 ms. Favor damped springs with
+  restrained overshoot (`<= 105–108%`) or strong decelerating curves
+  (`cubic-bezier(0.16, 1, 0.3, 1)`), and stagger sibling elements by 50–100 ms.
+  Budget reading time at roughly 200–250 ms per word plus 0.5 s to settle, with
+  at least 1.5 s held on key claims. Let **kinetic typography enter 60–80 ms
+  before the spoken syllable** so the viewer's eye lands on the word as it is
+  heard.
+- **Lighting-world continuity and optical unity:** never hard-cut between bright
+  and dark lighting worlds; motivate palette and luminance shifts with camera
+  movement over at least 0.5 s. Bind typography and visuals under one lens with
+  a subtle, unified optical finish such as 1–3% seeded film grain or restrained
+  depth-of-field layering.
+- **Constants-first composition:** keep copy strings, color tokens, durations,
+  word-anchor maps and local asset paths in a top-level data/config module
+  separate from animation math. Editing copy, exporting new aspect ratios or
+  localizing a timeline should never require touching choreography code.
+- **Style-frame approval gate before animating:** render and get explicit user
+  approval on **1 still per act in final visual quality** (plus tight close-ups
+  of any hero brand mark or 3D object) before animating. Approve **one complete
+  draft** before expanding into A/B hook variants or additional locales
+  ([storyboard](storyboard.md#word-anchored-timing-ab-hooks-and-multi-language-dubbing)).
+
+## Five visual grammar archetypes
+
+When starting without reference videos, pick one blueprint so pacing, framing
+and sound pull in the same direction:
+
+| Archetype | Structure | Pacing | Motion feel | Audio role |
+| --- | --- | --- | --- | --- |
+| **SaaS Product Reveal / Launch Film** | Light hook → dark UI depth → brand turn → proof → CTA | Brisk 1.5–3 s beats; deliberate holds on hero reveals | Smooth 2.5D camera pushes, damped springs, unified optical grain | Driving score with hit points on reveals; concise VO |
+| **Guided UI Walkthrough / Product Demo** | Pain → 2–3 real workflows → visible result → CTA | Measured; 1.5–2 s holds after every action ([demo](demo.md)) | Curved cursor paths, 400–600 ms eased zooms, subtle click reactions | Clear instructional VO leading each UI action; low bed |
+| **Kinetic Typography Explainer** | Bold claim → escalating argument → synthesis → CTA | Tight syllable-locked cuts (type enters 60–80 ms early) | Crisp decelerating reveals, staggered hierarchy, disciplined whitespace | Voice rhythm drives the cut; minimal percussion/SFX cues |
+| **Editorial Talking-Head + B-Roll Hybrid** | Face hook → spoken argument cut with 2–4 s B-roll → CTA | Natural speech cadence; visual pattern interrupt every 3–5 s | Clean cuts, restrained lower thirds and callouts inside safe zones | Human voice primary; music ducks under speech ([audio](audio.md)) |
+| **Dev-Tool / Technical Diagram Walkthrough** | Problem state → step-by-step architecture/data flow → outcome | Deliberate; one state change per beat so logic stays legible | Orthogonal connectors, progressive node highlights, clean code diffs | Calm narration walking the diagram; light mechanical SFX |
+
+Alongside HyperFrames and Remotion, **Motion Canvas** (MIT) is a strong option
+for imperative code, algorithm and architecture explainers where programmatic
+scene generators beat declarative HTML layouts.
+
 ## 9:16 compositions
 
 Set the root `data-width="1080" data-height="1920"`: a new HyperFrames
@@ -118,6 +169,54 @@ or render the overlay on its own and combine it in FFmpeg (check the CLI docs
 for a format with alpha before relying on transparency). Then verify the result
 with the steps in [editing](editing.md#verify-the-file).
 
+## Optional deterministic 3D / WebGL in HyperFrames
+
+For product films that need staged 3D hardware or sculpted brand objects inside
+HyperFrames, keep the WebGL layer strictly deterministic:
+
+- Drive every camera, shader and mesh from a pure `draw(t)` callback invoked by
+  the paused timeline rather than an internal `requestAnimationFrame` clock.
+- Initialize the renderer with `preserveDrawingBuffer: true` and
+  `renderer.setPixelRatio(1)` so headless frame grabs stay crisp and identical
+  across runs.
+- Wrap non-power-of-two (NPOT) UI screenshots in a `CanvasTexture` with
+  `generateMipmaps = false` (and linear filtering) so headless WebGL does not
+  render them as solid black slabs.
+- Light scenes with a local studio HDRI plus black-carding (dark light-absorbing
+  flags) to keep shadows deep and brand colors saturated.
+- Apply **one** linear-to-sRGB tone-mapping pass in post-processing so captured
+  UI textures never wash out or double-encode.
+
+## Production gotchas (HyperFrames & SVG)
+
+- **Chrome asset cache across renders:** headless Chrome can reuse cached JS and
+  CSS between consecutive renders; append a bumping version query string
+  (`?v=N`) to edited local script and stylesheet URLs so changes always render.
+- **Serialized render lock:** HyperFrames serializes renders per user via a
+  render lock; do not launch parallel render workers expecting a speedup.
+- **Headless GPU and timeout flags under load:** for heavy compositions, pass
+  GPU rendering flags and generous timeouts with single-worker rendering
+  (`-w 1`) so Chrome does not silently fall back to slow software rendering.
+  Recheck exact flag names with `npx hyperframes render --help`, and keep
+  `HYPERFRAMES_NO_TELEMETRY=1` and `--no-runtime-install`
+  ([workspace](workspace.md#hyperframes-safety-defaults)).
+- **Pre-bake voice audio:** render voice EQ, high-pass filtering and limiting
+  into a local 48 kHz mono `.wav` via FFmpeg before compositing instead of
+  running live WebAudio filter graphs inside headless Chrome, which frequently
+  triggers render timeouts.
+- **Pre-render visual snapshot gate:** static `hyperframes check` catches
+  contract errors but misses blank or frozen runtime scenes. Inspect stills at
+  key beats with `npx hyperframes snapshot --at <key-timestamps>` (or Remotion's
+  `--frame` still export) before committing to a full MP4 render. If
+  `npx hyperframes check` lingers after finishing, run it with `CI=1` (confirm
+  both flags against your installed CLI version).
+- **SVG transform trap:** never animate `x` or `y` directly on an SVG `<g>` that
+  already carries a `transform` attribute; wrap it in an outer `<g>` so animated
+  offsets do not overwrite the existing transform matrix.
+- **Clean abort:** if a render or FFmpeg delivery chain is aborted mid-flight,
+  terminate any child `ffmpeg` processes so background encoders do not linger
+  and corrupt subsequent output files.
+
 ## Reuse the product's motion
 
 When the video shows or imitates a product UI, its motion should feel like the
@@ -153,6 +252,7 @@ have no license file in the repository (checked 2026-11-11): link to them, do
 not copy their text. The migration skill `remotion-to-hyperframes` ports
 existing projects the other way.
 
-Check: the user chose the path knowing the license and cost, the composition
-follows the purity rules, the canvas matches the destination, and every
-preview was approved before a delivery render.
+Check: the user chose the path knowing the license and cost, style frames and
+key snapshots passed review, the composition follows the purity rules, the
+canvas matches the destination, and every preview was approved before a
+delivery render.

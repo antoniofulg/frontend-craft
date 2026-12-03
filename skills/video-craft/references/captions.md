@@ -111,6 +111,54 @@ context). A long prompt can cause the model to echo it.
 Check: no name is misspelled, the language was pinned, trailing hallucinations
 are gone and the user approved the corrected transcript.
 
+## Verify spoken audio against the script
+
+When a video follows a written script (either the user's own read or an opt-in
+synthetic voiceover), verify both *before* and *after* recording so stumbles,
+dropped lines and misreads do not survive into the edit.
+
+### Pre-narration spoken-script linter
+
+Before recording or generating voiceover, scan the script for text patterns
+that trip up human readers or cause TTS mispronunciations:
+
+- **Large numbers and symbols:** spell out figures the way they should be
+  spoken (`14,500` -> "fourteen thousand five hundred", `$2.4M` -> "two point
+  four million", `3x` -> "three times").
+- **ALL-CAPS acronyms:** flag acronyms that may be spelled letter-by-letter
+  instead of pronounced as words (or vice versa, e.g. `SQL`, `SaaS`, `API`,
+  `UI`) and mark the intended reading.
+- **Glued CamelCase brands and product names:** flag compound names such as
+  `HyperFrames` or `PostHog` so the reader or phonetic dictionary knows where
+  the stress and syllable boundary fall.
+- **Per-project pronunciation list:** keep recurring problem terms in a project
+  pronunciation file alongside `glossary.txt` so each new take starts with
+  known fixes.
+
+### Post-narration script-vs-audio diff
+
+After recording or generating the voice track, run Whisper on the audio and
+diff normalized word tokens against the script:
+
+1. Lowercase and strip punctuation on both sides, and normalize hyphenated
+   compounds (for example, split `real-time` and compare against both
+   `real time` and `realtime`) so punctuation alone does not trigger false
+   diffs.
+2. Align the token sequences and flag every skipped line, extra insertion,
+   word mismatch or truncated ending alongside its nearest word timestamp.
+3. Treat a **token match below 50%** as a hard failure—that threshold reliably
+   catches wrong-file inputs, wrong language pins, severe truncation or silent
+   audio before downstream captioning wastes time.
+
+Important limit: **STT catches omissions, insertions and truncations, not
+subtle brand or name mispronunciations.** Whisper's language model (and your
+`--initial-prompt`) silently normalizes a mangled brand name back into the
+expected spelling. Always verify critical names and product terms by ear
+([audio](audio.md#opt-in-synthetic-audio-only-when-requested)).
+
+Check: the script passed the pre-narration lint, the post-narration diff shows
+no dropped lines or clipped endings, and brand names were checked by ear.
+
 ## Formats
 
 - **SRT/VTT**: sidecar text with cue times. Convert with

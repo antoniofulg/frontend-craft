@@ -35,7 +35,12 @@ Column rules:
   timestamps in the raw footage. Words cut by jump cuts are marked `[...]`.
   No speech: write `(no speech)` and what the viewer must read instead.
 - **On screen**: shot type and framing, any text with its exact wording, and
-  any graphic or overlay. Name the asset file when it exists.
+  any graphic or overlay. Name the asset file when it exists. Reveal background
+  and visual elements progressively on their spoken cue—never ahead of it—and
+  keep at most **one headline card per beat**. For 9:16 compositions, place
+  faces and held props in the upper and middle bands above the lower-third
+  caption safe zone ([social](social.md#safe-zones),
+  [motion](motion.md#916-compositions)).
 - **Duration**: seconds, and the running total in the footer row against the
   brief's length.
 - **Sound**: dialogue, music entry or exit, effects on visible actions,
@@ -50,6 +55,24 @@ muted.
 
 Check: every row has a source timestamp or an asset, durations sum to the
 target, and no scene needs a claim the footage cannot support.
+
+## Compact product-film and series formats
+
+When scripting short product films or recurring episodes from scratch, pick one
+compact shape before filling the table:
+
+- **Brand film (30 s, 7 acts):** move across a clear lighting and story arc:
+  **Light hook** (Act 1: bold opening frame) → **Dark UI depth** (Acts 2–4:
+  problem tension and core product workflows in high-contrast UI) →
+  **Brand-color turn** (Act 5: signature differentiator shift) → **Light
+  proof** (Act 6: concrete outcome or verified metric) → **Closing CTA**
+  (Act 7: single next step). Compress the same arc to 15 s by tightening the
+  middle UI acts without dropping the lighting transitions.
+- **Feature reel (10–15 s, 3 acts):** **Hook problem** → **Single real product
+  workflow** → **Result + CTA**. Keep it strictly one feature and one payoff.
+- **Series format:** build the shared intro, outro and visual stage once; swap
+  only Act 2 (the episode's core workflow or insight) for each installment so
+  releases stay recognizable and fast to assemble.
 
 ## Map to HyperFrames STORYBOARD.md
 
@@ -70,11 +93,11 @@ audience: "<who it is for>"
 
 ## Frame 1 - Hook
 
-- scene: <one-line contact-sheet caption>
+- scene: <one-line contact-sheet caption; 9:16 face/prop in upper-mid band above caption zone; reveal visual on spoken cue>
 - duration: 2.7s
 - transition_in: cut
 - voiceover: "<words from the transcript>"
-- reads: "<line>" lands (0.3-1.6s)
+- reads: "<single headline card>" lands on spoken cue (0.3-1.6s)
 - sound: bed enters; riser into the cut
 - status: outline
 ```
@@ -87,7 +110,7 @@ audience: "<who it is for>"
 | Scene name + on-screen description | `## Frame N - Title` + `scene` |
 | Duration | `duration` |
 | Speech excerpt | `voiceover` |
-| On-screen text and its timing | `reads` (windows never overlap) |
+| On-screen text and its timing | `reads` (max 1 headline card per beat; windows never overlap; cue to speech) |
 | Sound | `sound` |
 | Cut or fade into the scene | `transition_in` |
 
@@ -96,6 +119,31 @@ shot notes as free text under the metadata, or as extra keys; the parser keeps
 unknown keys. Footage-only scenes still appear in the file so the whole video
 reads in one place. Write the storyboard in the project as `STORYBOARD.md`; it
 is the single source, and the table above is its readable view.
+
+## Word-anchored timing, A/B hooks and multi-language dubbing
+
+Avoid hardcoding scene cuts and graphic entrances in raw seconds whenever a
+voice track drives the edit:
+
+- **Word-anchored timing:** tie scene cuts, text cards and SFX to **spoken
+  phrases** (plus an occurrence index when a word repeats in the script)
+  resolved against Whisper word timestamps
+  ([captions](captions.md), [demo](demo.md#align-narration-to-actions-with-whisper)).
+  Derive total composition duration from `last_word_end + tail` so re-recording
+  a voiceover retimes every beat automatically without manual keyframe edits.
+- **A/B/C hook variants:** approve one complete master draft first
+  ([motion](motion.md#studio-motion-craft-no-html-look)), then compile hook
+  variants by sharing the approved body and outro while swapping only Frame 1
+  (the opening hook beat and its audio/caption cue).
+- **Multi-language dubbing and localization:** keep choreography language-agnostic
+  by adding three lightweight files per target locale alongside the project:
+  1. `script.<lang>.txt` — localized voiceover script for recording.
+  2. `translation.<lang>.json` — maps every timeline anchor phrase and on-screen
+     string to the target language.
+  3. `post.<lang>.txt` — localized post copy and metadata.
+  Resolve the same timeline against the new language's word-timestamp JSON so
+  cuts and graphics auto-retime to the dubbed audio, and **fail fast** before
+  rendering if any required anchor phrase is missing from the transcript.
 
 ## Iterate
 

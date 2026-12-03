@@ -6,7 +6,7 @@ cooperate when both are present.
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
 | [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.32.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.32.0`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.2.0** | Social videos, landing-page loops, product demos, recordable 16:9 web presentations, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.2.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.3.0** | Social videos, long-form 16:9 documentaries, landing-page loops, product demos, recordable web presentations, visual style catalog, frame-by-frame reference analysis, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.3.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
@@ -694,6 +694,14 @@ The [0.32.0 verification record](evals/verification-0.32.0.md) covers real-brand
 truth, visitor-job anatomy, redesign depth and parity (`check-redesign-parity.mjs`),
 tiered visual review, CSS/Tailwind v4/scroll-driven craft and typography,
 imagery, dark-mode and chart upgrades.
+
+The [video-craft 0.3.0 verification record](evals/verification-video-craft-0.3.0.md)
+covers curated reference discovery, two-pass frame-by-frame analysis and
+reference-versus-output comparison (`analyze_video.py`), the 10-style visual
+catalog, studio motion and HyperFrames production craft, word-anchored A/B
+hooks and 3-file dubbing, lookahead ducking and procedural SFX, 3-tier
+closed-loop visual QA, WhatsApp `< 10 MB` delivery and chaptered long-form 16:9
+production.
 
 ## License and sources
 

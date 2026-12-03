@@ -43,6 +43,49 @@ Rules for the tree:
 Check: the raw folder is untouched, every project has a `BRIEF.md`, and nothing
 private sits inside a repository that gets pushed.
 
+## Channel memory, cast and truthfulness
+
+For recurring channels, episodic series or ongoing product marketing, add these
+optional workspace files alongside `STYLE_GUIDE.md` and `glossary.txt`:
+
+- **`CHANNEL_BIBLE.md` (optional):** a single living channel memory read before
+  starting each episode. Record the audience promise, recurring visual and audio
+  defaults, forbidden topics or phrasings, CTA rules, and a running **Lessons
+  Learned** table fed from real performance data in
+  [social-channel](social-channel.md#outcome-log):
+
+  | Date | Video | What happened | What changes |
+  | --- | --- | --- | --- |
+  | YYYY-MM-DD | `<slug>` | Retention dropped at 0:04 during slow title | Open on live result frame; cut title to 0.8 s |
+
+- **Character / series continuity sheet and topic ledger (optional):** for
+  recurring hosts, mascots or animated characters, keep a continuity sheet
+  storing the reference image, voice/likeness consent record
+  ([rights-and-disclosure](rights-and-disclosure.md)), and pronunciation notes
+  that feed `glossary.txt`. Pair it with a lightweight topic ledger
+  (`production.csv` or a markdown table tracking slug, topic, hook, status and
+  publish date) so a series never repeats topics by accident.
+- **Shipped-feature truthfulness audit ("Only what is live"):** for product
+  marketing and demo videos, maintain a small truthfulness table verified
+  against production or `main` before writing the script:
+
+  | Feature | Can show? | Approved wording / forbidden phrasings |
+  | --- | --- | --- |
+  | Live export | Yes | Say "export to MP4"; do not claim 4K or team sync |
+
+  Never record mock states, seeded test modes or unshipped feature flags as if
+  they were live product behavior in marketing captures.
+- **Reproducible source vs heavy media:** when a code-driven video project
+  lives in Git (for example, HyperFrames compositions alongside `BRIEF.md`,
+  `STORYBOARD.md`, `STYLE_GUIDE.md` and scripts), commit the source, briefs and
+  composition code, and `.gitignore` heavy or private media (`raw/`, audio
+  stems, screen captures, `work/` proxies and `exports/*.mp4`). Every film stays
+  reproducible from source without bloating the repository or leaking footage.
+
+Check: recurring channels read `CHANNEL_BIBLE.md` before scripting, product
+claims match live behavior, and Git-backed video projects ignore raw footage,
+captures, stems and rendered MP4s.
+
 ## Preflight checks
 
 Run the checks, report what is present and missing, then stop for an answer.
