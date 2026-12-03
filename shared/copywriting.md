@@ -94,19 +94,62 @@ plausible number.
 
 ### Voice and naturalness
 
-Use the existing brand guidance and approved writing samples to identify voice:
-formality, vocabulary, rhythm and acceptable humor. Keep the voice recognizable
-while adapting tone to the audience and situation. Product names, domain terms
-and legal meaning remain stable. Neutral technical or legal prose can be the
-appropriate voice; do not inject personality merely to make it sound human.
+Use existing brand guidance and approved writing samples to identify voice:
+formality, vocabulary, rhythm and acceptable humor. When no guide exists, or an
+existing one leans on vague adjectives, derive voice from evidence: proven
+high-performing writing (pages, emails or posts that converted or retained),
+unscripted founder, sales and support language, and explicit "copy we would
+never write" examples that mark the outer boundary.
 
-Replace inflated praise, vague authority and formulaic filler with the supported
-mechanism, example or outcome. Changing synonyms alone does not make a vague
-claim useful. Keep author notes, editing commentary and chatbot offers out of
-publishable copy. Preserve factual scope and meaningful uncertainty; never add
-personal experience, customer quotations or numbers for a more natural voice.
-Treat stylistic patterns as editing cues, not evidence of who wrote the text;
-punctuation bans and fixed sentence or paragraph counts are not quality measures.
+Capture each voice trait in a compact constraint table; the **Doesn't mean**
+column is what prevents adjectives from drifting across writers:
+
+| Attribute | Means | Doesn't mean | Sample |
+| --- | --- | --- | --- |
+| Direct | Lead with the mechanism, scope and tradeoff | Blunt, dismissive or missing needed context | "Imports CSV and Parquet; row caps depend on plan." |
+| Grounded | Pair each promise with concrete operational detail | Dry or timid when the evidence is strong | "Approvals stay inside your existing pull-request flow." |
+| Accessible | Use plain words when the meaning is identical | Flattening domain terms buyers actually use | "Tracks net revenue retention by cohort, not blended averages." |
+
+Keep the voice recognizable while modulating tone to the reader's state and
+stakes:
+
+- **Support:** calm, clear and step-first; own the issue without defensive
+  caveats.
+- **Launch:** specific about what changed and why it matters; earn momentum with
+  concrete examples rather than superlatives.
+- **Errors:** plain about what failed and the recovery step (use the consuming
+  skill's interface guidance for in-product error strings).
+- **Sales:** peer-level, grounded in fit, cost and current alternative; no false
+  urgency.
+- **Social:** tighter hook and looser cadence, bound by the same claim limits.
+- **Billing, legal and incidents:** literal, neutral, zero humor, with exact
+  dates, scope and recourse.
+
+Maintain a short brand word list where every entry carries its reason so rules
+survive handoffs:
+
+- **Terms we own:** product, feature and category names kept consistent, with
+  the positioning reason.
+- **Customer words:** verbatim buyer phrases from calls, reviews and support
+  threads (tracked in the [offer brief](offer-brief.md)) with their source.
+- **Never use:** avoided words paired with the concrete reason (legal risk,
+  wrong category framing, empty hype), not personal taste.
+
+Voice docs serve outcomes, not the reverse: when copy that repeatedly wins
+(converts, closes or retains) breaks a rule in the voice profile, do not quietly
+flatten winning copy back to the old doc; flag the conflict and propose updating
+the profile with the evidence.
+
+Product names, domain terms and legal meaning remain stable. Neutral technical
+or legal prose can be the appropriate voice; do not inject personality merely to
+make it sound human. Replace inflated praise, vague authority and formulaic
+filler with the supported mechanism, example or outcome. Changing synonyms alone
+does not make a vague claim useful. Keep author notes, editing commentary and
+chatbot offers out of publishable copy. Preserve factual scope and meaningful
+uncertainty; never add personal experience, customer quotations or numbers for a
+more natural voice. Treat stylistic patterns as editing cues, not evidence of
+who wrote the text; punctuation bans and fixed sentence or paragraph counts are
+not quality measures.
 
 ### Review signals in generated-sounding copy
 
@@ -125,9 +168,33 @@ against its facts, not against a count.
 | Question then answer: "The result? Faster." | Does the question label the writer's own claim? | Keep the answer |
 | Colon reveal: "The best part: it learns." | Is this a drumroll for an ordinary statement? | Write the plain sentence; keep colons for lists and labels |
 | Reflexive threes: "fast, secure and scalable" | Do the facts supply three, or did rhythm? | Use the items the facts support; the strongest concrete claim often replaces the list |
-| Uniform rhythm: equal sentence and section length | Does length follow the idea or a pattern? | Let a section run as long as it has something to say, and shrink or cut the rest |
+| Uniform rhythm: equal sentence length throughout | Does cadence follow the idea or a habit? | Vary length to match the weight of each claim |
 | Abstract subject: "the platform empowers teams to..." | Who does what? | Make the customer or the product the actor with a verb: "your team ships without a ticket" |
 | False range: "from startups to enterprises" | Do the ends bound a real span? | Name the segment served or the steps covered |
+
+Drafts already stripped of obvious cliché words still read synthetic when
+second-generation habits remain — prose that performs editorial polish without
+carrying real judgment or evidence:
+
+| Second-pass tell | What gives it away | Restore the substance |
+| --- | --- | --- |
+| Wisdom-shaped aphorisms | Epigrams ("Speed is a feature.") standing in for an argument | State the mechanism, measurable effect or cost instead |
+| Performed cleverness | Wordplay, winks or punchlines that spotlight the writer over the offer | Cut the flourish unless it clarifies the offer faster than plain prose |
+| Staccato bursts | Chains of choppy fragments ("Simple. Fast. Done.") faking momentum | Combine into a plain sentence that says what actually happens |
+| Perfect section balance | Uniform length, weight and sub-item counts across every section | Spend length on the buyer's real risk or workflow; shrink or drop the rest |
+| Omniscient casual certainty | Breezing past caveats, tradeoffs and edge cases as if outcomes never vary | Name the real constraint, prerequisite or case where another option fits |
+| Self-narration | Announcing importance ("Here's why this matters.", "The takeaway:") | Cut the wind-up and open with the point itself |
+| Tidy closers | Neat morals or circular callbacks that tie a bow on the piece | End on the concrete next step, open question or factual limit |
+| Reflexive specificity | Suspiciously neat, ungrounded anecdotes ("at 2 a.m. on a Tuesday") added for color | Replace with supplied customer detail or cut it; never fabricate lived scenes |
+
+When drafting from a [blank or generic brief](#diagnose-the-situation-first),
+anchor the writer in a real working role (founder, engineer, operator or support
+lead) and an arguable point of view the brief supports. Let density stay uneven
+and sections lopsided — spend space where the mechanism or objection lives, keep
+routine points brief, allow mixed register where natural and name limits
+explicitly. Hard override: voice never fabricates anecdotes, customer quotes or
+numbers; when lived proof is missing, stay plain or mark the gap with the
+[decline-with-unlock](#decline-claims-with-an-unlock-path) route.
 
 When several signals cluster in one paragraph, rewrite it from the facts rather
 than patching each; synonym swaps produce new habits. Vary the fixes, since a
@@ -148,6 +215,48 @@ When the core promise still holds, update the affected details. A changed
 audience, offer or argument can justify a rewrite within the authorized scope.
 Name unresolved facts instead of filling gaps with plausible claims. Content age
 or declining traffic alone does not establish that the wording caused a problem.
+
+When refreshing a search-competing page, compare the top current results in a
+coverage grid before editing so every change earns its place:
+
+| Tier | Presence in top results | How to use it |
+| --- | --- | --- |
+| Expected | Covered by nearly all | Table stakes; close genuine gaps readers expect answered |
+| Common | Covered by roughly half | Include only when it serves the buyer's decision and brief |
+| Distinctive | Unique angle, workflow or data | Lead with supported specifics competitors cannot match |
+| Uncovered | Missing or thin across top results | Fill only when backed by real evidence, not filler |
+
+Gate edits with explicit `Keep / Revise / New` outline decisions before
+rewriting prose. Preserve ranking URLs, existing heading anchors and subsections
+that already perform; refreshing a page does not justify churning intact
+sections that remain accurate.
+
+### Translate shipped changes and catch claim drift
+
+Write release copy only from merged, live product changes. Exclude unshipped
+branches, flag-gated experiments not generally available, and internal
+refactors, dependency updates or tooling changes with no customer-visible effect
+(unless security or compatibility requires disclosure).
+
+Translate each shipped change into a customer outcome — *"You can now ___"* for
+a new capability, or *"___ no longer ___"* for removed friction or a fixed
+failure — stating who gets it (plan, role, platform) and any scope limit. Tier
+announcements by buyer impact:
+
+- **Major:** new workflow, pricing or plan shift, or breaking change. Update
+  primary marketing pages and write dedicated release comms with a concrete
+  example.
+- **Medium:** meaningful improvement to an existing workflow. Publish a
+  changelog entry, short product note or targeted update for affected users.
+- **Minor:** narrow fix or polish. Keep it to a single changelog line, or omit
+  it from marketing surfaces.
+
+After every release, scan existing marketing, pricing, FAQ and comparison
+surfaces for claims the shipped change just made false: retired limits, renamed
+tiers, "coming soon" notices that shipped, outdated screenshots or competitor
+comparisons whose gap closed. Log affected lines in the
+[claim inventory](#commercial-brief-and-claim-inventory) and update or qualify
+them alongside the release.
 
 ### Recheck the edited copy
 

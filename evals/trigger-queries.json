@@ -12,7 +12,10 @@
       "Write a backend handoff spec for our new saved-filters and bulk-export UI so the API team knows the exact endpoints, pagination cursors, error codes, and auth constraints we need.",
       "Map these approved Figma color, spacing, and typography tokens onto our existing CSS custom properties and verify the rendered page matches the mockup.",
       "Rework our pricing page packaging and hero headline so annual plan value is clear and buyers can compare tiers without talking to sales.",
-      "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states."
+      "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states.",
+      "Should we ship an llms.txt and restructure our public docs for AI search citation and agent readability, or fix our SSR metadata and crawlable links first?",
+      "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
+      "Should we run a Van Westendorp pricing study and build a competitor comparison page before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?"
     ],
     "should_not_trigger": [
       "Edit this 15-minute Loom screen recording with FFmpeg, cut dead air, reframe to 9:16 for Instagram Reels, and burn in Whisper captions.",
@@ -23,7 +26,9 @@
       "Write a Python CLI script that parses Apache access logs and outputs top 500 error endpoints as CSV.",
       "Fine-tune a LoRA adapter on Llama 3 using PyTorch FSDP across four A100 GPUs and log eval perplexity.",
       "Fix a deadlock in our Tokio async TCP connection pool when handling graceful shutdown signals in Rust.",
-      "Set up Terraform modules for multi-region AWS RDS read replicas with automated snapshot retention."
+      "Set up Terraform modules for multi-region AWS RDS read replicas with automated snapshot retention.",
+      "Set up an autonomous daily LinkedIn and Instagram carousel publishing loop with cryptographic approval hashes, an idempotent dispatch ledger, and a global kill switch.",
+      "Run a context-isolated Maker-Checker clinical fact-check on our nutrition drafts with DOI/PMID retraction checks and CEBM evidence ceilings before scheduling them."
     ]
   },
   "video-craft": {
@@ -39,7 +44,10 @@
       "Analyze pacing, cut cadence, and caption styling from these three reference videos to produce a reusable STYLE_GUIDE.md and scene storyboard.",
       "Pick a visual style from the catalog for a 30-second product launch film, compare our rendered cut frame by frame against a reference, and export a WhatsApp preview under 10 MB.",
       "Plan and stitch a chaptered 10-minute 16:9 archival documentary for YouTube with Public Domain CREDITS.txt and two 9:16 vertical spin-offs.",
-      "Write a 30-second outbound prospecting video script with visual, spoken, and caption hooks tailored to our ICP offer brief."
+      "Write a 30-second outbound prospecting video script with visual, spoken, and caption hooks tailored to our ICP offer brief.",
+      "Should we tone-map this mixed iPhone HDR footage to BT.709 SDR before editing, and export an OpenTimelineIO (.otio) cut with 30 ms audio crossfades and subtitles burned in last?",
+      "Direct an opt-in image-to-video B-roll sequence using beat-1 reference chaining without hand artifacts, and record a Playwright step-sync demo against staging with a production-DB guard.",
+      "Lock the 16:9 YouTube title, thumbnail packaging, and validated chapter timestamps for our product deep-dive and generate a hardened local review.html sheet before rendering."
     ],
     "should_not_trigger": [
       "Redesign our SaaS pricing tiers and model freemium conversion economics before our Q3 price increase.",
@@ -50,7 +58,36 @@
       "Optimize this slow PostgreSQL window-function query that aggregates daily active users across partitioned tables.",
       "Reduce our GitHub Actions build time by caching Go modules and parallelizing integration tests in Docker.",
       "Build a FastAPI webhook receiver that verifies Stripe signatures and enqueues idempotent jobs in Redis.",
-      "Fix a memory leak in our SwiftUI CoreData background sync context."
+      "Fix a memory leak in our SwiftUI CoreData background sync context.",
+      "Operate our recurring weekly newsletter and opt-in WhatsApp broadcast calendar with T+24h performance loops and a cross-channel crisis freeze.",
+      "Design an L0/L1/L2 content autonomy policy with credentialed human gates and provenance ledgers for our clinical wellness LinkedIn carousels."
+    ]
+  },
+  "content-ops": {
+    "should_trigger": [
+      "Should we let our autonomous content agent auto-publish nutrition and clinical study posts, or keep a human gate?",
+      "Which channels make sense to automate first without hurting deliverability or getting our WhatsApp number flagged?",
+      "Define an L0/L1/L2 graduated autonomy policy with promotion criteria, instant demotion triggers, an L2 allowlist, and a global KILL_SWITCH for our editorial pipeline.",
+      "Run a context-isolated Maker-Checker review on our health newsletter draft using refute-first fact-checking, DOI/PMID retraction checks, and CEBM/GRADE claim ceilings.",
+      "Plan and produce a 7-slide LinkedIn and Instagram carousel deck from our product brief with deterministic asset hashes and pre-staging multimodal visual QA.",
+      "Bind our staged social posts to a cryptographic approval_hash in review.html and enforce crash-safe idempotency_key reconciliation before dispatching via official APIs.",
+      "Design a recurring 9-part editorial content loop with social listening that strips raw PII, preserves topic cooldowns on reset, and feeds T+24h and T+7d outcome metrics back into planning.",
+      "A customer just called out a misleading benchmark in our latest thread — classify the crisis severity, freeze scheduled queues across every channel, and draft separate legal and plain-human responses.",
+      "Set up an opt-in WhatsApp and SMS broadcast workflow using official APIs with quiet hours, unsubscribe handling, and +1 US geo-routing compliance guardrails.",
+      "Build a quarterly editorial calendar and pillar plan anchored to our ICP offer brief, buyer objections, and sourced proof provenance labels.",
+      "Our automated social loop started showing claim drift and rising human edit deltas — audit the provenance ledger and decide whether to demote the channel from L2 back to L1.",
+      "Coordinate a creator collaboration and referral content drop with FTC material-connection disclosures and staged human sign-off before scheduling."
+    ],
+    "should_not_trigger": [
+      "Redesign our SaaS pricing page layout, fix mobile checkout drawer overflow, and audit button contrast across light and dark themes.",
+      "Audit our Google Ads search-term report and diagnose why Meta conversion counts exceed settled Stripe revenue.",
+      "Build a React billing settings table with server-side pagination, keyboard navigation, and accessible error recovery.",
+      "Cut dead air out of this 18-minute founder screen recording with FFmpeg, reframe it to 9:16, and burn in Whisper captions.",
+      "Tone-map our raw iPhone HDR footage to BT.709 SDR, render a 16:9 YouTube documentary master, and export an OpenTimelineIO timeline.",
+      "Animate a lower-third title card and UI callout zoom in HyperFrames and export a looping WebM hero video with a frame-0 poster.",
+      "Implement a Kafka dead-letter queue consumer in Go with Avro schema validation and Prometheus metrics.",
+      "Tune PostgreSQL autovacuum and index bloat on a 90M-row billing events table without downtime.",
+      "Migrate our AWS CloudFront Terraform configuration from Origin Access Identity to Origin Access Control."
     ]
   },
   "internal_routes": {
@@ -173,6 +210,17 @@
       "should_not_route": [
         "Redesign our onboarding hero layout to improve visitor-to-trial conversion.",
         "Audit our API endpoints for SQL injection and PostgreSQL query plan regressions."
+      ]
+    },
+    "paid-ads.md": {
+      "should_route": [
+        "Audit our Google Search and Meta ad accounts using Pass/Fail/Unknown/N/A scoring and separate evidence coverage from account health before grading performance.",
+        "Should we pause our non-brand search campaign after 25 clicks with zero conversions, or check Rule-of-3 sample bounds, withheld search terms, and click-date attribution lag first?",
+        "Investigate why ad-platform reported conversions look inflated compared to settled CRM purchases and draft a reversible budget change plan without deleting historical campaigns."
+      ],
+      "should_not_route": [
+        "Write an organic LinkedIn carousel series and schedule weekly newsletter broadcasts via official APIs.",
+        "Audit our React checkout form's keyboard focus order and dark-mode input border contrast."
       ]
     }
   }

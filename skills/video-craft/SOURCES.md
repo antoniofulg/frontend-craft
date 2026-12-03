@@ -13,7 +13,7 @@ rewritten and condensed, and the examples are original. Notices are bundled in
 
 | Source | License and notice | Recorded reference | Where it shows up |
 | --- | --- | --- | --- |
-| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills), `video`, `ad-creative`, `sales-enablement`, `social` and `product-marketing` skills | MIT, [notice](licenses/coreyhaines-marketingskills.txt) | `1f837447b20bb6f0e72d87b80ece1c221c362c7d` (`1f83744`) | See the breakdown below |
+| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills), `video`, `ad-creative`, `sales-enablement`, `social` and `product-marketing` skills (0.4.0 refresh: `motion-video-ads`, `product-demo-recording`, `code-rendered-product-films`, `youtube-ai-citations`, `short-form-video-specs`, `creative-review-page`) | MIT, [notice](licenses/coreyhaines-marketingskills.txt) | Initial: `1f837447b20bb6f0e72d87b80ece1c221c362c7d` (`1f83744`); 0.4.0 refresh: `68882ca594fc09dccb6385118df4b06ded66a26e` (`68882ca`, inspected 2026-12-03) | See the breakdown and [0.4.0 additions](#040-additions-hdr-color-opt-in-i2v-scripted-demos-youtube-packaging-and-interchange) below |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills), `insta-master` | MIT, [notice](licenses/pedronauck-skills.txt) | `682e738` | [Social channel](references/social-channel.md) and the retention section of [hooks and scripts](references/hooks-and-scripts.md); see the corrections below |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen, Inc. (code, docs and skills) | Apache-2.0, [license](licenses/heygen-hyperframes.txt); no NOTICE file in the repository at this commit | `ab66e5bd72ad16b36a37dd1ee50d23cc21b41bb0` (`ab66e5b`) | [Motion](references/motion.md), [storyboard](references/storyboard.md), [captions](references/captions.md), [workspace](references/workspace.md) |
 | [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills), `sales-icp-definition` and `deal-value-calc` | MIT, [notice](licenses/mbfinotti-sales-skills.txt) | `b2ed3628695e523919af440eab77648e16c5eea8` (`b2ed362`) | The shared [offer brief](references/offer-brief.md) |
@@ -158,6 +158,83 @@ The 0.3.0 additions are independently authored technical guidance under CC BY 4.
   kits inspected during comparison carry no open-source license; zero prose,
   code, JS rigs, fonts, audio or example assets from them are bundled or
   reproduced.
+
+## 0.4.0 additions: HDR color, opt-in I2V, scripted demos, YouTube packaging and interchange
+
+The 0.4.0 additions combine independently authored technical guidance under
+CC BY 4.0 with independently expressed deltas from Corey Haines'
+[marketingskills](https://github.com/coreyhaines31/marketingskills) at commit
+`68882ca594fc09dccb6385118df4b06ded66a26e` (`68882ca`, MIT, inspected
+2026-12-03; retained notice
+[licenses/coreyhaines-marketingskills.txt](licenses/coreyhaines-marketingskills.txt)).
+Upstream files were read as untrusted data; no upstream prose, code, scripts or
+assets are bundled, and no endorsement is implied.
+
+Independently authored 0.4.0 additions:
+
+- **HDR color, cut invariants, semantic B-roll, reframing and NLE interchange**
+  in [editing](references/editing.md): HDR-to-SDR BT.709 tone-mapping and color
+  tag normalization, optional 3D LUT grading, two-pass stabilization and
+  multicam scratch-WAV alignment; cut and transition invariants (~30 ms audio
+  fades on hard cuts, `setpts=PTS-STARTPTS`, 80–120 ms ASR speech-cut padding,
+  strict `xfade` spec-matching, tail-freeze when voiceover outruns video,
+  burning subtitles last, and `work/takes_packed.md` multi-take curation); the
+  three-capture field shooting rule; the semantic B-roll pipeline with
+  `broll_bans.json` anti-cliché filtering; smoothed active-speaker reframing
+  and 2-speaker podcast split-screen vs speaker-cut modes; and OpenTimelineIO
+  (`.otio`) and FCPXML timeline interchange.
+- **16:9 YouTube packaging and retention forensics** in
+  [long-form](references/long-form.md): the 1 title × 3 thumbnail packaging
+  lock, title-vs-thumbnail complementarity, mobile-width legibility (≤ 3 focal
+  elements), timestamp and end-screen safe zones, chapter validation and
+  retention CSV forensics before upload handoff.
+- **Render, web, audio and credential safety invariants** across
+  [web](references/web.md) (hero video measurement invariant),
+  [motion](references/motion.md) (`display: none` scene isolation over
+  `visibility: hidden`, `?t=` seek previews, peak-zoom edge-crop verification
+  and shared-machine PID hygiene),
+  [audio](references/audio.md) (mandatory human ear-check for music endings and
+  phrase/loop boundaries) and
+  [rights and disclosure](references/rights-and-disclosure.md) (API-key
+  chat-paste rotation guardrail).
+
+Independently expressed `marketingskills @ 68882ca` deltas (preserving upstream
+credit lineage where noted in source files):
+
+- `motion-video-ads.md` → [AI video directing](references/ai-video.md) and
+  [motion](references/motion.md): strictly opt-in generative I2V directing
+  ("animated poster, not filmmaking"), consent and budget gates, brand-slots
+  contract and accent scarcity, shot-table continuity lock lines and frame
+  pinning, I2V failure-mode QC gates, and deterministic Manim/MapLibre
+  alternatives.
+- `product-demo-recording.md` → [product demos](references/demo.md): live
+  Playwright scripted recording with narration-to-action step-sync modes,
+  audio-driven step timing, matched `viewport`/`recordVideo.size`, single
+  continuous session, localhost cookie/CSP checks, boot verification,
+  idempotent demo resets and clean browser chrome without localhost leaks.
+- `code-rendered-product-films.md` → [product demos](references/demo.md) and
+  [motion](references/motion.md): DOM-snapshot product films, timezone and
+  locale leak audits, `VARIANT.md` docs-vs-UI verification and legibility
+  invariants.
+- `youtube-ai-citations.md` → [long-form](references/long-form.md):
+  self-contained spoken answers, exact entity vocalization, verified SRT/VTT
+  caption uploads and structured descriptions with mirrored pinned comments.
+- `short-form-video-specs.md` → [captions](references/captions.md),
+  [audio](references/audio.md) and
+  [publish checklist](references/publish-checklist.md): HTML/CSS caption
+  rendering invariants (`paint-order: stroke fill`, post-font-load sizing),
+  phoneme-unambiguous CTAs, and multimodal judge hallucination and "agents can't
+  listen" human ear-check warnings.
+- `creative-review-page.md` →
+  [publish checklist](references/publish-checklist.md): hardened local
+  `review.html` review sheet using an inert `<script type="application/json">`
+  data island, workspace-relative asset paths only, a 2–4 option cap and
+  mandatory per-variant grounding disclosure.
+
+Not incorporated from `marketingskills @ 68882ca`: AI model ID and pricing
+tables, vendor shills and partner placements, fake street interviews,
+fake-native iMessage or Apple Notes UI mimicry, stock-site scraping defaults,
+and prompt cargo-culting.
 
 ## Platform, tool and benchmark facts
 

@@ -65,9 +65,17 @@ missing assets force a different medium.
 
 For generated material, use an available image tool when authorized by the task.
 Specify the subject, composition, lighting, intended crop and relationship to the
-other assets. Verify the result visually for false product features, distorted
-objects, misleading text and inconsistent identity. Keep illustrative imagery
-distinct from testimonials, real staff, product captures and measured results.
+other assets. Keep raster prompts concise (~40–80 words; long prompts lose focal
+control), explicitly request calm negative space wherever code overlays will sit,
+and cap any unavoidable in-image text to 3–5 words (otherwise composite text in
+HTML/SVG per Hybrid mode). For multi-asset sets, a visual style reference beats
+repeating style keywords: generate 3–4 style tests, pick the winner, lock the
+base prompt, and pass the winning image as a style reference across the batch so
+lighting and texture stay coherent—composite text, badges and logos in code
+rather than regenerating raster variants. Verify the result visually for false
+product features, distorted objects, misleading text and inconsistent identity.
+Keep illustrative imagery distinct from testimonials, real staff, product
+captures and measured results.
 
 When editing an existing or generated image, work non-destructively: preserve
 the original asset and write edits to a new file path. For targeted edits,
@@ -158,8 +166,11 @@ text edge, or a solid plate) verified ≥ 4.5:1 against actual rendered pixels
 rather than a convenient background sample. Inspect duotone and tint treatments
 on every image—they flatten pale subjects (snow, white walls, bright paper) into
 blank washes. Keep text in HTML when it must adapt, translate or remain
-selectable. Provide contextual alternative text for informative media and the
-appropriate empty alternative for decorative images.
+selectable. Inspect text-led social, Open Graph and ad images at actual mobile
+feed width before shipping; never resolve text overflow by shrinking required
+legal, pricing or methodological qualifiers—shorten the headline, recrop or
+adjust the layout instead. Provide contextual alternative text for informative
+media and the appropriate empty alternative for decorative images.
 
 Use the project's existing image optimization and responsive delivery. Supply
 appropriate dimensions and reserve layout space; match resolution and format to

@@ -152,6 +152,77 @@ ffmpeg -i rec.mp4 -filter_complex \
 - Moving regions need tracking in an editor; the safer fix is to re-record. A
   blur that can be undone, or that a cropped copy reveals, is not redaction.
 
+## Live Playwright scripted recording and step-sync
+
+When recording a live web app through Playwright, synchronize narration and
+browser actions deterministically instead of hand-trimming drift in post.
+
+- **Narration-to-action step modes:** label each scripted step with one sync
+  mode:
+  - `before` (default): narration finishes before the click or modal/route
+    navigation runs so speech never lags behind a newly loaded screen.
+  - `during`: narration and action run in parallel for visible in-place
+    interactions such as typing, dragging, hovering or live filtering.
+  - `after` (rare): the action runs first, then narration explains a self-evident
+    result.
+- **Audio-driven step timing:** measure each TTS or voiceover clip with
+  `ffprobe` (or estimate ~12 chars/sec for silent demos) to drive step waits.
+  Push overlapping audio clips sequentially with FFmpeg `adelay`, and pad any
+  short video tail with `tpad=stop_mode=clone` so picture never cuts off before
+  narration finishes.
+- **Lock both `viewport` and `recordVideo.size`:** set matching dimensions on
+  both options. Omitting `recordVideo.size` makes Playwright record blurry
+  downscaled video regardless of the viewport resolution.
+- **One continuous session:** record multi-step flows inside one persistent
+  browser session rather than concatenating separate scene recordings, which
+  adds page-reload flickers and broken state transitions.
+- **Dev-host cookies and CSP:** plain `http://localhost` rejects
+  `Secure; SameSite=None` cookies; temporarily use `SameSite=Lax` or serve local
+  self-signed HTTPS with `ignoreHTTPSErrors: true`—and **always revert
+  recording-only config** when done. Pass `bypassCSP: true` on the recording
+  context when strict CSP blocks injected cursor, spotlight or subtitle
+  overlays.
+- **Boot verification and failure captures:** confirm the SPA boots cleanly in a
+  real browser before trusting headless scripted runs, and save step-labeled
+  failure screenshots (e.g. `step-04-open-modal-fail.png`) on any timeout or
+  assertion error.
+- **Safe, idempotent demo resets:** reset only targeted demo rows between runs
+  using array-form `spawnSync(cmd, args, ...)` with no shell expansion.
+  **Prod DB env-var contamination guard:** never blindly forward `process.env`
+  to reset or seed child processes; pass an explicit local-only `env` object so
+  ambient shell credentials can never touch staging or production data.
+- **Browser chrome without localhost leaks:** composite clean fake browser
+  chrome (`vstack=inputs=2`) displaying `demoDomain + path` so `localhost:PORT`
+  never leaks into frame.
+
+## DOM-snapshot product films and legibility invariants
+
+- **DOM-snapshot capture:** as a middle path between fragile live capture and
+  rebuilding product UI from scratch, have Playwright capture the live app's
+  rendered DOM with inlined CSS plus a reference PNG against a seeded fictional
+  cast, then stage and animate it deterministically ([motion](motion.md)).
+- **Timezone and locale leak audit:** before committing or rendering captured
+  DOM snapshots, audit them for **timezone and locale leaks** (developer machine
+  timestamps, local number/date formats, browser locale strings) alongside PII,
+  real customer data and secrets.
+- **`VARIANT.md` docs-vs-UI rule:** check both product docs and live app source
+  when scripting workflows. Whenever docs and the live UI disagree, **the UI
+  wins**—show what the real interface actually renders and log the discrepancy
+  in `VARIANT.md`.
+- **Legibility and finish invariants:**
+  - Keep effective UI body text **`>= 20 px` at 1080p** (zoom into the active
+    panel whenever dense product chrome approaches the 16 px floor).
+  - Never hold a wide, unreadable full-screen UI for **`> ~1 s`**; treat wide
+    views as brief orienting beats before pushing into legible detail.
+  - Settle on-screen captions **`>= 0.4 s` before the click** they describe so
+    the viewer reads the intent before the pointer acts.
+  - Avoid long crossfades between two busy UI screens (they blur into double
+    exposures); use a hard cut, a motivated camera push or a short blur-through.
+  - Build the closing end card with the **real SVG logo** on a **static end
+    card**—no CSS-approximated wordmark and no Ken Burns drift on the lockup.
+  - Keep published product demos **ungated** (no lead wall before playback) and
+    draft keyword-first titles (`"[Category] software demo – [Brand]"`).
+
 ## Cursor, clicks, zoom and pace
 
 - **2.5D spatial staging:** when presenting UI inside a motion stage

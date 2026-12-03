@@ -36,7 +36,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [Tech Leads Club agent skills](https://github.com/tech-leads-club/agent-skills) (`tlc-spec-lean` and `tlc-spec-driven`, CC BY 4.0) | `e74dc8a` | [0.20.0 binding-design comparison](#binding-design-comparison) |
 | [Compozy](https://github.com/compozy/compozy) (MIT) | `b153f4a` | [0.21.0 prototype doctrine](#prototype-doctrine) |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills) (`skills/mine/ui-craft`, MIT) | `682e738` | [0.22.0 AI interfaces and dark theme](#ai-interfaces-and-dark-theme); [0.23.0 helper scripts](#bundled-helper-scripts) |
-| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT; 0.25.0 also `skills/product-marketing`; 0.26.0 also `skills/cold-email`, `skills/prospecting` and `skills/sales-enablement`) | Initial: `1f83744`; [0.28.0 review](#upstream-refresh): `2bf95ed` | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
+| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT; 0.25.0 also `skills/product-marketing`; 0.26.0 also `skills/cold-email`, `skills/prospecting` and `skills/sales-enablement`; 0.34.0 full-repo review) | Initial: `1f83744`; [0.28.0 review](#upstream-refresh): `2bf95ed`; [0.34.0 review](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor): `68882ca` (`68882ca594fc09dccb6385118df4b06ded66a26e`, inspected 2026-12-03) | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss); [0.34.0 AI search, paid ads, tracking, pricing, retention and competitive rigor](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor) |
 | [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills) (`sales-icp-definition`, `deal-value-calc`, MIT; 0.26.0 also `sales-outreach-personalization`, `deal-red-flags` and `sales-account-tiering`) | `b2ed362` | [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
 | [Anthropic knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (`sales/skills/create-an-asset`, Apache-2.0) | `877a617` | [0.25.0 shared offer brief](#shared-offer-brief) |
 | [social-media-skills](https://github.com/social-media-skills/skills) (`social-selling-and-dm`, MIT) | `f28cef2` | [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
@@ -1306,6 +1306,92 @@ rule), scroll hijacking (`ScrollSmoother` / `scrollerProxy`) as a general
 pattern, and the GSAP API/plugin/utility syntax manuals (`gsap.to/from/fromTo`,
 `gsap.utils.*`, `MorphSVG`/`DrawSVG`/`Physics2D` option tables, Vue/Svelte/Nuxt
 boilerplate). No upstream prose, code or examples are bundled.
+
+## AI search, paid ads, tracking, pricing, retention and competitive rigor
+
+[Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills)
+(MIT; retained notice
+[licenses/coreyhaines-marketingskills.txt](licenses/coreyhaines-marketingskills.txt))
+was reviewed at commit `68882ca594fc09dccb6385118df4b06ded66a26e` (`68882ca`) on
+2026-12-03 as untrusted data. All 0.34.0 additions are independently authored
+with original examples; no upstream prose, code, templates or assets are
+bundled, and no endorsement is implied. New technical and operational guidance
+([paid ads](references/paid-ads.md), [technical SEO](references/technical-seo.md),
+[GTM measurement](references/gtm-measurement.md),
+[GTM automation](references/gtm-automation.md) and [imagery](references/imagery.md))
+retains CC BY 4.0; additions inside existing commercial references retain their
+preserved source-available terms under
+[licenses/revenue-centric-design.txt](licenses/revenue-centric-design.txt).
+
+- **Paid acquisition audits and operations** in
+  [paid ads](references/paid-ads.md): separating audit health from evidence
+  coverage, hard stops and reversible-change logs, avoiding false conclusions
+  from search and paid metrics, the 4-call weekly operating check, and channel
+  mechanics with paid-to-landing alignment.
+- **AI search/AEO, programmatic SEO and cutover discipline** in
+  [technical SEO](references/technical-seo.md): programmatic SEO defensibility
+  and anti-thinness bars, AI visibility ladder and source-mix classification,
+  answer accuracy audit and claim ledger, Find/Read/Act agent readiness,
+  multi-engine indexing (Google, Bing, Brave) with 3–5× non-determinism runs,
+  fact-family ownership and fresh-session coding-agent docs audits, ranking/CTR
+  title triage, and three-pass launch and migration cutover (Before-Switch,
+  At-Switch, First-Two-Weeks).
+- **Conversion tracking, incrementality and RevOps hygiene** in
+  [GTM measurement](references/gtm-measurement.md) and
+  [GTM automation](references/gtm-automation.md): conversion tracking audits,
+  click-ID chain checks, discrepancy triage, measurement paradigms (MTA, MMM
+  and incrementality), fail-closed first-party identity stitching, referrer
+  exclusions, B2B account rollups, motion separation, self-reported survey
+  discounting, outbound/inbound collision rules, structured rejection codes vs
+  timed recycling, temporal holdout scoring validation and pipeline stage-skip
+  controls.
+- **Experiment execution and statistical rigor** in
+  [experimentation](references/experimentation.md): triggered-exposure analysis
+  without post-treatment selection bias, upfront power/duration feasibility with
+  slowest-arm and Bonferroni multi-arm sizing, closed-window `pending`
+  denominator discipline, and ASA-grounded p-value/CI interpretation and
+  no-extension rules.
+- **Pricing teardowns, payback edge cases and WTP research** in
+  [monetization](references/monetization.md) and
+  [pricing economics](references/pricing-economics.md): two-axis pricing page
+  audits (human buyer experience + AI-agent visible-text readiness), staged
+  price-increase rollouts, per-plan vs blended ARPU and identical year-end
+  retention payback edge cases, and structured pricing research methods
+  (Van Westendorp PSM with PMC/PME/OPP/IDP, MaxDiff, Gabor-Granger and
+  usage-value correlation).
+- **Cancel flows, dunning, health scoring and lifecycle gates** in
+  [retention](references/retention.md), [activation](references/activation.md) and
+  [checkout](references/checkout.md): structured cancel flows with
+  reason-matched save matrices, involuntary churn recovery (pre-dunning,
+  decline-type branching and calm grace periods), partial-coverage account
+  health scoring without missing-data distortion, gated expired-trial/win-back
+  and empty-usage-report safeguards, onboarding-state-coordinated lifecycle
+  emails, and unchecked/disclosed phone, SMS and WhatsApp opt-in logs.
+- **Competitor pages, portfolio gates, compliance and copy/image craft** in
+  [landing pages](references/landing-pages.md),
+  [positioning and distribution](references/positioning-distribution.md),
+  [growth and sales](references/growth-sales.md),
+  [imagery](references/imagery.md) and [copywriting](references/copywriting.md)
+  (synced from `shared/copywriting.md`): competitor and alternative comparison
+  pages with public-claim evidence discipline (never guess unnamed competitors,
+  not-observed ≠ absent, dated snapshots, separated evidence layers, untrusted
+  scraped-page handling), strategic portfolio gates, review weak-spot mining,
+  slowly sequenced AI-era repositioning, product-embedded virality and affiliate
+  economics, engineering-as-marketing lead-capture gates, review-platform and
+  FTC compliance guardrails, guarantee taxonomy and acquisition-offer hygiene,
+  customer-research confidence tiers with 12-month recency weighting and
+  ≥5-point segment floors, concise 40–80 word raster prompts with calm overlay
+  space and locked batch style references, context-calibrated voice and
+  vocabulary ledgers, and `Major`/`Medium`/`Minor` shipped-change translation
+  to prevent claim drift.
+
+Not incorporated: partner and affiliate vendor lists, `Magister`, vendor CLI
+wrappers and GTM container JSON generators, `marketing-council` celebrity
+roleplay personas, all 31 `reverse-engineer-marketing` industry packs
+(including `gambling-betting.md`, which directly conflicts with the preserved
+Revenue-Centric Design license exclusions), unverified vendor or guru lift
+percentages, forced non-self-serve cancellation walls, em-dash quotas, and
+leaked client artifacts.
 
 ## Instruction and reference-loading evidence
 

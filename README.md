@@ -1,16 +1,18 @@
-# Frontend Craft and Video Craft
+# Frontend Craft, Video Craft and Content Ops
 
-This repository ships two independent agent skills. They install separately and
-cooperate when both are present.
+This repository ships three independent agent skills. They install separately
+and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.33.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.33.0`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.3.0** | Social videos, long-form 16:9 documentaries, landing-page loops, product demos, recordable web presentations, visual style catalog, frame-by-frame reference analysis, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.3.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.34.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.4.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
+| [`content-ops`](skills/content-ops/SKILL.md) | **0.1.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
-has always used, and `video-craft` uses the `video-craft-` prefix.
+has always used, `video-craft` uses the `video-craft-` prefix, and `content-ops`
+uses the `content-ops-` prefix.
 
 ## Frontend Craft
 
@@ -43,7 +45,8 @@ direction and operational UI conventions remain authoritative within their scope
 ## Install
 
 From your consuming project's directory, install through the
-[skills CLI](https://github.com/vercel-labs/skills). Install either skill or both:
+[skills CLI](https://github.com/vercel-labs/skills). Install one, two or all
+three skills:
 
 ```bash
 npx skills add antoniofulg/frontend-craft
@@ -54,6 +57,7 @@ Choose the skills and agents interactively, or name them. For Codex and Claude C
 ```bash
 npx skills add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code
 npx skills add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code
+npx skills add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code
 ```
 
 For a local development checkout, replace `antoniofulg/frontend-craft` with its
@@ -62,7 +66,9 @@ directory, such as `~/Projects/frontend-craft`. Each skill uses the standard
 publication or custom installer is required.
 Impeccable, UI/UX Pro Max, transitions-dev and `greensock/gsap-skills` are
 optional companions of Frontend Craft; FFmpeg, Whisper and HyperFrames are
-optional tools of Video Craft. None is bundled or installed automatically.
+optional tools of Video Craft; Content Ops requires no external packages (its
+optional [`content_ledger.py`](skills/content-ops/scripts/content_ledger.py)
+helper uses Python stdlib only). None is bundled or installed automatically.
 
 To update only one skill in each consuming project for Codex and Claude Code,
 run its explicit install command again, for example:
@@ -70,6 +76,7 @@ run its explicit install command again, for example:
 ```bash
 npx skills@latest add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code --yes
 npx skills@latest add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code --yes
 ```
 
 Retain `--copy` if that project uses independent copies instead of symlinks.
@@ -286,10 +293,10 @@ $frontend-craft Prune our DESIGN.md: merge duplicates and tighten vague rules.
 
 The [skill entrypoint](skills/frontend-craft/SKILL.md) routes to focused references:
 mapping; design systems; reuse and consistency; shared UI patterns; components; interaction and accessibility; motion;
-commercial strategy; growth and sales; outbound and prospecting; commercial visuals; landing pages; imagery;
+commercial strategy; growth and sales; outbound and prospecting; [paid acquisition audits (`paid-ads.md`)](skills/frontend-craft/references/paid-ads.md); commercial visuals; landing pages; imagery;
 GTM measurement and automation;
 checkout; activation; monetization; retention; behavioral design; dashboards; product strategy;
-positioning and distribution; learning from corrections; experimentation; performance and loading states; technical SEO and discovery; visual details
+positioning and distribution; learning from corrections; experimentation; performance and loading states; technical SEO, AI search and discovery; visual details
 (including dark themes); AI and agent interfaces; charts; and reviews. Typical work reads
 the core and the relevant references, not a catalog of every rule. The core remains
 stack-neutral; React recipes and the shared UI patterns guide's Tailwind v4 guidance
@@ -381,12 +388,14 @@ honest uncertainty, memory and off controls and accessible streamed output. The
 covers per-theme semantic roles, elevation, accents, assets, contrast and
 flash-free theme choice. Both route to existing owners instead of duplicating them.
 
-Two optional Node helpers (no dependencies, read-only) ship in
+Three optional Node helpers (no dependencies, read-only) ship in
 [`skills/frontend-craft/scripts/`](skills/frontend-craft/scripts):
 `check-contrast.mjs` reports the WCAG 2.2 ratio and APCA Lc for hex, `rgb()` and
-`oklch()` pairs, and `detect-token-drift.mjs` lists raw color literals outside
-token files. They are referenced from the dark-theme, accessibility and shared UI
-patterns guidance as aids, never gates; a project's own lint wins. Check them with
+`oklch()` pairs, `detect-token-drift.mjs` lists raw color literals outside
+token files, and `check-redesign-parity.mjs` diffs routes, anchors, metadata,
+forms and interactive contracts across a redesign. They are referenced from the
+dark-theme, accessibility, shared UI patterns and redesign-parity guidance as
+aids, never gates; a project's own lint wins. Check them with
 `node --test scripts/test_skill_scripts.mjs`.
 
 ## Commercial reviews
@@ -459,20 +468,30 @@ continue to use their existing implementation references.
 ## Video Craft
 
 Plan, edit and prepare video for a named destination: Instagram Reels, TikTok and
-YouTube Shorts, landing-page background and hero loops, product demos and
-prospecting clips. The agent works from the user's own footage and message, with
-local FFmpeg, Whisper and (for motion graphics) HyperFrames. It produces files and
-draft text; it never logs in, uploads or posts, installs nothing without a yes,
-and runs HyperFrames with telemetry off.
+YouTube Shorts, 16:9 YouTube and archival documentaries, landing-page background
+and hero loops, scripted Playwright and DOM-snapshot product demos, recordable
+web presentations and prospecting clips. The agent works from the user's own
+footage and message, with local FFmpeg, Whisper and (for motion graphics)
+HyperFrames, plus the local [`analyze_video.py`](skills/video-craft/scripts/analyze_video.py)
+helper for frame-by-frame reference analysis, side-by-side comparison and
+closed-loop visual QA. Version `0.4.0` adds opt-in generative AI/I2V directing
+([`ai-video.md`](skills/video-craft/references/ai-video.md)), HDR→SDR
+tone-mapping and color-tag discipline, scripted Playwright and DOM-snapshot
+demos, 16:9 YouTube packaging locks and chapter validation, field shooting and
+semantic B-roll pipelines, and `.otio`/FCPXML NLE interchange. It produces files
+and draft text; it never logs in, uploads or posts, installs nothing without a
+yes, requires explicit cost consent before any paid generation API, and runs
+HyperFrames with telemetry off.
 
 A full job follows nine phases, each with an approval gate before the next:
 preflight, brief, style guide, ingest and transcribe, storyboard, rough cut,
 motion and captions, audio, then render and QA. A small request, such as one
 caption fix, loads only the reference it needs. The
 [skill entrypoint](skills/video-craft/SKILL.md) holds the workflow and routing;
-the references are workspace, style guide, storyboard, editing, captions, audio,
-motion, social, web, demo, hooks and scripts, social channel, rights and
-disclosure, and a publish checklist.
+the references are workspace, style guide, style catalog, storyboard, editing,
+captions, audio, motion, AI video directing, social, web, web presentations,
+long-form 16:9, demo, hooks and scripts, social channel, rights and disclosure,
+and a publish checklist.
 
 ```text
 $video-craft Turn this raw talking-head recording into a 30-second Reel with burned-in captions. Propose any installs first and show a preview before the final render.
@@ -482,11 +501,52 @@ $video-craft Write ten hook options for a prospecting video to B2B finance teams
 $video-craft Fix the misspelled product name in these captions and re-burn them inside the safe band.
 ```
 
-Video Craft produces the files. When Frontend Craft is also installed, it decides
-whether a page needs video and owns the markup, loading and controls. The shared
-[offer brief](skills/video-craft/references/offer-brief.md) and
+Video Craft produces the files and never publishes. When Frontend Craft is also
+installed, it decides whether a page needs video and owns the markup, loading
+and controls; when Content Ops is installed, it consumes Video Craft's exports
+and delivery manifests for verification, approval binding and scheduling. The
+shared [offer brief](skills/video-craft/references/offer-brief.md) and
 [copywriting guide](skills/video-craft/references/copywriting.md) are the common
-contract for audience, offer and claims; neither skill needs the other to work.
+contract for audience, offer and claims; none of the three skills requires the
+others to work.
+
+## Content Ops
+
+Plan, verify, stage and distribute recurring content across multi-slide
+carousels, social feeds, newsletters and opt-in WhatsApp or SMS channels without
+trading away accuracy, consent or editorial control. The three skills cooperate
+with clear ownership boundaries: `frontend-craft` owns product/offer strategy,
+positioning and web pages; `video-craft` owns video production, captions, audio
+and render QA (and never publishes); `content-ops` owns editorial cadence,
+carousels and static visual assets, context-isolated adversarial Maker-Checker
+and refute-first YMYL scientific/clinical fact-checking, durable recurring
+loops, graduated autonomy (`L0→L1→L2`) with a permanent Hard Human Gate for
+YMYL/pricing/legal/crisis/bulk/deletion actions, and crash-safe official-API
+publishing backed by cryptographic `approval_hash` binding, idempotency keys and
+a fail-closed global `KILL_SWITCH`.
+
+The [skill entrypoint](skills/content-ops/SKILL.md) routes across five focused
+references — [autonomy and governance](skills/content-ops/references/autonomy-and-governance.md),
+[Maker-Checker and fact-checking](skills/content-ops/references/maker-checker-and-fact-check.md),
+[carousels and visual assets](skills/content-ops/references/carousels-and-visual-assets.md),
+[channels and distribution](skills/content-ops/references/channels-and-distribution.md),
+and [loops and state](skills/content-ops/references/loops-and-state.md) — plus the
+shared [offer brief](skills/content-ops/references/offer-brief.md) and
+[copywriting guide](skills/content-ops/references/copywriting.md).
+
+An optional zero-dependency Python stdlib helper ships in
+[`skills/content-ops/scripts/content_ledger.py`](skills/content-ops/scripts/content_ledger.py)
+with `hash`, `verify`, `ledger` and `loop-check` subcommands for canonical
+approval hashing, send-time mismatch checks, transactional publishing ledgers
+and fail-closed loop/kill-switch guards. Test it with
+`python3 -I scripts/test_content_ops_scripts.py`.
+
+```text
+$content-ops Decide whether our clinical nutrition newsletter and LinkedIn channel are safe to automate, set an L0/L1/L2 policy contract, and list permanent human gates.
+$content-ops Run a context-isolated Maker-Checker and refute-first YMYL fact-check on this health thread, verify every DOI/PMID for retractions, and write provenance-ledger.json.
+$content-ops Build a 7-slide LinkedIn carousel from our latest release notes with card_script.json, a local review.html sheet and multimodal visual QA before staging.
+$content-ops Design a weekly claim-drift and T+24h/T+7d performance loop with sanitized state, cryptographic approval hashing, crash-safe idempotency and a global KILL_SWITCH.
+```
 
 ## Development and validation
 
@@ -496,9 +556,12 @@ npx skills add . --list
 ```
 
 The package validator checks every `skills/*/` directory for metadata shape, local
-links, reference reachability, required distribution files and whether the
-installed skill is self-contained. It also checks that shared copies are current
-(see below). The skills CLI independently checks discovery. To exercise installation without altering a real project:
+links, reference reachability, required distribution files, hidden-content
+security hazards (`check_hidden_content`, such as hidden Unicode/bidi controls
+and suspicious concealed markup) and whether each installed skill is
+self-contained. It also checks that shared copies are current (see below). The
+skills CLI independently checks discovery. To exercise installation without
+altering a real project:
 
 ```bash
 skill_source="$PWD"
@@ -507,8 +570,9 @@ cd "$install_probe"
 npx skills add "$skill_source" --skill frontend-craft --agent codex claude-code --copy --yes
 ```
 
-Repeat with `--skill video-craft` to probe the second skill. Inspect the installed
-skill and references, then remove only that temporary directory.
+Repeat with `--skill video-craft` and `--skill content-ops` to probe the other
+skills. Inspect the installed skill and references, then remove only that
+temporary directory.
 
 ### Shared references
 
@@ -516,9 +580,9 @@ Guidance that more than one skill needs lives once in [`shared/`](shared) at the
 repository root, which is the source of truth and is not distributed. Skills
 install as independent folders, so `scripts/sync_shared.py` copies each
 `shared/*.md` file into `skills/<skill>/references/` for every consuming skill
-listed in `shared/manifest.json` (file name to skill names). Each copy begins
-with a comment saying it is generated. To change shared guidance, edit the file in
-`shared/` and run:
+listed in [`shared/manifest.json`](shared/manifest.json) (file name to skill
+names). Each copy begins with a comment saying it is generated. To change shared
+guidance, edit the file in `shared/` and run:
 
 ```bash
 python3 scripts/sync_shared.py
@@ -527,10 +591,12 @@ python3 -I scripts/validate_package.py
 
 Never edit a generated copy. The validator fails with
 `run python3 scripts/sync_shared.py` when a copy differs from its source plus the
-generated header, and it rejects a shared file that links to anything except
-another shared file or an external URL, so every copy stays valid in any skill. To
-add a consumer, add the skill to the manifest and re-run the sync. Both skills
-consume [`copywriting.md`](skills/frontend-craft/references/copywriting.md) and
+generated header, rejects a shared file that links to anything except another
+shared file or an external URL so every copy stays valid in any skill, and runs
+the hidden-content security scan (`check_hidden_content`) across skill text. To
+add a consumer, add the skill to the manifest and re-run the sync. All three
+skills (`frontend-craft`, `video-craft` and `content-ops`) consume
+[`copywriting.md`](skills/frontend-craft/references/copywriting.md) and
 [`offer-brief.md`](skills/frontend-craft/references/offer-brief.md). Behavioral evaluation tasks and their distinct failure criteria live in
 [evals/scenarios.md](evals/scenarios.md). Static checks and successful installation
 do not prove better agent decisions; report behavioral evidence separately.
@@ -720,6 +786,27 @@ catalog, studio motion and HyperFrames production craft, word-anchored A/B
 hooks and 3-file dubbing, lookahead ducking and procedural SFX, 3-tier
 closed-loop visual QA, WhatsApp `< 10 MB` delivery and chaptered long-form 16:9
 production.
+
+The [0.34.0 verification record](evals/verification-0.34.0.md) covers the new
+paid acquisition audits reference (`paid-ads.md`), AI search and programmatic
+SEO upgrades, conversion tracking and identity stitching, pricing research and
+rollout discipline, churn/cancel-flow and research-bias guardrails, shared
+`copywriting.md` voice/claim-drift updates, and the `check_hidden_content`
+package-security check.
+
+The [video-craft 0.4.0 verification record](evals/verification-video-craft-0.4.0.md)
+covers opt-in generative AI/I2V directing (`ai-video.md`), HDR→SDR tone-mapping,
+field shooting and semantic B-roll, `.otio`/FCPXML interchange, scripted
+Playwright and DOM-snapshot demos, 16:9 YouTube packaging and chapter
+validation, hardened HTML review sheets, HTML/CSS caption invariants and audio
+ear-check guardrails.
+
+The [content-ops 0.1.0 verification record](evals/verification-content-ops-0.1.0.md)
+covers the initial release of `content-ops`: graduated autonomy (`L0→L1→L2`) and
+permanent human gates, context-isolated Maker-Checker and YMYL fact-checking,
+carousels and official-API channel distribution, durable loops, the zero-dep
+`content_ledger.py` helper and its test suite (`test_content_ops_scripts.py`),
+and 3-skill shared reference synchronization.
 
 ## License and sources
 

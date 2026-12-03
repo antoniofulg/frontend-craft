@@ -126,6 +126,38 @@ test when a favorable number first appears. Include enough observation time for
 the promised outcome and material delayed effects. Avoid pooling incompatible
 traffic or billing cohorts to create an apparent win.
 
+Apply these execution and inference guardrails to every controlled test:
+
+- **Opt-in and triggered-exposure analysis:** when testing an element reached by
+  a small fraction of visitors (embedded video, calculator, chat widget), log
+  the **identical pre-interaction exposure trigger** in both control and
+  treatment arms and restrict the primary analysis to exposed users. Never
+  filter the analysis denominator on clicks or post-treatment interaction, which
+  introduces selection bias.
+- **Feasibility and duration math:** run a power-table check against baseline
+  conversion rate and realistic minimum detectable effect upfront to kill
+  underpowered tests before building them. For unequal traffic splits, compute
+  duration from the slowest arm:
+  `max across arms of [n_arm / (daily_eligible × exposure × arm_share)]`. For
+  multi-variant tests, apply multiple-comparison correction (such as Bonferroni
+  `α / k` across `k` comparisons) and size each arm for the resulting sample
+  multiplier. Run full business cycles—minimum 1 full week (or 2 full B2B cycles
+  where weekly/pipeline cadence dominates) and typically cap at 4–8 weeks before
+  cookie churn, seasonality and site drift degrade assignment integrity. If
+  early stopping is required, use a pre-specified sequential test with
+  pre-adjusted stopping boundaries rather than ad hoc peeking.
+- **Closed-window denominator discipline:** for delayed outcomes (trials,
+  activation windows, multi-day conversions), exclude cohorts whose observation
+  window has not yet closed from the conversion denominator—report them
+  explicitly as `pending`, never as failed or non-converted.
+- **ASA-grounded p-value, CI and no-extension rules:** a p-value is neither the
+  probability that the result occurred by chance nor the probability that the
+  variant will beat control again; a 95% confidence interval is not a 95%
+  posterior probability that the true effect lies inside the interval. Never
+  equate a testing platform's Bayesian or sequential "confidence" readout to a
+  fixed-horizon p-value, and **never extend a finished fixed-horizon test past
+  its planned horizon until it reaches significance**.
+
 When traffic cannot support a useful experiment, use task observation, interviews,
 support evidence or a limited pilot. State what that evidence can establish. A
 before/after comparison can be useful but remains confounded by changes in audience,

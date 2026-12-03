@@ -125,6 +125,21 @@ Measure resolution and successful use, not ticket suppression. Connect activatio
 investment to retained value and acquisition payback through
 [retention](retention.md#connect-retention-to-acquisition-payback).
 
+### Coordinate lifecycle emails with onboarding state
+
+Keep **New User** sequences (focused on activation and reaching the first useful
+result) separate from **New Customer** sequences (post-purchase reinforcement,
+team adoption and expansion) so conversion switches tracks cleanly rather than
+continuing pre-purchase nudges. Coordinate automated lifecycle messages with
+live in-app onboarding state so each message supports the next uncompleted step
+instead of duplicating actions the user already finished. Require an explicit
+**exit condition** on every automated sequence (reaching the target activation
+milestone, upgrading, cancelling or unsubscribing) so users exit once the goal
+is met or no longer applies; see
+[lifecycle outreach gating](retention.md#gate-lifecycle-outreach-and-win-back)
+for expired-trial and inactivity handling. Respect notification preferences and
+explicit authorization before sending automated communications.
+
 ## Validate activation and continued value
 
 Measure eligible users reaching first value within a defined window, time-to-value

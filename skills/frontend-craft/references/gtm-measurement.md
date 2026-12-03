@@ -134,6 +134,59 @@ Track human review effort and human/agent workload alongside accepted outcomes.
 More automated activity is not useful leverage if correction work or rejected
 handoffs consume the saved time.
 
+## Conversion tracking audit, click-ID chain and discrepancy triage
+
+Separate conversion instrumentation by business model before auditing tags:
+
+- **Lead-gen:** measure browser-inferred **confirmed success** (a verified server
+  acceptance or rendered post-submit confirmation)—never a submit-button click
+  or form attempt. Guard against thank-you page refreshes (deduplicate per
+  submission ID or session), AJAX/SPA state races and cross-origin iframe
+  boundaries that hide confirmation events from the parent frame.
+- **Ecommerce:** treat backend order records as the source of truth, pair
+  browser pixels with server-side events using a shared `event_id` for
+  deduplication, and document refund and cancellation adjustments explicitly.
+
+**Tag firing is not a conversion arriving.** A client tag executing in DevTools
+only proves the browser tried to send a beacon; ad blockers, consent denial,
+network drops, schema rejections, server-side failures and platform attribution
+rules can still prevent the conversion from recording. Score every tracking
+check using four evidence states (`pass`, `fail`, `unknown`, `not applicable`)
+so missing access lowers audit coverage rather than health, and close every
+audit with a mandatory **"What I could not check"** boundary: server-side
+containers, Conversions API (CAPI) pipelines and native CRM/backend senders
+leave zero HTML trace, and compiled `gtm.js` hides paused tags, unpublished
+workspaces and blocking triggers.
+
+Verify the **click-ID survival chain** end to end with a synthetic parameter
+such as `?gclid=TEST123` (or the channel's equivalent click ID):
+
+1. **Redirect preservation:** landing URL redirects (HTTP→HTTPS, trailing
+   slashes, geo/locale routers, UTM strippers) retain the click ID intact.
+2. **Storage write:** the landing script persists the click ID into the expected
+   first-party cookie or storage key under permitted consent.
+3. **Conversion beacon + consent state:** the fired conversion request carries
+   both the stored click ID and the active consent parameter (e.g., `gcs`/`gcd`).
+4. **Cross-domain hop:** if scheduling, checkout or signup occurs on another
+   domain, the handoff preserves session/click parameters without breaking
+   attribution.
+
+Synthetic click IDs verify **transport only**—never platform click matching,
+attribution credit or bidding ingestion.
+
+Triage platform-to-CRM and cross-platform discrepancies by separating expected
+reporting mechanics from real instrumentation faults, and classify every finding
+as `SETTINGS`, `CLIENT-SIDE` or `STRUCTURAL`:
+
+| Category | Examples and triage rule |
+| --- | --- |
+| Normal platform divergences (`STRUCTURAL` / `SETTINGS`) | Click-date versus conversion-date reporting, mismatched attribution/view-through windows, up to ~72-hour processing and conversion lag, data-driven attribution (DDA) versus single-platform self-credit, and ecommerce refund asymmetry (Google Ads accepts conversion adjustments, GA4 logs a separate `refund` event, and Meta offers no native refund retraction). |
+| Real tracking faults (`SETTINGS` / `CLIENT-SIDE`) | Importing a GA4 conversion while keeping a native ad tag active as `Primary` (2× double-counting), Consent Mode v2 stuck on `denied` default with no `update` call after user consent, thank-you page refresh double-firing, or bot and Search Partners junk inflating unverified leads. |
+| User consent denial (`STRUCTURAL`) | Respect refused consent as a legal and structural boundary—**never treat consent denial as a "tracking loss to recover."** |
+
+For paid-channel decision stops when conversion integrity is uncertain, see
+[paid ads](paid-ads.md#weekly-operating-check-and-4-call-decision-protocol).
+
 ## Attribution and causal limits
 
 Record the conversion entity/event, eligible touches, channel taxonomy, identity
@@ -165,6 +218,49 @@ for causal claims. Google's explanations of
 [attribution credit](https://support.google.com/analytics/answer/17300792?hl=en)
 and [incremental versus attributed conversions](https://support.google.com/google-ads/answer/14102450?hl=en)
 illustrate that distinction; this guide does not require those services.
+
+## Measurement paradigms and first-party identity stitching
+
+Combine attribution, aggregate modeling and causal experiments according to the
+decision and data volume rather than expecting one system to answer every
+question:
+
+| Paradigm | What it measures | Structural limits and requirements |
+| --- | --- | --- |
+| Multi-touch attribution (MTA) | Allocates observed conversions across recorded user-level touches | Structurally biased toward demand-capture and last-click channels; blind to offline, view-through and untracked discovery. |
+| Marketing mix modeling (MMM) | Estimates aggregate channel elasticity against top-line outcomes | Requires multi-year weekly spend and outcome variance to separate media effects from seasonality and base demand. |
+| Incrementality testing | Measures causal lift (geo-holdout, PSA, ghost ads, intent-to-treat, on-off pulse, audience holdouts) | Causal tiebreaker for budget reallocation; requires sufficient volume, clean holdout isolation and observation lag. |
+
+Compute `incremental CPA = spend / incremental conversions`. When an
+incrementality test calibrates a channel's true lift, apply documented,
+time-bounded channel calibration overrides in planning and reporting **without
+mutating raw MTA event tables**.
+
+Treat platform-reported attribution as each vendor's self-crediting model, not
+deduplicated causal reality. Platform data-driven attribution (DDA) also has a
+low-volume floor—commonly around ~200 conversions or ~2,000 ad interactions per
+30 days; below that threshold, modeled credit collapses toward last-click priors
+and should not be interpreted as learned channel contribution.
+
+Preserve identity hygiene across domains, referrers and account rollups:
+
+- **Third-party outbound domain stitching (fail-closed anonymity guard):** when
+  passing an anonymous analytics ID across outbound links to external scheduling
+  or hosted checkout domains, test `distinct_id === device_id` first and fail
+  closed if they differ. **Never pass identified PII, email addresses or
+  authenticated user UUIDs in outbound URLs.**
+- **Referrer exclusion hygiene:** exclude OAuth identity providers, hosted
+  payment/checkout gateways, self-referrals and `localhost` from acquisition
+  referrer attribution so mid-funnel redirects do not overwrite original source.
+- **B2B account rollup:** group contacts to company accounts by verified
+  corporate domain while excluding consumer/free-mail domains so unrelated
+  personal signups never merge into one account.
+- **Motion separation:** report self-serve and sales-assisted conversion funnels
+  separately instead of blending distinct acquisition economics and timelines.
+- **Self-reported discovery surveys:** discount "How did you hear about us?"
+  shares for recall, recency and brand-salience bias; use responses to surface
+  dark-social and word-of-mouth hypotheses alongside behavioral data, not as
+  exact credit allocation.
 
 ## Reviews, dashboards and decisions
 

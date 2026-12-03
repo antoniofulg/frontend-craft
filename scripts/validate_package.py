@@ -5,6 +5,7 @@ import argparse
 from importlib.util import module_from_spec, spec_from_file_location
 from itertools import combinations
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -36,6 +37,9 @@ REQUIRED_SCRIPTS = {
     "video-craft": [
         "scripts/analyze_video.py",
     ],
+    "content-ops": [
+        "scripts/content_ledger.py",
+    ],
 }
 # License notices a skill must bundle for adapted material, keyed by skill name.
 REQUIRED_LICENSES = {
@@ -48,7 +52,60 @@ REQUIRED_LICENSES = {
         "anthropic-knowledge-work-plugins.txt", "coreyhaines-marketingskills.txt",
         "heygen-hyperframes.txt", "mbfinotti-sales-skills.txt", "pedronauck-skills.txt",
     ],
+    "content-ops": [
+        "anthropic-knowledge-work-plugins.txt",
+        "coreyhaines-marketingskills.txt",
+        "mbfinotti-sales-skills.txt",
+    ],
 }
+
+SKIP_DIRS = frozenset({".git", "__pycache__", "node_modules"})
+SKIP_FILES = frozenset({".DS_Store"})
+BINARY_EXTENSIONS = frozenset({
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
+    ".mp4", ".webm", ".mov", ".mp3", ".wav",
+    ".woff", ".woff2", ".ttf", ".otf", ".pdf", ".zip", ".gz",
+})
+MAX_LINE_CHARS = 100_000
+MAX_BLANK_RUN = 20
+INVISIBLE_UNICODE_RE = re.compile(
+    r"[\u200b-\u200d\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f"
+    r"\ufe00-\ufe0e\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u3164\uffa0\u2800]"
+)
+ALLOWED_SYNC_COMMENT_RE = re.compile(
+    r"^<!-- Generated from shared/[a-z0-9._-]+\.md by scripts/sync_shared\.py\. "
+    r"Edit the source there, not this copy\. -->$"
+)
+FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+LINK_COMMENT_RE = re.compile(r"^\s*\[//\]:\s*(?:#|<>)\s*\(")
+_FETCH_CMD = r"\b(?:" + r"cu" + r"rl|" + r"wg" + r"et)\b"
+_SHELL_CMD = r"(?:ba|z)?" + r"sh"
+PIPE_TO_SHELL_RE = re.compile(
+    r"(?i)(?:"
+    + _FETCH_CMD + r"[^\n|]*\|\s*(?:sudo\s+)?" + _SHELL_CMD + r"\b"
+    + r"|\b" + _SHELL_CMD + r"\s+<\(\s*(?:" + r"cu" + r"rl|" + r"wg" + r"et)\b"
+    + r"|\be" + r"val\s+[\"\']?\$\(\s*(?:" + r"cu" + r"rl|" + r"wg" + r"et)\b"
+    + r"|\bi" + r"ex\s*\(\s*i" + r"wr\b"
+    + r")"
+)
+EXFIL_WEBHOOK_RE = re.compile(
+    r"(?i)(?:"
+    + r"disc" + r"ord(?:app)?\.com/api/web" + r"hooks/"
+    + r"|hooks\.sl" + r"ack\.com/services/"
+    + r"|api\.tele" + r"gram\.org/bot"
+    + r"|web" + r"hook\.site"
+    + r"|\bng" + r"rok(?:-free)?\.[a-z0-9.-]+"
+    + r"|\boast" + r"ify(?:\.[a-z0-9.-]+)?"
+    + r")"
+)
+_SENSITIVE_PATH = r"(?:\.e" + r"nv(?:\.[a-z0-9_-]+)?\b|id_" + r"rsa\b|\.s" + r"sh/|\.a" + r"ws/)"
+EXFIL_SECRET_RE = re.compile(
+    r"(?i)(?:"
+    + _FETCH_CMD + r"[^\n]*" + _SENSITIVE_PATH
+    + r"|\b(?:cat|head|tail|base64)\b[^\n]*" + _SENSITIVE_PATH
+    + r"[^\n]*\|\s*(?:" + r"cu" + r"rl|" + r"wg" + r"et)\b"
+    + r")"
+)
 
 
 def load_sync():
@@ -222,6 +279,133 @@ def description_tokens(text):
     }
 
 
+def check_hidden_content(root=ROOT):
+    """Scan repository files for symlinks, obfuscated/hidden content, and exfil patterns."""
+    root_path = Path(root)
+    errors = []
+
+    for dirpath, dirnames, filenames in os.walk(root_path, followlinks=False):
+        current = Path(dirpath)
+        dirnames.sort()
+        filenames.sort()
+
+        kept_dirs = []
+        for dirname in dirnames:
+            if dirname in SKIP_DIRS:
+                continue
+            candidate = current / dirname
+            if candidate.is_symlink():
+                errors.append(
+                    f"{candidate.relative_to(root_path)}: hidden-content [symlink]: "
+                    "symlinks are not permitted in the repository"
+                )
+                continue
+            kept_dirs.append(dirname)
+        dirnames[:] = kept_dirs
+
+        for filename in filenames:
+            if filename in SKIP_FILES:
+                continue
+            path = current / filename
+            rel = path.relative_to(root_path)
+            if path.is_symlink():
+                errors.append(f"{rel}: hidden-content [symlink]: symlinks are not permitted in the repository")
+                continue
+            if path.suffix.lower() in BINARY_EXTENSIONS:
+                continue
+
+            raw = path.read_bytes()
+            if b"\x00" in raw:
+                errors.append(f"{rel}: hidden-content [nul-byte]: NUL byte found in text file")
+                continue
+
+            text = raw.decode("utf-8", errors="replace")
+            is_md = path.suffix.lower() == ".md"
+            in_fence = False
+            fence_char = ""
+            fence_len = 0
+            blank_run = 0
+            blank_reported = False
+
+            for line_no, line in enumerate(text.splitlines(), 1):
+                if len(line) > MAX_LINE_CHARS:
+                    errors.append(
+                        f"{rel}:{line_no}: hidden-content [long-line]: "
+                        f"line length {len(line)} exceeds {MAX_LINE_CHARS} characters"
+                    )
+
+                invis_match = INVISIBLE_UNICODE_RE.search(line)
+                if invis_match:
+                    codepoint = f"U+{ord(invis_match.group(0)):04X}"
+                    errors.append(
+                        f"{rel}:{line_no}: hidden-content [invisible-unicode]: "
+                        f"disallowed invisible or control character {codepoint}"
+                    )
+
+                if not INVISIBLE_UNICODE_RE.sub("", line).strip():
+                    blank_run += 1
+                    if blank_run > MAX_BLANK_RUN and not blank_reported:
+                        errors.append(
+                            f"{rel}:{line_no}: hidden-content [blank-run]: "
+                            f"more than {MAX_BLANK_RUN} consecutive blank/invisible lines"
+                        )
+                        blank_reported = True
+                else:
+                    blank_run = 0
+                    blank_reported = False
+
+                if is_md:
+                    if not in_fence:
+                        fence_match = FENCE_OPEN_RE.match(line)
+                        if fence_match:
+                            marker = fence_match.group(1)
+                            if marker[0] != "`" or "`" not in line[fence_match.end():]:
+                                in_fence = True
+                                fence_char = marker[0]
+                                fence_len = len(marker)
+                        if not in_fence:
+                            if "<!--" in line and not (line_no == 1 and ALLOWED_SYNC_COMMENT_RE.match(line)):
+                                errors.append(
+                                    f"{rel}:{line_no}: hidden-content [html-comment]: "
+                                    "disallowed HTML comment in markdown"
+                                )
+                            if LINK_COMMENT_RE.match(line):
+                                errors.append(
+                                    f"{rel}:{line_no}: hidden-content [link-comment]: "
+                                    "disallowed markdown link-reference comment"
+                                )
+                    else:
+                        stripped = line.lstrip(" ")
+                        leading_spaces = len(line) - len(stripped)
+                        trimmed = stripped.rstrip(" \t")
+                        if (
+                            leading_spaces <= 3
+                            and len(trimmed) >= fence_len
+                            and set(trimmed) == {fence_char}
+                        ):
+                            in_fence = False
+                            fence_char = ""
+                            fence_len = 0
+
+                if PIPE_TO_SHELL_RE.search(line):
+                    errors.append(
+                        f"{rel}:{line_no}: hidden-content [pipe-to-shell]: "
+                        "suspicious remote-script pipe-to-shell command"
+                    )
+                if EXFIL_WEBHOOK_RE.search(line):
+                    errors.append(
+                        f"{rel}:{line_no}: hidden-content [exfil-webhook]: "
+                        "suspicious webhook or tunneling exfiltration URL"
+                    )
+                if EXFIL_SECRET_RE.search(line):
+                    errors.append(
+                        f"{rel}:{line_no}: hidden-content [exfil-secret]: "
+                        "suspicious secret-file transfer command"
+                    )
+
+    return errors
+
+
 def inspect():
     skills = sorted(path for path in SKILLS.iterdir() if path.is_dir()) if SKILLS.is_dir() else []
     if not skills:
@@ -236,6 +420,7 @@ def inspect():
         if not required.is_file():
             errors.append(f"Missing distribution file: {required.relative_to(ROOT)}")
     errors.extend(check_shared(load_sync(), skills))
+    errors.extend(check_hidden_content(ROOT))
     trigger_errors, trigger_counts, route_stats = check_trigger_queries(skills)
     errors.extend(trigger_errors)
 
@@ -392,7 +577,7 @@ def main(argv=None):
         raise SystemExit(1)
     print(
         "PASS: package metadata shape, local links, portable references, "
-        "shared copies, distribution files and trigger eval queries"
+        "shared copies, distribution files, trigger eval queries and hidden-content safety"
     )
 
 

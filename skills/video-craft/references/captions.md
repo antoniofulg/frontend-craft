@@ -131,6 +131,10 @@ that trip up human readers or cause TTS mispronunciations:
 - **Glued CamelCase brands and product names:** flag compound names such as
   `HyperFrames` or `PostHog` so the reader or phonetic dictionary knows where
   the stress and syllable boundary fall.
+- **Phoneme-unambiguous CTAs:** flag homophones and near-homophones (for
+  example `laws`/`loss`, `site`/`cite`, `write`/`right`) inside critical CTAs,
+  URLs and offer terms where TTS and Whisper easily diverge or listeners
+  mishear without context; swap for an unambiguous word before recording.
 - **Per-project pronunciation list:** keep recurring problem terms in a project
   pronunciation file alongside `glossary.txt` so each new take starts with
   known fixes.
@@ -260,6 +264,27 @@ that holds the files: colons and commas in paths must be escaped in filter
 strings. Preview a frame before the full render:
 `ffmpeg -ss 1.0 -i work/vert.mp4 -vf "subtitles=work/captions.ass" -frames:v 1 work/cap_check.png`.
 
+### HTML/CSS caption rendering invariants
+
+When rendering burned-in captions inside a browser engine such as HyperFrames
+or Remotion ([motion](motion.md)):
+
+- **Stroke behind fill:** set `paint-order: stroke fill;` alongside
+  `-webkit-text-stroke` so outlines sit behind the glyph fill and letter
+  interiors stay crisp instead of getting eaten at thinner weights.
+- **Auto-size-to-fit after font load:** measure caption bounds only after
+  `await document.fonts.ready` so sizing uses actual loaded font metrics, not a
+  fallback face. Step `fontSize` down by `2 px` from the target size to a
+  readable floor (`28 px` at `1080x1920`) until the element fits the safe box:
+
+```js
+await document.fonts.ready;
+for (let px = targetPx; px >= 28; px -= 2) {
+  el.style.fontSize = `${px}px`;
+  if (el.scrollWidth <= box.clientWidth && el.scrollHeight <= box.clientHeight) break;
+}
+```
+
 ## Place inside the safe band
 
 Platform interfaces draw over the frame, and the safe numbers live in
@@ -303,8 +328,12 @@ ffmpeg -i transcript/<slug>.srt exports/<slug>.vtt
 
 Hand the `.vtt`, a plain-text transcript and the language code to the page
 owner; frontend-craft covers the `<track>` markup and the page-level
-accessibility. Decorative, silent loops need no captions. Hand the delivery
-details to [web](web.md) and [demo](demo.md).
+accessibility. Uploading corrected `.srt`/`.vtt` files (on web players,
+YouTube, LinkedIn and other platforms that accept sidecar captions) serves both
+accessibility and transcript-based search/AI indexing — platform auto-captions
+routinely mangle brand names, technical terms and sentence boundaries.
+Decorative, silent loops need no captions. Hand the delivery details to
+[web](web.md) and [demo](demo.md).
 
 Check: captions match the audio word for word, no group collides with the
 platform UI, the active-word highlight lands on the right word, and the

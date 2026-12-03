@@ -17,7 +17,9 @@ and flags change, so confirm in the repo before relying on a name.
 | A mix | Cut the footage first, then compose around it in HyperFrames |
 
 Rule of thumb: if the footage is the content, edit it; if the screen is
-designed, build it.
+designed, build it. For opt-in generative image-to-video beats—or deterministic
+**Manim** (math/diagrams) and **MapLibre** (geographic flyovers) alternatives—see
+[AI video directing](ai-video.md).
 
 ## What video-craft owns and what it delegates
 
@@ -210,12 +212,23 @@ HyperFrames, keep the WebGL layer strictly deterministic:
   `--frame` still export) before committing to a full MP4 render. If
   `npx hyperframes check` lingers after finishing, run it with `CI=1` (confirm
   both flags against your installed CLI version).
+- **Hide inactive scenes with `display: none`, never `visibility: hidden`:**
+  child nodes carrying `visibility: visible` leak straight through a
+  `visibility: hidden` parent and ghost over active scenes.
+- **Deterministic seek preview and flaky-frame resilience:** wire compositions
+  to honor a `?t=<seconds>` seek query parameter for instant still inspection,
+  support sub-range segment re-renders when fixing one beat, and wrap headless
+  frame captures in a per-frame screenshot timeout with bounded retry.
+- **Peak-zoom edge-crop check:** inspect the peak-zoom frame across every
+  exported aspect ratio to verify no product edge, logo or label clips; give
+  product visuals breathing margin before starting a zoom.
 - **SVG transform trap:** never animate `x` or `y` directly on an SVG `<g>` that
   already carries a `transform` attribute; wrap it in an outer `<g>` so animated
   offsets do not overwrite the existing transform matrix.
-- **Clean abort:** if a render or FFmpeg delivery chain is aborted mid-flight,
-  terminate any child `ffmpeg` processes so background encoders do not linger
-  and corrupt subsequent output files.
+- **Shared-machine PID hygiene and clean abort:** cap render workers per agent
+  and track only the PIDs you spawned; if a render or FFmpeg delivery chain is
+  aborted mid-flight, terminate only your own child processes—never run a broad
+  `pkill` that kills sibling renders on a shared machine.
 
 ## Reuse the product's motion
 

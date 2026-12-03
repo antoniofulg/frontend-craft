@@ -43,6 +43,29 @@ testing whether paid options should lead. Put the core outcome early in feature
 lists and a relevant differentiator near the decision; preserve readable limits
 and consistent comparison rows between plans.
 
+## Audit pricing pages on two axes
+
+Review public pricing pages for both human buyers and automated AI shopping or
+research agents. A layout that looks clear visually can still fail machine
+extraction or hide terms buyers need to decide.
+
+- **Human buyer experience:** check value-proposition clarity, plan
+  differentiation, cognitive load, attributable trust/proof near the primary CTA
+  and transparent terms (billing period, total commitment, quotas, cancellation
+  and refund conditions).
+- **AI-agent readiness:** render actual prices, both annual and monthly billing
+  terms, usage quotas and FAQ answers in visible initial HTML text rather than
+  `✓`/`✗`-only icons, images or JavaScript-only widgets. Publish truthful
+  `Product`/`Offer` structured data that matches the visible offer and run a
+  quick plain-text paste test: copy the rendered page (or inspect stripped HTML)
+  as plain text and verify that every plan's name, price, billing cadence, limits
+  and key terms remain unambiguous without CSS or visual icons.
+
+Use [verify useful initial HTML](technical-seo.md#verify-useful-initial-html),
+[publish truthful metadata](technical-seo.md#publish-truthful-metadata) and
+[AI discovery](technical-seo.md#treat-ai-discovery-as-public-discovery) for the
+underlying rendering, structured-data and crawler checks.
+
 ## Trials and checkout
 
 For a reverse trial, provide a disclosed period of premium access followed by
@@ -127,6 +150,31 @@ For account expansion, distinguish seat, capacity and capability needs. More
 invites or seats alone are not proof of value; examine active use and whether
 the expansion supports the team's work. Necessary collaboration should reflect
 the domain rather than manufacture dependency between departments.
+
+## Roll out price increases in stages
+
+When an approved pricing update affects existing customers, sequence the rollout
+to gather evidence early and avoid abrupt billing shock. Model unit economics and
+willingness-to-pay research in
+[pricing economics](pricing-economics.md#research-and-change-prices-deliberately)
+before setting new rates.
+
+1. **Validate on new customers first:** verify conversion, plan mix and
+   objections on new signups before modifying active contracts.
+2. **Time-bound grandfathering:** treat legacy pricing as a disclosed grace
+   transition rather than a permanent subsidy, so existing commitments are
+   honored without creating indefinite plan sprawl or margin drag.
+3. **Roll out in small staggered waves:** migrate existing accounts in small
+   cohorts (for example, 5–10% waves) so billing edge cases, support load and
+   churn signals surface early before broader exposure.
+4. **Give advance notice with a generous transition path:** notify affected
+   accounts well ahead of renewal or effective billing change (for example,
+   30–60 days, 14 days and 7 days prior), explain what changed, and offer a clear
+   transition option such as locking the prior rate on an annual upgrade before
+   the cutoff or moving to a fitting lower tier.
+
+Any change to existing prices, grandfathering terms or customer outreach requires
+approved commercial terms and explicit implementation scope.
 
 ## Validate net commercial impact
 

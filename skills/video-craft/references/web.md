@@ -205,6 +205,15 @@ streaming. State the trade-off and let the user decide.
   frontend-craft the list to render in HTML.
 - Show the length next to the title; hand it over as `duration_s`.
 
+## Hero video measurement invariant
+
+Do not A/B test a landing-page hero video on overall site-wide signups: the test
+is underpowered because only the subset of visitors who press play is exposed to
+the video. Instead, instruct the page owner (or `frontend-craft`) to instrument
+`click`, `start`, `progress`, `completion` and `close` events keyed by
+`video_id`, and compare cuts on **watch-through rate** and **viewer-to-signup
+rate per `video_id`**.
+
 ## Delivery manifest for frontend-craft
 
 Write `exports/web/manifest.json` beside the files and summarize it to the user.

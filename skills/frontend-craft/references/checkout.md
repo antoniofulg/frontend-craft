@@ -55,6 +55,26 @@ padlock is not evidence of payment security; guarantees and certifications must
 match the real offer. Keep reassurance readable without crowding the order
 summary or covering it with an upsell.
 
+### Phone, SMS and WhatsApp opt-in contract
+
+When collecting a phone number for SMS or WhatsApp messaging during checkout,
+signup or lead capture, keep consent explicit, adjacent and auditable:
+
+- **Unchecked by default:** present an unchecked opt-in checkbox rather than a
+  pre-selected box or silent bundling into general terms.
+- **Adjacent full disclosure:** place the full messaging disclosure directly next
+  to the phone input—never buried in a footer or collapsed link—stating the
+  sender, message purpose, expected frequency, applicable message/data-rate
+  notice and opt-out instructions.
+- **Separate transactional and marketing opt-ins:** separate consent for
+  transactional/utility alerts (order, delivery, appointment or security updates)
+  from marketing or promotional messages so declining marketing neither blocks
+  checkout nor suppresses essential fulfillment notices.
+- **Auditable consent log:** persist a consent record at submission containing
+  the timestamp, IP address (or verified channel source), page URL and the exact
+  disclosure wording or version shown. Jurisdictional telecom and privacy
+  requirements need the owner's legal review.
+
 ## Recover the payment outcome
 
 Distinguish a known failure, processing or unknown outcome, and confirmed success.

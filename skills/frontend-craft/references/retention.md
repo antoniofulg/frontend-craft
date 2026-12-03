@@ -118,6 +118,92 @@ state, retries and confirmation with [interaction and accessibility](interaction
 Loss framing must describe a real consequence; do not invent deletion, urgency
 or charges to discourage departure.
 
+### Structure the cancel flow and reason-matched saves
+
+Follow a bounded, predictable sequence:
+`Trigger → 1-question exit survey (5–8 clear options + optional free text) → at most 1 primary + 1 fallback reason-matched offer → clear confirmation (exact access end date + data retention/export) → post-cancel reactivation path`.
+
+Match any save offer to the stated reason and customer tenure rather than showing
+the same discount to every departing account:
+
+| Stated reason or tenure | Candidate response |
+| --- | --- |
+| Too expensive | Bounded temporary discount (avoid deep discounts that train cancel-for-deal behavior) or downgrade explicitly showing what stays versus what goes |
+| Not using / seasonal | Bounded pause (1–3 months max, advance auto-reactivation notice before billing resumes, cap repeat pauses) |
+| Missing feature | Verified workaround or honest roadmap status without invented delivery dates |
+| Technical issues | Immediate support escalation with approved non-secret context |
+| Business closed / no longer needed | Skip save offers and confirm cancellation gracefully |
+| New customer (<30 days) | Onboarding help or guided setup rather than a price discount |
+
+Enforce **repeat-save suppression** so accounts cannot cycle through repeated
+discounts or pauses, and measure **post-save retention** after the offer expires:
+an account that accepts a discount or pause and cancels once full price resumes
+was deferred, not saved. Keep "continue cancelling" clear, visible and operable
+at every step—avoid forced phone-only cancellation walls, buried exit links or
+fake countdown urgency.
+
+## Prevent and recover involuntary churn
+
+Diagnose payment failures separately from voluntary cancellation and address them
+across pre-dunning, decline-specific handling and progressive recovery:
+
+- **Pre-dunning:** send proactive card-expiry alerts before renewal, enable
+  network card updaters where supported by the payment provider, prompt for a
+  backup payment method *after* the first successful payment or a recovered
+  failure (rather than adding checkout friction) and send advance pre-billing
+  notice ahead of annual renewals.
+- **Decline-type branching:** route failures by processor decline class rather
+  than applying one blanket retry loop:
+  - *Soft / temporary declines* (insufficient funds, transient processor error,
+    velocity limit): run automated smart retries timed to likely recovery windows.
+  - *Hard / permanent declines* (lost/stolen card, closed account, invalid card):
+    stop futile retries and request a new payment method immediately.
+  - *SCA / 3DS authentication-required declines:* deliver a direct authenticated
+    payment link so the cardholder can complete verification.
+- **Progressive recovery and grace-period policy:** run a calm, plain-text,
+  no-blame notice sequence (for example, Day 0, Day 3, Day 7 and Day 10–14) with
+  one low-friction payment-update CTA, paired with a non-blocking in-app banner
+  that escalates clearly to a final notice before suspension. Set a deliberate
+  grace-period access policy—preserving full access during initial retries and
+  stepping down to read-only before suspension—rather than an immediate lockout
+  that disrupts active work and turns a billing error into voluntary churn.
+
+Payment-provider retry rules, grace-period entitlements and dunning messages
+require explicit implementation scope and approved customer terms.
+
+## Score account health without missing-data distortion
+
+When building or reviewing a customer health score, normalize each input signal
+to a common `0–100` scale before weighting. Treat missing or stale signals as
+unavailable—never impute them as `0` (false risk) or `100` (false healthy).
+
+Compute the composite over observed signals only by redistributing weights:
+`sum(weight × score) / sum(observed weights)`, and report **coverage %**
+(share of total weight backed by fresh observed signals) alongside the score.
+Gate automated outreach or escalation on a minimum coverage floor so sparsely
+instrumented accounts trigger data review rather than noisy alerts, and validate
+the score empirically against observed renewals and churn rather than treating
+heuristic weights as predictive.
+
+## Gate lifecycle outreach and win-back
+
+Match automated post-trial, usage and win-back messages to observed behavior and
+confirmed eligibility; proposing outreach does not authorize sending it.
+
+- **Expired-trial follow-up by engagement:** segment accounts before messaging—
+  *high engagement* (reached core workflows, stalled at purchase) needs buying or
+  procurement friction removed; *low engagement* (started setup, stalled early)
+  needs a guided fresh start on the uncompleted step; *zero engagement* needs a
+  lightweight feedback question rather than repeated discount offers.
+- **Reason-gated cancelled win-back:** contact former customers only when consent
+  permits and their stated cancellation reason was actually resolved (such as a
+  shipped capability, packaging change or returning seasonal need), rather than
+  sending generic win-back blasts.
+- **Empty-usage-report gate:** never send an empty usage digest or zero-activity
+  summary email. An empty report highlights non-use and prompts cancellation;
+  suppress empty digests and handle inactive accounts through explicit,
+  authorized re-engagement rules instead.
+
 ## Measure retention after the intervention
 
 Use comparable cohorts and a defined observation window. Track continued useful

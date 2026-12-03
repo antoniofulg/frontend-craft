@@ -1,9 +1,155 @@
 # Changelog
 
-This repository ships two skills. Entries from 0.25.0 are headed by the skill
+This repository ships three skills. Entries from 0.25.0 are headed by the skill
 name and version. Entries without a skill name (0.24.0 and earlier) belong to
-`frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
-`video-craft` uses `video-craft-vX.Y.Z`.
+`frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z`,
+`video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
+`content-ops-vX.Y.Z`.
+
+## content-ops 0.1.0 — 2026-12-03
+
+Initial release of [`content-ops`](skills/content-ops/SKILL.md), a standalone
+skill for supervised-to-autonomous content operations that interoperates cleanly
+with `frontend-craft` (commercial brief/pages) and `video-craft` (video exports,
+never publishing). Also updates [`shared/manifest.json`](shared/manifest.json)
+so all three skills sync shared [`copywriting.md`](shared/copywriting.md) and
+[`offer-brief.md`](shared/offer-brief.md).
+
+- [Autonomy and governance](skills/content-ops/references/autonomy-and-governance.md):
+  niche/channel automation risk assessment, graduated autonomy state machine
+  (`L0 -> L1 -> L2`) with written L2 allowlist contracts, quantitative promotion
+  criteria, automatic instant demotion and a permanent Hard Human Gate (never
+  `L2` for YMYL/clinical/financial/legal claims, pricing/terms, crisis
+  statements, negative replies, paid spend, bulk sends or deletions),
+  cryptographic `approval_hash` binding, deterministic `idempotency_key` with
+  crash-recovery reconciliation, immutable `provenance-ledger.json`, fail-closed
+  global `KILL_SWITCH`, 4-tier cross-channel crisis freeze and untrusted-data /
+  prompt-injection hygiene.
+- [Maker-Checker and fact-checking](skills/content-ops/references/maker-checker-and-fact-check.md):
+  context-isolated adversarial Maker-Checker ("flags, never edits",
+  `max_iterations = 2` human escalation), atomic claim decomposition,
+  refute-first verification, quote-to-source fidelity audits, YMYL scientific
+  and clinical protocol (CEBM/GRADE linguistic ceiling, DOI/PMID citation and
+  retraction verification, eight AI misinformation trap-blockers, mandatory
+  credentialed-reviewer sign-off gate) and structured provenance ledgers.
+- [Carousels and visual assets](skills/content-ops/references/carousels-and-visual-assets.md):
+  five multi-slide carousel narrative architectures, `card_script.json`
+  structured slide specs, deterministic rendering with hardened local
+  `review.html` staging, automated and multimodal visual QA, anti-homogeneity
+  diversity gate (`~60%` concept-distinctness and `Concept × Angle × Awareness`
+  matrix), and language-evidence vs. claim-evidence discipline.
+- [Channels and distribution](skills/content-ops/references/channels-and-distribution.md):
+  Information-Gain Gate, ORB funnel and platform half-lives, commit-to-social
+  (`ship-post`) protocol, public no-auth social listening with weighted
+  5-dimension triage and author-median outlier scoring, official-API-only
+  publishing and channel compliance (newsletters, WhatsApp Business and SMS
+  opt-in/quiet-hours guardrails), VOC quote banks and T+24h/T+7d telemetry with
+  cross-skill handoffs.
+- [Recurring loops and durable state](skills/content-ops/references/loops-and-state.md):
+  9-part loop specification, 4-layer architecture and rollout discipline,
+  sanitized zero-PII durable state and append-only run logs with circuit
+  breakers, one-screen weekly operator digest, session-end learning promotion
+  gate and five core loops (`claim-drift`, `content-decay-refresh`,
+  `listening-and-outliers`, `weekly-repurposing`, `t24h-t7d-postmortem`).
+- New zero-dependency Python stdlib helper
+  [`skills/content-ops/scripts/content_ledger.py`](skills/content-ops/scripts/content_ledger.py)
+  (`hash`, `verify`, `ledger`, `loop-check`) with unit tests in
+  [`scripts/test_content_ops_scripts.py`](scripts/test_content_ops_scripts.py),
+  plus shared [copywriting](skills/content-ops/references/copywriting.md) and
+  [offer brief](skills/content-ops/references/offer-brief.md) references,
+  [sources](skills/content-ops/SOURCES.md) and [LICENSE](skills/content-ops/LICENSE).
+
+## video-craft 0.4.0 — 2026-12-03
+
+Production-craft, opt-in AI/I2V directing, HDR→SDR editing, scripted/DOM-snapshot
+demo and 16:9 YouTube packaging release for
+[`video-craft`](skills/video-craft/SKILL.md). Video Craft continues to produce
+local files and drafts only and never publishes for the user.
+
+- New reference [AI video directing](skills/video-craft/references/ai-video.md):
+  strictly opt-in generative video and image-to-video directing with upfront
+  cost/budget consent and disclosure gates, "animated poster" still-first
+  approval, brand-slots and accent scarcity contracts, shot tables with frame
+  pinning, I2V failure-mode QC gates, and deterministic Manim/MapLibre
+  alternatives.
+- [Editing](skills/video-craft/references/editing.md): HDR to SDR tone-mapping
+  and color-tag discipline, optional grading/stabilization/multicam, cut and
+  transition invariants, `.otio` and FCPXML NLE interchange, three-capture field
+  shooting rule, semantic B-roll pipeline, and active-speaker reframing for
+  2-speaker podcasts.
+- [Product demos](skills/video-craft/references/demo.md): live Playwright
+  scripted recording with step-sync, and DOM-snapshot product films with
+  legibility invariants.
+- [Long-form 16:9](skills/video-craft/references/long-form.md): 16:9 YouTube
+  packaging lock, spoken and text-layer extractability, chapter validator, and
+  retention CSV forensics and upload handoff.
+- [Captions](skills/video-craft/references/captions.md),
+  [motion](skills/video-craft/references/motion.md),
+  [audio](skills/video-craft/references/audio.md),
+  [web](skills/video-craft/references/web.md),
+  [publish checklist](skills/video-craft/references/publish-checklist.md) and
+  [rights and disclosure](skills/video-craft/references/rights-and-disclosure.md):
+  HTML/CSS caption rendering invariants; `display: none` scene isolation,
+  `?t=<seconds>` seek preview, peak-zoom edge-crop checks and shared-machine PID
+  hygiene; local open-weight opt-in TTS notes and mandatory human audio
+  ear-check rules; hero video measurement invariant; hardened local HTML review
+  sheet; API-key chat-paste safety rule; and synced shared
+  [copywriting](skills/video-craft/references/copywriting.md) voice and
+  claim-drift updates.
+
+## frontend-craft 0.34.0 — 2026-12-03
+
+Commercial operations, paid acquisition auditing, AI-era SEO/discovery,
+conversion tracking, pricing/churn rigor and repo security validation release
+for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+
+- New reference [paid ads](skills/frontend-craft/references/paid-ads.md):
+  separating audit health from evidence coverage (`>=80%` graded / `60–79%`
+  provisional / `<60%` decline to score), hard stops and reversible-change
+  protocol (no cross-window summing, no invented negatives, no mechanical CPA
+  pause rules), search/paid data reading without false conclusions, weekly
+  operating check with 4-call decision protocol, and channel mechanics /
+  paid-to-landing alignment.
+- [Technical SEO](skills/frontend-craft/references/technical-seo.md):
+  programmatic SEO defensibility and anti-thinness, AI visibility ladder and
+  source-mix classification, answer accuracy audit and claim ledger, agent
+  readiness (*Find, Read and Act*), multi-engine indexing and docs audits,
+  ranking/title-rewrite triage, and three-pass launch and migration cutover.
+- [GTM measurement](skills/frontend-craft/references/gtm-measurement.md),
+  [GTM automation](skills/frontend-craft/references/gtm-automation.md) and
+  [experimentation](skills/frontend-craft/references/experimentation.md):
+  conversion tracking audit, click-ID chain and discrepancy triage, measurement
+  paradigms and first-party identity stitching; RevOps collision, recycling and
+  pipeline hygiene; triggered-exposure denominators, power/duration math,
+  closed-window pending cohorts and ASA-grounded p-value / no-extension rules.
+- [Positioning and distribution](skills/frontend-craft/references/positioning-distribution.md),
+  [landing pages](skills/frontend-craft/references/landing-pages.md),
+  [growth and sales](skills/frontend-craft/references/growth-sales.md) and
+  [imagery](skills/frontend-craft/references/imagery.md): strategic portfolio
+  gates, competitive asset audits and review mining, slow AI-era repositioning,
+  product-embedded virality/affiliate economics, engineering-as-marketing gates
+  and FTC/review-platform compliance; competitor/alternative pages with public
+  claim evidence discipline; guarantee taxonomy and customer-research bias
+  guardrails; and concise raster prompt / style-reference batching and mobile
+  feed legibility checks.
+- [Monetization](skills/frontend-craft/references/monetization.md),
+  [pricing economics](skills/frontend-craft/references/pricing-economics.md),
+  [activation](skills/frontend-craft/references/activation.md),
+  [checkout](skills/frontend-craft/references/checkout.md) and
+  [retention](skills/frontend-craft/references/retention.md): two-axis pricing
+  page audits and staged price-increase rollouts; payback edge cases and
+  structured pricing research methods; onboarding-coordinated lifecycle emails;
+  phone/SMS/WhatsApp opt-in contract; and cancel-flow structure, involuntary
+  churn recovery, missing-data-safe account health scoring and win-back gates.
+- Shared [copywriting](shared/copywriting.md) (synced across all three skills):
+  evidence-derived brand voice constraint tables (`Means` / `Doesn't mean`),
+  situation-specific tone modulation, brand word lists with reasons, winning-copy
+  override rule, structural anti-synthetic signals, and translating shipped
+  changes while catching claim drift.
+- Repo validation ([`scripts/validate_package.py`](scripts/validate_package.py)):
+  adds `check_hidden_content` to scan skill files for hidden/concealed content
+  hazards alongside existing metadata, link, reachability and shared-sync
+  checks.
 
 ## frontend-craft 0.33.0 — 2026-12-03
 

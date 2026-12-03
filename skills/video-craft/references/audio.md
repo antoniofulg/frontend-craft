@@ -33,8 +33,8 @@ values are a starting point (rule of thumb); change one at a time and listen
 with headphones and on a phone speaker. Filter options are in the
 [FFmpeg filter docs](https://ffmpeg.org/ffmpeg-filters.html) (checked 2026-11-11).
 
-Jump cuts: if room tone drops to silence at each seam, add 5 to 10 ms fades at
-the cuts ([editing](editing.md)) or lay a quiet room-tone loop under the whole
+Jump cuts: if room tone drops to silence at each seam, add `~30 ms` fades at
+hard cuts ([editing](editing.md)) or lay a quiet room-tone loop under the whole
 edit. Remove only audible problems such as clicks, a mic bump, a loud breath
 before a punchline; natural breath keeps speech human.
 
@@ -245,8 +245,13 @@ source, the user must have the right to publish it: stop and resolve that in
 
 Dialogue defaults to the user's own recording and music to owned or cleared
 tracks. Synthetic voice, AI music or AI SFX are **strictly opt-in**—never
-generate them automatically. Only run a synthetic audio path when the user
-explicitly asks for it, and follow every gate below:
+generate them automatically. Alongside local Whisper for speech-to-text, local
+open-weight TTS engines and MIT-licensed studio wrappers (such as Kokoro or
+Chatterbox) exist for private or pre-launch opt-in synthetic voice without
+cloud APIs; ask before installing any engine or downloading model weights
+([workspace](workspace.md#propose-installs-then-wait)). Local or cloud, only
+run a synthetic audio path when the user explicitly asks for it, and follow
+every gate below:
 
 1. **Consent, budget and credentials:** confirm the user wants synthetic audio,
    state the estimated credit or dollar cost and get explicit confirmation
@@ -271,10 +276,21 @@ explicitly asks for it, and follow every gate below:
 
 ## Listening gate
 
-Before the final render, give the user a preview with sound and a short list:
-voice level against music, any cut that clicks, the ending, and the loudness
-reading. Ask for approval. Silent web loops have no audio track at all
-([web](web.md)).
+**Agents cannot listen:** loudness meters, RMS traces and STT diffs catch
+objective defects, never musicality or subtle artifacts. Before the final
+render, give the user a preview with sound and explicitly flag every item that
+requires a mandatory human ear-check:
+
+- Voice level and intelligibility against music at phone-speaker volume
+- Any cut seam that clicks, pops or clips a consonant
+- **Music endings, fade-outs and beat/phrase loop boundaries** — especially when
+  synthetic music ignores the requested duration and has to be trimmed or
+  looped on musical phrase boundaries rather than arbitrary timestamps
+- Critical brand names, acronyms and product terms (never rely on STT alone)
+- The final loudness reading (`I`, `LRA`, `TP`)
+
+Ask for explicit approval before rendering the final master. Silent web loops
+have no audio track at all ([web](web.md)).
 
 Check: dialogue is intelligible over music at phone-speaker volume, loudness
 was measured on the final mix, and the export has a single audio stream at

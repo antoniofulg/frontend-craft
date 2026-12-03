@@ -118,6 +118,35 @@ an opt-out needs suppression rather than nurture. Record uncertain classificatio
 for review. Keep channels and scheduled work consistent so one account does not
 receive conflicting messages from concurrent workflows.
 
+### RevOps collision, recycling and pipeline hygiene
+
+Enforce explicit handoff, recycling and stage-integrity controls so automation
+does not corrupt live pipeline or scoring feedback loops:
+
+- **Outbound/inbound collision rule:** maintain separate outbound and inbound
+  lifecycle stages. When an active outbound prospect submits an inbound form,
+  preserve the outbound owner and conversation history, alert that owner and
+  suppress automated inbound nurture so marketing sequences do not hijack an
+  active sales thread mid-conversation.
+- **Structured rejection codes vs timed recycling:** separate permanent
+  disqualifiers and archives (wrong market, competitor, opt-out) from structured
+  timed-recycle reasons (such as 60-day timing, 90-day budget cycle or
+  pre-renewal window). On recycle, **reset the engagement score while preserving
+  the fit score**, and track recycled-MQL conversion separately from net-new
+  MQLs so repeat re-entries do not distort acquisition metrics.
+- **Temporal holdout scoring validation:** build qualification and scoring rules
+  using only features observable at qualification time to prevent target
+  leakage. Freeze the rule and validate precision, recall, missed wins and rep
+  workload on a later, fully observed temporal holdout cohort before updating
+  production routing thresholds.
+- **Pipeline hygiene controls:** detect and flag stage skips where opportunities
+  advance without required exit criteria; require a structured close-date push
+  reason whenever an expected close date slips; define Deal Desk approval tiers
+  and log recurring exceptions so frequent one-off approvals are reviewed and
+  standardized into policy; trigger multi-contact buying-committee alerts when
+  3+ contacts on the same corporate account engage, consolidating them under one
+  account owner instead of splitting the account across reps.
+
 ## Build reliable integrations
 
 Use the repository's implementation and release workflow. Inspect current API

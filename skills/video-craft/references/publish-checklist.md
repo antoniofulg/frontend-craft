@@ -98,6 +98,18 @@ Apply strict review and versioning hygiene across every fix round:
   pass is available, have it emit structured `timestamp | defect | owner`
   findings (capped at **2 fix loops** before escalating unresolved issues to the
   user) and explicitly name **the 2 weakest shots**.
+- **Multimodal judge hallucination warning:** multimodal video/audio judge
+  models frequently hallucinate glitches that are not in the render (phantom
+  flicker, invented text errors, false sync drift). Treat every judge report
+  strictly as a **triage hint**, never as ground truth—verify each flagged
+  timestamp against freshly extracted frames or deterministic Tier 1 logs
+  before making any edit.
+- **"Agents can't listen" — mandatory human ear-check:** automated scans and
+  vision/text agents cannot hear subtle musical phrasing errors, harmonic
+  clashes, breath clipping or awkward cutoffs. Explicitly flag **music endings,
+  fade-outs, and beat/phrase loop boundaries** (plus speech-over-music
+  transitions) for a **human ear-check** before final approval, and list those
+  timestamps in the handoff report as requiring human listening.
 - **Append-only revision log and living checklist:** record every pass
   append-only (`## Revision round N`: what to keep + timestamped fixes). Promote
   every user-caught defect into a living project checklist so it never recurs.
@@ -105,11 +117,52 @@ Apply strict review and versioning hygiene across every fix round:
   invalidates prior approval—never silently replace an approved file. Version
   preview and export filenames/URLs (`preview_v2.mp4`, `<slug>_v2_1080x1920.mp4`)
   so an older draft is never handed off.
-- **Local A/B review sheet:** when presenting A/B hook, pacing or cover
-  variants, optionally build a local side-by-side HTML review sheet
-  (`work/review.html` or `work/revisao.html`) pointing to the versioned files.
 - **Deliverable files:** named by destination, version and ratio, with captions,
   transcript, cover, chapters and `CREDITS.txt` where relevant.
+
+### Hardened local HTML review sheet
+
+When presenting A/B hook, pacing, thumbnail or cover variants, optionally build
+a local side-by-side HTML review sheet (`work/review.html` or
+`work/revisao.html`) pointing to the versioned files. Keep the sheet strictly
+hardened and decision-focused:
+
+- **Inert JSON data island (`<script type="application/json">`):** embed all
+  review metadata (variant IDs, labels, relative file paths, notes and
+  grounding disclosures) inside an inert
+  `<script type="application/json" id="review-data">` block and hydrate the DOM
+  via `JSON.parse(document.getElementById('review-data').textContent)`—never
+  interpolate metadata into executable inline JavaScript or raw HTML strings.
+  Mechanically escape every `<` character as `\u003c` in all serialized string
+  values so `</script>` cannot break out of the block.
+- **Local relative asset paths only:** allow only workspace-relative file paths
+  (such as `./previews/hook_a_v2.mp4` or `./stills/thumb_1.png`). Reject or
+  strip remote URLs (`http://`, `https://`), protocol-relative URLs (`//...`)
+  and `javascript:`/`data:` URLs so the review bundle stays offline-portable
+  and safe to open locally.
+- **Cap at 2–4 options:** limit comparison tabs or variants to **2–4 options**.
+  Two to four distinct choices force a real decision; ten options is an
+  unfinished menu that pushes curation back onto the user.
+- **Mandatory per-variant grounding disclosure:** every variant card must carry
+  an explicit **grounding disclosure** stating what is real product UI or
+  recorded footage versus illustrative, staged, recreated or synthesized
+  material ([rights-and-disclosure](rights-and-disclosure.md)).
+
+```html
+<script type="application/json" id="review-data">
+{
+  "variants": [
+    {
+      "id": "v2-hook-a",
+      "video": "./previews/hook_a_v2.mp4",
+      "still": "./stills/thumb_a_v2.png",
+      "note": "Opens on live export diff (\u003c0.3 s to first action).",
+      "grounding": "Real app capture (v2.4); no illustrative frames."
+    }
+  ]
+}
+</script>
+```
 
 ## Pre-post QA
 

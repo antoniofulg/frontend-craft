@@ -47,10 +47,14 @@ For this skill:
   or a face or body swap does.
 - Synthetic voice, AI music, AI SFX and AI-generated visuals are **strictly
   opt-in**, never default. Require explicit user consent and **budget/credit
-  confirmation before any paid render, TTS, music or SFX generation call**
-  ([audio](audio.md#opt-in-synthetic-audio-only-when-requested)).
-- Keep all API credentials in environment variables or the OS Keychain; never
-  print, echo, log or commit keys.
+  confirmation before any paid render, TTS, music, SFX or generative video
+  call** ([audio](audio.md#opt-in-synthetic-audio-only-when-requested),
+  [AI video directing](ai-video.md)).
+- **API-key chat-paste safety rule:** keep all API credentials in environment
+  variables or the OS Keychain; never print, echo, log or commit keys. If a user
+  pastes an API key into chat, **never use it**—stop and instruct them to rotate
+  it immediately, then read the replacement only from the environment or OS
+  Keychain.
 - Whenever realistic synthetic voice or visuals are generated or supplied by
   the user, flag the required platform disclosure in the post draft and have
   the user set the label. If unsure whether something is realistic enough to

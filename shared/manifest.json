@@ -1,4 +1,4 @@
 {
-  "copywriting.md": ["frontend-craft", "video-craft"],
-  "offer-brief.md": ["frontend-craft", "video-craft"]
+  "copywriting.md": ["frontend-craft", "video-craft", "content-ops"],
+  "offer-brief.md": ["frontend-craft", "video-craft", "content-ops"]
 }

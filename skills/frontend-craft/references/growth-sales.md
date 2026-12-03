@@ -90,6 +90,37 @@ Separate delivered capabilities from proposed additions. Use the
 claims as well as website copy. Use [pricing economics](pricing-economics.md)
 for price bounds and [monetization](monetization.md) for tiers and trial design.
 
+### Guarantee taxonomy and acquisition-offer hygiene
+
+Use risk reversal only after the core offer is credible (**proof first,
+guarantee second**): an aggressive guarantee cannot repair unclear value, weak
+proof or poor fit. Before publishing any guarantee, run a **10% invocation
+stress-test** against unit economics and cash flow; if 10% claims would break
+contribution margin or delivery capacity, tighten qualification, narrow the
+scope or choose a safer mechanism.
+
+| Guarantee type | Mechanism | When it fits |
+| --- | --- | --- |
+| Unconditional | Full refund within a stated window with no hurdles | Low marginal fulfillment cost and controllable abuse risk |
+| Conditional | Refund tied to verifiable buyer effort, capped at **≤2 clear conditions** | Products requiring setup or usage to see results; complex multi-step hoops feel like traps |
+| Better-than-money-back | Refund plus a defined extra (keep deliverables, account credit or small make-good) | High-margin offers with high confidence in delivery consistency |
+| SLA | Service credits or remedies for missed uptime, response or delivery targets | B2B software, infrastructure and managed services |
+| Performance-based | Fees or refunds tied to an agreed, auditable metric | Clear attribution boundaries where both sides control verifiable inputs |
+| Anti-guarantee | Explicit non-refundable commitment | Mature, vetted, high-trust buyers, custom work or scarce seats where commitment filters fit |
+| Outcome-or-extension | Continued service or extended access at no added cost until the milestone is met | Services or guided setups where delivery duration varies more than eventual success |
+| Comparison | Match or beat a documented baseline or named alternative under defined scope | Competitive switching motions with measurable, comparable benchmarks |
+
+**Anti-discount-to-acquire rule.** Preserve list price on initial acquisition:
+upfront price cuts anchor low perceived value, compress margin and attract
+price-sensitive churn cohorts. Instead of discounting to close a first purchase,
+wrap risk reversal, done-for-you migration or onboarding and setup bonuses
+around the standard price. Reserve price discounts for structured upgrades,
+cross-sells, volume or multi-year commitments, or genuine bounded windows. Use
+only **real scarcity or urgency** — verifiable capacity limits, cohort start
+dates, founding-member caps, physical inventory, seasonal deadlines, expiring
+value bonuses or scheduled price increases (never manufactured countdowns; see
+[make each element earn its place](landing-pages.md#make-each-element-earn-its-place)).
+
 ## Improve the assisted buying process
 
 Trace reached prospects → conversations → qualified opportunities → evaluation
@@ -283,6 +314,61 @@ too: why you win against a competitor is what to lead with against it.
 | The same capability gap decides several deals | [Product strategy](product-strategy.md), with the deal count and value lost |
 | Deals die at one stage or from one missing stakeholder | Discovery questions and the deal-risk flags above |
 | Loss reasons are missing or unreliable in the CRM | [Measurement](gtm-measurement.md) data trust and the stage definitions |
+
+## Enforce customer-research bias and evidence guardrails
+
+Customer research shapes offers, positioning and roadmaps only when it resists
+confirmation bias and respects sample limits.
+
+**Disconfirmation over validation.** Rewrite any research question that cannot
+prove your hypothesis wrong. Anchor questions in recent past behavior, real
+workarounds, budgets and trade-offs rather than hypothetical enthusiasm. Avoid
+formal *"research study"* framing that signals buyers to give polite, performed
+answers.
+
+**Account for source bias.** Every feedback channel distorts what you hear:
+
+| Source | Structural skew | How to balance |
+| --- | --- | --- |
+| Public reviews | Extremes (delighted advocates or frustrated churners) and vocal power users | Cross-check with silent retained cohorts and lost-deal interviews |
+| Support tickets | Problems, defects and edge cases over everyday delivered value | Pair with product usage and interviews of steady, healthy accounts |
+| Community forums | Technical, opinionated or skeptical early adopters | Verify against mainstream economic buyers and non-technical users |
+| Open-ended vs multiple-choice | Often diverge (unaided recall surfaces salient pain; checklists inflate agreement) | Run open-ended discovery before structured surveys and report divergence plainly |
+
+**Apply explicit evidence thresholds.**
+
+- **Confidence tiers:** `High` requires **≥3 independent unprompted sources**
+  across segments; `Medium` covers 2 independent sources or prompted responses;
+  `Low` covers a single source or untested inference.
+- **12-month recency weighting:** weight evidence collected within the past 12
+  months ahead of older research when pricing, product surface or category
+  alternatives have shifted.
+- **Segment floor:** collect **≥5 independent data points per segment** before
+  locking personas, ICP boundaries or core messaging; keep thinner findings
+  labeled as hypotheses.
+
+**Zero-review proxy ladder.** When launching with no first-party reviews or won
+deals, step down the proxy ladder in order, tag every note with its proxy
+provenance and replace proxy inputs as first-party data arrives:
+
+`Own differentiator (hypothesis) → Direct competitor reviews → Comparable category or marketplace reviews → Adjacent audience brands`
+
+**Interview and PMF discipline.**
+
+- Recruit **best-fit customers** first (high ACV or lifetime value, fast sales
+  cycle, low churn) alongside recent losses, and close each interview with a
+  **snowball prompt** (*"Who else dealing with this should we talk to?"*).
+- Use **5-Why laddering** to move from surface feature requests to the root
+  economic or operational driver.
+- Separate **pain points** (what triggers search, switching and initial
+  acquisition) from **passion points** (what sustains habit, retention and
+  organic referral).
+- On Sean Ellis PMF surveys, segment `"very disappointed"` respondents from
+  fence-sitters (`"somewhat disappointed"`) to isolate core value from adoption
+  blockers. Treat any percentage threshold heuristic as **directional only**
+  until confirmed by cohort retention and actual payment behavior (see
+  [retention](retention.md) and
+  [evidence of demand](positioning-distribution.md#establish-audience-and-evidence-of-demand)).
 
 ## Deliver actions that can be used
 

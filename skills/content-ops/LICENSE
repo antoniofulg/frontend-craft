@@ -1,0 +1,33 @@
+Copyright 2026 Antonio Fulgêncio
+
+The original Content Ops guidance and helper scripts are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+License: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Retain attribution and indicate modifications when sharing adapted material.
+See SOURCES.md in this directory for attribution, adaptation boundaries and the
+source revisions. The notices below apply to the material named; the rest of the
+guidance is original.
+
+The recurring content-loop architecture, editorial pillars, social repurposing
+and distribution mechanics, newsletter and opt-in messaging frameworks, crisis
+tiering and escalation order, creator/referral disclosure patterns, and shared
+copywriting and offer-brief foundations adapt Corey Haines' MIT-licensed
+marketingskills (marketing-loops, social, content-strategy, copywriting,
+copy-editing, product-marketing, public-relations, ad-creative, sms, emails,
+lead-magnets, customer-research, referrals and influencer-marketing skills).
+Retain the upstream MIT copyright and permission notice in:
+licenses/coreyhaines-marketingskills.txt
+
+The shared offer brief also adapts the ICP definition and deal-value skills in
+mbfinotti's MIT-licensed sales-skills (account fit separated from persona and
+trigger, the hypothesis rule below about 50 closed deals, and provenance labels
+for numbers), and Anthropic's Apache-2.0 knowledge-work-plugins create-an-asset
+skill (approved sources only, an audience gate and no invented metrics). Retain
+the upstream notices in:
+licenses/mbfinotti-sales-skills.txt
+licenses/anthropic-knowledge-work-plugins.txt
+The Apache-2.0 material was changed: rewritten in this skill's own words and
+reduced to the rules named here.
