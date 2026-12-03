@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.31.0"
+  version: "0.32.0"
 ---
 
 # Frontend Craft
@@ -49,7 +49,7 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Audit reusable UI patterns, consolidate duplicated components/styles, or apply shared owners across an application | [shared UI patterns](references/shared-ui-patterns.md) | Coverage of each style family, source-linked gaps and exceptions; when implementation is requested, migrated consumers, maintained ownership guidance and propagation checks |
 | Change shared styles, typography, colors, spacing, states, themes or layer conventions | [change a shared style](references/shared-ui-patterns.md#change-a-shared-style) | A change at the owner matching the requested scope, inherited by intended consumers with affected variants and propagation checks |
 | Remove unused/dead UI components, styles, tokens or helper modules | [remove dead components and styles safely](references/shared-ui-patterns.md#remove-dead-components-and-styles-safely) | Proven-unused findings tiered Safe/Caution/Danger; auto-removed Safe items only within authorized cleanup in verified batches, with Caution/Danger items reported for confirmation |
-| Redesign or replace an existing product form, flow or screen (public pages use [public redesign contracts](references/landing-pages.md#public-redesign-contracts)) | [redesign parity](references/review.md#prove-redesign-parity), then [reuse and consistency](references/reuse-consistency.md) | A code-derived inventory, current-versus-new render and a parity table listing removals first |
+| Redesign, restyle or polish an existing product form, flow or screen (public pages use [public redesign contracts](references/landing-pages.md#public-redesign-contracts)) | [redesign parity](references/review.md#prove-redesign-parity), then [reuse and consistency](references/reuse-consistency.md) | Declared depth (`polish`, `restyle` or `full`), hard/soft parity inventory, before/after render, removals listed first and what the old page did better |
 | Plan, create, recreate or change a page/component; compare journey handoffs and returns | [reuse and consistency](references/reuse-consistency.md) | Proposal, implementation or scoped comparison grounded in matching precedents and journey contracts |
 | Compare several working variants of a component before choosing a direction | [compare variants](references/reuse-consistency.md#compare-variants-when-direction-is-open) | Variants that diverge on a named axis, inspected one at a time at full size, with a when-it-wins/cost table and the losers removed after the choice |
 | Design or change a component API/state owner | [components](references/components.md) | The smallest compatible extension of the actual owner |
@@ -248,7 +248,10 @@ Changed recovery paths also use [recovery verification](references/review.md#ver
 including narrow behavioral changes, without starting a page-wide visual critique.
 
 Report the useful result: reused/extended owners, deliberate differences, checks
-actually performed, and unresolved gaps.
+actually performed, and unresolved gaps. When a build leaves open placeholder
+slots, synthetic product fragments or unwired forms, close with a concise
+[Material Ask](references/imagery.md#prepare-and-inspect-delivery) listing each
+open slot and the single piece of real material that would most improve the page.
 When the session holds corrections worth keeping, add the one-line
 [offer to record them](references/learn-from-corrections.md#when-it-runs);
 run that workflow only if the user accepts. Source inspection supports source claims;

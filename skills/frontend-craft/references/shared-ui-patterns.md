@@ -259,6 +259,23 @@ Audit those paths instead of assuming a shared class guarantees propagation.
 Keep variant class names statically discoverable by Tailwind and follow the
 installed version's rules for scoped styles and class generation.
 
+Guard against Tailwind v4 and shadcn/ui token footguns:
+
+- **Never define `--spacing-<name>` inside `@theme`:** named spacing tokens
+  break Tailwind v4's `w-`, `max-w-`, `p-` and `gap-` scale calculations (for
+  example, `--spacing-xl` overrides `max-w-xl`).
+- **Scope colliding `@theme` overrides on single-page additions:** watch the 9
+  colliding `@theme` names (`--text-xs` through `--text-3xl` and `--ease-*`)
+  that globally mutate existing pages in an established app; scope overrides to
+  a page root when the change is not application-wide.
+- **Preserve cascade layers and `@import` order:** wrap global base element
+  rules in `@layer base` (or `layer(base)` on imports) so they do not outrank
+  Tailwind v4 utilities, and place `@import` statements above any CSS rule
+  because CSS silently ignores `@import` after rules.
+- **Account for shadcn/ui `@theme inline` role collisions:** when mapping
+  tokens in shadcn/ui projects, account for semantic roles where `--accent` is
+  the hover surface and `--muted` is a quiet background inside `@theme inline`.
+
 ## Verify propagation and keep ownership discoverable
 
 Trace every intended consumer in the declared change scope to the selected

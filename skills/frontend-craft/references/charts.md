@@ -7,7 +7,8 @@ data alternative. Reuse the project's chart wrapper, units, formatting and theme
 
 Identify the decision, variables, units, time grain, denominator, missingness and
 number of series. Distinguish observed zero from absent data and actuals from
-forecasts. If exact lookup matters more than a pattern, a table may be the best UI.
+forecasts. If exact lookup matters more than a pattern, a table may be the best
+UI; for a single value, render a single stat tile rather than a one-bar chart.
 
 | Question | Candidate | Limitation or alternative |
 | --- | --- | --- |
@@ -30,12 +31,19 @@ to the actual dataset rather than copying a catalog's preferred style.
 Label units, aggregation, date range and material filters. Expose relevant sample
 size and uncertainty. Use comparable scales for comparisons; if truncating an
 axis or using a logarithmic scale, make that decision apparent and justify it.
-Avoid dual axes or decorative 3D that make comparisons ambiguous. Do not smooth
-away real gaps or silently resample data to make a cleaner shape.
+Avoid dual y-axes—use **small multiples** sharing aligned axes instead—and avoid
+decorative 3D that makes comparisons ambiguous. Do not smooth away real gaps or
+silently resample data to make a cleaner shape.
 
 Preserve series identity across filters/themes through names and stable tokens.
-Use labels, line styles, shapes or patterns alongside color. Check empty, loading,
-single-point, negative-value and large-label states as the dataset permits.
+Emphasize one focal series in the accent role and keep context series neutral.
+Use labels, line styles, shapes or patterns alongside color. **Text never wears
+the data colour:** keep axis labels, titles and legend text in standard ink and
+muted-text tokens and identify each series with a swatch or marker beside the
+label so text contrast never breaks. On [dark grounds](visual-details.md#design-a-dark-theme),
+lower sparkline and area-chart gradient fill opacity so fills do not muddy
+gridlines or adjacent series. Check empty, loading, single-point, negative-value
+and large-label states as the dataset permits.
 
 For a changing series, title the chart with its measure; a fixed report can lead
 with a finding its data supports. Trim KPI narration without losing the comparison:

@@ -31,10 +31,17 @@ inherit tabular figures. See [numeric variants](https://developer.mozilla.org/en
 
 Apply refinements within the approved type system. Confirm the actual loaded
 family, weights and language glyphs before tuning spacing; a fallback render may
-have different metrics. Match display and body roles to the font's intended use.
-Use size, weight and spacing to clarify hierarchy without introducing near-identical
-sizes or making every line equally emphatic. A display face that works in a hero
-may be unsuitable for instructions or long reading.
+have different metrics. Set `font-synthesis: none` and load the actual weights
+and italics used (or a variable font, loading only needed axes/weights) so the
+browser never fabricates faux bold or faux oblique. Pair `font-display: swap`
+and `<link rel="preconnect">` with metric-matched `@font-face` fallback
+descriptors (`size-adjust`, `ascent-override`, `descent-override`,
+`line-gap-override`) so web-font swap does not reflow the fold (see
+[CLS](performance.md#diagnose-the-affected-metric)). Match display and body
+roles to the font's intended use. Use size, weight and spacing to clarify
+hierarchy without introducing near-identical sizes or making every line equally
+emphatic. A display face that works in a hero may be unsuitable for instructions
+or long reading.
 
 Inspect tracking and line spacing at each relevant size rather than applying one
 display adjustment everywhere. Check accented letters, ascenders, descenders and
@@ -42,18 +49,28 @@ italic overhang against adjacent lines and clipping containers. Author line brea
 only when they preserve meaning across supported widths and translations; retain
 the logical reading order and let longer content adapt.
 
-Cap continuous body copy at about 60–75 characters per line. Line height scales
-inversely with size: body text needs roomy leading (about 1.4–1.6), display sizes
-tighten toward 1.0–1.2. Prefer `text-wrap: balance` for short titles and
-`text-wrap: pretty` for descriptions over manual breaks. Keep display tracking no tighter than about −0.04em, body
-tracking at the default and wide tracking for short labels only; light display
-weights need a face loaded for that purpose. Avoid justified or all-caps body text.
+Cap continuous body copy at about 60–75 characters per line, and set heading
+`max-width` in `ch` on the heading element itself rather than its wrapper so
+sibling copy is not constrained with it. Line height scales inversely with size:
+body text needs roomy leading (about 1.4–1.6), display sizes tighten toward
+1.0–1.2, and wrapping uppercase display headings stay at `line-height >= 1.0`.
+Prefer `text-wrap: balance` for short titles and `text-wrap: pretty` for
+descriptions over manual breaks. Keep display tracking no tighter than about
+−0.04em—condensed and heavy display faces tolerate far less (`0` to `−0.015em`;
+touching glyphs are a defect)—body tracking at the default and wide tracking for
+short labels only; light display weights need a face loaded for that purpose.
+Keep unit and shortcut pairs together with non-breaking spaces (`10&nbsp;MB`,
+`⌘&nbsp;K`). Avoid all-caps body text, and never justify body text without
+`hyphens: auto`.
 
 Judge alignment optically as well as by boxes: round letters, diagonal edges and
-punctuation can appear inset even when their bounds align. Any small correction
-belongs to the affected display role and must remain sound with other strings,
-fonts and viewport sizes. Avoid global offsets or clipping that hide a symptom.
-Distinguish a deliberate expressive treatment from a visible legibility defect.
+punctuation can appear inset even when their bounds align. Keep one icon set
+and stroke weight rendered at native pixel-grid multiples (`16`, `20`, `24`,
+`32`), aligned optically to the first line of multi-line text. Any small
+correction belongs to the affected display role and must remain sound with other
+strings, fonts and viewport sizes. Avoid global offsets or clipping that hide a
+symptom. Distinguish a deliberate expressive treatment from a visible legibility
+defect.
 
 ## Isolate embedded direction
 
@@ -136,7 +153,9 @@ raw value to look right in dark is a missing token.
 - **Elevation is lightness.** Cast shadows have little to fall on. Give each
   layer (page, subtle, raised, overlay) a slightly lighter surface and, where
   needed, a faint hairline; keep any shadow soft and only to anchor a floating
-  element. A shadow as the sole depth cue reads as a smudge.
+  element. A shadow as the sole depth cue reads as a smudge. Avoid cards darker
+  than the base canvas (they read as sunken holes), and verify hairline/border
+  contrast against raised surfaces as well as the base canvas.
 - **Avoid the extremes.** A pure `#000` page and `#fff` text produce harsh
   contrast and halation for some readers and leave no darker step below the page.
   Use a near-black surface and an off-white text role, and keep secondary text on
@@ -151,19 +170,30 @@ raw value to look right in dark is a missing token.
   placeholder text explicit tokens that stay legible.
 - **Make focus visible.** A focus ring tuned for light can vanish on dark. Give
   it its own role per theme and tab through every control in both.
-- **Handle assets.** Photos may need a softer crop or overlay; stroked or
-  `currentColor` icons usually carry over; illustrations, charts, code highlighting
-  themes, logos and skeleton placeholders each need a dark counterpart or a check
-  that they remain visible on every surface level, including raised cards. Chart
-  series keep their meaning and labels per [charts](charts.md).
-- **Compensate type only if it looks thin.** Light-on-dark text can look lighter
-  and tighter; adjust weight or line height for the theme only after seeing it
-  in the shipped face.
+- **Handle assets.** Never apply CSS `invert()` or `brightness()` hacks to
+  raster photographs—plate light photos inside a raised surface well instead, or
+  use a softer crop or directional scrim. Stroked or `currentColor` icons
+  usually carry over; illustrations, charts, code highlighting themes, logos and
+  skeleton placeholders each need a dark counterpart or a check that they
+  remain visible on every surface level, including raised cards. Chart series
+  keep their meaning and labels per [charts](charts.md).
+- **Inspect type weight in both directions.** Light-on-dark text can bloom via
+  halation on heavier strokes or look overly faint on thin ones; inspect
+  variable-font weight in both directions and adjust weight or line height for
+  the theme only after seeing it in the shipped face.
+- **Optional surface texture/grain.** When subtle grain is part of an approved
+  design, render it with pure CSS or an inline SVG `data:` URI marked
+  `pointer-events: none` and `aria-hidden="true"`, never animate it, verify text
+  contrast *over* the textured composite, and flip `feTurbulence` color-matrix
+  rows to light specks on dark grounds so dark grain does not vanish.
 
 Respect `prefers-color-scheme` as the default and offer System, Light and Dark;
-persist an explicit choice and apply it before first paint (an early inline
-script that sets the theme attribute) so a reload does not flash the other
-theme. Declare `color-scheme` so native controls and scrollbars match.
+wire the cascade cleanly with an explicit override selector (`[data-mode="dark"]`)
+paired with `@media (prefers-color-scheme: dark) { :root:not([data-mode]) { ... } }`
+so an unset attribute follows the OS while an explicit choice always wins.
+Persist that choice and apply it before first paint (an early inline script that
+sets the theme attribute) so a reload does not flash the other theme. Declare
+`color-scheme` so native controls and scrollbars match.
 
 Measure contrast per theme against the actual surface, not once: body text,
 large text and UI components, the focus ring against every surface level, and

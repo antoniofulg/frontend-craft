@@ -230,6 +230,12 @@ which judges only drawn states. A state the production view cannot express is
 noted, not faked. A prototype of an implemented surface follows
 [redesign parity](review.md#prove-redesign-parity).
 
+**Forced-state previews.** For static side-by-side inspection of pseudo-states
+without hovering each control manually, preview harnesses may pair pseudo-classes
+with helper classes (such as `.btn:hover, .btn.is-hover`, `.is-focus`,
+`.is-active`). Keep those helpers strictly inside the preview harness; never
+ship them to production.
+
 **Journeys.** To show a flow, link states with edges. Name each edge by the
 exact text of the real button or link that causes it, so a reviewer can find it
 in the product. Each state is reachable from the start, and a state with no

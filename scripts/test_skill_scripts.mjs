@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { test } from "node:test";
@@ -16,6 +16,7 @@ const SCRIPTS = join(ROOT, "skills", "frontend-craft", "scripts");
 const FIXTURES = join(ROOT, "evals", "fixtures", "token-drift");
 const { parseColor, wcagContrast, apcaLc } = await import(join(SCRIPTS, "check-contrast.mjs"));
 const { scanText } = await import(join(SCRIPTS, "detect-token-drift.mjs"));
+const { scanSources, compareInventories } = await import(join(SCRIPTS, "check-redesign-parity.mjs"));
 
 const cli = (script, ...args) => {
   const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { encoding: "utf8" });
@@ -148,4 +149,304 @@ test("token drift CLI: token paths skipped, clean exit 0, drift exit 1, bad inpu
   assert.equal(cli("detect-token-drift.mjs").code, 2);
   assert.equal(cli("detect-token-drift.mjs", join(FIXTURES, "missing")).code, 2);
   assert.equal(cli("detect-token-drift.mjs", FIXTURES, "--bogus").code, 2);
+});
+
+const SAMPLE_BEFORE_HTML = `<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="/old-theme.css">
+    <script src="/analytics.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/pricing">Pricing</a>
+      <a href="#features">Features</a>
+      <img src="/logo.svg" alt="Acme">
+    </header>
+    <main>
+      <h1>Ship faster with Acme</h1>
+      <h2>Simple pricing</h2>
+      <p>Trusted by 1,200 teams with 99.9% uptime. Start at $49 for 30 days with 24/7 support and zero setup friction across every workspace.</p>
+      <form action="/api/signup" onsubmit="handleSignup(event)">
+        <input type="hidden" name="csrf_token" value="abc">
+        <input name="email" type="email" data-testid="email-input">
+        <button type="submit" data-testid="cta-submit" data-track-click="hero-cta" onclick="trackCta()">Start trial</button>
+      </form>
+      <div id="modal" class="dialog-panel" data-state="closed">Modal content</div>
+    </main>
+  </body>
+</html>
+`;
+
+const SAMPLE_APP_JS = `
+const modal = document.getElementById("modal");
+const panel = document.querySelector(".dialog-panel[data-state]");
+function openModal() {
+  if (modal && panel) modal.classList.add("open");
+}
+`;
+
+test("redesign parity: restyled markup passes cleanly (exit 0) and skips symlinks/node_modules", () => {
+  const dir = mkdtempSync(join(tmpdir(), "parity-pass-"));
+  try {
+    const beforeDir = join(dir, "before");
+    const afterDir = join(dir, "after");
+    const nmDir = join(beforeDir, "node_modules");
+    mkdirSync(beforeDir);
+    mkdirSync(afterDir);
+    mkdirSync(nmDir);
+
+    writeFileSync(join(beforeDir, "index.html"), SAMPLE_BEFORE_HTML);
+    writeFileSync(join(beforeDir, "app.js"), SAMPLE_APP_JS);
+    // Should be skipped by walker
+    writeFileSync(join(nmDir, "ignored.html"), `<a href="/never-seen">Ignored</a>`);
+    const secretFile = join(dir, "outside.html");
+    writeFileSync(secretFile, `<a href="/symlink-target">Symlink</a>`);
+    symlinkSync(secretFile, join(beforeDir, "linked.html"));
+
+    // Restyled markup: new layout, classes, stylesheet, reversed hidden input attr order
+    writeFileSync(
+      join(afterDir, "index.html"),
+      `<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="/new-design-system.css">
+    <script src="/analytics.js"></script>
+  </head>
+  <body class="surface-canvas">
+    <nav class="top-nav">
+      <a class="nav-link" href="/pricing">See Pricing</a>
+      <a class="nav-link" href="#features">Explore Features</a>
+      <img class="brand-mark" src="/logo.svg" alt="Acme">
+    </nav>
+    <section class="hero-grid">
+      <h1 class="display-xl">Ship <span>faster</span> with Acme</h1>
+      <h2 class="eyebrow">Simple pricing</h2>
+      <p class="lead">Trusted by 1,200 teams with 99.9% uptime. Plans begin at $49 for 30 days with 24/7 support and zero setup friction across every workspace.</p>
+      <form class="signup-card" action="/api/signup" onsubmit="handleSignup(event)">
+        <input name="csrf_token" type="hidden" value="abc">
+        <input type="email" name="email" class="input-lg" data-testid="email-input">
+        <button class="btn-primary" data-track-click="hero-cta" data-testid="cta-submit" onclick="trackCta()" type="submit">Start free trial</button>
+      </form>
+      <aside id="modal" class="dialog-panel redesigned-sheet" data-state="closed">Modal content</aside>
+    </section>
+  </body>
+</html>
+`,
+    );
+    writeFileSync(join(afterDir, "app.js"), SAMPLE_APP_JS);
+
+    const snapPath = join(dir, "before.json");
+    const snap = cli("check-redesign-parity.mjs", "--snapshot", beforeDir, "--out", snapPath);
+    assert.equal(snap.code, 0, snap.err);
+
+    const parsed = JSON.parse(readFileSync(snapPath, "utf8"));
+    assert.deepEqual(parsed.hard.links, ["#features", "/api/signup", "/pricing"]);
+    assert.deepEqual(parsed.hard.hiddenInputs, ["csrf_token"]);
+    assert.deepEqual(parsed.hard.fields, ["csrf_token", "email"]);
+    assert.equal(parsed.hard.forms, 1);
+    assert.equal(parsed.hard.submitControls, 1);
+    assert.deepEqual(parsed.hard.handlers, { onclick: 1, onsubmit: 1 });
+    assert.deepEqual(parsed.hard.hooks, [
+      'data-testid="cta-submit"',
+      'data-testid="email-input"',
+      'data-track-click="hero-cta"',
+    ]);
+    assert.deepEqual(parsed.hard.scripts, ["/analytics.js"]);
+    assert.deepEqual(parsed.hard.queriedSelectors, ["#modal", ".dialog-panel", "[data-state]"]);
+    assert.equal(parsed.hard.hiddenToggleRisk, false);
+
+    // Compare against directory
+    const cmp = cli("check-redesign-parity.mjs", "--compare", snapPath, afterDir, "--strict-soft");
+    assert.equal(cmp.code, 0, cmp.out + cmp.err);
+    assert.match(cmp.out, /Redesign parity: PASS/);
+
+    // Also test --compare with a precomputed after.json
+    const afterSnapPath = join(dir, "after.json");
+    assert.equal(cli("check-redesign-parity.mjs", "--snapshot", afterDir, "--out", afterSnapPath).code, 0);
+    const cmpJson = cli("check-redesign-parity.mjs", "--compare", snapPath, afterSnapPath, "--json", "--strict-soft");
+    assert.equal(cmpJson.code, 0, cmpJson.err);
+    const report = JSON.parse(cmpJson.out);
+    assert.equal(report.ok, true);
+    assert.equal(report.strictOk, true);
+    assert.deepEqual(report.hardFailures, []);
+    assert.deepEqual(report.softWarnings, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("redesign parity: hard parity failure (exit 1) when link, hidden input, hook, or queried #modal is removed", () => {
+  const dir = mkdtempSync(join(tmpdir(), "parity-hard-"));
+  try {
+    const beforeDir = join(dir, "before");
+    const afterDir = join(dir, "after");
+    mkdirSync(beforeDir);
+    mkdirSync(afterDir);
+
+    writeFileSync(join(beforeDir, "index.html"), SAMPLE_BEFORE_HTML);
+    writeFileSync(join(beforeDir, "app.js"), SAMPLE_APP_JS);
+
+    // Drop /pricing link, csrf_token hidden input, cta-submit data-testid, and #modal id
+    const brokenHtml = SAMPLE_BEFORE_HTML
+      .replace(`<a href="/pricing">Pricing</a>`, `<span>Pricing</span>`)
+      .replace(`<input type="hidden" name="csrf_token" value="abc">`, "")
+      .replace(` data-testid="cta-submit"`, "")
+      .replace(` id="modal"`, "");
+    writeFileSync(join(afterDir, "index.html"), brokenHtml);
+    writeFileSync(join(afterDir, "app.js"), SAMPLE_APP_JS);
+
+    const snapPath = join(dir, "before.json");
+    assert.equal(cli("check-redesign-parity.mjs", "--snapshot", beforeDir, "--out", snapPath).code, 0);
+
+    const cmp = cli("check-redesign-parity.mjs", "--compare", snapPath, afterDir, "--json");
+    assert.equal(cmp.code, 1);
+    const report = JSON.parse(cmp.out);
+    assert.equal(report.ok, false);
+    assert.ok(report.hardFailures.some(m => m.includes("/pricing")), report.hardFailures.join("\n"));
+    assert.ok(report.hardFailures.some(m => m.includes("csrf_token")), report.hardFailures.join("\n"));
+    assert.ok(report.hardFailures.some(m => m.includes('data-testid="cta-submit"')), report.hardFailures.join("\n"));
+    assert.ok(report.hardFailures.some(m => m.includes("#modal")), report.hardFailures.join("\n"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("redesign parity: soft parity warnings exit 0 normally and exit 1 with --strict-soft", () => {
+  const dir = mkdtempSync(join(tmpdir(), "parity-soft-"));
+  try {
+    const beforeDir = join(dir, "before");
+    const afterDir = join(dir, "after");
+    mkdirSync(beforeDir);
+    mkdirSync(afterDir);
+
+    writeFileSync(join(beforeDir, "index.html"), SAMPLE_BEFORE_HTML);
+    writeFileSync(join(beforeDir, "app.js"), SAMPLE_APP_JS);
+
+    // Keep all hard invariants intact, but drop a heading, numeric figures, and >40% of visible words
+    const trimmedHtml = `<!doctype html>
+<html>
+  <head><script src="/analytics.js"></script></head>
+  <body>
+    <a href="/pricing">Go</a>
+    <a href="#features">Go</a>
+    <img src="/logo.svg" alt="">
+    <h1>Ship faster with Acme</h1>
+    <form action="/api/signup" onsubmit="handleSignup(event)">
+      <input type="hidden" name="csrf_token" value="abc">
+      <input name="email" type="email" data-testid="email-input">
+      <button type="submit" data-testid="cta-submit" data-track-click="hero-cta" onclick="trackCta()">Go</button>
+    </form>
+    <div id="modal" class="dialog-panel" data-state="closed">Ok</div>
+  </body>
+</html>
+`;
+    writeFileSync(join(afterDir, "index.html"), trimmedHtml);
+    writeFileSync(join(afterDir, "app.js"), SAMPLE_APP_JS);
+
+    const snapPath = join(dir, "before.json");
+    assert.equal(cli("check-redesign-parity.mjs", "--snapshot", beforeDir, "--out", snapPath).code, 0);
+
+    const normal = cli("check-redesign-parity.mjs", "--compare", snapPath, afterDir);
+    assert.equal(normal.code, 0, normal.out + normal.err);
+    assert.match(normal.out, /Soft parity: \d+ warning/);
+    assert.match(normal.out, /Missing heading: Simple pricing/);
+    assert.match(normal.out, /Missing figure: \$49/);
+    assert.match(normal.out, /Visible word count dropped >40%/);
+
+    const strict = cli("check-redesign-parity.mjs", "--compare", snapPath, afterDir, "--strict-soft");
+    assert.equal(strict.code, 1, strict.out + strict.err);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("redesign parity: hiddenToggleRisk detected without [hidden] CSS rule and cleared when present", () => {
+  const dir = mkdtempSync(join(tmpdir(), "parity-hidden-"));
+  try {
+    const riskyDir = join(dir, "risky");
+    const safeDir = join(dir, "safe");
+    mkdirSync(riskyDir);
+    mkdirSync(safeDir);
+
+    const html = `<div id="drawer" hidden>Drawer</div>`;
+    const js = `const d = document.getElementById("drawer"); d.hidden = true;`;
+
+    writeFileSync(join(riskyDir, "index.html"), html);
+    writeFileSync(join(riskyDir, "app.js"), js);
+    writeFileSync(join(riskyDir, "styles.css"), `#drawer { display: flex; }`);
+
+    writeFileSync(join(safeDir, "index.html"), html);
+    writeFileSync(join(safeDir, "app.js"), js);
+    writeFileSync(join(safeDir, "styles.css"), `#drawer { display: flex; }\n[hidden] { display: none !important; }`);
+
+    const riskySnap = cli("check-redesign-parity.mjs", "--snapshot", riskyDir);
+    assert.equal(riskySnap.code, 0, riskySnap.err);
+    const riskyData = JSON.parse(riskySnap.out);
+    assert.equal(riskyData.hard.hiddenToggleRisk, true);
+
+    const safeSnap = cli("check-redesign-parity.mjs", "--snapshot", safeDir);
+    assert.equal(safeSnap.code, 0, safeSnap.err);
+    const safeData = JSON.parse(safeSnap.out);
+    assert.equal(safeData.hard.hiddenToggleRisk, false);
+
+    // Compare also reports hiddenToggleRisk in notes when risky, and clears it when safe
+    const safePath = join(dir, "safe.json");
+    writeFileSync(safePath, safeSnap.out);
+    const cmpRisky = cli("check-redesign-parity.mjs", "--compare", safePath, riskyDir, "--json");
+    assert.equal(cmpRisky.code, 0);
+    const riskyReport = JSON.parse(cmpRisky.out);
+    assert.equal(riskyReport.hiddenToggleRisk, true);
+    assert.ok(riskyReport.notes.some(n => n.includes("hiddenToggleRisk")));
+
+    const cmpSafe = cli("check-redesign-parity.mjs", "--compare", safePath, safeDir, "--json");
+    assert.equal(cmpSafe.code, 0);
+    const safeReport = JSON.parse(cmpSafe.out);
+    assert.equal(safeReport.hiddenToggleRisk, false);
+    assert.deepEqual(safeReport.notes, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("redesign parity: JSX handlers, React Hook Form register(), and CLI error/help exit codes", () => {
+  const before = scanSources([
+    {
+      path: "Form.tsx",
+      ext: ".tsx",
+      text: `
+        import { useForm } from "react-hook-form";
+        export function SignupForm() {
+          const { register } = useForm<FormValues>();
+          return (
+            <form onSubmit={(e) => e.preventDefault()}>
+              <h1>Don't miss out</h1>
+              <input {...register("company")} />
+              <button onClick={() => track()} type="submit" data-testid="submit-btn">Join</button>
+            </form>
+          );
+        }
+      `,
+    },
+  ]);
+  assert.deepEqual(before.hard.fields, ["company"]);
+  assert.deepEqual(before.hard.handlers, { onClick: 1, onSubmit: 1 });
+  assert.deepEqual(before.hard.hooks, ['data-testid="submit-btn"']);
+  assert.deepEqual(before.soft.headings, ["Don't miss out"]);
+  assert.equal(compareInventories(before, before).strictOk, true);
+
+  assert.equal(cli("check-redesign-parity.mjs", "--help").code, 0);
+  assert.equal(cli("check-redesign-parity.mjs", "-h").code, 0);
+  for (const bad of [
+    [],
+    ["--bogus"],
+    ["--snapshot"],
+    ["--snapshot", join(FIXTURES, "does-not-exist")],
+    ["--compare"],
+    ["--compare", join(FIXTURES, "missing.json"), FIXTURES],
+    ["--snapshot", FIXTURES, "--json"],
+    ["--snapshot", "--compare", "a.json", FIXTURES],
+  ]) {
+    assert.equal(cli("check-redesign-parity.mjs", ...bad).code, 2, bad.join(" "));
+  }
 });

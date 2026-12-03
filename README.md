@@ -5,7 +5,7 @@ cooperate when both are present.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.31.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.31.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.32.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.32.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.2.0** | Social videos, landing-page loops, product demos, recordable 16:9 web presentations, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.2.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
@@ -689,6 +689,11 @@ The [0.31.0 verification record](evals/verification-0.31.0.md) covers
 testing, design intake and token mapping, review modes, safe dead-code cleanup
 and overlapping reference refinements) and `video-craft` 0.2.0 (recordable 16:9
 web presentations).
+
+The [0.32.0 verification record](evals/verification-0.32.0.md) covers real-brand
+truth, visitor-job anatomy, redesign depth and parity (`check-redesign-parity.mjs`),
+tiered visual review, CSS/Tailwind v4/scroll-driven craft and typography,
+imagery, dark-mode and chart upgrades.
 
 ## License and sources
 

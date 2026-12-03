@@ -315,6 +315,36 @@ remain. Limit open-ended aesthetic iteration to three rounds; report material
 issues still unresolved, without treating the limit as a pass. A read-only review
 ends with findings and does not enter the fix loop.
 
+### Hero-first checkpoint
+
+Optional for new public pages and full redesigns: inspect the opening viewport
+(`375×812`, `1280×800`, `1440×900`, `1920×1080`) before building below-the-fold
+sections, while weak hierarchy or generic framing is still cheap to replace.
+Apply the **delete the visual in your head** test: if the hero communicates the
+exact same thing without its visual, that visual is decorative or too weak and
+needs to carry real subject evidence before you build the rest of the page.
+
+### Fresh-context visual review
+
+Optional complement to [binding design comparison](#compare-a-render-with-a-binding-design)
+when an independent visual check is helpful and the host can start a fresh
+reviewer without builder context or source code:
+
+- **Blind comprehension opener:** before reading the brief, the fresh reviewer
+  writes two lines from the captures alone—*what the page is about* and *the one
+  thing a visitor remembers*—then checks **Seen before** (template convergence),
+  **Clean** (elements without a job or empty scroll screens) and **Carried**
+  (whether the visual idea survives past the hero).
+- **Four-state verdict (`recapture | rebuild | fix | ship`):** `recapture` (blank
+  frame, unhydrated view, broken image or HTTP `>= 400` font/CSS fallback)
+  invalidates the evidence and does not burn a review or fix round. After fixes,
+  re-invoke the fresh reviewer only on `rebuild` or Floor/blocking defects;
+  otherwise the builder self-scores each fix against recaptures as `resolved`,
+  `partial` or `unresolved`.
+- **Closing anti-dilution line:** end the critique with one line naming **what
+  must not be diluted while fixing** so repair passes do not sand away what
+  already works.
+
 ## Sweep a page across viewports
 
 Use for "review this page on every screen size", "check small viewports", "find
@@ -329,17 +359,45 @@ critique with measurement; do not start a second review loop.
    scroll the whole page in steps of about 60% of the viewport height with a short
    pause, so reveals, lazy sections and embedded frames mount. Let the page settle
    before measuring.
-3. **Measure in the page, and in every same-origin frame.** One script returns
-   findings as data per viewport: horizontal scroll (document `scrollWidth` minus
-   viewport width); boxes past a side edge that no ancestor clips; text cut by its
-   own box, told apart from intended ellipsis and line clamps; text boxes on top of
-   each other (neither contains the other, shared area at least a quarter of the
-   smaller); text under 12 px; touch targets under 40 px on narrow viewports only;
-   containers that cut their content vertically; console and page errors. Apply
-   [measurement validity](#critique-the-rendered-composition) first. On narrow
-   widths with text fields, also list fixed or sticky bottom actions: emulation
-   never opens a software keyboard, so check them in code against the keyboard
-   row of [mobile web](interaction-accessibility.md#mobile-web).
+3. **Measure in the page, and in every same-origin frame** using the project's
+   existing browser, Playwright or DevTools pass (no extra dependency). Apply
+   [measurement validity](#critique-the-rendered-composition) first, then run one
+   script returning findings as data per viewport:
+   - **Capture validity (`recapture`):** verify `img.complete && img.naturalWidth > 0`
+     on visible images and flag failed font or stylesheet requests (HTTP `>= 400`
+     or request failure); reject and retake captures rendered with broken media
+     or fallback fonts.
+   - **Overflow, occlusion and stuck-hidden text:** horizontal scroll (document
+     `scrollWidth` minus viewport width); boxes past a side edge that no ancestor
+     clips; text cut by its own box (excluding intended ellipsis and line clamps);
+     text boxes on top of each other (neither contains the other, shared area at
+     least a quarter of the smaller); containers that cut content vertically;
+     `document.elementsFromPoint` spot-checks confirming non-sticky elements,
+     images or pseudo-elements do not paint over text; large blocks of body text
+     stuck at `opacity: 0` after load and scroll; and console or page errors.
+   - **Mobile content-loss, off-screen tables and wrapping:** compare visible
+     non-nav content between wide desktop (`1440px`) and phone (`375px`) so
+     substantial copy is not silently hidden on mobile; flag tables opening with
+     multiple columns pushed off-screen; check `Range.getClientRects()` (or
+     rendered line count) at intermediate widths (`768`, `1024`, `1280`) to catch
+     buttons or primary nav links wrapping onto 2+ lines; and flag touch targets
+     under 40 px on narrow viewports only.
+   - **Rendered typography and spacing:** overly wide lines (`> ~88ch` across
+     `>= 3` lines) or narrow text slivers (`< 8 × fontSize` across `>= 4` lines);
+     heading proximity inversion (heading closer to the preceding section than its
+     own content); cramped boxes (text `< max(8px, 0.5em)` from a container edge
+     or `< 8px` from a phone edge); straining text (`< 12px` running, `< 11px`
+     functional, or `< 1.3` multi-line `line-height`); and single-item orphan rows
+     on multi-column grids.
+   - **Focus, control and pixel-behind contrast:** Tab interactive controls to
+     verify a visible style delta and `>= 3:1` focus-ring contrast against
+     adjacent pixels, plus `>= 3:1` border or fill contrast on form controls
+     (`<input>`, `<textarea>`, `<select>`); wherever text sits over a photo or
+     gradient, verify contrast against actual rendered pixels rather than CSS
+     token math alone.
+   On narrow widths with text fields, also list fixed or sticky bottom actions:
+   emulation never opens a software keyboard, so check them in code against the
+   keyboard row of [mobile web](interaction-accessibility.md#mobile-web).
 4. **Capture each section**, at up to five scroll positions for tall ones, and have
    the images read by a reviewer. Numbers find what the eye misses (a 3 px
    overflow); images find what numbers miss (an empty block, a line through an icon).
@@ -541,6 +599,9 @@ there outside the change as gaps without fixing them. In a review, report each
 | Do defaults match the common real case, and do users edit the base value directly (uncheck a day) instead of adding an exception with its own toggle, keeping at least one valid option where required? | [model the real domain](components.md#model-the-real-domain) |
 | Do time ranges handle next-day closes, 24-hour days and overnight overlaps, with clock times formatted by one locale helper? | [locale-sensitive values](interaction-accessibility.md#locale-sensitive-values-and-messages) |
 | Does a summary or live preview show the whole entity, grouped by category, with short display labels that keep names the user set and leave stored names unchanged? | [summaries and live previews](components.md#summaries-and-live-previews) |
+| Do Tabbed controls show a visible focus delta with `>= 3:1` focus-ring contrast, do form controls (`<input>`, `<textarea>`, `<select>`) meet `>= 3:1` border/fill contrast, and does text over photos or gradients pass contrast against actual rendered pixels? | [viewport sweep](#sweep-a-page-across-viewports) |
+| Are rendered captures valid (`img.complete && img.naturalWidth > 0`, no failed font/CSS requests), free of non-sticky text occlusion (`elementsFromPoint`) and stuck `opacity: 0` body copy, with no silent mobile content loss (`1440px` vs `375px`), off-screen multi-column tables or unexpected 2+-line button/nav wraps at `768`/`1024`/`1280`? | [viewport sweep](#sweep-a-page-across-viewports) |
+| Does rendered type and spacing pass line-length/sliver bounds (`<= ~88ch`, `>= 8 × fontSize`), heading proximity, box/phone edge padding (`>= max(8px, 0.5em)` / `>= 8px`), readable sizes (`>= 12px` running, `>= 11px` functional, `>= 1.3` multi-line `line-height`) and multi-column grid balance without single-item orphan rows? | [viewport sweep](#sweep-a-page-across-viewports) |
 | When the change redesigns or replaces an existing form, flow or screen, does the delivery include a code-derived inventory (with `path:line`), a side-by-side render and a parity table with every removal listed first? | [redesign parity](#prove-redesign-parity) |
 
 ## Prove redesign parity
@@ -549,17 +610,43 @@ Before redesigning or replacing an existing form, flow or screen that users rely
 prove that nothing is lost silently. Why: a redesign judged by how it looks
 drops fields, validation and help text that nobody notices until users need them.
 
+**Name the redesign depth first:**
+
+- **`polish`:** layout and visual system stay; fix only defects, states, contrast,
+  motion and token drift, and report structural flaws as recommendations instead
+  of rebuilding.
+- **`restyle`:** layout stays; visual system changes (color, type, radius,
+  elevation, controls).
+- **`full`:** content and wiring stay; visual system and composition change.
+
+Depths do not blend: a `polish` pass that concludes the concept is wrong
+recommends a `full` redesign rather than smuggling one in.
+
 1. **Inventory from the code.** List every field, control, validation rule,
    help or error text, state (empty, pending, error, disabled) and conditional
    branch, each with its `path:line`. Derive it from source, not from a
-   screenshot, which shows only one state.
+   screenshot, which shows only one state. Separate what must survive into two
+   tiers:
+   - **Hard parity (wiring):** links, form fields, hidden inputs and submits,
+     event handlers, test and analytics hooks (`data-testid`, `data-track*`,
+     `data-analytics*`), `<script src>`, JS-queried DOM selectors and the
+     `[hidden]` CSS guard.
+   - **Soft parity (content):** headings, numeric figures, image sources, element
+     IDs and `> 40%` total word-count drops.
+   For static or rendered HTML snapshots, the optional zero-dependency helper
+   [`check-redesign-parity.mjs`](../scripts/check-redesign-parity.mjs) can
+   capture and compare that inventory.
 2. **Render both.** Show the current and the proposed version side by side in
-   matching states, viewport and theme. When rendering is unavailable, say so
-   and compare source states.
+   matching states, viewport and theme. When no visual-diff tool exists, a
+   disposable local side-by-side HTML diff view helps before/after inspection.
+   When rendering is unavailable, say so and compare source states.
 3. **Include a parity table** in the proposal or delivery report. Mark each
    inventory item kept, moved, changed or removed, with the reason. List every
    removal at the top, so the owner approves it explicitly.
-4. **Keep the scope.** Change only what the stated problem requires.
+4. **Keep the scope.** Change only what the stated depth and problem require.
+5. **Ask: "What did the old page do better?"** Every post-redesign review must
+   answer this explicitly—listing anything a visitor could do, read or find
+   before that is harder now—before calling the redesign ready.
 
 A prototype or redesign of a surface that is already implemented starts as a
 transcription of its current anatomy and the components that ship it, plus
@@ -576,16 +663,22 @@ behavior and backend APIs simultaneously**. Preserve functional equivalence
 first in vertical slices that keep the existing product runnable, then modernize
 or optimize in a separate step.
 
-Check: every inventory row has a status, and no item is missing from the new
-version without appearing in the removals list.
+Check: every inventory row has a status, no hard-parity wiring is broken, no
+item is missing from the new version without appearing in the removals list, and
+"What did the old page do better?" is answered.
 
 ## Check generated-interface defaults
 
 These defaults recur in generated and template interfaces. They pass linters
-because they are decisions, not syntax. A match is a finding to confirm at its
-source and in the rendered state, not an automatic defect: approved direction, a
-marketing piece, an overlay on imagery or a contrast reference can justify the
-exception. Record that reason beside the code or in the finding.
+because they are decisions, not syntax. In the [finding tiers](#consolidate-findings),
+a match is a **Default** finding—waivable only with concrete, surface-specific
+guard evidence (approved direction, a marketing piece, an overlay on imagery or
+a contrast reference), never generic boilerplate. Confirm the match at its
+source and rendered state and record the reason beside the code or in the
+finding. When a project intentionally waives the same default repeatedly for a
+consistent product reason, propose recording it as a house rule through
+[learn from corrections](learn-from-corrections.md) or the design system instead
+of re-flagging it every session.
 
 | Default | Consequence | Prefer |
 | --- | --- | --- |
@@ -650,8 +743,22 @@ For a large target, rank shared shells, primitives and containers by consumers
 affected times findings before fixing pages: one wrong owner produces many
 identical leaf findings that point at the wrong file.
 
-Rank by impact: blocking a task, loss of essential access/information, or data
-loss risk first; impaired comprehension/efficiency next; isolated polish last.
+Classify every finding into one of three tiers and rank by impact within them:
+
+- **Floor (non-waivable):** accessibility, correctness, claim/data honesty and
+  broken states or wiring (task blockers, loss of essential access/information,
+  data-loss risk). Never waived for taste.
+- **Default (waivable with guard evidence):** recurring
+  [generated-interface defaults](#check-generated-interface-defaults) and
+  impaired comprehension or efficiency patterns. Keeping one requires concrete,
+  surface-specific evidence rather than generic boilerplate; when the same
+  default is intentionally waived repeatedly in a project, propose recording it
+  as a house rule via [learn from corrections](learn-from-corrections.md) or the
+  design system.
+- **Finish (non-blocking craft detail):** typographic polish, micro-alignment
+  and minor spacing refinements. Report these clearly without inflating blocking
+  severity.
+
 Distinguish contract violations from optional improvements and personal taste.
 For a change review, classify introduced, regression and pre-existing issues;
 keep unrelated pre-existing work out of the change verdict.

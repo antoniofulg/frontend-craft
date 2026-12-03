@@ -121,13 +121,20 @@ the actual control structure follows [components](components.md#pending-and-read
 Keep routine live regions mounted before updating their content. Verify actual
 screen-reader output: adding both a live message and a focused error can announce
 the same event twice. Keep essential errors available after transient feedback
-disappears. See [WAI status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+disappears. For rapid interactive updates, announce settled outcomes rather than
+intermediate churn: in search-as-you-type, highlight matches semantically with
+`<mark>` and announce the result count only after debounce settles; in animated
+number counters, announce only the final value in `aria-live="polite"`; in
+command palettes, animate on initial open only and never re-animate rows on
+every filter keystroke. See [WAI status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 and [alert guidance](https://www.w3.org/WAI/ARIA/apg/patterns/alert/).
 
-A toast that holds the only copy of an error, or the only path to an action such
-as Undo, stays until dismissed. A toast may expire when the same information and
-action remain reachable elsewhere; otherwise its timer is a time limit the user
-cannot extend
+Skip the toast when the triggering control already confirms the outcome in place
+(for example, a copy button swapping its label briefly to "Copied")—silent
+success avoids duplicate feedback. A toast that holds the only copy of an error,
+or the only path to an action such as Undo, stays until dismissed. A toast may
+expire when the same information and action remain reachable elsewhere;
+otherwise its timer is a time limit the user cannot extend
 ([2.2.1 A](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)).
 When a toast is missing, cut off, doubled or stuck, check three things in
 order:
@@ -291,6 +298,12 @@ to reproduce.
   rest inert, as `showModal()` does with `::backdrop`. A panel the user works
   beside (a non-modal dialog, a popover, an inspector) leaves the page undimmed
   and operable.
+- **Native `<dialog>` geometry and initial focus.** When customizing dimensions
+  or positioning on a native `<dialog>`, pin explicit centering (`position:
+  fixed; inset: 0; margin: auto; height: fit-content;` with a bounded
+  `max-height`) so custom sizing cannot snap the dialog to a corner. Direct
+  initial focus to the first meaningful interactive element (or the dialog
+  container) rather than automatically focusing Close.
 - **A stepper follows the spinbutton keys.** In the field, Up and Down Arrow
   step the value, Page Up and Page Down may take a larger step, and Home and End
   go to the minimum and maximum when they exist
@@ -399,7 +412,10 @@ recheck fields that depend on it, such as a confirmation.
 Keep the submit control enabled before submission and let validation show what
 is missing: a control disabled until every field passes hides the reason and
 often fails contrast. Guard it only while the request is in flight, so a
-repeated press creates one record.
+repeated press creates one record. Keep unconnected forms honest: when a form
+has no wired endpoint yet, still run normal validation, never display a fake
+`"Sent!"` or `"Subscribed"` success state, and state clearly that nothing was
+submitted.
 
 When Enter submits from a text field (chat, search, a comment box), an Enter
 that confirms an input-method composition (Japanese, Chinese, Korean) only
@@ -416,6 +432,24 @@ For submissions covered by the adopted
 [3.3.4 (AA)](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html)
 target, provide a reversible, checked, or review/confirm/correct safeguard as
 appropriate. The criterion does not require undo or confirmation on every save.
+
+Keep field geometry stable and readable across states:
+
+- **Dedicated >=3:1 field borders:** give text inputs, selects and textareas a
+  dedicated boundary border token meeting WCAG 1.4.11 (>=3:1 against adjacent
+  surfaces), distinct from faint structural hairline rules.
+- **Zero-jitter focus and state transitions:** keep `border-width` constant
+  across rest, hover, focus and error states so controls never jitter; reserve
+  `outline: 2px solid transparent` at rest, and use a negative `outline-offset`
+  (inset ring) on inputs where an outer ring would collide with adjacent
+  controls.
+- **Reserved feedback and icon space:** reserve `min-height: 1lh` for compact
+  inline error/helper swaps (alongside `0fr`→`1fr` reveals for multi-line
+  blocks), reserve inline-end padding for trailing clear/error/loading icons so
+  typed text never jumps, and match heights on inline inputs and paired buttons.
+- **Accessible radio segmented controls:** visually hide `<input type="radio">`
+  in flow (`1px`, `opacity: 0`) rather than `display: none` so keyboard arrow
+  navigation and `:focus-visible` remain intact on the styled label.
 
 ### Complex form mechanics
 
@@ -575,6 +609,28 @@ Use **viewport breakpoints** for page shells and outer grid transitions, and
 components placed inside unknown parent widths (sidebars, modals, split panes
 and cards) so each component adapts to its actual slot rather than the full
 viewport.
+
+Prevent common CSS layout and overflow breaks at the structural level:
+
+- **Contain horizontal bleed with `overflow-x: clip`, not `hidden`:**
+  `overflow-x: hidden` turns the vertical axis into `auto` and silently breaks
+  `position: sticky` on descendants.
+- **Size full-width blocks with `width: 100%`, not `100vw`:** `100vw` includes
+  non-overlay vertical scrollbars (Windows and Linux) and causes horizontal
+  overflow.
+- **Coordinate sticky headers and panes:** pair sticky headers with matching
+  `scroll-padding-top` on `html` so hash anchors and focused elements are not
+  buried behind the bar; offset nested sticky panes by the header height and
+  unstick them when stacked on narrow screens.
+- **Separate section and container padding ownership:** let the outer section
+  own background and vertical padding while the inner container owns `max-width`
+  and `padding-inline`, preventing shorthand `padding` from collapsing vertical
+  rhythm.
+- **Clickable control wrapping order:** when buttons or primary nav links wrap
+  into awkward multi-line boxes at intermediate widths, fix in order: (1)
+  tighten verbose labels, (2) apply `white-space: nowrap` and let the parent
+  row wrap or reflow, and (3) collapse overflow nav items into a menu or
+  disclosure at the layout breakpoint.
 
 Trace heading/body styles to their existing tokens. Check semantic heading
 structure separately from visual size. Retain readable wrapping and hierarchy

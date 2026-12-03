@@ -132,8 +132,9 @@ See [DevTools performance analysis](https://developer.chrome.com/docs/devtools/p
   that an asynchronous save or navigation has completed. See [optimize INP](https://web.dev/articles/optimize-inp).
 - **CLS:** inspect shift clusters during loading, scrolling and later updates.
   The element that moved may be the victim of content inserted above it. Check
-  media/embed dimensions, injected UI and font changes; reuse the
-  [loading-state geometry contract](#match-the-smallest-meaningful-geometry).
+  media/embed dimensions, injected UI and font changes (pair `font-display: swap`
+  with [metric-matched font fallbacks](visual-details.md#display-typography-and-optical-alignment));
+  reuse the [loading-state geometry contract](#match-the-smallest-meaningful-geometry).
   A clean initial-load trace does not establish stability over the page's life.
   See [optimize CLS](https://web.dev/articles/optimize-cls).
 

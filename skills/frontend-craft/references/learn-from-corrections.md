@@ -28,6 +28,11 @@ express.
   into rules for next time?" Offer once per session; if the user declines or
   ignores it, do not offer again. Do not offer after one-off fixes, functional
   bugs or task clarifications.
+- **Repeated review waivers.** When a team repeatedly waives the same
+  [generated-interface default](review.md#check-generated-interface-defaults) in
+  reviews with a consistent product reason, treat that repeated waiver as a
+  candidate house rule to propose (for user approval) rather than re-flagging it
+  every session.
 - Never collect, propose or write rules unprompted. The offer is the only
   automatic part.
 

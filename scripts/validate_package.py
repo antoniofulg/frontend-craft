@@ -28,7 +28,11 @@ STOPWORDS = frozenset({
 })
 # Helper scripts a skill must ship, keyed by skill name.
 REQUIRED_SCRIPTS = {
-    "frontend-craft": ["scripts/check-contrast.mjs", "scripts/detect-token-drift.mjs"],
+    "frontend-craft": [
+        "scripts/check-contrast.mjs",
+        "scripts/detect-token-drift.mjs",
+        "scripts/check-redesign-parity.mjs",
+    ],
 }
 # License notices a skill must bundle for adapted material, keyed by skill name.
 REQUIRED_LICENSES = {

@@ -24,16 +24,23 @@ consider a verified product capture, relevant archival/open material, a clearly
 illustrative generated image or a purpose-built diagram. Select by relevance,
 accuracy and available rights rather than a universal ordering of these sources.
 An honest static explanation is preferable to unrelated stock or a fake product
-image. Do not invent claims or product details to fill the layout.
+image. Do not invent claims or product details to fill the layout. Avoid
+wireframe-grid placeholder walls (more than 4–5 empty image frames on a page):
+switch a photo-less team, venue or feature grid to typography and lists, keeping
+1–2 high-value visual slots. Never repeat N identical icons as a counting device
+to represent a number—set the figure instead.
 
 ## Source relevant material
 
 Search the subject's actual context: place and era, material, process, output or
-trade terminology. Open collections such as Wikimedia Commons, Openverse and
-museum archives can offer useful context. Consult the original item page and
-current usage terms, not only an aggregator's result or a direct download URL.
-Use project search/browser tools or an available asset helper; no particular
-service, API key or bundled script is required.
+trade terminology. Never write or recall image URLs from memory. Commercial
+stock sites (such as Unsplash, Pexels and Pixabay) restrict automated or
+AI-driven scraping and selection in their terms; favor user-supplied assets,
+real product captures or properly attributed open-license sources (CC0, public
+domain, CC BY) such as Wikimedia Commons, Openverse and museum archives. Consult
+the original item page and current usage terms, not only an aggregator's result
+or a direct download URL. Use project search/browser tools or an available asset
+helper; no particular service, API key or bundled script is required.
 
 Prefer a coherent family of images with enough detail and compatible light,
 era and treatment. Inspect resolution at the intended display size and crop.
@@ -50,6 +57,11 @@ generating or editing visuals:
 | **Generative raster** (image generation tool) | Atmospheric photography, editorial illustration, textures or scenes where raster aesthetics fit and no exact UI or data fidelity is claimed |
 | **Hybrid** | Supporting raster art fits the mood, then exact headings, callouts, diagrams or UI labels are composited in SVG or HTML over it so AI text distortion never ships |
 | **Prompt-only** | No image tool is available; deliver the scoped brief/prompt clearly and never imply an asset was generated or verified |
+
+**Medium lock:** once a region is designated a real photograph, product capture
+or raster artwork, never silently downgrade it mid-build into a CSS gradient
+wash, fake styled-div UI or hand-drawn SVG—declare the change explicitly if
+missing assets force a different medium.
 
 For generated material, use an available image tool when authorized by the task.
 Specify the subject, composition, lighting, intended crop and relationship to the
@@ -98,10 +110,16 @@ is a limitation to report, not permission to substitute misleading material.
 
 Capture the real product state with authorized access and synthetic or sanitized
 data, or compose a scoped demonstration using its real components and owners.
+When capturing a local Electron or WebView desktop app, attach via Chrome
+DevTools Protocol (CDP) rather than screenshotting an unconfigured window. A
+login screen is not a product shot—capture an active, populated workspace state.
 Choose a readable detail that proves the point. Preserve enough context to make
 the action and result understandable; avoid shrinking a whole dashboard until its
-text becomes decoration. Mark illustrative values and unconnected prototypes
-where they could be mistaken for shipped behavior.
+text becomes decoration. Frame real captures with the page's own border radius
+and a subtle inset hairline (`outline: 1px solid ...; outline-offset: -1px`) so
+edges separate cleanly on matching grounds; avoid fake hand-drawn browser chrome
+or traffic-light dots unless genuinely needed. Mark illustrative values and
+unconnected prototypes where they could be mistaken for shipped behavior.
 
 Keep product fragment styling within its own scope and retain its established
 states and semantics. A marketing composition does not authorize restyling the
@@ -134,10 +152,14 @@ is identified as illustrative, not presented as a photograph or shipped result.
 
 Use a consistent treatment that preserves the information the image must convey.
 Choose crops per viewport when the subject or text area needs it. Preserve the
-important object, face or UI result on a phone; check overlays against the actual
-image rather than a convenient background sample. Keep text in HTML when it must
-adapt, translate or remain selectable. Provide contextual alternative text for
-informative media and the appropriate empty alternative for decorative images.
+important object, face or UI result on a phone; place text over photography on
+its calmest region over a directional ink scrim (a gradient rising only from the
+text edge, or a solid plate) verified ≥ 4.5:1 against actual rendered pixels
+rather than a convenient background sample. Inspect duotone and tint treatments
+on every image—they flatten pale subjects (snow, white walls, bright paper) into
+blank washes. Keep text in HTML when it must adapt, translate or remain
+selectable. Provide contextual alternative text for informative media and the
+appropriate empty alternative for decorative images.
 
 Use the project's existing image optimization and responsive delivery. Supply
 appropriate dimensions and reserve layout space; match resolution and format to
@@ -159,5 +181,9 @@ footage and its integration in the page.
 
 Before delivery, check the actual assets, crops, required credits and fallback
 states. List unresolved replacements or permissions and the checks not performed.
-An asset's presence, license metadata or successful HTTP response alone does not
-prove visual suitability, truthful representation or a working rendered result.
+When a build includes open placeholder slots or synthetic product fragments,
+close delivery with a compact **Material Ask**: list every open slot (location,
+aspect/size, needed asset) and name **the one piece of real material that would
+most improve the page**. An asset's presence, license metadata or successful
+HTTP response alone does not prove visual suitability, truthful representation
+or a working rendered result.

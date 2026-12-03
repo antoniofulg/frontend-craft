@@ -184,16 +184,22 @@ and [prefers-contrast](https://developer.mozilla.org/en-US/docs/Web/CSS/Referenc
 Continuous decoration (a pulse, a drifting background, a status glow) runs only
 while someone can see it: pause it when its element leaves the viewport
 (`IntersectionObserver`) and when the tab is hidden (`visibilitychange`), stop
-its timers on unmount and rest in a static state under reduced motion. Why: a
-loop nobody sees still spends battery and frame time, and timers and canvas
-loops keep working off screen. A loop runs for as long as the screen is open,
-so a skeleton shimmer, a pulse or a glow has to pass the
-[frame budget](#build-inside-the-frame-budget) first: it moves a pre-drawn
-element with `transform` or `opacity` and repaints nothing.
+its timers on unmount and rest in a static state under reduced motion. For any
+looping or auto-advancing motion lasting longer than 5 seconds
+([2.2.2 (A)](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)),
+also pause on pointer hover and `focus-within`, and provide a visible Play/Pause
+control (hidden when JavaScript is unavailable or reduced motion is active).
+Why: a loop nobody sees still spends battery and frame time, timers and canvas
+loops keep working off screen, and unpausable motion blocks reading. A loop runs
+for as long as the screen is open, so a skeleton shimmer, a pulse or a glow has
+to pass the [frame budget](#build-inside-the-frame-budget) first: it moves a
+pre-drawn element with `transform` or `opacity` and repaints nothing.
 
 Restrict hover-only motion to `@media (hover: hover) and (pointer: fine)` and
 keep the action usable on touch and keyboard. Essential meaning must remain when
-animation is disabled, interrupted or unavailable.
+animation is disabled, interrupted or unavailable. Gate initial `opacity: 0`
+reveal styles behind an early root `.js` class (or use `@starting-style` /
+self-running CSS) so failed or disabled scripts never leave content invisible.
 
 ## Gestures and continuity
 
@@ -316,8 +322,9 @@ build time. Work down it in order:
    effect lags the scroll and stutters under load. Drive progress with a CSS
    scroll-driven animation (`animation-timeline: scroll()` or `view()`), which
    [can run off the main thread](https://developer.chrome.com/docs/css-ui/scroll-driven-animations);
-   check its support in the project's browsers and leave the element static
-   where it is missing. When scrolling only starts an animation, use
+   follow [scroll-driven CSS choreography](#scroll-driven-css-choreography) for
+   support gating and layout traps, and leave the element static where support
+   is missing. When scrolling only starts an animation, use
    `IntersectionObserver` and no scroll listener.
 7. **Cost that grows with content.** A CSS custom property changed on a parent
    recalculates style for every descendant that inherits it; set `transform` on
@@ -469,6 +476,27 @@ and movement and show the group together. Write the timeline (element, role,
 start, duration, motion, relationship) before implementing, then scrub a
 recording: a wave and a queue only look different frame by frame.
 
+### Scroll-driven CSS choreography
+
+Render the finished static layout in base CSS first, then gate scroll-linked
+choreography inside `@supports (animation-timeline: view())` and
+`@media (prefers-reduced-motion: no-preference)` (plus a suitable viewport-width
+query when small screens should stay static). Never ship a JavaScript
+scroll-scrub polyfill as a fallback—fall back to the static layout or a one-shot
+`IntersectionObserver` reveal.
+
+- **Shorthand reset trap.** The CSS `animation` shorthand resets
+  `animation-timeline` and `animation-range` to their initial values; always
+  declare `animation-timeline` and `animation-range` **after** `animation:`.
+- **Sticky + `view()` trap.** An element inside a `position: sticky` pane does
+  not move relative to the viewport while stuck, so it cannot drive its own
+  `view()` timeline. Declare a named `view-timeline: --name block` on the tall
+  outer scroll track and have sticky children consume `animation-timeline: --name`
+  with `animation-range: contain ...`.
+- **Linear scrub, never on reading copy.** Scroll-scrubbed progress maps 1:1 to
+  scroll distance (`linear` easing) and belongs on structural visuals or
+  progress indicators—never scrub body prose under the reader's eyes.
+
 ## Optional transitions-dev recipes
 
 When a concrete transition recipe would help, consult an installed
@@ -508,7 +536,7 @@ Choose by distance, size, frequency and input method, then inspect the real resu
 | --- | --- | --- |
 | Press/hover feedback | CSS transition, 80–140 ms, `ease-out` | Fast reversal; hover enhancement only on capable pointers |
 | Popover/menu | Opacity plus small anchored transform, 120–220 ms, `ease-out` | Remain anchored; preserve primitive focus and dismissal behavior |
-| Tooltip | Opacity plus a 2–4 px offset, 100–150 ms, `ease-out`, after a hover delay | Once one tooltip in a group is open, neighbors open at once without delay or animation; the delay returns when the pointer leaves the group |
+| Tooltip | Opacity plus a 2–4 px offset, 100–150 ms, `ease-out`, after a hover delay | Keyboard `:focus` opens immediately (`0 ms`) rather than inheriting the hover delay; once one tooltip in a group is open, neighbors open at once without delay or animation, and the delay returns when the pointer leaves the group |
 | Tab indicator | One indicator element translated between tabs, 150–250 ms, `ease-out` | When the active label also changes color, clip a duplicate of the list styled as active to the indicator's bounds instead of timing separate color transitions |
 | Dialog/drawer | Short displacement/fade, 180–300 ms, decelerating entrance | Exit can be shorter; focus and input state must match visibility |
 | Expand/collapse | Content-sized transition, 150–250 ms, `ease-in-out` | Retarget when content changes; avoid clipping focused descendants. Inside a form, use the form conditional reveal row |
@@ -519,8 +547,8 @@ Choose by distance, size, frequency and input method, then inspect the real resu
 Choose easing by what the element is doing: decelerating (`ease-out`) for
 anything entering or responding to the user, because the movement is fastest at
 the moment the user is watching; in/out for an element already on screen moving
-to another place; `linear` only for constant progress such as a hold fill or a
-marquee. Accelerating (`ease-in`) delays the visible start, so it feels slower
+to another place; `linear` only for constant progress such as a hold fill,
+scroll-scrubbed progress or a marquee. Accelerating (`ease-in`) delays the visible start, so it feels slower
 than `ease-out` at the same duration; reserve it for exits that leave the
 viewport. The browser keywords are gentle; a steeper custom curve (an ease-out
 near `cubic-bezier(0.23, 1, 0.32, 1)`, an in/out near

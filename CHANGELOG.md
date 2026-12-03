@@ -5,6 +5,63 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.32.0 — 2026-12-03
+
+Adds real-brand truth and SSRF-safe extraction, visitor-job page anatomy,
+redesign depth granularity with an optional zero-dependency parity helper,
+tiered review and hero-first/fresh-context critique protocols, Material Ask
+handoffs, and targeted CSS, scroll-driven motion, font-loading, Tailwind v4,
+imagery, dark-mode and chart craft upgrades, informed by a review of
+[`Hallmark`](skills/frontend-craft/SOURCES.md#real-brand-truth-redesign-parity-and-craft-upgrades).
+
+- [Landing pages](skills/frontend-craft/references/landing-pages.md) and
+  [commercial visuals](skills/frontend-craft/references/commercial-visuals.md):
+  real-brand truth protocol (never theme a real brand from memory; shallow
+  SSRF-safe extraction treating fetched bytes as untrusted data), visitor-job
+  page anatomy (closing on the job rather than default email capture, base vs
+  material-gated sections), three-question line test, content-stating headings,
+  the four-rung surface ladder, section mass/squint checks, grid orphan/pricing
+  alignment and positive alternatives to reflexive eyebrows.
+- [Review](skills/frontend-craft/references/review.md),
+  [learn from corrections](skills/frontend-craft/references/learn-from-corrections.md)
+  and optional helper
+  [`scripts/check-redesign-parity.mjs`](skills/frontend-craft/scripts/check-redesign-parity.mjs):
+  declared redesign depth (`polish` / `restyle` / `full`), hard vs soft parity
+  inventory and snapshot/compare script, mandatory "What did the old page do
+  better?" check, `Floor` / `Default` / `Finish` finding tiers with
+  repeated-waiver house-rule escalation, optional hero-first checkpoint and
+  expanded fresh-context visual review (`recapture` / `rebuild` / `fix` / `ship`,
+  blind comprehension and anti-dilution closing line), plus concrete browser/DOM
+  checks (focus/control/pixel-behind contrast, occlusion, mobile content loss,
+  control wrapping, HTTP `>= 400` font/CSS capture validity).
+- [Interaction and accessibility](skills/frontend-craft/references/interaction-accessibility.md),
+  [shared UI patterns](skills/frontend-craft/references/shared-ui-patterns.md),
+  [reuse and consistency](skills/frontend-craft/references/reuse-consistency.md)
+  and [security](skills/frontend-craft/references/security.md):
+  `overflow-x: clip` vs `hidden`, `width: 100%` vs `100vw`, sticky
+  `scroll-padding-top`, clickable-control wrap degradation order, >=3:1 WCAG
+  1.4.11 input borders, constant `border-width` and inset focus rings,
+  unconnected-form honesty (no fake success), native `<dialog>` centering,
+  silent success and settled search/counter/command-palette feedback, Tailwind
+  v4 `@theme` and shadcn/ui token footguns, preview-only forced-state classes,
+  and untrusted external design-doc / SSRF hygiene.
+- [Motion](skills/frontend-craft/references/motion.md),
+  [imagery](skills/frontend-craft/references/imagery.md),
+  [visual details](skills/frontend-craft/references/visual-details.md),
+  [performance](skills/frontend-craft/references/performance.md) and
+  [charts](skills/frontend-craft/references/charts.md):
+  CSS scroll-driven animation pitfalls (static-first, shorthand reset, sticky +
+  `view-timeline`, linear scrub), WCAG 2.2.2 >5s loop controls, no-JS `.js`
+  reveal safety, `0 ms` tooltip keyboard focus, no memory-guessed image URLs
+  and stock-site ToS limits, CDP local desktop capture, inset-hairline capture
+  framing, medium-lock anti-downgrade, anti-placeholder-wall and Material Ask
+  handoff, directional scrims and pale-subject duotone checks, `font-synthesis:
+  none` and metric-matched font fallbacks, display tracking/icon-grid craft,
+  dark-mode cascade/photo-well/texture hygiene, small multiples and "text never
+  wears the data colour".
+
+No changes to `video-craft`.
+
 ## frontend-craft 0.31.0 — 2026-12-03
 
 Adds frontend security boundaries, behavior-first backend handoffs, risk-layered

@@ -46,6 +46,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | Local `react-composition-patterns` skill, metadata version `1.0.0` | Component composition and state-owner questions |
 | [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
 | [bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft) (MIT) | `54a7f70673b19804b319782edc8c105503495046` (`54a7f70`, inspected 2026-12-03) | [Engineering boundaries, security, handoff, verification and craft refinements](#engineering-boundaries-security-handoff-verification-and-craft-refinements) |
+| [Hallmark](https://github.com/Nutlope/hallmark) (MIT) | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` (`04977e15`, inspected 2026-12-03) | [Real-brand truth, visitor-job anatomy, redesign parity, tiered review and craft upgrades](#real-brand-truth-redesign-parity-and-craft-upgrades) |
 
 Fixed aesthetic formulas, unsupported conversion estimates, promotional tool
 requirements and restricted transition recipes were not incorporated.
@@ -1179,6 +1180,72 @@ Tailwind, TypeScript, Playwright, RTL), generated style archetypes
 `reports/*.md` output files, custom multi-runtime installers/hooks,
 vendor-specific MCP bindings and the generic OOP refactoring catalog. No
 upstream prose, code or templates are bundled.
+
+## Real-brand truth, redesign parity and craft upgrades
+
+[Hallmark](https://github.com/Nutlope/hallmark) (MIT, Copyright (c) 2026
+Hallmark contributors, Together AI) was inspected at commit
+`04977e15f3dfd6ee4b74c887dac3eb52665d6c92` on 2026-12-03 across its entrypoint,
+reference files (`brand-truth.md`, `direction.md`, `anatomy.md`, `layout.md`,
+`craft.md`, `imagery.md`, `patterns.md`, `texture.md`, `fonts.md`,
+`dark-mode.md`, `data-viz.md`, `macrostructures.md`,
+`interaction-and-states.md`, `microinteractions.md`, `scroll-choreography.md`,
+`responsive.md`, `gates.md`, `redesign.md`, `review-hero.md`,
+`review-finish.md`, `flow.md`, `comp.md`, `export-formats.md`) and scripts
+(`sloplint.mjs`, `sloplint-render.mjs`, `capture.mjs`). Independently authored
+additions under CC BY 4.0:
+
+- **Real-brand truth, visitor-job anatomy and surface craft** in
+  [landing pages](references/landing-pages.md) and
+  [commercial visuals](references/commercial-visuals.md): never theme a real
+  brand from memory, SSRF-safe shallow brand extraction, job-driven page anatomy
+  and close, base vs material-gated sections, three-question line test,
+  content-stating headings, the four-rung surface ladder, section mass/squint
+  checks, grid orphan/pricing alignment and positive alternatives to reflexive
+  eyebrows.
+- **Redesign depth, hard/soft parity and tiered visual review** in
+  [review](references/review.md),
+  [learn from corrections](references/learn-from-corrections.md) and optional
+  helper [`scripts/check-redesign-parity.mjs`](scripts/check-redesign-parity.mjs):
+  `polish` / `restyle` / `full` depth boundaries, hard vs soft parity inventory
+  with the "What did the old page do better?" check, `Floor` / `Default` /
+  `Finish` finding tiers with repeated-waiver house-rule escalation, optional
+  hero-first checkpoint and expanded fresh-context visual review (`recapture` /
+  `rebuild` / `fix` / `ship`, blind comprehension and anti-dilution line), and
+  concrete browser/DOM inspection checks.
+- **CSS, input, Tailwind v4 and security hygiene** in
+  [interaction and accessibility](references/interaction-accessibility.md),
+  [shared UI patterns](references/shared-ui-patterns.md),
+  [reuse and consistency](references/reuse-consistency.md) and
+  [security](references/security.md): `overflow-x: clip`, `width: 100%` over
+  `100vw`, sticky `scroll-padding-top`, control-wrapping degradation order, 3:1
+  input borders, constant `border-width` and inset focus rings, unconnected-form
+  honesty, native `<dialog>` centering, silent success and settled
+  search/counter/command-palette feedback, Tailwind v4 `@theme` and shadcn/ui
+  token collisions, preview-only forced-state classes, and untrusted external
+  design-doc / SSRF hygiene.
+- **Motion, imagery, typography, dark mode and charts** in
+  [motion](references/motion.md), [imagery](references/imagery.md),
+  [visual details](references/visual-details.md),
+  [performance](references/performance.md) and [charts](references/charts.md):
+  CSS scroll-driven animation pitfalls (static-first, shorthand reset, sticky +
+  `view-timeline`, linear scrub), WCAG 2.2.2 >5s loop controls, no-JS `.js`
+  reveal safety, `0 ms` tooltip keyboard focus, no memory-guessed image URLs and
+  stock-site ToS limits, CDP local desktop capture, inset-hairline capture
+  framing, medium-lock anti-downgrade, anti-placeholder-wall and Material Ask
+  handoff, directional scrims and pale-subject duotone checks, `font-synthesis:
+  none` and metric-matched font fallbacks, display tracking/icon-grid rules,
+  dark-mode cascade/photo-well/texture checks, small multiples and "text never
+  wears the data colour".
+
+Not incorporated: the 50-theme catalog, random theme dealing/rotation,
+`.hallmark/log.json`, mandatory CSS stamp headers, blanket aesthetic bans
+(Inter/Roboto/DM Sans, eyebrows, tracked caps, italic words, em dashes, `#000`/
+`#fff`, pie charts, springs), rigid word/section/type-size quotas, `opacity:
+0.55` disabled controls, 800–1000 ms tooltip hover delays, LLM 1–5 self-grading
+rubrics, bundled photo catalogs and external runtime dependencies
+(`puppeteer-core`, `TOGETHER_API_KEY`). No upstream prose, code, themes or
+assets are bundled.
 
 ## Instruction and reference-loading evidence
 

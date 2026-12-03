@@ -55,6 +55,30 @@ Use real people when their identity or experience adds relevant trust; a face is
 not a substitute for proof, and a stock image cannot impersonate a customer.
 Label mockups and illustrative data where viewers could mistake them for evidence.
 
+## Structure surfaces, mass and grid rhythm
+
+- **Surface ladder:** separate groups with the lightest rung that holds the
+  hierarchy—whitespace → hairline rule → tinted well (no border) → card (border
+  or shadow, rarely both). Reserve cards for independently interactive or
+  distinct units, and avoid nesting bordered boxes inside tinted wells.
+- **Section mass and squint check:** a heading and short blurb alone is a head
+  block, not a balanced section; a narrow text column leaving half a wide
+  viewport empty signals unbalanced mass. Generous vertical rhythm requires real
+  visual mass so gaps do not read as holes. Scroll one viewport at a time and
+  squint to confirm alternating visual density—such as a dense grid, table or
+  index alternating with a quiet statement or showcase—rather than repeating the
+  same section skeleton.
+- **Grid orphans and pricing alignment:** avoid single-item orphans on the final
+  row of multi-column logo or feature grids by adjusting the column count or
+  splitting rows evenly. Align pricing-tier CTAs along the bottom baseline, and
+  align taller featured tiers with CSS Grid rows or subgrid rather than fragile
+  negative margins.
+- **Positive alternatives to reflexive eyebrows:** when cutting decorative
+  eyebrow labels above headings, open the section with a real structural
+  choice—a flush heading with generous top air, a subject-first heading, a bold
+  inline lead-in, a hairline or surface-band shift, a real ordered counter
+  (`<ol>`), a caption below instead of a label above, or marginalia.
+
 ## Express positioning visually
 
 Translate the intended audience and buying context into tone, typography, form,
