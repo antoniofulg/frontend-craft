@@ -114,6 +114,12 @@ For each included shared component or domain block, make these discoverable:
   an incorrect usage is guidance, not a broken fixture to ship.
 - Rationale, intentional exceptions and unresolved decisions where relevant.
 
+For stories and catalog previews, wrap components that depend on router, theme,
+store or i18n context with preview decorators rather than duplicating the app
+shell, and keep examples updated alongside prop changes. Exclude generated
+static builds (e.g., `storybook-static/`) from version control, and never use a
+catalog preview to mask an exploding variant matrix—converge or split the API.
+
 Keep durable project instructions small: a pointer stating when to consult this
 inventory, with the detailed rules beside their owners. Ordinary feature work
 uses those contracts instead of rerunning system creation.

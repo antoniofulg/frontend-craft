@@ -41,11 +41,30 @@ Do not imply that an archival scene or stock person depicts this client's own
 premises, team, customers or products. Supply context when viewers might confuse
 an illustration, reconstruction or historical view with current product evidence.
 
+Choose the production mode by the asset's job and available tools before
+generating or editing visuals:
+
+| Mode | Use when |
+| --- | --- |
+| **Deterministic source** (SVG, HTML/CSS, Mermaid, data-driven chart) | Exact text labels, UI anatomy, numbers or crisp geometry matter |
+| **Generative raster** (image generation tool) | Atmospheric photography, editorial illustration, textures or scenes where raster aesthetics fit and no exact UI or data fidelity is claimed |
+| **Hybrid** | Supporting raster art fits the mood, then exact headings, callouts, diagrams or UI labels are composited in SVG or HTML over it so AI text distortion never ships |
+| **Prompt-only** | No image tool is available; deliver the scoped brief/prompt clearly and never imply an asset was generated or verified |
+
 For generated material, use an available image tool when authorized by the task.
 Specify the subject, composition, lighting, intended crop and relationship to the
 other assets. Verify the result visually for false product features, distorted
 objects, misleading text and inconsistent identity. Keep illustrative imagery
 distinct from testimonials, real staff, product captures and measured results.
+
+When editing an existing or generated image, work non-destructively: preserve
+the original asset and write edits to a new file path. For targeted edits,
+declare explicit **invariants** (what must stay unchanged: subject identity,
+lighting, camera or perspective, existing typography, background) alongside the
+intended **edit region**. Cap generation and repair iterations (default maximum
+of two passes): fix the prompt, source mode or layout rather than stacking
+destructive raster patches, and remove or confirm unreferenced any rejected
+variants so unused assets do not leak into the repository or bundle.
 
 ## Keep provenance with the asset
 
@@ -101,8 +120,10 @@ parts and smaller informative details. Inspect both the intended display size
 and the mobile version; detail that becomes visual noise should be simplified.
 Polish is not a reason to invent product features, mechanisms or physical details.
 
-Choose the medium by the actual job and available tools: a structured diagram
-can use native markup or SVG; richer illustrative artwork can use an image tool.
+Route the medium through the [asset modes above](#source-relevant-material) by
+actual job and available tools: a structured diagram uses deterministic markup
+or SVG; richer illustrative artwork uses raster generation or a hybrid
+composite.
 Use real labels and meaningful relationships rather than decorative interface
 bars. Keep necessary labels readable, translatable and available as text, and
 provide an equivalent explanation for information conveyed visually. Use the

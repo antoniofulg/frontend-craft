@@ -144,6 +144,27 @@ when a change affects public rendering. Keep project performance budgets distinc
 from Google's field thresholds; do not impose perfect lab scores or a new
 benchmark suite on every small fix.
 
+### Resource cleanup and main-thread offloading
+
+- **Symmetrical resource cleanup (memory and GPU leaks):** audit teardown of
+  event listeners, timers/intervals, store/stream subscriptions,
+  `AbortController`s, `URL.createObjectURL()` object URLs and Canvas/WebGL GPU
+  buffers, textures and geometries (`.dispose()`). For Canvas/WebGL surfaces,
+  sync CSS layout size with the drawing buffer multiplied by a capped device
+  pixel ratio (`dpr <= 2`), pause `requestAnimationFrame` loops when offscreen
+  or hidden, and keep an accessible DOM/keyboard alternative when the canvas
+  conveys information or controls.
+- **Main-thread compute offloading (Web Workers):** when an INP trace isolates
+  CPU-heavy client work (large JSON/CSV parsing, image/audio transforms, heavy
+  client-side search, indexing or sorting), consider moving it to a Web
+  Worker—but **measure first**, because frequent small messages can cost more
+  than staying on the main thread. Transfer large binary payloads via
+  Transferable Objects (`ArrayBuffer`) to avoid structured-clone stalls
+  (accounting for source buffer detachment), cap worker pools at
+  `navigator.hardwareConcurrency`, verify `worker-src` under
+  [CSP hardening](security.md#harden-csp-csrf-uploads-and-third-party-scripts),
+  and `terminate()` workers on teardown.
+
 ### Large collections
 
 Measure the real collection before adding virtualization or another dependency;
@@ -154,6 +175,18 @@ on it. Check keyboard focus/editing
 during recycling, variable heights and zoom, and whether required find-in-page,
 printing and assistive-technology access remain useful. Supply an appropriate
 search, print or paginated path where those capabilities otherwise disappear.
+
+When windowing is warranted, guard against common virtualization traps:
+
+- **Separate data fetching from DOM windowing:** decouple data pagination or
+  infinite loading from DOM windowing—never trigger `fetchNextPage`
+  unconditionally during render.
+- **Tune `overscan` deliberately:** too low produces blank flashes during fast
+  scroll; too high defeats windowing.
+- **Handle dynamic/variable row heights:** rely on real measurement
+  (`ResizeObserver` plus scroll anchoring to prevent jumps) and forward
+  measurement/positioning refs cleanly to the row root with stable domain-ID
+  keys.
 
 Partially rendered tables/grids need accurate logical counts and positions where
 applicable, accounting for headers; unknown totals must not be invented. See

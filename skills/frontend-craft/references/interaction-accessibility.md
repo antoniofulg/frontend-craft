@@ -323,6 +323,15 @@ a row. See [WAI tables](https://www.w3.org/WAI/tutorials/tables/) and the
 [sortable-table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/).
 Selection and query scope follow [collections](components.md#collections-sorting-and-selection).
 
+For data-dense tables on narrow screens, decide mobile column priority before
+coding: keep the primary identifier, status and primary action visible, and move
+secondary metadata to expandable details or a drawer. Explicitly retain sorting,
+filtering, pagination and selection at narrow widths rather than dropping table
+capabilities. When horizontal scrolling is intentional, bound the scroll
+container clearly (with an unmistakable scroll affordance and contained
+overscroll) so inner scrolling does not fight page scroll while the document
+itself stays free of horizontal overflow.
+
 ## Navigation and draft resilience
 
 Apply when changing routes, history, multi-step forms or editable detail views.
@@ -356,6 +365,25 @@ state freshness; preserve the project's cache/privacy policy. Verify return
 navigation with unsaved edits and failed saves where relevant. See
 [bfcache restoration](https://web.dev/articles/bfcache#update-stale-or-sensitive-data-after-bfcache-restore).
 
+### Offline and service-worker safety
+
+- **Decision gate:** add a Service Worker or installable PWA layer only when
+  offline reading, flaky-network resilience or installability genuinely serves
+  the product. Stale caches add failure modes when a standard web app is enough.
+- **Never cache sensitive or mutating traffic:** route authentication, payments,
+  permissions, token endpoints and user-private mutations strictly `NetworkOnly`
+  so credentials or private responses are never replayed from cache.
+- **Bound cache growth:** set explicit entry and age caps (`maxEntries`/
+  `maxAge`) and version caches cleanly, deleting obsolete caches on activation
+  so storage quotas and stale assets cannot wedge the app.
+- **Safe updates without wiping drafts:** avoid silent `skipWaiting()` paired
+  with forced page reloads that destroy active user input. Prompt the user to
+  reload or apply the waiting worker at the next navigation boundary.
+- **Honest offline experience and platform gaps:** ship a real offline fallback
+  and status indicator instead of a browser error page, and verify platform
+  differences separately—iOS Safari storage eviction, install flow and push
+  limits behave differently from Android and desktop browsers.
+
 ## Forms and feedback
 
 Use visible labels, instructions at the relevant point, and errors associated
@@ -388,6 +416,31 @@ For submissions covered by the adopted
 [3.3.4 (AA)](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html)
 target, provide a reversible, checked, or review/confirm/correct safeguard as
 appropriate. The criterion does not require undo or confirmation on every save.
+
+### Complex form mechanics
+
+- **Server error backfill:** map field-specific server rejections (such as `422`
+  validation payloads) back to the exact field path, and route non-field errors
+  (permissions, network failure, outages) to a distinct form-level region. Never
+  clear valid user input when a submission fails.
+- **Async field validation:** trigger uniqueness or availability checks on
+  debounce or blur/commit rather than every keystroke, and guard against
+  out-of-order completions so a slower earlier response cannot overwrite newer
+  input validity; follow [async recovery](components.md#async-state-and-recovery).
+- **File uploads in forms:** check file count, size and MIME type on the client
+  strictly for fast feedback, never as a security boundary (see
+  [upload hardening](security.md#harden-csp-csrf-uploads-and-third-party-scripts)).
+  Submit files via `FormData` or direct/multipart upload rather than
+  JSON-serializing `File` objects, and expose progress, cancellation, failure
+  and retry states.
+- **Dynamic field arrays:** key repeatable rows by a stable item ID, never by
+  array index, so deletions and reordering never scramble field values,
+  validation errors or keyboard focus.
+- **Large-form latency and state-shape stability:** subscribe and re-render at
+  field or section granularity instead of watching the entire form on every
+  keystroke. Keep default, reset and server-hydration value shapes identical to
+  prevent controlled/uncontrolled drift, and separate per-step validation from
+  final submission validation in multi-step flows.
 
 ## Locale-sensitive values and messages
 
@@ -446,6 +499,14 @@ Verify changed values through representative supported locales, submission
 round trips, currency precision and relevant midnight/DST boundaries. Reuse
 [translated-content checks](#forced-colors-and-translated-content) for expansion
 and [direction isolation](visual-details.md#isolate-embedded-direction).
+
+In projects with an existing translation catalog, search and reuse established
+semantic keys before adding duplicates, and never hardcode user-visible strings
+inside JS/TS error mappers, toasts or confirmation helpers. Update every
+supported locale file together (or explicitly report missing-locale gaps), save
+catalogs as UTF-8 without BOM, and verify predictable loading, fallback and
+missing-key behavior for lazy-loaded locale bundles. Retain legacy key aliases
+only when an older key is an external contract.
 
 ## Onboarding and authentication
 
@@ -509,6 +570,12 @@ causes behind clipped or squished content, use the
 needs horizontal scrolling, keep the scroll affordance and essential controls
 discoverable rather than silently clipping content.
 
+Use **viewport breakpoints** for page shells and outer grid transitions, and
+**CSS container queries (`container-type: inline-size`)** for reusable
+components placed inside unknown parent widths (sidebars, modals, split panes
+and cards) so each component adapts to its actual slot rather than the full
+viewport.
+
 Trace heading/body styles to their existing tokens. Check semantic heading
 structure separately from visual size. Retain readable wrapping and hierarchy
 without adding decorative labels or descriptions to fill space.
@@ -562,6 +629,7 @@ width-based touch detection. Apply each fix where its reason applies:
 | Back gesture or Android Back leaves the page while a sheet or dialog is open | Back closes the topmost layer first. A modal `<dialog>` already closes on Android Back where [`CloseWatcher`](https://developer.mozilla.org/en-US/docs/Web/API/CloseWatcher) ships (not Safari); for full-screen sheets, push a history entry on open and close on `popstate`, without leaving a stray entry when closed by a button. |
 | Custom gesture starts at the screen edge | Edge swipes belong to the system (iOS back, Android back gesture); start custom swipes away from the edges and offer a visible control for the same action. |
 | Text grows on rotation to landscape on iOS | `-webkit-text-size-adjust: 100%` (with `text-size-adjust`) on `html`; never `none`, which blocks text zoom in some browsers. |
+| Rotating between portrait and landscape traps overlays or loses state | Verify **portrait ↔ landscape orientation switching** explicitly: keep the primary action, focus position, open dialogs/drawers and scroll container usable without trapped overlays, clipped sheets or lost input state. |
 | Custom select or date picker is hard to use by touch | Prefer native `<select>` and `<input type="date">` on touch screens; the system picker is sized and placed for thumbs. Keep a custom control only when the native one cannot express the choice. |
 | Long-press selects a control's label | `user-select: none` with `-webkit-user-select: none` for Safari, on controls only, never on readable content. |
 | Taps miss small targets or fire while the finger is already scrolling | Extend the hit area about 10 px beyond the visual target through padding or a pseudo-element, cancel a tap when the finger leaves the target before release, and treat contact as a tap until it has travelled about 10 px (see [gestures](motion.md#gestures-and-continuity)). |

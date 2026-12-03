@@ -5,8 +5,8 @@ cooperate when both are present.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.30.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.30.0`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.1.0** | Social videos, landing-page loops, product demos, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.1.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.31.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.31.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.2.0** | Social videos, landing-page loops, product demos, recordable 16:9 web presentations, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.2.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
@@ -683,6 +683,12 @@ composite controls, toast behavior and the motion and stress-test additions.
 
 The [0.30.0 verification record](evals/verification-0.30.0.md) covers the frame
 budget applied while building animations.
+
+The [0.31.0 verification record](evals/verification-0.31.0.md) covers
+`frontend-craft` 0.31.0 (client security, backend handoff, verification and
+testing, design intake and token mapping, review modes, safe dead-code cleanup
+and overlapping reference refinements) and `video-craft` 0.2.0 (recordable 16:9
+web presentations).
 
 ## License and sources
 

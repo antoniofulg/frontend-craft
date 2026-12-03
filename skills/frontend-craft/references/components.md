@@ -69,6 +69,21 @@ shows every part of the entity without growing per item.
 - Respect controlled/uncontrolled usage already supported. Define reset,
   cancellation and submission behavior before adding another state source.
 
+Classify state by ownership before choosing a mechanism:
+
+| Kind | Examples | Owner and boundary |
+| --- | --- | --- |
+| Local UI state | Open/closed, hover, active tab, local selection | Keep in the owning component |
+| Form state | In-progress edits, dirty/touched flags, inline validation | Isolate in the form owner; do not push keystrokes into global stores |
+| Server cache / remote data | Fetched entities, lists, query metadata | Keep in the server-data/query owner; include every result-shaping parameter in the cache key; never copy server cache wholesale into a global client store |
+| URL / navigation state | Filters, sort, page, deep-linked view or selection | Own in the URL/router so shared links and Back/Forward stay truthful |
+| Global client state | Session summary, theme, workspace context, cross-surface notifications | Keep minimal and stable; never place high-frequency values in a wide context that re-renders unrelated subtrees |
+| Browser persistence | Preferences, scoped drafts, offline cache | Choose by sensitivity and size per [browser storage](security.md#choose-browser-storage-by-sensitivity-and-scope) |
+
+In server-rendered apps, never store user-specific or request-scoped state in a
+module-level singleton; create per-request state instances to prevent cross-user
+data leaks.
+
 For React, consult current version-specific documentation only for API choices
 actually needed. Do not introduce providers, memoization, framework migrations
 or server/client boundary changes as an automatic consequence of this skill.
@@ -128,6 +143,41 @@ write checks. Preserve recoverable input; explanations and announcements follow
 [interaction feedback](interaction-accessibility.md#trace-a-complete-interaction).
 Add durable queues or automatic retries only when the product requires them.
 
+### Request boundary and error layering
+
+- **Separate render crashes from request failures.** Contain unexpected rendering
+  or runtime exceptions in module- or route-level Error Boundaries with local
+  degradation and a retry or return path, so one broken widget never white-screens
+  the app. Handle expected API and network failures in recoverable UI states
+  (`loading`, `empty`, `error`, `data`); never throw ordinary API errors into
+  Error Boundaries and never swallow failures in empty `catch` blocks. Surface a
+  support-friendly `requestId` or `traceId` when available, and never expose stack
+  traces, SQL, service names or raw backend exceptions.
+- **Centralize the API boundary and validate at runtime.** Keep transport concerns
+  (base URLs, auth headers, timeouts, `204`/empty-body responses and non-JSON
+  error payloads) out of leaf UI components. TypeScript type parameters such as
+  `requestJson<T>` are compile-time assertions, not runtime validation; validate
+  untrusted or external response boundaries before trusting their shape.
+- **Map HTTP status classes to concrete user actions.**
+  - `401`: coalesce concurrent refreshes through a single-flight queue to prevent
+    refresh storms; if refresh fails, clear user state and route cleanly to
+    re-authentication while respecting
+    [draft protection](interaction-accessibility.md#navigation-and-draft-resilience).
+  - `403`: show an honest permission-denied state; never auto-retry.
+  - `404`: show a clear missing or removed state with a valid way back.
+  - `409`: expose the conflict and reconcile against authoritative state.
+  - `422`: map field errors back to their owning inputs without wiping valid entries.
+  - `429`, `5xx`, timeout/offline: allow bounded retry on safe reads, and
+    reconcile uncertain writes before retrying (per above).
+- **Choose upload and real-time transports deliberately.** Use direct multipart
+  form uploads for small files and pre-signed direct or chunked uploads for large
+  files rather than proxying huge payloads through the app API server unless
+  compliance or inspection requires it. Choose **polling** (with an explicit stop
+  and backoff condition), **SSE** (server-to-client streams or push) or
+  **WebSocket** (bidirectional collaboration or presence) by directionality, and
+  require explicit progress, timeout, cancellation, reconnection and failure UI
+  for whichever transport is chosen.
+
 ## Undo and reversibility
 
 Offer undo only when the existing domain contract can reverse an operation's
@@ -165,7 +215,10 @@ and recovery. These are product contracts, not a universal selection policy.
 Request ordering and uncertain saves follow [async recovery](#async-state-and-recovery).
 Use [table semantics](interaction-accessibility.md#tables-and-interactive-grids)
 for accessible behavior, and [large collections](performance.md#large-collections)
-when rendering cost warrants investigation.
+when rendering cost warrants investigation. When the server contract for
+idempotence, conflict handling, reversal or collection query scope does not yet
+exist, capture the required UI guarantees in a
+[backend handoff](backend-handoff.md) before freezing the API.
 
 ## Choice surfaces and decision support
 

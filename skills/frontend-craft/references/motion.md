@@ -51,7 +51,7 @@ available and identify any source-only uncertainty.
 | Anchoring and dismissal | A panel loses its relationship to its trigger or exits in a confusing direction; follow the real geometry, primitive and dismissal contract. |
 | Group entrances | Related items arrive without a useful sequence; a small stagger may clarify grouping but must not delay interaction or repeated work. [Coordinate](#coordinate-several-moving-elements) the group as one motion. |
 | Gesture boundaries | Drag/release, reorder or dismissal loses continuity; use the existing gesture owner and retain cancellation and non-drag access. |
-| Scroll-triggered reveals | A public first-visit page may introduce sections once as they enter view, with the content readable without it; daily-use product UI gains nothing from reveals and loses scanning speed. |
+| Scroll-triggered reveals | A public first-visit page may introduce selected sections once as they enter view, with the content readable without it; daily-use product UI gains nothing from reveals and loses scanning speed. Avoid repeating the identical reveal direction, delay and easing on every section of a long page. |
 | Rare explanatory or success moments | Motion could explain a result or acknowledge meaningful progress; preserve truthful state and avoid animation that competes with the user's next task. |
 
 Judge each candidate by purpose, frequency, response cost and function. Name the
@@ -83,13 +83,19 @@ change; `@starting-style`, with `transition-behavior: allow-discrete` when
 mounted-attribute fallback where support is missing; a CSS animation when the
 page is busy during the motion; the Web Animations API for scripted sequences;
 the installed motion library when gestures, coordinated layout or exits need it.
-Adding a dependency requires a real capability gap. Check current library/browser
-behavior for the chosen mechanism; do not assume every CSS animation runs off the
-main thread. See [MDN @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style)
+Adding a dependency requires a real capability gap. Isolate and lazy-load heavy
+motion runtimes and assets (physics or timeline plugins, Lottie JSON, 3D scenes)
+outside the initial above-the-fold bundle whenever they are not needed at first
+paint. Check current library/browser behavior for the chosen mechanism; do not
+assume every CSS animation runs off the main thread. See
+[MDN @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style)
 and [transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior).
 
 Specify transitioned properties rather than animating every property changed by
-a state update, and build each animation [inside the frame budget](#build-inside-the-frame-budget).
+a state update. Give one controller sole ownership of an element's animated
+properties—never let CSS transitions and a JavaScript or motion-library
+controller fight over the same element's `transform` or `opacity`. Build each
+animation [inside the frame budget](#build-inside-the-frame-budget).
 
 Tie anchored surfaces to their trigger: a popover or menu grows from the
 trigger's side (its `transform-origin`), while a centered dialog has no trigger
@@ -110,7 +116,7 @@ profiling session to find afterwards.
 | Decide | Passes when |
 | --- | --- |
 | **Property** | Only `transform` and `opacity` change per frame. A layout property (a size, `grid-template-rows`, an offset) is for content that has to push its neighbors, and passes when what reflows on each frame is small: a field group, a card, a row. When it would reflow a page or a long list (a sidebar pushing the main area), the layout changes in one step and the panel moves by `transform`, or the panel overlays the content; where the content has to follow the panel, it moves by `transform` too, at its final width |
-| **Driver** | A CSS transition or animation, the Web Animations API or the library's accelerated path moves it. Code that runs every frame (a `requestAnimationFrame` loop, a scroll or pointer handler) is for gestures, and it writes to the element or a motion value, not to component state |
+| **Driver** | One controller owns each element's animated properties (no CSS transitions competing with a script or library over the same `transform` or `opacity`), driven by CSS, the Web Animations API or the library's accelerated path. Code that runs every frame (a `requestAnimationFrame` loop, a scroll or pointer handler) is for gestures, and it writes to the element or a motion value, not to component state |
 | **Count** | The report states how many elements move at once. A stagger covers the first few items, and a long list moves as one container |
 | **Moment** | What else runs when it starts is named: mount, hydration, a fetch resolving, a route change. Motion that overlaps heavy work is carried by CSS or WAAPI, or starts once the work is done. A surface that opens or closes does it in one state change held by that surface, so the page does not render with it |
 | **Surface** | What moves, and what it moves over, is cheap to draw: no animated blur beyond the few pixels of a [crossfade](#coordinate-several-moving-elements), no animated shadow or gradient, no `backdrop-filter` layer over or under the moving content, no promoted layer larger than the viewport |
@@ -153,18 +159,22 @@ current state. Preserve gesture continuity, cancel obsolete work, and check that
 completion callbacks cannot apply stale state after interruption or unmount.
 
 Honor reduced-motion preferences by reducing/removing unnecessary displacement,
-parallax and repeated movement. Preserve the information through stable labels,
-icons or gentle changes when appropriate. Reduced motion is not permission to
-retain a distracting effect under a different name.
+parallax and repeated movement, and resolve `stroke-dashoffset` SVG line draws
+directly to their static completed state (`0`). Preserve the information
+through stable labels, icons or gentle changes when appropriate. Reduced motion
+is not permission to retain a distracting effect under a different name.
 Check nonessential interaction motion separately from automatic movement or
 updates: [2.3.3 (AAA)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 and [2.2.2 (A)](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 have different scope. Follow the adopted target; a reduced-motion CSS branch
 alone does not prove conformance.
 
-Some motion causes discomfort even when short: slow looping oscillation near
-0.2 Hz, sudden brightness or contrast jumps, and backgrounds or large surfaces
-that move across the whole viewport. Fade such surfaces instead of moving them.
+Never flash any region more than three times per second:
+[2.3.1 (A)](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
+is a hard seizure-safety ceiling, not an optional preference. Some motion
+causes discomfort even when short: slow looping oscillation near 0.2 Hz, sudden
+brightness or contrast jumps, and backgrounds or large surfaces that move
+across the whole viewport. Fade such surfaces instead of moving them.
 Where the design uses translucency or low-contrast layering, also honor
 `prefers-reduced-transparency` and `prefers-contrast: more` from the theme
 owner: solid surfaces and stronger borders replace blur and tint. See
@@ -336,6 +346,11 @@ build time. Work down it in order:
    stacking context: check a fixed tooltip or dialog inside it and its `z-index`
    order against siblings. See
    [MDN will-change](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change).
+11. **Heavy SVG animation.** Animating inside a large inline SVG adds DOM and
+   rasterization cost on every update. Split complex artwork into a static base
+   layer plus minimal animated nodes, avoid inlining huge SVGs inside
+   frequently re-rendering components, and downgrade or remove heavy SVG
+   filters, masks and blurs on mobile devices.
 
 Confirm with a measurement, in this order of strength:
 
@@ -415,6 +430,10 @@ Choreography rules:
 
 - One entrance per container. A panel that slides in carries its content; its
   children appear with it unless their order itself carries meaning.
+- Avoid giving every section of a long page the identical scroll-reveal
+  direction, delay and easing: uniform per-section reveals create a
+  generated-template feel ([generated defaults](review.md#check-generated-interface-defaults))
+  and slow scanning. Leave routine sections static or vary treatment by role.
 - An exiting element leaves the layout immediately (Motion's
   `AnimatePresence mode="popLayout"`, whose exiting child forwards its ref inside
   a positioned parent; or absolute positioning at its current place), so siblings

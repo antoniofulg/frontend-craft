@@ -125,10 +125,34 @@ to the deployed revision. Inspect delivered minification and compression separat
   targets, injected helpers, runtime/polyfill imports and duplicate compatibility
   code in emitted chunks. Reduce only work unnecessary for supported browsers;
   preserve the support contract and verify affected behavior.
+- **Bundler green ≠ type-safe:** fast transpilers/bundlers (Vite, esbuild, SWC)
+  strip TypeScript annotations without type-checking; a passing production build
+  does not prove type safety—run the project's typechecker (e.g. `tsc --noEmit`)
+  separately.
 
 Use current official documentation when a finding requires version-specific
 configuration. Source maps and build reports help attribution; their presence
 alone does not establish a performance defect.
+
+## Hydration and server/client boundaries
+
+Audit SSR, streaming and server-component handoffs alongside
+[initial HTML verification](technical-seo.md#verify-useful-initial-html):
+
+- **Hydration mismatch triggers:** avoid rendering browser-only or
+  non-deterministic values (`Date.now()`, `Math.random()`, `localStorage`, media
+  queries, viewer locale/timezone) differently between SSR and the initial
+  client render; defer client-only branches until after mount or pass
+  deterministic server-resolved values.
+- **Client-boundary leakage:** keep heavy browser-only libraries (charts,
+  rich-text editors, maps, WebGL) isolated in leaf or lazily loaded client
+  islands rather than pulling them into high-level layouts/providers, and avoid
+  serializing oversized or unserializable payloads across server-to-client
+  boundaries.
+- **Unintentional dynamic-route drift:** reading request-scoped cookies/headers
+  or uncached fetches in server layouts can silently disable static or ISR
+  caching; verify the actual rendering/caching mode from build output and live
+  HTTP cache headers instead of assuming.
 
 ## Report and verify
 

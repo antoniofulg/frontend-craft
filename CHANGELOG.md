@@ -5,6 +5,73 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.31.0 — 2026-12-03
+
+Adds frontend security boundaries, behavior-first backend handoffs, risk-layered
+testing and validation-fix discipline, pre-implementation design intake and
+token mapping, explicit review modes, safe dead-code cleanup and targeted craft
+refinements across existing references, informed by a review of
+[`bovinphang/frontend-craft`](skills/frontend-craft/SOURCES.md#engineering-boundaries-security-handoff-verification-and-craft-refinements).
+
+- New reference [frontend security and client boundaries](skills/frontend-craft/references/security.md):
+  server-owned authorization, untrusted HTML/URL/open-redirect guards,
+  browser-storage selection (`httpOnly` cookies vs `localStorage`/`sessionStorage`/`IndexedDB`),
+  CSP/CSRF/upload/ReDoS/third-party script hardening, runtime-path dependency
+  triage and static-versus-live evidence limits.
+- New reference [backend handoff](skills/frontend-craft/references/backend-handoff.md):
+  domain-level UI display, action, non-happy state, rule and open-question
+  handoffs without prescribing uncontracted endpoints, DTOs or database schemas.
+- New reference [frontend verification and testing](skills/frontend-craft/references/verification-testing.md):
+  risk-layered unit/component/E2E testing, accessible queries before `data-testid`,
+  anti-flake and visual-baseline hygiene, no production real-money E2E,
+  dependency-ordered validation fixes (`lint → typecheck → tests → build → E2E`),
+  anti-silencing rules and a three-strike stop rule.
+- [Reuse and consistency](skills/frontend-craft/references/reuse-consistency.md#implement-from-a-design-and-map-tokens):
+  pre-implementation design source hierarchy, rejection of lossy mockup
+  artifacts, `Matched`/`Unmatched`/`Proposed new token` mapping and pre-edit
+  implementation plans paired with post-build binding comparison.
+- [Review](skills/frontend-craft/references/review.md) and
+  [shared UI patterns](skills/frontend-craft/references/shared-ui-patterns.md#remove-dead-components-and-styles-safely):
+  explicit Change, Targeted and Broader review modes, root-cause deduplication,
+  mode-matched verdicts, the legacy migration rule (never change architecture,
+  UI behavior and APIs simultaneously), and `Safe`/`Caution`/`Danger` dead
+  component/style cleanup in verified batches.
+- Targeted refinements across existing guides:
+  - [Interaction and accessibility](skills/frontend-craft/references/interaction-accessibility.md):
+    complex form mechanics (`422` backfill, debounced async validation,
+    `FormData` uploads, stable row IDs, large-form granularity), container
+    queries vs viewport breakpoints, mobile data-dense retention, portrait/landscape
+    orientation checks, i18n catalog hygiene and offline/service-worker safety.
+  - [Components](skills/frontend-craft/references/components.md): six-bucket
+    state ownership matrix, SSR per-request isolation, render-crash vs API error
+    layering, centralized runtime response validation, HTTP status action mapping
+    (including `401` single-flight refresh) and upload/real-time transport choices.
+  - [Performance](skills/frontend-craft/references/performance.md) and
+    [performance audits](skills/frontend-craft/references/performance-audits.md):
+    symmetrical resource and Canvas/WebGL cleanup, Web Worker offloading,
+    virtualization mechanics, bundler-versus-typecheck note and SSR hydration /
+    server-client boundary hygiene.
+  - [Motion](skills/frontend-craft/references/motion.md),
+    [imagery](skills/frontend-craft/references/imagery.md) and
+    [design systems](skills/frontend-craft/references/design-systems.md):
+    WCAG 2.3.1 three-flash ceiling, single motion owner per element, heavy
+    runtime lazy-loading, reveal-rhythm restraint and SVG animation craft;
+    four-mode asset routing (including Hybrid) and non-destructive edit
+    invariants; Storybook/preview decorator and variant-matrix hygiene.
+- Maintainer tooling: `evals/trigger-queries.json` trigger/route boundary
+  evals and `python3 scripts/validate_package.py --audit` budget and overlap
+  reporting.
+
+## video-craft 0.2.0 — 2026-12-03
+
+- New reference [recordable 16:9 web presentations](skills/video-craft/references/web-presentation.md):
+  input triage (article, ready script, topic-only), beat-to-step visual
+  relationships, fixed 16:9 overflow-hidden stage, chapter-one style-anchor
+  approval gate, hidden recording chrome, manual and auto-timed modes,
+  provider-neutral audio and ~10-second sample-capture verification.
+- Routed in [video-craft `SKILL.md`](skills/video-craft/SKILL.md) with
+  provenance recorded in [video-craft `SOURCES.md`](skills/video-craft/SOURCES.md).
+
 ## frontend-craft 0.30.0 — 2026-11-28
 
 Animation performance moves from a diagnosis read after a stutter to a budget

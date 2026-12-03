@@ -45,6 +45,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT) | [0.29.0](#layered-controls-and-interaction-details): `434b7f9` | Tooltips as a last resort and text selection during a drag |
 | [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | Local `react-composition-patterns` skill, metadata version `1.0.0` | Component composition and state-owner questions |
 | [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
+| [bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft) (MIT) | `54a7f70673b19804b319782edc8c105503495046` (`54a7f70`, inspected 2026-12-03) | [Engineering boundaries, security, handoff, verification and craft refinements](#engineering-boundaries-security-handoff-verification-and-craft-refinements) |
 
 Fixed aesthetic formulas, unsupported conversion estimates, promotional tool
 requirements and restricted transition recipes were not incorporated.
@@ -1112,6 +1113,72 @@ frame sampler with its 25 ms threshold, are this skill's own; the reference asks
 `animation-performance` skill (`64eb3de`) was read again and adds nothing beyond
 the [0.18.0 port](#motion-coordination-performance-and-mobile-web). This
 guidance retains CC BY 4.0 with the other technical guidance.
+
+## Engineering boundaries, security, handoff, verification and craft refinements
+
+[bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft) (MIT,
+Copyright (c) 2025 Bovin Phang) was inspected at commit
+`54a7f70673b19804b319782edc8c105503495046` on 2026-12-03. Its skills and shared
+rules (`fec-security-review`, `fec-browser-storage`, `fec-route-protection`,
+`fec-backend-requirements-handoff`, `fec-implement-from-design`,
+`fec-design-token-mapper`, `fec-refactor-clean`, `fec-form-handling`,
+`fec-api-integration`, `fec-state-management`, `fec-performance-optimization`,
+`fec-list-virtualization`, `fec-web-workers`, `fec-responsive-layout`,
+`fec-image-generation`, `fec-motion-interaction`, `fec-svg-animation`,
+`fec-pwa-implementation`, `fec-canvas-threejs`, `fec-testing-strategy`,
+`fec-component-testing`, `fec-e2e-testing`, `fec-validation-fix`,
+`fec-debug-framework`, `fec-storybook-component-doc`,
+`fec-legacy-to-modern-migration`, `fec-i18n`, `fec-error-handling` and
+`fec-rendering-patterns`), plus its trigger-query eval and package-audit
+patterns, informed independently authored additions under CC BY 4.0:
+
+- [Frontend security and client boundaries](references/security.md): server-owned
+  authorization, HTML/URL/open-redirect guards, browser-storage selection and
+  lifecycle, CSP/CSRF/upload/third-party script hardening, runtime-path
+  dependency triage and static-versus-live evidence boundaries.
+- [Backend handoff](references/backend-handoff.md): behavior-first UI
+  requirements in domain language covering display needs, user actions, non-happy
+  states, domain rules and separate open questions/decision log without
+  prescribing uncontracted endpoints or schemas.
+- [Frontend verification and testing](references/verification-testing.md):
+  risk-based test layering, accessible query preference, anti-flake and
+  visual-baseline stabilization, no production real-money E2E, dependency-ordered
+  validation repairs, anti-silencing rules and the three-strike stop rule.
+- [Implement from a design and map tokens](references/reuse-consistency.md#implement-from-a-design-and-map-tokens):
+  pre-implementation source fidelity checks, section-level screenshot guidance,
+  matched/unmatched/proposed token mapping and pre-edit owner plans paired with
+  post-build binding comparison.
+- Explicit Change, Targeted and Broader review modes, root-cause deduplication,
+  mode-matched verdicts and the legacy migration rule (never change architecture,
+  UI behavior and APIs simultaneously) in [review](references/review.md), plus
+  `Safe`/`Caution`/`Danger` dead-code and style cleanup in
+  [shared UI patterns](references/shared-ui-patterns.md#remove-dead-components-and-styles-safely)
+  and preview/Storybook hygiene in [design systems](references/design-systems.md).
+- Targeted refinements to existing references: complex form mechanics, container
+  queries, mobile data-dense retention, portrait/landscape orientation checks,
+  i18n catalog hygiene and offline/service-worker safety in
+  [interaction and accessibility](references/interaction-accessibility.md);
+  six-bucket state ownership, SSR isolation, render-crash vs API error layering,
+  runtime response validation, HTTP status action mapping and upload/real-time
+  transport choices in [components](references/components.md); symmetrical
+  resource/GPU cleanup, Web Worker offloading, virtualization traps,
+  bundler-versus-typecheck distinction and SSR hydration/client-boundary hygiene
+  in [performance](references/performance.md) and
+  [performance audits](references/performance-audits.md); WCAG 2.3.1 three-flash
+  ceiling, single motion owner, heavy runtime lazy-loading, reveal-rhythm
+  restraint and SVG animation craft in [motion](references/motion.md); and
+  four-mode asset routing (including Hybrid) plus non-destructive edit invariants
+  in [imagery](references/imagery.md).
+- Maintainer trigger-boundary eval queries and `--audit` budget/overlap checks
+  outside the distributed skill directory (`evals/trigger-queries.json` and
+  `scripts/validate_package.py`).
+
+Not incorporated: framework/stack API manuals (React, Vue, Next.js, Nuxt,
+Tailwind, TypeScript, Playwright, RTL), generated style archetypes
+(`design-system.mjs`), numeric `0–100` UI fidelity scores, mandatory
+`reports/*.md` output files, custom multi-runtime installers/hooks,
+vendor-specific MCP bindings and the generic OOP refactoring catalog. No
+upstream prose, code or templates are bundled.
 
 ## Instruction and reference-loading evidence
 

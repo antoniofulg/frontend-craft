@@ -123,6 +123,7 @@ stray fragment, which the bundled copy omits.
 | --- | --- | --- | --- |
 | [affaan-m/ecc](https://github.com/affaan-m/ecc), video-editing skill | MIT | Not read directly | The idea of a readable edit-decision list that maps rows to scenes, used in [editing](references/editing.md) |
 | [social-media-skills](https://github.com/social-media-skills/skills), `social-selling-and-dm` | MIT | `f28cef2b7067ec64e79c9d85421c022c06659e03` (`f28cef2`) | The consent-first rule: message only people who signaled interest, reply fast with no link in the first message, move to an owned channel. No text, statistics or product references copied. Used in [social channel](references/social-channel.md) |
+| [bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft), `fec-web-video-presentation` | MIT | `54a7f70673b19804b319782edc8c105503495046` (`54a7f70`) | Step-driven 16:9 browser-recordable web presentation workflow: input triage, beat-to-step visual relationships, chapter-one anchor approval, hidden recording chrome, manual versus auto-timed progression, provider-neutral audio and sample-capture verification. Independently expressed in [web presentations](references/web-presentation.md); no starter themes, prose or scaffolding scripts bundled |
 
 ## Platform, tool and benchmark facts
 

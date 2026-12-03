@@ -1,0 +1,177 @@
+{
+  "frontend-craft": {
+    "should_trigger": [
+      "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
+      "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
+      "Audit our React design system for agent usability — check where tokens, variants, and component docs disagree with the actual implementation.",
+      "Consolidate the four duplicated modal and button styles across our billing and settings routes into our shared UI primitives without breaking dark mode.",
+      "Our checkout drawer feels broken on iOS Safari — the virtual keyboard covers the pay button, 100vh jumps on scroll, and Back does not close the sheet.",
+      "The slide-over sidebar animation stutters during scroll and feels overly bouncy; diagnose the dropped frames and tone down the motion while keeping reduced-motion support.",
+      "Design the streaming state, inline source citations, retry and cancel controls, and partial-failure recovery for our in-app AI copilot panel.",
+      "Review how our SPA stores auth tokens in localStorage, renders user-supplied markdown, and configures CSP headers before our security audit.",
+      "Write a backend handoff spec for our new saved-filters and bulk-export UI so the API team knows the exact endpoints, pagination cursors, error codes, and auth constraints we need.",
+      "Map these approved Figma color, spacing, and typography tokens onto our existing CSS custom properties and verify the rendered page matches the mockup.",
+      "Rework our pricing page packaging and hero headline so annual plan value is clear and buyers can compare tiers without talking to sales.",
+      "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states."
+    ],
+    "should_not_trigger": [
+      "Edit this 15-minute Loom screen recording with FFmpeg, cut dead air, reframe to 9:16 for Instagram Reels, and burn in Whisper captions.",
+      "Create a 12-second looping hero background video from our raw product clips with frame-0 poster extraction and MP4 and WebM compression.",
+      "Clean up room echo in this voiceover track, duck the background music, and master loudness to -14 LUFS.",
+      "Write a zero-downtime PostgreSQL migration to backfill a NOT NULL tenant_id column on a 40M-row orders table.",
+      "Debug why our Kubernetes Helm chart fails readiness probes after rolling out Envoy sidecars in EKS.",
+      "Write a Python CLI script that parses Apache access logs and outputs top 500 error endpoints as CSV.",
+      "Fine-tune a LoRA adapter on Llama 3 using PyTorch FSDP across four A100 GPUs and log eval perplexity.",
+      "Fix a deadlock in our Tokio async TCP connection pool when handling graceful shutdown signals in Rust.",
+      "Set up Terraform modules for multi-region AWS RDS read replicas with automated snapshot retention."
+    ]
+  },
+  "video-craft": {
+    "should_trigger": [
+      "Turn my raw vertical founder clip into a 45-second Instagram Reel and TikTok with safe-zone framing, punchy hook, and cover frame.",
+      "Plan and assemble a 90-second narrated product demo video from our screen recordings, with cursor zooms and 16:9 plus 9:16 exports.",
+      "Transcribe this product walkthrough using Whisper, fix our brand and feature names, and generate burned-in captions positioned inside the TikTok safe area.",
+      "Use FFmpeg to trim dead air, remove filler pauses, join three camera takes, and render a quick low-res preview before final export.",
+      "Build an animated lower-third title card, UI callout zoom, and branded end slate in HyperFrames from our storyboard.",
+      "Encode a seamless 8-second landing-page hero background loop in WebM and MP4 with a matching frame-0 poster image and delivery manifest.",
+      "Create a 16:9 recordable web presentation deck with timed scene transitions in HyperFrames that I can capture cleanly as a launch video.",
+      "Clean up mic hiss in this raw interview video, add subtle music ducking under speech, and run two-pass loudness normalization.",
+      "Analyze pacing, cut cadence, and caption styling from these three reference videos to produce a reusable STYLE_GUIDE.md and scene storyboard.",
+      "Write a 30-second outbound prospecting video script with visual, spoken, and caption hooks tailored to our ICP offer brief."
+    ],
+    "should_not_trigger": [
+      "Redesign our SaaS pricing tiers and model freemium conversion economics before our Q3 price increase.",
+      "Refactor our React billing table to support server-side sorting, persistent bulk selection, and keyboard navigation.",
+      "Audit our dark theme CSS tokens for WCAG AA contrast failures and fix the flash of light mode on reload.",
+      "Write a backend handoff document specifying the GraphQL schema and rate-limit errors needed by our new onboarding flow.",
+      "Review our SPA's localStorage session handling and Content-Security-Policy for XSS risks.",
+      "Optimize this slow PostgreSQL window-function query that aggregates daily active users across partitioned tables.",
+      "Reduce our GitHub Actions build time by caching Go modules and parallelizing integration tests in Docker.",
+      "Build a FastAPI webhook receiver that verifies Stripe signatures and enqueues idempotent jobs in Redis.",
+      "Fix a memory leak in our SwiftUI CoreData background sync context."
+    ]
+  },
+  "internal_routes": {
+    "security.md": {
+      "should_route": [
+        "Audit where our frontend stores JWTs, renders user HTML via dangerouslySetInnerHTML, and enforces CSP headers.",
+        "Check our OAuth callback and postMessage handlers for open-redirect and origin-validation bugs.",
+        "Review client-side file uploads, third-party script integrity, and sensitive data leaks in browser storage."
+      ],
+      "should_not_route": [
+        "Design the backend RBAC database schema and JWT signing key rotation service in Go.",
+        "Audit dark-mode color contrast across our login and signup forms."
+      ]
+    },
+    "backend-handoff.md": {
+      "should_route": [
+        "Draft an API contract handoff for the backend team covering the endpoints, pagination, validation errors, and idempotency keys our new invoice UI needs.",
+        "Document the data-fetching and webhook requirements our frontend needs from the platform team before starting the billing rebuild.",
+        "Turn this approved multi-step onboarding wireframe into a clear backend requirements spec with request and response shapes and auth boundaries."
+      ],
+      "should_not_route": [
+        "Refactor our frontend React Query hooks to fix stale request races when switching tabs.",
+        "Write the SQL migration and Express route handlers for the new invoices table."
+      ]
+    },
+    "review.md": {
+      "should_route": [
+        "Review this pull request's dashboard page across mobile and desktop viewports and stress-test it with long names and empty states.",
+        "Audit why this onboarding screen looks like generic AI slop and give a prioritized repair plan without editing files yet.",
+        "Compare our built checkout render pixel-for-pixel against the attached binding mockup and list every discrepancy."
+      ],
+      "should_not_route": [
+        "Create a brand-new design system from scratch with semantic tokens and button variants.",
+        "Write cold email outreach copy for enterprise procurement leads."
+      ]
+    },
+    "design-systems.md": {
+      "should_route": [
+        "Audit our design system documentation, token taxonomy, and component contracts to see where agents pick wrong variants.",
+        "Establish a minimal semantic token architecture and core component contracts for our new multi-brand product.",
+        "Evolve our design system's spacing and surface hierarchy without breaking existing consumers."
+      ],
+      "should_not_route": [
+        "Just fix the typo on the Submit button label in the settings page.",
+        "Diagnose why our hero banner animation drops frames on Android."
+      ]
+    },
+    "shared-ui-patterns.md": {
+      "should_route": [
+        "Audit our codebase for duplicated card, badge, and dialog styles and consolidate them onto shared owners.",
+        "Update the operational page-title typography token at its owner and verify every theme and consumer inherits it cleanly.",
+        "Find all ad-hoc button overrides across our dashboard routes and migrate them to the shared Button component."
+      ],
+      "should_not_route": [
+        "Design a completely new product pricing strategy and paywall packaging.",
+        "Decide whether to show a line chart or stacked bar chart for monthly cohort retention."
+      ]
+    },
+    "motion.md": {
+      "should_route": [
+        "Choreograph the staggered enter and exit transitions for our command palette and ensure everything stays within the 60fps frame budget.",
+        "Diagnose why our sticky header transition stutters during scroll and replace layout-thrashing properties.",
+        "Strip excessive animations out of our settings pages while keeping purposeful focus and reduced-motion fallbacks."
+      ],
+      "should_not_route": [
+        "Explain what a shared-element morph versus a FLIP transition is called in motion terminology.",
+        "Audit our Next.js production JS bundle size and slow TTFB on the marketing homepage."
+      ]
+    },
+    "commercial-strategy.md": {
+      "should_route": [
+        "Diagnose why trial signups are rising while paid conversion and expansion revenue are flat, and recommend where to intervene first.",
+        "Audit our whole B2B SaaS product commercially to find the primary growth constraint before touching any UI.",
+        "Evaluate whether our next quarter should focus on activation, pricing packaging, or outbound acquisition."
+      ],
+      "should_not_route": [
+        "Fix focus trapping inside our nested dropdown menu on keyboard Escape.",
+        "Write a technical SEO checklist for our new marketing blog routes."
+      ]
+    },
+    "ai-interfaces.md": {
+      "should_route": [
+        "Design the streaming token output, stop and retry controls, inline citations, and uncertainty handling for our AI assistant drawer.",
+        "Review our inline autocomplete copilot for keyboard ergonomics, memory transparency, and accessible live-region announcements.",
+        "Specify approval gates and error recovery states for an agentic workflow that proposes bulk edits in our app."
+      ],
+      "should_not_route": [
+        "Evaluate whether our AI product's core value proposition is defensible against foundation-model commoditization.",
+        "Fix skeleton layout shifts while a standard REST table loads."
+      ]
+    },
+    "interaction-accessibility.md": {
+      "should_route": [
+        "Fix iOS Safari input auto-zoom, sticky hover states, and virtual-keyboard overlap on our mobile checkout form.",
+        "Audit keyboard navigation, focus restoration, and ARIA semantics on our composite combobox and nested submenus.",
+        "Strip decorative AI-slop status badges and tighten empty-state copy across our import screen without restyling it."
+      ],
+      "should_not_route": [
+        "Audit our JavaScript bundle chunks and Core Web Vitals LCP regression.",
+        "Draft a cold outbound cadence and deliverability checklist for SDRs."
+      ]
+    },
+    "performance.md": {
+      "should_route": [
+        "Audit our landing page's Core Web Vitals, trace the LCP regression, and trim unused JavaScript from the production bundle.",
+        "Repair our dashboard loading skeletons so geometry does not shift when async data resolves.",
+        "Trace the waterfall request chain slowing down initial render on our workspace home route."
+      ],
+      "should_not_route": [
+        "Fix a single CSS hover transition that janks because it animates width instead of transform.",
+        "Review our canonical tags, XML sitemap, and robots.txt before launch."
+      ]
+    },
+    "verification-testing.md": {
+      "should_route": [
+        "Decide which tests should be unit, component, or Playwright E2E for our checkout flow and eliminate the flaky sleep calls.",
+        "Our CI is failing with cascading TypeScript, lint, and test errors after a refactor—fix the root cause without silencing checks.",
+        "Stabilize our Playwright visual regression screenshots that keep flaking on relative timestamps and CSS transitions."
+      ],
+      "should_not_route": [
+        "Redesign our onboarding hero layout to improve visitor-to-trial conversion.",
+        "Audit our API endpoints for SQL injection and PostgreSQL query plan regressions."
+      ]
+    }
+  }
+}

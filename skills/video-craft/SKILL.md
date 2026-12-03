@@ -1,10 +1,10 @@
 ---
 name: video-craft
-description: Plan, edit and prepare video that sells. Use for social videos (Instagram Reels, TikTok, YouTube Shorts), landing-page background and hero loops, product demo videos, editing raw recordings and screen captures, transcripts and captions, storyboards, style guides built from reference videos, video scripts and hooks for prospecting, motion graphics and audio cleanup. Works with FFmpeg, Whisper and HyperFrames, asks before installing anything, keeps approval gates before each render, and never publishes for the user.
+description: Plan, edit and prepare video that sells. Use for social videos (Instagram Reels, TikTok, YouTube Shorts), landing-page background and hero loops, product demo videos, recordable 16:9 web presentations, editing raw recordings and screen captures, transcripts and captions, storyboards, style guides built from reference videos, video scripts and hooks for prospecting, motion graphics and audio cleanup. Works with FFmpeg, Whisper and HyperFrames, asks before installing anything, keeps approval gates before each render, and never publishes for the user.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Video Craft
@@ -62,6 +62,7 @@ existing workspace, brief or style guide before proposing a new one.
 | Write or review the opening, structure or script of a short video | [hooks and scripts](references/hooks-and-scripts.md), with the [offer brief](references/offer-brief.md) | Hooks with visual, spoken and caption parts, a bridge, and a script table whose claims have sources |
 | Landing-page hero or background loop, section clip, embedded player, poster | [web video](references/web.md) | Encoded files, a poster that equals frame 0, captions where needed and a delivery manifest for the page owner |
 | Product demo or walkthrough video, with or without voice | [product demos](references/demo.md) | A script written to real product actions, a clean recording, aligned narration and per-aspect exports |
+| Turn an article, talk, lesson or walkthrough into a recordable 16:9 browser presentation | [web presentations](references/web-presentation.md) | A step-driven 16:9 web stage approved from outline through chapter one, verified with a short test capture before full recording |
 | Make videos feel like admired references | [style guide](references/style-guide.md) | A `STYLE_GUIDE.md` describing technique, with metrics and signature moves, and nothing copied |
 | Plan scenes before cutting | [storyboard](references/storyboard.md) | A scene table the user can scan, mapped to HyperFrames' storyboard format when motion is needed |
 | Cut, remove silence, join, reframe 16:9 to 9:16, preview, export or verify a file | [editing](references/editing.md) | A rough cut from an edit list, a preview, and a verified export |

@@ -154,6 +154,42 @@ migration is unfinished while intended consumers still use independent copies;
 name any unresolved conflict or excluded consumer rather than stopping at a few
 representative examples.
 
+## Remove dead components and styles safely
+
+Consolidation and dedicated cleanup often leave behind orphaned components,
+variants, stylesheets, tokens or helper modules. Delete nothing on intuition:
+"looks unused" is never sufficient evidence.
+
+**Prove unused before deleting.** Run the repository's existing static analysis
+when available (for example TypeScript, ESLint, `knip` or `depcheck`), then
+corroborate with targeted searches across JSX and templates, route tables,
+barrel exports, dynamic imports, tests, Storybook stories, CSS Modules, global
+selectors, theme variables and Tailwind safelists. Account for string-based
+lookups, server-rendered markup, CMS or third-party class names and published
+package entrypoints before calling a symbol unreferenced.
+
+**Classify candidates by risk:**
+
+| Tier | Candidates | Handling |
+| --- | --- | --- |
+| Safe | Unexported local helpers, private components or test-only fixtures proven unreferenced | May be removed directly within an authorized cleanup or consolidation scope |
+| Caution | Shared components, feature entrypoints, style recipes/sheets, tokens and stories | Report with evidence and wait for confirmation unless removal is explicitly authorized |
+| Danger | Routes, config or build plugins, barrel re-exports, dynamic/string-based registrations and package dependencies | Report with evidence and wait for confirmation unless removal is explicitly authorized |
+
+**Respect the execution boundary.** An audit or review reports dead-code
+candidates without deleting files. Within an authorized cleanup or consolidation
+task, auto-remove only `Safe` items inside the declared scope; report `Caution`
+and `Danger` candidates with the searches run, remaining uncertainty and likely
+blast radius unless the request explicitly authorizes removing them.
+
+**Work in small, isolated batches.** Remove related items in small verifiable
+batches—one local module or style group at a time—and run the project's
+typecheck, lint, build and relevant tests after each batch. If a check fails,
+stop expanding the cleanup and resolve or revert the failing batch first. Keep
+dead-code deletion separate from major dependency upgrades, formatting sweeps,
+renames or structural refactors of live code so regressions stay attributable
+and easy to revert.
+
 ## Change a shared style
 
 Use this path for requests such as changing card borders, heading typography,

@@ -8,10 +8,29 @@ only when an interface is part of the requested scope.
 
 ## Resolve the unit
 
-Identify the named page/component/flow or exact change range. Use the project's
-established change-scope rules; include relevant working-tree edits explicitly.
-Do not silently choose the last commit or expand a page review into a whole-repo
-audit. A missing target requires a small clarification, not a fabricated verdict.
+Identify the review mode and exact target before inspecting code or renders. Use
+the project's established change-scope rules; do not silently expand a narrow
+request into a whole-repo audit. A missing target requires a small clarification,
+not a fabricated verdict.
+
+- **Change review:** when a diff, PR, commit range or active working-tree edits
+  are requested. Inspect staged and unstaged changes (or staged-only when asked)
+  plus the caller and consumer context needed to verify behavior. If no changes
+  exist in that scope, report that nothing is in scope rather than falling back
+  to the last commit.
+- **Targeted review:** when specific files, components, routes, flows or
+  directories are named. Review the existing code in that scope, unchanged code
+  included, without needing a Git diff.
+- **Broader / project review:** only when an application-wide or whole-product
+  audit is requested. Inventory project-owned code, explicitly exclude build
+  outputs, dependencies, generated files and third-party directories, and work
+  in bounded batches.
+
+State the selected mode, target scope, exclusions and any unreviewed areas up
+front. Reading callers for context or running project-wide lint, typecheck or
+test commands does not count as manual review of untouched files. When batch or
+time limits leave modules uninspected, label the pass partial and list the
+remaining modules.
 
 Before choosing review criteria, discover and read available project surface,
 product and design guidance, including an existing onboarding philosophy when
@@ -21,8 +40,8 @@ setup, require a nonexistent document or invent its location. Use adopted
 constraints to assess the surface, and label material gaps or conflicts.
 
 Trace changed components into actual consumers, prioritizing those with affected
-variants and states. Shared shells/tokens can warrant broader sampling. State
-what was examined and what remained outside the inspected scope.
+variants and states. Shared shells/tokens can warrant broader sampling. Record
+which consumers were traced and which remained outside the inspected scope.
 
 Classify each inspected region by its job: acquisition (a visitor who is not yet
 a customer), repeated work (a task done daily), reading (docs, help, long-form)
@@ -66,6 +85,7 @@ guidance.
 | Control choice, cardinality, defaults and dependent options against the real domain | [model the real domain](components.md#model-the-real-domain) |
 | Redundant copy, duplicated feedback or unnecessary controls | [content restraint](interaction-accessibility.md#content-restraint) |
 | History, drafts and restored-page freshness | [navigation resilience](interaction-accessibility.md#navigation-and-draft-resilience) |
+| Client security boundaries, XSS/open-redirect sinks, browser storage, CSP/CSRF, uploads, third-party scripts or dependency triage | [security](security.md) |
 | Localized amounts/messages and calendar/time-zone values | [locale-sensitive values](interaction-accessibility.md#locale-sensitive-values-and-messages) |
 | Matching a design supplied with the request, state by state | [binding design comparison](#compare-a-render-with-a-binding-design) |
 | Motion, timing, interruption and reduced motion | [motion](motion.md) |
@@ -92,6 +112,7 @@ guidance.
 | Nested geometry, font features, bidi and advanced color | [visual details](visual-details.md) |
 | Chart encoding, truthful comparisons and data access | [charts](charts.md) |
 | Filters, configurators, outcome previews and decision aids | [choice surfaces](components.md#choice-surfaces-and-decision-support) |
+| Test layering, flaky suites, visual baselines or validation-fix discipline | [verification and testing](verification-testing.md) |
 
 Use the project's correctness/security/performance workflow for concerns outside
 these lenses. Name a material concern and its owner rather than claiming a full
@@ -550,6 +571,11 @@ redesign needs the full inventory above, a small change only the affected
 region. A requested surface the spec leaves out of scope is drawn and labeled
 as new, not refused; a delta is never left unmarked.
 
+During a legacy or structural migration, **never change architecture, UI
+behavior and backend APIs simultaneously**. Preserve functional equivalence
+first in vertical slices that keep the existing product runnable, then modernize
+or optimize in a separate step.
+
 Check: every inventory row has a status, and no item is missing from the new
 version without appearing in the removals list.
 
@@ -617,7 +643,9 @@ failures rather than selecting only successfully recovered users; apply
 
 Each finding includes location, evidence, user consequence, and the smallest
 correction. Reuse findings cite the existing owner and the competing usage.
-Group symptoms sharing a cause; fix the shared source where appropriate.
+Deduplicate and merge findings that share the same root cause across files or
+review batches, citing affected locations under one entry; fix the shared source
+where appropriate.
 For a large target, rank shared shells, primitives and containers by consumers
 affected times findings before fixing pages: one wrong owner produces many
 identical leaf findings that point at the wrong file.
@@ -627,8 +655,13 @@ loss risk first; impaired comprehension/efficiency next; isolated polish last.
 Distinguish contract violations from optional improvements and personal taste.
 For a change review, classify introduced, regression and pre-existing issues;
 keep unrelated pre-existing work out of the change verdict.
+Match the closing verdict to the review mode: a change review can state merge or
+ship readiness for the diff, whereas a targeted or broader audit gives a risk
+and priority assessment highlighting blocking defects rather than claiming merge
+readiness for unrelated work.
 
-Return a compact report: inspected scope, briefly identified applied guidance,
+Return a compact report: review mode, inspected scope (labeled partial with
+remaining modules when incomplete), briefly identified applied guidance,
 prioritized findings, justified differences, checks performed and gaps, including
 uninspected scope. Coverage can be verified, source-only, or not inspected. A
 clean result means no confirmed findings in that scope, not blanket product

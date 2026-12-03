@@ -106,6 +106,69 @@ the existing [navigation/draft contract](interaction-accessibility.md#navigation
 Preserve meaningful family variants; this scoped comparison does not require a
 whole-product audit or new synchronization/persistence infrastructure.
 
+## Implement from a design and map tokens
+
+Use before coding when a request supplies a design source (design tool frame,
+spec, screenshot or live reference). This prepares the implementation;
+post-build fidelity verification follows
+[binding design comparison](review.md#compare-a-render-with-a-binding-design).
+
+**Assess the design source first.** Prefer structured design context (variables,
+real dimensions, layout constraints and exported assets via available design
+tooling or MCP) over flat images. For multi-section pages from screenshots, work
+from clear section-level or detail captures instead of guessing typography,
+spacing or control states from a compressed full-page screenshot; ask for closer
+captures when details cannot be read. Distinguish an authoritative product
+design from an inspiration or reference capture, and state up front which
+project tokens, component contracts and accessibility requirements govern when
+the visual source conflicts with them or omits states.
+
+**Extract structure and reject lossy artifacts.** Before writing code, note the
+layout structure, visual hierarchy, color and type roles, spacing rhythm, media
+slots, interactive states and responsive risks. Follow the binding versus
+non-binding boundary in
+[binding design comparison](review.md#compare-a-render-with-a-binding-design):
+the design governs visual language, not product truth. Never copy unreadable
+text, fake placeholder data, broken contrast or uninspectable mockup artifacts
+as literal product content. Use real exported assets from the design tool when
+supplied instead of inventing placeholders.
+
+**Map design values to existing tokens first.** Before introducing CSS values or
+new tokens, map extracted colors, spacing, typography, radii and elevation
+against the project's existing tokens and theme variables in three buckets:
+
+- **Matched.** Maps directly to an existing semantic token; use it.
+- **Unmatched.** Appears in the design with no current token; record where it
+  appears and check whether an existing semantic role fits before hardcoding a
+  scoped literal.
+- **Proposed new token.** A recurring design value with a clear semantic role
+  that warrants extending the token layer; propose it at the shared token owner
+  per the [ownership contract](shared-ui-patterns.md#ownership-contract), never
+  ad hoc in a leaf component.
+
+After implementation, check for raw color drift with the project's lint or token
+rule, or as an optional first pass with
+[detect-token-drift.mjs](../scripts/detect-token-drift.mjs).
+
+**Produce a brief implementation plan before editing.** Ground the plan in the
+codebase before touching files:
+
+- **Files and components.** List affected files and whether each part reuses,
+  extends or adds an owner under
+  [select a precedent](#select-a-precedent-by-responsibility), checking core
+  families: controls, overlays, collections, shells and empty/loading states.
+- **State, data flow and responsiveness.** Name state and data owners,
+  interactive states omitted from the design, and responsive behavior across
+  breakpoints.
+- **Token mapping and open gaps.** Record matched, unmatched and proposed
+  tokens, plus design ambiguities or contract conflicts that need user input
+  instead of guessing.
+
+Check: the highest-fidelity available design source was inspected, lossy mockup
+artifacts were not copied as product content, design values were mapped against
+existing tokens before adding literals or variables, and the plan named owners,
+state/data flow, token decisions and open gaps before editing.
+
 ## Compare variants when direction is open
 
 When the user has not decided how a component should work, build a small set of
@@ -181,7 +244,11 @@ Reviewed in a browser, each state also opens top-level; see
 
 **Honest content.** Label illustrative data as illustrative. Never invent
 sources, endorsements, metrics or backend guarantees, and use the correct asset
-for a named real person, product or brand, or label a placeholder.
+for a named real person, product or brand, or label a placeholder. When an
+approved prototype needs backend implementation before an API contract exists,
+translate its declared states, actions and domain assumptions into a
+[backend handoff](backend-handoff.md) rather than letting fixture shapes dictate
+backend schemas.
 
 Check: every prototype state is declared and renders from a shared fixture, a
 component prototype contains no raw markup, nothing in the production build
