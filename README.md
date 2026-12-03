@@ -5,7 +5,7 @@ cooperate when both are present.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.32.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.32.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.33.0** | Product strategy, sales and growth, and the interfaces that support them | `vX.Y.Z` (for example `v0.33.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.3.0** | Social videos, long-form 16:9 documentaries, landing-page loops, product demos, recordable web presentations, visual style catalog, frame-by-frame reference analysis, captions, storyboards and prospecting clips | `video-craft-vX.Y.Z` (for example `video-craft-v0.3.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
@@ -60,9 +60,9 @@ For a local development checkout, replace `antoniofulg/frontend-craft` with its
 directory, such as `~/Projects/frontend-craft`. Each skill uses the standard
 `skills/<name>/SKILL.md` layout and installs as an independent folder. No npm
 publication or custom installer is required.
-Impeccable, UI/UX Pro Max and transitions-dev are optional companions of Frontend
-Craft; FFmpeg, Whisper and HyperFrames are optional tools of Video Craft. None is
-bundled or installed automatically.
+Impeccable, UI/UX Pro Max, transitions-dev and `greensock/gsap-skills` are
+optional companions of Frontend Craft; FFmpeg, Whisper and HyperFrames are
+optional tools of Video Craft. None is bundled or installed automatically.
 
 To update only one skill in each consuming project for Codex and Claude Code,
 run its explicit install command again, for example:
@@ -73,6 +73,18 @@ npx skills@latest add antoniofulg/frontend-craft --skill video-craft --agent cod
 ```
 
 Retain `--copy` if that project uses independent copies instead of symlinks.
+
+### Optional companions (Frontend Craft)
+
+Frontend Craft works standalone with zero extra skill installs. Add a companion
+only when its specialty fits your project:
+
+| Companion | Best for | Recommended scope | Install |
+| --- | --- | --- | --- |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Visual design direction, design-context files and UI copy `clarify` | Global or per-project | `npx skills add pbakaus/impeccable` |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Selective reference lookups (chart types, unfamiliar interaction patterns) | Global or per-project | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
+| [transitions-dev](https://transitions.dev/terms.html) | Concrete CSS/UI transition recipes (dropdowns, sliding tabs, reveals) | Per-project when needed | Follow `transitions.dev` catalog terms (not bundled) |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | Deep GSAP plugin API syntax (`MorphSVG`, `DrawSVG`, `MotionPath`, `gsap.utils`, framework composables) | **Per-project only** in GSAP-heavy repos (avoid installing globally so its GSAP-by-default triggers do not conflict with Frontend Craft's CSS-first ladder) | `npx skills add greensock/gsap-skills` |
 
 ## Use
 
@@ -332,11 +344,12 @@ with performance. These sections reuse project contracts and apply only to the
 affected behavior; they add no required library, offline queue or broad audit.
 
 Interface wording routes to Impeccable's `clarify` when available. Motion work
-can consult an installed `transitions-dev` for a selected recipe; Frontend Craft
-keeps direction, component ownership, accessibility and verification in scope.
-The catalog is optional and is not redistributed here. Gesture guidance covers
-pointer capture, contact/velocity continuity and cancellation; motion audits also
-record where the interface should remain static.
+can consult an installed `transitions-dev` for a selected recipe, or
+`greensock/gsap-skills` when a project already uses GSAP; Frontend Craft keeps
+direction, the smallest-mechanism ladder, component ownership, accessibility
+and verification in scope. Neither companion is redistributed here. Gesture
+guidance covers pointer capture, contact/velocity continuity and cancellation;
+motion audits also record where the interface should remain static.
 
 Reviews report evidence and limitations; fixes require a request to implement them.
 Source-only inspection is not a claim that visual or keyboard behavior passed.
@@ -694,6 +707,11 @@ The [0.32.0 verification record](evals/verification-0.32.0.md) covers real-brand
 truth, visitor-job anatomy, redesign depth and parity (`check-redesign-parity.mjs`),
 tiered visual review, CSS/Tailwind v4/scroll-driven craft and typography,
 imagery, dark-mode and chart upgrades.
+
+The [0.33.0 verification record](evals/verification-0.33.0.md) covers imperative
+animation scoping and teardown, FLIP layout-state transitions, split-text
+accessibility and font/resize resilience, per-event tween reuse, conditional
+JS scroll-trigger traps and optional GSAP companion boundaries.
 
 The [video-craft 0.3.0 verification record](evals/verification-video-craft-0.3.0.md)
 covers curated reference discovery, two-pass frame-by-frame analysis and

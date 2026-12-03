@@ -47,6 +47,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
 | [bovinphang/frontend-craft](https://github.com/bovinphang/frontend-craft) (MIT) | `54a7f70673b19804b319782edc8c105503495046` (`54a7f70`, inspected 2026-12-03) | [Engineering boundaries, security, handoff, verification and craft refinements](#engineering-boundaries-security-handoff-verification-and-craft-refinements) |
 | [Hallmark](https://github.com/Nutlope/hallmark) (MIT) | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` (`04977e15`, inspected 2026-12-03) | [Real-brand truth, visitor-job anatomy, redesign parity, tiered review and craft upgrades](#real-brand-truth-redesign-parity-and-craft-upgrades) |
+| [GreenSock GSAP Skills](https://github.com/greensock/gsap-skills) (MIT) | `aed9cfd3277740755f6bfc1155c7aa645403b760` (`aed9cfd3`, inspected 2026-12-03) | [Imperative animation lifecycle, FLIP, split-text accessibility and conditional JS scroll-trigger traps](#imperative-animation-lifecycle-split-text-and-scroll-triggers) |
 
 Fixed aesthetic formulas, unsupported conversion estimates, promotional tool
 requirements and restricted transition recipes were not incorporated.
@@ -1246,6 +1247,65 @@ Not incorporated: the 50-theme catalog, random theme dealing/rotation,
 rubrics, bundled photo catalogs and external runtime dependencies
 (`puppeteer-core`, `TOGETHER_API_KEY`). No upstream prose, code, themes or
 assets are bundled.
+
+## Imperative animation lifecycle, split-text and scroll triggers
+
+[GreenSock GSAP Skills](https://github.com/greensock/gsap-skills) (MIT,
+Copyright (c) 2026 GreenSock) was inspected at commit
+`aed9cfd3277740755f6bfc1155c7aa645403b760` on 2026-12-03 across its eight
+skills (`gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`,
+`gsap-utils`, `gsap-react`, `gsap-performance`, `gsap-frameworks`).
+Independently authored additions to [motion](references/motion.md) under
+CC BY 4.0:
+
+- **Imperative animation scoping and teardown** in
+  [implement the smallest mechanism](references/motion.md#implement-the-smallest-mechanism):
+  client-only setup (never during SSR), root-scoped selector queries rather than
+  global selectors across sibling instances, reverting inline styles and scroll
+  triggers on unmount/dependency changes and binding event-handler-created
+  animations to the same cleanup scope (`useGSAP` / `gsap.context` +
+  `ctx.revert()` + `contextSafe`), plus visibility and hit-testing coherence on
+  fade-out (`autoAlpha` / `visibility: hidden` / `inert`).
+- **FLIP layout-state transitions** in
+  [implement the smallest mechanism](references/motion.md#implement-the-smallest-mechanism):
+  measuring before/after geometry once and animating only `transform` for
+  reordering, filtering or layout-state changes.
+- **Imperative interruption overlap and match-media auto-revert** in
+  [interruption and alternatives](references/motion.md#handle-interruption-and-alternatives):
+  property-scoped overwrite handling, stacked `from()`/`fromTo()` eager
+  initial-state pitfalls (`immediateRender`), and auto-reverting responsive and
+  `prefers-reduced-motion` contexts (`gsap.matchMedia()`).
+- **Per-event tween allocation** in
+  [dropped frames](references/motion.md#diagnose-dropped-frames): reusing a
+  single updatable interpolator (such as `gsap.quickTo()` or a persistent motion
+  value) instead of spawning a new tween on every pointer or scroll event.
+- **Conditional JS scroll-trigger traps** in
+  [imperative scroll triggers](references/motion.md#imperative-scroll-triggers-when-a-project-already-uses-them):
+  top-level attachment only, never mixing `scrub` and `toggleActions`, linear
+  (`ease: "none"`) scrubbed/horizontal container tracks, animating a child
+  rather than the pinned wrapper, top-to-bottom trigger ordering/refresh
+  priority, refreshing after dynamic/font/image layout shifts and removing
+  debug markers.
+- **Split-text animation craft and accessibility** in
+  [split-text animations](references/motion.md#split-text-animations):
+  preserving screen-reader text (`aria-label` + `aria-hidden="true"` on
+  fragments or an SR-only copy for nested interactive elements), waiting for
+  `document.fonts.ready`, re-splitting on resize, avoiding `text-wrap: balance`
+  and kerning distortion, minimizing split granularity and reverting DOM nodes.
+- **Optional GSAP companion** in
+  [optional GSAP companion](references/motion.md#optional-gsap-companion):
+  delegating GSAP-specific API syntax to an installed `greensock/gsap-skills`
+  companion or official docs while keeping Frontend Craft stack-neutral, plus
+  noting that GSAP and all formerly Club GSAP plugins ship free in the public
+  `gsap` npm package.
+
+Not incorporated: recommending GSAP as the default animation library when none
+is specified (conflicts with the smallest-mechanism ladder), proactive blanket
+`will-change: transform` hints (conflicts with the diagnosed layer hand-off
+rule), scroll hijacking (`ScrollSmoother` / `scrollerProxy`) as a general
+pattern, and the GSAP API/plugin/utility syntax manuals (`gsap.to/from/fromTo`,
+`gsap.utils.*`, `MorphSVG`/`DrawSVG`/`Physics2D` option tables, Vue/Svelte/Nuxt
+boilerplate). No upstream prose, code or examples are bundled.
 
 ## Instruction and reference-loading evidence
 

@@ -5,6 +5,45 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z` and
 `video-craft` uses `video-craft-vX.Y.Z`.
 
+## frontend-craft 0.33.0 — 2026-12-03
+
+Adds imperative animation lifecycle and scoping rules, FLIP layout-state
+transitions, split-text animation accessibility and reflow hygiene, per-event
+tween reuse, conditional JS scroll-trigger traps, and optional GSAP companion
+notes to [motion](skills/frontend-craft/references/motion.md), informed by a
+review of [`greensock/gsap-skills`](skills/frontend-craft/SOURCES.md#imperative-animation-lifecycle-split-text-and-scroll-triggers).
+No changes to `video-craft`.
+
+- [Implement the smallest mechanism](skills/frontend-craft/references/motion.md#implement-the-smallest-mechanism):
+  client-only imperative setup (never during SSR), root-scoped selectors rather
+  than global queries across sibling instances, reverting inline styles and
+  triggers on unmount/dependency updates with event-handler animations bound to
+  the same cleanup scope (`useGSAP` / `gsap.context` + `ctx.revert()` +
+  `contextSafe`), FLIP (*First, Last, Invert, Play*) for layout-state
+  transitions, and pairing fade-out with `visibility: hidden` (`autoAlpha: 0`),
+  `inert` or `hidden` so invisible controls never stay clickable or focusable.
+- [Handle interruption and alternatives](skills/frontend-craft/references/motion.md#handle-interruption-and-alternatives)
+  and [diagnose dropped frames](skills/frontend-craft/references/motion.md#diagnose-dropped-frames):
+  property-scoped overwrite handling and stacked `from()`/`fromTo()` eager
+  initial-state pitfalls (`immediateRender`), auto-reverting responsive and
+  `prefers-reduced-motion` match-media scopes (`gsap.matchMedia()`), and
+  reusing a single updatable interpolator (`gsap.quickTo()` or a persistent
+  motion value) instead of spawning a new tween on every `pointermove` or
+  `scroll` tick.
+- [Imperative scroll triggers](skills/frontend-craft/references/motion.md#imperative-scroll-triggers-when-a-project-already-uses-them),
+  [split-text animations](skills/frontend-craft/references/motion.md#split-text-animations)
+  and [optional GSAP companion](skills/frontend-craft/references/motion.md#optional-gsap-companion):
+  top-level-only trigger attachment, never mixing `scrub` and `toggleActions`,
+  linear (`ease: "none"`) scrubbed/horizontal container tracks, animating a
+  child rather than the pinned wrapper, top-to-bottom ordering/refresh priority,
+  post-layout-shift refreshes and stripping debug markers; screen-reader-safe
+  split text (`aria-label` + `aria-hidden="true"` or SR-only copy for nested
+  interactive nodes), `document.fonts.ready` + resize re-splitting, avoiding
+  `text-wrap: balance`/kerning drift and reverting DOM nodes; and stack-neutral
+  companion delegation (with a per-project suggestion only when heavy GSAP
+  plugin usage is detected, an Optional Companions table in `README.md`, and a
+  note that GSAP and all plugins ship free in the public `gsap` npm package).
+
 ## video-craft 0.3.0 — 2026-12-03
 
 Major production, visual-craft, frame-by-frame reference analysis and closed-loop

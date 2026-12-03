@@ -97,6 +97,21 @@ properties—never let CSS transitions and a JavaScript or motion-library
 controller fight over the same element's `transform` or `opacity`. Build each
 animation [inside the frame budget](#build-inside-the-frame-budget).
 
+When an imperative animation engine (such as GSAP or scripted WAAPI timelines)
+runs inside a component framework (React, Vue, Svelte), keep setup strictly
+client-only (never during SSR) and scope selector queries to the component's
+root ref/container rather than matching globally across sibling instances. Track
+and **revert** inline styles, tweens and scroll triggers on unmount and
+dependency changes, and register animations created later in event handlers
+inside that same cleanup scope (in GSAP projects, `useGSAP` with `{ scope }`
+and `contextSafe`, or `gsap.context(fn, root)` with `ctx.revert()` on cleanup).
+
+For layout-state transitions such as reordering, filtering or expanding cards
+between two layouts, prefer the **FLIP** technique (*First, Last, Invert, Play*:
+measure before/after geometry once, invert with a transform and animate only
+`transform`, via the View Transition API, GSAP `Flip` or Motion layout) rather
+than animating layout dimensions on every frame.
+
 Tie anchored surfaces to their trigger: a popover or menu grows from the
 trigger's side (its `transform-origin`), while a centered dialog has no trigger
 geometry and fades and settles in place. Nothing enters from `scale(0)`; start
@@ -104,7 +119,9 @@ near full size (about 0.9–0.97) with opacity so the surface appears rather tha
 materializing from a point. Express offsets with `translate()` percentages,
 which are relative to the element's own size, so a drawer or toast needs no
 hardcoded pixel distance. Preserve understandable entry and exit paths. Do not
-let hidden/exiting controls remain focusable or intercept input. Coordinate
+let hidden/exiting controls remain focusable or intercept input: `opacity: 0`
+alone still receives clicks and focus, so pair fade-out with `visibility: hidden`
+(e.g., GSAP's `autoAlpha: 0`), `inert` or `hidden` once concealed. Coordinate
 visual state with accessible visibility and interaction state.
 
 ### Build inside the frame budget
@@ -156,11 +173,18 @@ switches instantly.
 
 Rapid toggles, reversal and repeated notifications must start from a coherent
 current state. Preserve gesture continuity, cancel obsolete work, and check that
-completion callbacks cannot apply stale state after interruption or unmount.
+completion callbacks cannot apply stale state after interruption or unmount. In
+imperative animation engines, resolve overlapping property writes on the same
+target (for example, property-scoped `overwrite: "auto"` in GSAP) and watch for
+stacked `from()`/`fromTo()` calls whose eager initial-state write
+(`immediateRender`) overwrites an earlier tween's endpoint before it runs.
 
 Honor reduced-motion preferences by reducing/removing unnecessary displacement,
 parallax and repeated movement, and resolve `stroke-dashoffset` SVG line draws
-directly to their static completed state (`0`). Preserve the information
+directly to their static completed state (`0`). When imperative animations vary
+by viewport breakpoint or `prefers-reduced-motion`, bind setup to a match-media
+scope that automatically reverts animations and triggers when conditions stop
+matching (such as `gsap.matchMedia()`). Preserve the information
 through stable labels, icons or gentle changes when appropriate. Reduced motion
 is not permission to retain a distracting effect under a different name.
 Check nonessential interaction motion separately from automatic movement or
@@ -288,9 +312,12 @@ build time. Work down it in order:
    (`layout`, `layoutId`), `onUpdate` and motion-value derivations, runs on the
    main thread, and animated CSS variables are not accelerated. Check the
    installed version's documentation.
-3. **Re-render per frame.** State updates inside `requestAnimationFrame`, pointer,
-   scroll or drag handlers re-render the component every frame. Write to a motion
-   value or the element's style through a ref.
+3. **Re-render or tween allocation per frame.** State updates inside
+   `requestAnimationFrame`, pointer, scroll or drag handlers re-render the
+   component every frame, and spawning a new imperative tween/animation object
+   on every `pointermove` or `scroll` tick piles up work and garbage collection.
+   Write to a persistent motion value, a reusable target interpolator (such as
+   `gsap.quickTo()`), or the element's style through a ref.
 4. **Renders around an open or close.** A drawer, sheet or dialog that renders
    several times as it opens or closes spends those frames in script. Four
    things cause it: the open flag sits high in the tree, in a context or in the
@@ -497,6 +524,46 @@ scroll-scrub polyfill as a fallback—fall back to the static layout or a one-sh
   scroll distance (`linear` easing) and belongs on structural visuals or
   progress indicators—never scrub body prose under the reader's eyes.
 
+### Imperative scroll triggers (when a project already uses them)
+
+Prefer native scroll and CSS scroll-driven animations where they fit; do not
+add scroll-hijacking wrappers (such as `ScrollSmoother`) or JS scroll-scrub
+libraries without a real capability gap. When a project already uses an
+imperative scroll-trigger library (such as GSAP `ScrollTrigger`):
+
+- **Top-level attachment only.** Attach the scroll trigger to a top-level tween
+  or timeline, never to a nested child tween inside a timeline. Choose either
+  continuous `scrub` or discrete `toggleActions` on a trigger, never both.
+- **Linear scrub and untouched pin wrapper.** Keep scrubbed timelines and
+  horizontal scroll-linked container tracks linear (`ease: "none"`) so scroll
+  distance maps 1:1 to visual travel. Do not animate the pinned element itself;
+  pin the outer wrapper and animate its child.
+- **Document order and layout refresh.** Create triggers in top-to-bottom page
+  order (or set explicit refresh priority) so upper pins do not skew lower
+  trigger positions. Refresh trigger geometry (`ScrollTrigger.refresh()`) after
+  async content, images or webfonts change layout, kill/revert triggers on
+  unmount and strip debug `markers` before shipping.
+
+### Split-text animations
+
+Splitting headings or display lines into nested `<div>`/`<span>` fragments for
+staggered line, word or character reveals (whether via GSAP `SplitText` or
+custom DOM wrappers) carries recurring accessibility and layout traps:
+
+- **Preserve screen-reader semantics.** Splitting words or characters causes
+  assistive technology to spell letters or pause at every node. Keep the full
+  text accessible (`aria-label` on the split container with `aria-hidden="true"`
+  on the generated fragments, or a screen-reader-only copy when nested links or
+  inline semantics must stay interactive).
+- **Measure after fonts and track resize.** Wait for `document.fonts.ready`
+  before computing line breaks, and revert and re-split when container width
+  changes so wrapped lines never freeze stale. Avoid `text-wrap: balance` on
+  split containers and check for kerning shifts when splitting individual
+  characters.
+- **Minimize nodes and revert.** Split only the granularity actually animated
+  (lines or words rather than characters by default), and revert the DOM back to
+  plain text once the reveal finishes, on unmount, or under reduced motion.
+
 ## Optional transitions-dev recipes
 
 When a concrete transition recipe would help, consult an installed
@@ -524,6 +591,25 @@ competing library, template pack or component kit. Check its license; keep recip
 files, shared CSS and catalog outside this distributable skill. If unavailable,
 use the project's existing mechanism or the independently authored suggestions
 below; do not claim the catalog was consulted or recreate its library.
+
+## Optional GSAP companion
+
+When a project already uses GSAP—or a real capability gap justifies adding it
+over CSS/WAAPI—an installed official `greensock/gsap-skills` companion (or
+official GSAP documentation) supplies exact GSAP API syntax and plugin options.
+Frontend Craft stays stack-neutral and owns whether to animate, the
+smallest-mechanism ladder, accessibility, frame budget and verification; do not
+default to GSAP where CSS or WAAPI is simpler, and do not adopt blanket
+`will-change: transform` hints or scroll hijacking. If the repository already
+depends on `gsap` with heavy plugin usage (such as `MorphSVG`, `DrawSVG`,
+`MotionPath` or `ScrollTrigger.batch()`) and `greensock/gsap-skills` is not
+installed, mention once that installing `npx skills add greensock/gsap-skills`
+locally in that project (not globally, to avoid its GSAP-by-default triggers in
+non-GSAP repos) can supply offline plugin syntax; do not suggest it for
+projects without GSAP. Note for dependency planning: following Webflow's
+acquisition, GSAP and all formerly Club GSAP plugins (`SplitText`, `Flip`,
+`MorphSVG`, `DrawSVG`, etc.) ship free for commercial use in the public `gsap`
+npm package with no private registry or `.npmrc` auth token required.
 
 ## Recipes by interaction
 
@@ -655,5 +741,9 @@ reported; a visually preferred effect is not automatically more usable.
 - Does each animation pass the five [frame-budget](#build-inside-the-frame-budget)
   rows, with a failing row measured under a throttled CPU or on a phone, and is
   any smoothness claim backed by that measurement, not by the property name?
+- For imperative engines, split-text reveals or JS scroll triggers: are
+  selectors scoped to the component root, inline styles/triggers reverted on
+  unmount and media-query exit, split text screen-reader-safe and font/resize
+  resilient, and debug markers removed?
 
 Reuse the shared review pass and stop after the requested behavior is verified.

@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.32.0"
+  version: "0.33.0"
 ---
 
 # Frontend Craft
@@ -69,7 +69,7 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Build or review auth boundaries, untrusted HTML/URLs, redirects, browser storage, file uploads, CSP/CSRF, third-party scripts or frontend dependency advisories | [security](references/security.md) | Server-enforced boundaries, safe rendering and storage choices, triaged risk and explicit static-versus-runtime evidence limits |
 | Change localized numbers, currencies, messages, dates or scheduled times | [locale-sensitive values](references/interaction-accessibility.md#locale-sensitive-values-and-messages) | Correct display, input round trips and explicit time/currency contracts |
 | Clarify labels, instructions, empty states or errors; cut AI slop from interface copy, badges or decorative cues | [content restraint](references/interaction-accessibility.md#content-restraint); for charts, [labels and comparisons](references/charts.md#preserve-truthful-comparisons); Impeccable's `clarify`, when available, for wording | Remove only cues that add no information; preserve real state, accessible feedback and recovery |
-| Add, change, or review motion/gestures; choose a transition recipe | [motion](references/motion.md), including its [frame budget](references/motion.md#build-inside-the-frame-budget) and optional transitions-dev routing | Purposeful, interruptible movement that holds its frame budget on a phone, or an intentional static response |
+| Add, change, or review motion/gestures; choose a transition recipe | [motion](references/motion.md), including its [frame budget](references/motion.md#build-inside-the-frame-budget) and optional transitions-dev/GSAP companion routing | Purposeful, interruptible movement that holds its frame budget on a phone, or an intentional static response |
 | Find animation opportunities or assess where a page/application should remain static | [opportunity discovery](references/motion.md#find-animation-opportunities) | Prioritized source-located proposals, rejected candidates and coverage limits; discovery remains read-only |
 | Identify a described animation, name a motion effect or clarify motion terminology | [motion vocabulary](references/motion-vocabulary.md) | The best matching term and concise explanation, with distinctions or uncertainty when needed |
 | Coordinate several elements that animate together: staggers, view swaps, exits, multi-step transitions | [choreography](references/motion.md#coordinate-several-moving-elements) | A role-based timeline in which the group reads as one motion and nothing blocks input |
