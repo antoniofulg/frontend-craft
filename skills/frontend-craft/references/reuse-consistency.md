@@ -194,8 +194,8 @@ When the project has a component library, a concept or prototype renders the
 real views, not look-alike markup. Why: a prototype made of its own markup
 drifts from the product, so approval says little about what will ship. Use the
 preview tool the project already has (Storybook, an installed prototype
-gallery, or a route or page of the app itself); this skill ships none. With
-none, use the temporary harness rules in
+gallery, or a route or page of the app itself); this skill ships no gallery or
+server, only the [review dock](#review-states-top-level). With none, use the temporary harness rules in
 [stress a real component](review.md#stress-a-real-component), which also cover
 read-only reviews and servers.
 
@@ -274,16 +274,33 @@ prototype in a browser.
   a frame flag render one state alone with the real components and shell. The
   gallery keeps its iframe for side-by-side size comparison and links to that
   URL; both URLs carry the story step.
-- **One small review overlay, top-level only.** When the state is the top window
-  (`window.self === window.top`), add a collapsible pill that covers no primary
-  action: position (n/N) and title, and previous/next through the story steps
-  when following a story, otherwise through the screen's states. ←/→ do the
-  same outside text fields. Expanded, it shows the step's story and what to
-  evaluate, a state picker (which leaves the story), and theme and touch/mouse
-  toggles. Hide it inside the gallery frame.
+- **One floating review dock, top-level only.** Use the bundled
+  [review-dock.js](../scripts/review-dock.js) instead of writing an overlay per
+  prototype, unless the project's preview tool already has an equivalent. A bar
+  pinned to the top or bottom is not one: it covers the screen's own header or
+  bottom actions, or pushes content and changes full-height, sticky and fixed
+  layout. Collapsed, the dock is a small bubble showing the position (n/N)
+  that reserves no space; the reviewer drags it to either side and it remembers
+  the place. A click expands it: the step's story and what to evaluate,
+  previous/next through the story steps when following a story, otherwise
+  through the screen's states, a state picker (which leaves the story), theme,
+  and the viewport readout. ←/→ move outside text fields, Escape collapses and
+  `.` hides it for an unobstructed screen. It does nothing inside a frame.
+- **Wire it from the declared states.** Copy the file into the preview harness,
+  load it with a script tag and call `ReviewDock.mount()` with the states, the
+  story steps (each naming the exact text of the real control that leads to it),
+  themes and layout breakpoints; its header comment lists the options. Real
+  controls in the prototype call `ReviewDock.goTo(stateId)`, so clicking the
+  actual button advances the story. A modal opened with `showModal()` makes the
+  dock inert while it is open; the keys still work. Render a dialog state
+  without the top layer when the reviewer needs the dock on that state.
 - **Be honest about viewport.** Without an iframe the width is the window's, and
-  it cannot be emulated. Show the current width, the layout it maps to and the
-  preset widths, and tell the reviewer to resize the pane.
+  the page cannot emulate another. The dock shows the current size and the
+  layout it maps to. Change it from outside the page: resize the pane, use the
+  browser's responsive mode, or emulate a device with the browser tool (Orca:
+  `orca set device --name "iPhone 12" --page <id>`). Such emulation can reset on
+  reload, so move between states with the dock and read the size back before
+  judging a layout.
 - **A guided story for flows.** Chapters of steps, each pointing at an existing
   state with its story text and what to evaluate, walk the reviewer end to end.
   Drop and report a step whose state no longer resolves.
@@ -300,8 +317,9 @@ reviewer confirms it or their notes come back, and otherwise report it as
 unverified.
 
 Check: every state opens top-level at a stable URL with no frame around it, the
-overlay is absent inside the gallery and states the width it cannot emulate,
-arrow keys move between steps or states, and every annotation has an answer.
+dock drags clear of any element under review, is absent inside the gallery and
+shows the real width rather than an emulated one, arrow keys move between steps
+or states, and every annotation has an answer.
 
 ## Exceptions and evolution
 

@@ -33,6 +33,7 @@ REQUIRED_SCRIPTS = {
         "scripts/check-contrast.mjs",
         "scripts/detect-token-drift.mjs",
         "scripts/check-redesign-parity.mjs",
+        "scripts/review-dock.js",
     ],
     "video-craft": [
         "scripts/analyze_video.py",

@@ -9,6 +9,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync,
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { test } from "node:test";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -17,6 +18,8 @@ const FIXTURES = join(ROOT, "evals", "fixtures", "token-drift");
 const { parseColor, wcagContrast, apcaLc } = await import(join(SCRIPTS, "check-contrast.mjs"));
 const { scanText } = await import(join(SCRIPTS, "detect-token-drift.mjs"));
 const { scanSources, compareInventories } = await import(join(SCRIPTS, "check-redesign-parity.mjs"));
+// review-dock.js is a classic browser script; under Node it only exports its pure core.
+const dock = createRequire(import.meta.url)(join(SCRIPTS, "review-dock.js"));
 
 const cli = (script, ...args) => {
   const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { encoding: "utf8" });
@@ -449,4 +452,63 @@ test("redesign parity: JSX handlers, React Hook Form register(), and CLI error/h
   ]) {
     assert.equal(cli("check-redesign-parity.mjs", ...bad).code, 2, bad.join(" "));
   }
+});
+
+const dockConfig = {
+  themes: ["light", "dark"],
+  states: [{ id: "list" }, { id: "empty" }, { id: "detail" }, { id: "confirm" }],
+  story: { steps: [{ state: "list" }, { state: "detail" }, { state: "confirm" }, { state: "gone" }] },
+};
+
+test("review dock: URL resolves to a state, a story step and a theme", () => {
+  const at = search => {
+    const { state, index, step, theme } = dock.resolveState(dockConfig, search);
+    return [state.id, index, step, theme];
+  };
+  assert.deepEqual(at(""), ["list", 0, null, "light"]);
+  assert.deepEqual(at("?state=empty&theme=dark"), ["empty", 1, null, "dark"]);
+  // The story step wins over a stale state parameter.
+  assert.deepEqual(at("?step=2&state=empty"), ["detail", 2, 1, "light"]);
+  // Unknown state or theme, an out-of-range step and a step whose state no longer
+  // resolves all fall back instead of throwing.
+  assert.deepEqual(at("?state=nope&theme=sepia"), ["list", 0, null, "light"]);
+  assert.deepEqual(at("?step=9&state=detail"), ["detail", 2, null, "light"]);
+  assert.deepEqual(at("?step=x&state=detail"), ["detail", 2, null, "light"]);
+  assert.deepEqual(at("?step=4"), ["list", 0, null, "light"]);
+  assert.deepEqual(dock.resolveState({ states: [{ id: "only" }] }, "?step=1").theme, null);
+});
+
+test("review dock: navigation writes stable URLs and keeps unrelated parameters", () => {
+  const go = (search, change) => dock.buildSearch(dockConfig, search, change);
+  assert.equal(go("?debug=1", { state: "empty", step: null }), "?debug=1&state=empty");
+  assert.equal(go("?state=list", { step: 1 }), "?state=detail&step=2");
+  // Picking a state leaves the story; the default theme stays out of the URL.
+  assert.equal(go("?step=2&state=detail", { state: "empty", step: null }), "?state=empty");
+  assert.equal(go("?state=empty", { theme: "dark" }), "?state=empty&theme=dark");
+  assert.equal(go("?state=empty&theme=dark", { theme: "light" }), "?state=empty");
+  assert.equal(go("?step=2&theme=dark", { step: 2 }), "?step=3&theme=dark&state=confirm");
+});
+
+test("review dock: a real control advances or rewinds the story, otherwise leaves it", () => {
+  const follow = (search, id) => dock.followTarget(dockConfig, search, id);
+  assert.deepEqual(follow("?step=2", "confirm"), { step: 2 });
+  assert.deepEqual(follow("?step=3", "detail"), { step: 1 });
+  assert.deepEqual(follow("?step=2", "empty"), { state: "empty", step: null });
+  assert.deepEqual(follow("?state=list", "detail"), { state: "detail", step: null });
+});
+
+test("review dock: a dropped box docks to the nearer side by its nearer edge", () => {
+  const bubble = { w: 44, h: 44 };
+  assert.deepEqual(dock.dockPosition({ ...bubble, x: 100, y: 78 }, 1000, 800), { side: "left", y: 0.125 });
+  assert.deepEqual(dock.dockPosition({ ...bubble, x: 700, y: 578 }, 1000, 800), { side: "right", y: 0.75 });
+  // An expanded panel keeps its top edge up high and its bottom edge down low,
+  // so collapsing leaves the bubble where the panel was anchored.
+  const panel = { w: 320, h: 400 };
+  assert.deepEqual(dock.dockPosition({ ...panel, x: 0, y: 18 }, 1000, 800), { side: "left", y: 0.05 });
+  assert.deepEqual(dock.dockPosition({ ...panel, x: 660, y: 378 }, 1000, 800), { side: "right", y: 0.945 });
+});
+
+test("review dock: loads without a DOM and defines no global outside a top-level window", () => {
+  assert.equal(globalThis.ReviewDock, undefined);
+  assert.deepEqual(Object.keys(dock).sort(), ["buildSearch", "dockPosition", "followTarget", "resolveState"]);
 });

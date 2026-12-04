@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.34.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.35.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.4.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.1.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
@@ -395,7 +395,12 @@ Three optional Node helpers (no dependencies, read-only) ship in
 token files, and `check-redesign-parity.mjs` diffs routes, anchors, metadata,
 forms and interactive contracts across a redesign. They are referenced from the
 dark-theme, accessibility, shared UI patterns and redesign-parity guidance as
-aids, never gates; a project's own lint wins. Check them with
+aids, never gates; a project's own lint wins. A fourth file,
+`review-dock.js`, is a browser script rather than a Node helper: a floating,
+draggable review control that a prototype loads so its states, story steps,
+theme and real viewport size are one click away without a frame or a pinned
+bar; the [top-level review guidance](skills/frontend-craft/references/reuse-consistency.md#review-states-top-level)
+explains how to wire it. Check all four with
 `node --test scripts/test_skill_scripts.mjs`.
 
 ## Commercial reviews
@@ -793,6 +798,11 @@ SEO upgrades, conversion tracking and identity stitching, pricing research and
 rollout discipline, churn/cancel-flow and research-bias guardrails, shared
 `copywriting.md` voice/claim-drift updates, and the `check_hidden_content`
 package-security check.
+
+The [0.35.0 verification record](evals/verification-0.35.0.md) covers the
+bundled `review-dock.js` prototype review control: its unit-tested URL, story
+and docking logic, the browser checks run against a sample prototype, and what
+was not verified (pointer dragging by hand and element annotation).
 
 The [video-craft 0.4.0 verification record](evals/verification-video-craft-0.4.0.md)
 covers opt-in generative AI/I2V directing (`ai-video.md`), HDR→SDR tone-mapping,

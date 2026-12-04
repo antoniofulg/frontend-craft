@@ -6,6 +6,33 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.35.0 — 2026-12-04
+
+Prototype review release for [`frontend-craft`](skills/frontend-craft/SKILL.md):
+the skill now ships the review control instead of only describing one.
+
+- New browser script [`review-dock.js`](skills/frontend-craft/scripts/review-dock.js)
+  (no dependencies): a floating review dock for prototypes that stay the
+  top-level page. Collapsed it is a small bubble showing the position (n/N)
+  that reserves no space; it drags to either side and remembers the place.
+  Expanded it shows the story step with what to evaluate, previous/next,
+  the story and state pickers, theme, and the real viewport size with the
+  layout it maps to. Left/Right move, Escape collapses and `.` hides it. Real
+  controls in the prototype can call `ReviewDock.goTo()` so clicking the actual
+  button advances or rewinds the story. It does nothing inside a frame.
+- [Review states top-level](skills/frontend-craft/references/reuse-consistency.md#review-states-top-level)
+  now directs agents to wire the bundled dock from the declared states rather
+  than write an overlay per prototype, explains why a bar pinned to the top or
+  bottom is not acceptable (it covers the screen's own header or actions, or
+  changes full-height, sticky and fixed layout), records that a `showModal()`
+  dialog makes the dock inert, and moves viewport changes outside the page:
+  resize, responsive mode or browser-tool device emulation
+  (`orca set device`), with the size read back because emulation can reset on
+  reload.
+- The prototype gallery eval scenario and the routing row expect the bundled
+  dock. `scripts/validate_package.py` requires the new file and
+  `scripts/test_skill_scripts.mjs` gains five tests for its pure core.
+
 ## content-ops 0.1.0 — 2026-12-03
 
 Initial release of [`content-ops`](skills/content-ops/SKILL.md), a standalone
