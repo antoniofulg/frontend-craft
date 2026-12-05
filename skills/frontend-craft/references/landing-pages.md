@@ -103,6 +103,10 @@ For unfamiliar problems, demonstrate the situation and why it matters; for
 solution comparisons, explain relevant tradeoffs; for product evaluation, supply
 specific proof and fit; near purchase, clarify terms, risk and the next step.
 Select the actual barrier rather than forcing every visitor through every stage.
+When choosing how the headline frames the promise, use the
+[attention triggers that carry over to pages](attention-triggers.md#off-the-feed-landing-pages-and-search):
+a familiar layout with one distinctive element, or a real, documented loss;
+provocation and jokes near price or terms cost trust.
 
 Give the primary action clear visual priority and wording that matches its
 destination. Place proof and objection answers near the decisions they support.

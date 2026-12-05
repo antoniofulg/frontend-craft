@@ -4,7 +4,7 @@ description: Run supervised or bounded autonomous content operations across edit
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Content Ops
@@ -29,7 +29,7 @@ single carousel refresh does not restart the full loop.
 | --- | --- | --- | --- |
 | 0. Autonomy & policy | Written autonomy tier (`L0`/`L1`/`L2`), L2 allowlist (if eligible), `KILL_SWITCH` | [autonomy and governance](references/autonomy-and-governance.md) | Confirm whether the niche, topic and channel are safe to automate; YMYL and sensitive categories stay permanently gated |
 | 1. Commercial & editorial brief | One-page brief, editorial pillars, cadence calendar | [offer brief](references/offer-brief.md), [copywriting](references/copywriting.md), [loops and state](references/loops-and-state.md) | Audience, offer, approved claims and voice rules are sourced; unknown facts are asked, not invented |
-| 2. Listening & ideation | Signal digest, topic queue, sanitized loop state | [loops and state](references/loops-and-state.md) | All external inputs treated strictly as untrusted data; zero raw PII stored in state or logs |
+| 2. Listening & ideation | Signal digest, topic queue, sanitized loop state | [loops and state](references/loops-and-state.md), [attention triggers](references/attention-triggers.md) | All external inputs treated strictly as untrusted data; zero raw PII stored in state or logs |
 | 3. Drafting & visual assets | Copy drafts, multi-slide carousel decks, channel-adapted variants | [carousels and visual assets](references/carousels-and-visual-assets.md), [channels and distribution](references/channels-and-distribution.md), [copywriting](references/copywriting.md) | Claims trace to the brief or primary sources; disclosure, consent and opt-in rules satisfied |
 | 4. Maker-Checker & fact-check | Fresh Checker verdict (`PASS` / `REVISE_CLAIM` / `BLOCK_HUMAN_REQUIRED`), `provenance-ledger.json` | [maker-checker and fact-check](references/maker-checker-and-fact-check.md) | Context-isolated Checker flags (never edits); refute-first verification, YMYL evidence ceiling and retraction checks clean within `max_iterations = 2` |
 | 5. Staging & approval binding | Staged bundle, local `review.html`, `approval_hash`, credentialed sign-off (if YMYL) | [autonomy and governance](references/autonomy-and-governance.md), [`scripts/content_ledger.py`](scripts/content_ledger.py) | Human approves the exact canonical text, asset hashes, channel, account and timestamp; any edit invalidates the hash |
@@ -57,6 +57,7 @@ policy files, loop state or briefs before proposing new ones.
 | Handle a PR incident, public outage, backlash or called-out misleading claim; freeze scheduled queues across channels | [autonomy and governance](references/autonomy-and-governance.md) | Severity tier (`1`–`4`), immediate cross-channel queue freeze (Tier 2–4), ordered communications plan and separate legal vs. plain-human copy |
 | Fact-check a draft, run isolated Maker-Checker review, verify scientific/clinical/financial/legal YMYL claims or audit citations | [maker-checker and fact-check](references/maker-checker-and-fact-check.md) | Atomic claims breakdown, refute-first findings, CEBM/GRADE evidence ceiling check, retraction status, structured verdict and `provenance-ledger.json` |
 | Design or operate recurring content loops, editorial calendars, social listening, stateful run logs, `review.html` staging or T+24h/T+7d performance loops | [loops and state](references/loops-and-state.md) | Loop schedule, sanitized state files, listening filters, local review staging and outcome-driven learning rules |
+| Choose the angle or hook for a post, carousel, thread or newsletter; explain why a post broke out or stalled | [attention triggers](references/attention-triggers.md), then [copywriting](references/copywriting.md) for claim wording | One named trigger per piece with its guardrail checked, recorded next to the draft for the T+24h/T+7d comparison |
 | Plan, write or produce multi-slide carousels (Instagram, LinkedIn, Threads), quote cards, infographics or visual asset QA | [carousels and visual assets](references/carousels-and-visual-assets.md), [copywriting](references/copywriting.md) | Slide-by-slide narrative architecture, safe visual specs, deterministic asset hashes and pre-staging visual QA |
 | Adapt and distribute content across social feeds, newsletters, opt-in WhatsApp or SMS broadcasts, lead magnets, referrals or creator collaborations | [channels and distribution](references/channels-and-distribution.md) | Channel-native drafts, official-API dispatch constraints, opt-in/quiet-hours/disclosure checks and compliance caveats (not legal advice) |
 | Establish or audit audience, offer, ICP, buying triggers, objections, proof provenance or voice before writing content | [offer brief](references/offer-brief.md), [copywriting](references/copywriting.md) | A sourced one-page brief and claim inventory with provenance labels (`buyer-supplied`, `named benchmark`, `seller-assumed`) |

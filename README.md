@@ -5,9 +5,9 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.35.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.4.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
-| [`content-ops`](skills/content-ops/SKILL.md) | **0.1.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.36.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
+| [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
@@ -512,8 +512,10 @@ and controls; when Content Ops is installed, it consumes Video Craft's exports
 and delivery manifests for verification, approval binding and scheduling. The
 shared [offer brief](skills/video-craft/references/offer-brief.md) and
 [copywriting guide](skills/video-craft/references/copywriting.md) are the common
-contract for audience, offer and claims; none of the three skills requires the
-others to work.
+contract for audience, offer and claims, and the shared
+[attention triggers](skills/video-craft/references/attention-triggers.md) guide
+is the common menu of angles; none of the three skills requires the others to
+work.
 
 ## Content Ops
 
@@ -536,8 +538,11 @@ references — [autonomy and governance](skills/content-ops/references/autonomy-
 [carousels and visual assets](skills/content-ops/references/carousels-and-visual-assets.md),
 [channels and distribution](skills/content-ops/references/channels-and-distribution.md),
 and [loops and state](skills/content-ops/references/loops-and-state.md) — plus the
-shared [offer brief](skills/content-ops/references/offer-brief.md) and
-[copywriting guide](skills/content-ops/references/copywriting.md).
+shared [offer brief](skills/content-ops/references/offer-brief.md),
+[copywriting guide](skills/content-ops/references/copywriting.md) and
+[attention triggers](skills/content-ops/references/attention-triggers.md), which
+names five angles that make people stop, share or reply, with the guardrail for
+each and which of them carry over to landing pages and search.
 
 An optional zero-dependency Python stdlib helper ships in
 [`skills/content-ops/scripts/content_ledger.py`](skills/content-ops/scripts/content_ledger.py)
@@ -817,6 +822,13 @@ permanent human gates, context-isolated Maker-Checker and YMYL fact-checking,
 carousels and official-API channel distribution, durable loops, the zero-dep
 `content_ledger.py` helper and its test suite (`test_content_ops_scripts.py`),
 and 3-skill shared reference synchronization.
+
+The [0.36.0](evals/verification-0.36.0.md),
+[video-craft 0.5.0](evals/verification-video-craft-0.5.0.md) and
+[content-ops 0.2.0](evals/verification-content-ops-0.2.0.md) verification
+records cover the shared `attention-triggers.md` guide: its sync into all three
+skills, the routes that reach it, its new eval scenarios and what was not run
+(no fresh-context agent benchmark and no re-reading of the cited papers).
 
 ## License and sources
 

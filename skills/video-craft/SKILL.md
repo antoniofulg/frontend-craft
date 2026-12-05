@@ -4,7 +4,7 @@ description: Plan, edit and prepare video that sells. Use for social videos (Ree
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Video Craft
@@ -60,7 +60,7 @@ existing workspace, brief or style guide before proposing a new one.
 | Reels, TikTok or Shorts: specs, duration, covers, safe zones, export master | [social video](references/social.md) | A vertical master and cover checked against the platform figures, with the check date and any unverified number named |
 | Long-form 16:9 YouTube essays, packaging, archival documentaries, timelines, rankings or chaptered lessons | [long-form 16:9](references/long-form.md) | 16:9 YouTube packaging lock (1 title × 3 thumbnails), spoken/text extractability, validated chapters, retention CSV forensics, stitched chapters, archival `CREDITS.txt` and optional 9:16 spin-offs |
 | Plan or review a channel: profile, content intent, search, cadence, cross-posting, replies to interest, testing | [social channel](references/social-channel.md) | A channel plan judged by profile visits, messages and leads, with an outcome log the user owns |
-| Write or review the opening, structure or script of a short video | [hooks and scripts](references/hooks-and-scripts.md), with the [offer brief](references/offer-brief.md) | Hooks with visual, spoken and caption parts, a bridge, and a script table whose claims have sources |
+| Write or review the opening, structure or script of a short video | [hooks and scripts](references/hooks-and-scripts.md), with the [offer brief](references/offer-brief.md) and [attention triggers](references/attention-triggers.md) | Hooks with visual, spoken and caption parts, a bridge, and a script table whose claims have sources |
 | Landing-page hero or background loop, section clip, embedded player, poster | [web video](references/web.md) | Encoded files, a poster that equals frame 0, captions where needed and a delivery manifest for the page owner |
 | Product demo or walkthrough video, live Playwright capture or DOM-snapshot product film | [product demos](references/demo.md) | A script written to real product actions, step-synced Playwright capture or DOM-snapshot film, aligned narration and per-aspect exports |
 | Turn an article, talk, lesson or walkthrough into a recordable 16:9 browser presentation | [web presentations](references/web-presentation.md) | A step-driven 16:9 web stage approved from outline through chapter one, verified with a short test capture before full recording |

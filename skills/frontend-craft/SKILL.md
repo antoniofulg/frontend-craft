@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.35.0"
+  version: "0.36.0"
 ---
 
 # Frontend Craft
@@ -76,7 +76,7 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Coordinate several elements that animate together: staggers, view swaps, exits, multi-step transitions | [choreography](references/motion.md#coordinate-several-moving-elements) | A role-based timeline in which the group reads as one motion and nothing blocks input |
 | Subtract animation the user or owner finds excessive (reduced-motion handling stays in [motion](references/motion.md#handle-interruption-and-alternatives)) | [remove or reduce motion](references/motion.md#remove-or-reduce-motion) | Subtractive edits with dependent code and orphans cleaned up, and the kept motion with its purpose |
 | Diagnose an animation that stutters, lags the scroll or drops frames (page-level responsiveness stays in performance) | [dropped frames](references/motion.md#diagnose-dropped-frames) | A named cause per finding, a cheaper property or driver, and device-recording limits |
-| Write, edit, refresh or rewrite marketing copy, headlines or CTAs; improve brand voice or naturalness | [marketing copy](references/copywriting.md#write-edit-and-refresh-marketing-copy), following only its relevant brief and claim routes | Usable copy within the requested editing scope, with consistent voice and supported claims |
+| Write, edit, refresh or rewrite marketing copy, headlines or CTAs; improve brand voice or naturalness | [marketing copy](references/copywriting.md#write-edit-and-refresh-marketing-copy), following only its relevant brief and claim routes; [attention triggers](references/attention-triggers.md#off-the-feed-landing-pages-and-search) when choosing the angle of a headline, hero or search title | Usable copy within the requested editing scope, with consistent voice and supported claims |
 | Recover or check the audience, offer, ICP, buying trigger, current alternative, objections or proof behind commercial copy, a page, a demo or a prospecting script | [offer brief](references/offer-brief.md), then [copywriting](references/copywriting.md#commercial-brief-and-claim-inventory) for claim wording | A sourced one-page brief with account fit, persona and trigger kept separate, and every number labeled buyer-supplied, named benchmark or seller-assumed |
 | Create or assess a marketing, landing or competitor/alternative comparison page; redesign a public page | [landing pages](references/landing-pages.md), including its commercial and review routing | A persuasive decision path or evidence-backed comparison and prioritized conversion findings, preserving public contracts |
 | Check whether a public site or new public route is ready to launch or migrate | [launch readiness](references/technical-seo.md#check-public-launch-readiness) | A yes/no/not-applicable table with deployed or rendered evidence, 3-pass launch cutover and external actions named |

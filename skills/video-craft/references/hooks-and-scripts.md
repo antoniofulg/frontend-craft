@@ -81,13 +81,15 @@ else's.
 3. Format: choose the delivery before the line: talking head, screen demo,
    voiceover over footage, before and after, street question, reaction. The same
    motivation reads differently in each.
-4. Hook: now write the three parts for that cell.
+4. Trigger: pick one [attention trigger](attention-triggers.md) for the cell,
+   such as a familiar format with one surprise, and check its guardrail.
+5. Hook: now write the three parts for that cell.
 
 Output a matrix so coverage is visible, and generate across cells instead of
 rewording one:
 
 ```
-| # | Segment | Motivation (source) | Format | Visual | Spoken line | Caption |
+| # | Segment | Motivation (source) | Format | Trigger | Visual | Spoken line | Caption |
 ```
 
 Ten hooks over ten cells teach more than thirty rewordings of one.

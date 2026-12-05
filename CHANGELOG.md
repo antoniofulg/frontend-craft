@@ -6,6 +6,41 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.36.0, video-craft 0.5.0 and content-ops 0.2.0 — 2026-12-05
+
+Shared attention-triggers release for all three skills. A new shared guide,
+[`attention-triggers.md`](shared/attention-triggers.md), is synced into each
+skill by `scripts/sync_shared.py`, so a team that installs only one of them
+still gets it.
+
+- The guide names five angles that make people stop, share or reply: it is
+  already on their mind, it is familiar with one surprise, it breaks a rule but
+  nobody gets hurt, it protects someone they love, and it makes them want to
+  correct you. Each has its mechanism in one line, what to do and a guardrail:
+  verify news before riding it and never newsjack a tragedy; hold the rights to
+  reused clips; jokes about real people or companies must be obvious on their
+  face and an invented number is never presented as fact; safety, health and
+  money warnings need evidence; never plant a false fact to bait corrections.
+- A section on reading a breakout (reach relative to audience size, early
+  checks at about 24 hours and a week, the trigger recorded next to the result)
+  and a table of which triggers carry over to landing pages and search results.
+- The structure is informed by an article on X by a growth marketer whose
+  company sells a viral-content tool; [SOURCES](skills/content-ops/SOURCES.md)
+  in each skill records it, the research it cites (named as cited, not re-read)
+  and what was left out: platform ranking weights, view-share figures and the
+  product pitch.
+- **content-ops 0.2.0:** a routing row for choosing the angle of a post,
+  carousel, thread or newsletter, or explaining why one broke out; the guide is
+  also read during listening and ideation.
+- **frontend-craft 0.36.0:** the copy route and
+  [landing pages](skills/frontend-craft/references/landing-pages.md#match-the-argument-to-the-decision)
+  point to the page and search table: a familiar layout with one distinctive
+  element, or a real documented loss; no provocation near price or terms.
+- **video-craft 0.5.0:** [hooks and scripts](skills/video-craft/references/hooks-and-scripts.md#generate-from-segment-motivation-and-format)
+  adds a trigger step before writing the hook and a Trigger column in the hook
+  matrix.
+- Three new cases in [scenarios](evals/scenarios.md#shared-attention-trigger-cases).
+
 ## frontend-craft 0.35.0 — 2026-12-04
 
 Prototype review release for [`frontend-craft`](skills/frontend-craft/SKILL.md):

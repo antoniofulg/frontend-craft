@@ -63,6 +63,36 @@ data. The upstream Anthropic license file leaves its copyright appendix
 unfilled and ends with an unrelated stray fragment, which the bundled copy
 omits.
 
+## Shared attention triggers
+
+The [attention triggers](references/attention-triggers.md) guide is original
+text shared by Frontend Craft, Video Craft and Content Ops; it lives once in
+`shared/attention-triggers.md`. Its five-trigger structure is informed by Lyn
+Loi's article "The Psychology Behind Going Viral (Full Breakdown)" on X
+(https://x.com/lyn_l0i/status/2128527893815013806, read on 2026-12-05), written
+by a growth marketer at a company that sells a viral-content tool. No text is
+copied; the examples are paraphrased and labeled as self-reported.
+
+The research is named as the article cites it; the primary papers were not
+re-read for this release: Potter, Wyble, Hagmann and McCourt (2014) on gist
+recognition at 13 ms per picture; Meyer and Schvaneveldt (1971) on semantic
+priming; Jonah Berger's *Contagious* (2013) for the 1997 Mars bar episode;
+Schultz, Dayan and Montague (1997) on dopamine and reward prediction error;
+Raymond Loewy's MAYA principle; Suls (1972) and McGraw and Warren (2010) on
+incongruity resolution and benign violations; Mobbs and colleagues (2003) on
+humor and reward areas; Dunbar and colleagues (2012) on laughter and pain
+thresholds; Whalen and colleagues (1998) on masked fearful faces; Kahneman and
+Tversky (1979) on loss aversion; Taylor and colleagues (2000) on tend and
+befriend; van Schie and colleagues (2004) on observed errors; Festinger (1957)
+on cognitive dissonance; and Cunningham's law.
+
+Added here, not in the article: the guardrails under each trigger (no planted
+false facts, obvious jokes about real people, evidence for safety warnings, no
+newsjacking of tragedies, rights for reused clips), the caveat that the
+behavioral side of priming replicates poorly, and the table for landing pages
+and search. Not incorporated: the article's platform ranking weights, its
+view-share and follower figures and its product pitch.
+
 ## Independently authored research-grounded methodology
 
 The governance, verification, cryptographic binding and ledger mechanics in
