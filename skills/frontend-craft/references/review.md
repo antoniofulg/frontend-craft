@@ -358,7 +358,11 @@ critique with measurement; do not start a second review loop.
 1. **Pick widths from the page's own breakpoints, plus the edges:** the smallest
    supported phone, each side of every breakpoint in the CSS, and one very wide
    screen (a typical run is 8 to 11 widths). Alternate light and dark across the
-   widths instead of doubling the run. Emulate touch on the narrow ones.
+   widths instead of doubling the run. Emulate touch on the narrow ones. Add
+   another axis only when it changes what the page draws (signed in versus
+   signed out, a reduced-effects mode): run the full set of widths on one base
+   combination and each extra axis at the narrowest and the widest width, not
+   every width times every axis.
 2. **Visit as a visitor would.** Load, wait for the app's interactive signal, then
    scroll the whole page in steps of about 60% of the viewport height with a short
    pause, so reveals, lazy sections and embedded frames mount. Let the page settle
@@ -411,7 +415,9 @@ critique with measurement; do not start a second review loop.
    defects: a sticky header "covering" a section top when the shot was taken at the
    section top rather than at scroll 0, an element caught mid-transition, an active
    nav item that a programmatic jump does not move like a real scroll. Measure the
-   element's box in the state a visitor sees, settled.
+   element's box in the state a visitor sees, settled. A frame taken mid-transition
+   on purpose is evidence, not an artefact: judge it under
+   [scroll-driven state changes](#scroll-driven-state-changes).
 7. **Fix at the owning stylesheet or component**, then re-capture only the widths
    the fix touches.
 8. **Bound it:** one sweep, one batch of fixes, one confirming round. One browser at
@@ -612,6 +618,8 @@ there outside the change as gaps without fixing them. In a review, report each
 | Was every click that shows, hides, adds or removes content exercised in a live browser, mid-scroll as well as at rest, with an eased transition, a smooth scroll and no jump? | [interaction pass](#exercise-the-build-in-motion) |
 | At the top and the end of every scroll container, open and closed, is there no dead space, no "scroll to end" control left showing and no shadow or focus ring cut by a clipping parent, in each theme? | [scroll geometry and edges](#scroll-geometry-and-edges) |
 | Do title, step label, placeholder, banner and exit links match the flow's state when it is empty, filled, reopened for editing and at the final review? | [copy follows state](#copy-follows-the-flow-state) |
+| Where scroll position changes what the page draws (a shrinking or transparent header, a sticky bar, a scroll reveal), were mid-transition frames captured and a slow, jittered scroll measured, with constant document height, one flip per crossing and no layout shift? | [scroll-driven state changes](#scroll-driven-state-changes) |
+| When the product has a reduced-effects mode, is the list of elements with a computed `backdrop-filter`, blur filter or running animation empty in that mode, or each entry justified? | [reduced-effects mode](motion.md#honor-a-reduced-effects-mode) |
 | Does a polish or transition applied on one surface or mode also reach its siblings (assistant and form, one-column and two-column grid), and do older controls on the screen match the new ones in relief, hover, contrast and transition? | [parity across modes](#parity-across-modes-and-surfaces) |
 
 ## Exercise the build in motion
@@ -646,6 +654,44 @@ their place and read the interface as broken.
 
 Check: name each interaction exercised and the theme and width it ran in. An
 interaction that was not driven is reported as not checked, never as passed.
+
+### Scroll-driven state changes
+
+Applies when scroll position changes what the page draws: a header that
+shrinks, hides or turns opaque, chrome that floats transparent over content, a
+sticky bar that appears past a threshold, a scroll-linked reveal. A page that
+only scrolls needs none of this.
+
+- **Capture the middle, not only the two ends.** Take a frame partway through
+  each scroll-triggered transition, and at the scroll positions where content
+  passes under the chrome. Look for text that cannot be read, text showing
+  through a transparent bar and an element drawn twice for an instant (the old
+  and the new state both visible).
+- **Scroll slowly, and jitter at each threshold.** Scroll from top to end and
+  back in steps of a few pixels, then move back and forth about 10 px around
+  each point where the state flips. Record three numbers: document height
+  (constant throughout), the count of state flips (one per crossing, no loop)
+  and layout shift from a `PerformanceObserver` on `layout-shift` (none caused
+  by the flip). A state that changes layout height at the point that triggers
+  it moves that point and flips back: reserve the space, animate `transform`
+  instead of height, or use separate enter and leave thresholds.
+- **The scrim belongs to the text, not to the picture.** When chrome or a
+  caption sits over an image that scrolls or changes, its contrast cannot
+  depend on which image or theme is behind it. Put the veil, shadow or solid
+  backing on the element that carries the text, and check it over the
+  lightest and the darkest content that can pass under it.
+- **A scroll-triggered state change is eased.** Background color, opacity and
+  width do not switch in one frame; they use the project's transition tokens
+  and are instant under reduced motion, within the
+  [frame budget](motion.md#build-inside-the-frame-budget).
+
+Fix what this pass finds, then repeat it once on the states and widths the
+fixes touched. Fix a new finding only when the first fix caused it; report the
+rest as open. There is no third pass.
+
+Check: the report separates what was seen in a capture, what was only measured
+and what was not checked (real scrolling by hand, a real device, other
+engines).
 
 ### Scroll geometry and edges
 

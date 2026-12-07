@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.37.0"
+  version: "0.38.0"
 ---
 
 # Frontend Craft
@@ -239,7 +239,9 @@ relevant checks and existing browser workflow, with screenshots as
 unchanged valid evidence.
 When the change adds or alters something that opens, closes, scrolls or adds and
 removes content, also [exercise it in motion](references/review.md#exercise-the-build-in-motion)
-in a live browser; a still capture does not cover it.
+in a live browser; a still capture does not cover it. Where scroll position
+changes what the page draws, include its
+[scroll-driven state changes](references/review.md#scroll-driven-state-changes).
 When a binding design came with the request, also
 [compare the render with it](references/review.md#compare-a-render-with-a-binding-design).
 For shared-pattern consolidation, account for all intended consumers in the

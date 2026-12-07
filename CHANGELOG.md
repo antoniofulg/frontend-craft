@@ -6,6 +6,30 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.38.0 — 2026-12-07
+
+Scroll-glitch release for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+It adapts a second round of visual-QA suggestions from one project, keeping
+what generalizes and leaving out a fixed nine-width matrix and open-ended
+review rounds.
+
+- New subsection [scroll-driven state changes](skills/frontend-craft/references/review.md#scroll-driven-state-changes),
+  for pages whose scroll position changes what they draw: capture
+  mid-transition frames, scroll in small steps and jitter around each
+  threshold while recording document height, state flips and layout shift,
+  keep the scrim on the element that carries the text, and ease
+  scroll-triggered state changes. One fix round and one confirming round;
+  the report separates seen, measured and not checked.
+- New rule [honor a reduced-effects mode](skills/frontend-craft/references/motion.md#honor-a-reduced-effects-mode):
+  when the product has such a mode, the list of elements with a computed
+  `backdrop-filter`, blur filter or running animation is empty or justified.
+- The [viewport sweep](skills/frontend-craft/references/review.md#sweep-a-page-across-viewports)
+  adds extra axes (signed in or out, reduced effects) only when they change
+  the page, at the narrowest and widest width, and distinguishes an
+  accidental mid-transition capture from a deliberate one.
+- Two new rows in the [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  and two new cases in [scenarios](evals/scenarios.md#interaction-pass-cases).
+
 ## frontend-craft 0.37.0 — 2026-12-07
 
 Interaction-pass release for [`frontend-craft`](skills/frontend-craft/SKILL.md).

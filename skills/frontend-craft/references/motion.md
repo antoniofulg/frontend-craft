@@ -142,6 +142,20 @@ A row that cannot pass is a decision, not a ban. Keep the effect, name the row
 it fails and [measure it](#diagnose-dropped-frames) on a throttled CPU or a
 phone before delivery; an unmeasured failing row goes in the report as a risk.
 
+### Honor a reduced-effects mode
+
+When the product offers a mode that promises fewer effects (a "lite" setting,
+a low-power or reduced-transparency path), verify it by measurement rather than
+by eye. Turn it on and list every element whose computed `backdrop-filter` or
+`filter` is not `none`, and every animation still running. The list is empty,
+or each entry has a stated reason. Why: a mode that removes one expensive
+effect and keeps another still drops frames on the devices it was made for.
+This is the product's own setting; `prefers-reduced-motion` keeps its separate
+[handling](#handle-interruption-and-alternatives).
+
+Check: run the query in each theme with the mode on, after scrolling the page
+once so lazy sections mount.
+
 ### Reveal conditional content smoothly
 
 When implementing or changing a conditional reveal inside a form (a
