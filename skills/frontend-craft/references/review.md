@@ -201,8 +201,9 @@ Cover the shapes that apply to the component's values:
   aspect ratio.
 - **Collections**: partial data across rows, every enum status at once, a
   record whose optional sections are all empty, a dozen tags on one item (the
-  row needs a limit and a count of the rest) and one tag wider than its
-  container.
+  row needs a limit and a count of the rest), one tag wider than its
+  container, and a badge listing many weekdays or categories, which compacts
+  to ranges (`Tue–Sat`, `Sun and Mon`) instead of wrapping.
 - **Errors**: a failure whose message is the raw exception or server text; the
   screen shows what happened and what to do in the product's words.
 - **Direction**: render the component under `dir="rtl"`. Icons that point
@@ -225,6 +226,9 @@ Map each observed break to its cause and the fix at the owner:
 | Fixed-height container cuts a row mid-glyph | Add a scroll container or a fade affordance; never hide the overflow silently |
 | Stacked diacritics or descenders clipped | Tight `line-height` with `overflow: hidden`; loosen one or remove the clip |
 | Fixed-width button breaks under a translated label | Use `min-width` and let the label size the button |
+| Shadow or focus ring cut to a square corner | A parent clips paint (`overflow`, `content-visibility`, `contain`); pad the clipping parent or move the clip inward, per [scroll geometry and edges](#scroll-geometry-and-edges) |
+| Open picker squeezed into one track of a multi-column grid | Let the open group span the row with `grid-column: 1 / -1` |
+| Long name or email runs under a trailing or floating control | `min-width: 0` on the text column, then ellipsis or a second line by the per-field rule; reserve the control's width |
 
 Truncation decisions follow the per-field rule in
 [layout, typography and color](interaction-accessibility.md#layout-typography-and-color).
@@ -603,6 +607,122 @@ there outside the change as gaps without fixing them. In a review, report each
 | Are rendered captures valid (`img.complete && img.naturalWidth > 0`, no failed font/CSS requests), free of non-sticky text occlusion (`elementsFromPoint`) and stuck `opacity: 0` body copy, with no silent mobile content loss (`1440px` vs `375px`), off-screen multi-column tables or unexpected 2+-line button/nav wraps at `768`/`1024`/`1280`? | [viewport sweep](#sweep-a-page-across-viewports) |
 | Does rendered type and spacing pass line-length/sliver bounds (`<= ~88ch`, `>= 8 × fontSize`), heading proximity, box/phone edge padding (`>= max(8px, 0.5em)` / `>= 8px`), readable sizes (`>= 12px` running, `>= 11px` functional, `>= 1.3` multi-line `line-height`) and multi-column grid balance without single-item orphan rows? | [viewport sweep](#sweep-a-page-across-viewports) |
 | When the change redesigns or replaces an existing form, flow or screen, does the delivery include a code-derived inventory (with `path:line`), a side-by-side render and a parity table with every removal listed first? | [redesign parity](#prove-redesign-parity) |
+| When a full editor for the same data already exists, does every other surface that edits it (assistant, side panel, wizard, summary) render that editor instead of a reduced picker that hides fields or exceptions? | [one editor on every surface](reuse-consistency.md#one-editor-on-every-surface) |
+| Where a container query or breakpoint hides column headers, does each control still show its own label and unit (`15m`, `1h30`, not `15`, `90`), with no label left duplicated or orphaned? | [labels in a narrow container](#labels-survive-a-narrow-container) |
+| Was every click that shows, hides, adds or removes content exercised in a live browser, mid-scroll as well as at rest, with an eased transition, a smooth scroll and no jump? | [interaction pass](#exercise-the-build-in-motion) |
+| At the top and the end of every scroll container, open and closed, is there no dead space, no "scroll to end" control left showing and no shadow or focus ring cut by a clipping parent, in each theme? | [scroll geometry and edges](#scroll-geometry-and-edges) |
+| Do title, step label, placeholder, banner and exit links match the flow's state when it is empty, filled, reopened for editing and at the final review? | [copy follows state](#copy-follows-the-flow-state) |
+| Does a polish or transition applied on one surface or mode also reach its siblings (assistant and form, one-column and two-column grid), and do older controls on the screen match the new ones in relief, hover, contrast and transition? | [parity across modes](#parity-across-modes-and-surfaces) |
+
+## Exercise the build in motion
+
+A still capture proves layout at rest. Most defects an owner finds on the first
+real use appear only while something moves: content that pops in, a scroll that
+jumps, a shadow cut at a corner, a control left over from the previous state.
+After the static checks, drive the changed surface in a live browser, in each
+supported theme, before reporting it done. A narrow copy or style fix exercises
+only the interactions it touches.
+
+Do each of these on the changed surface and watch the transition, not only the
+end state:
+
+1. Open and close every disclosure, accordion, popover and picker the change
+   touches, twice in a row and once while the previous transition is still
+   running.
+2. Add a row, remove a row, and remove the last one.
+3. Trigger an action from the middle of a scrolled region, not only from its
+   top: select a value, expand a group, submit.
+4. Scroll each container to its top and to its end, with collapsible content
+   open and closed.
+5. Repeat the steps that changed layout at the narrowest and widest host the
+   component really has, including each grid arrangement (one column and two).
+
+Every show, hide, add or remove uses the project's expand/collapse primitive and
+easing token ([conditional reveals](motion.md#reveal-conditional-content-smoothly));
+programmatic scrolling is smooth and both are instant under reduced motion. A
+jump is a defect even when the final layout is correct. Why: a person's eye is
+on the element they just clicked; when it moves without a transition they lose
+their place and read the interface as broken.
+
+Check: name each interaction exercised and the theme and width it ran in. An
+interaction that was not driven is reported as not checked, never as passed.
+
+### Scroll geometry and edges
+
+- **No dead space at either end.** A spacer, a negative margin or reserved
+  height that helps mid-list leaves an empty band at the top or the end. Measure
+  `scrollHeight - clientHeight - scrollTop` at the end: it is 0, and the last
+  item sits at the container's padding, not above a gap.
+- **A "scroll to end" or "jump to latest" control disappears at the end.** Its
+  visibility test uses the same geometry as the scroll position; a negative
+  margin or a sub-pixel remainder keeps it showing. Compare with a tolerance of
+  about 1 px and check it at the true end, with content open and closed.
+- **Scrolling keeps context.** When content is added or a picker opens, scroll
+  only as far as needed to show it, and never when the person scrolled away on
+  purpose; streamed content follows the rule in
+  [AI interfaces](ai-interfaces.md#design-every-streaming-state).
+- **Nothing that paints outside its box is cut.** `overflow` other than
+  `visible`, `content-visibility: auto`, `contain: paint` and scroll containers
+  clip shadows, focus rings and raised states at their edge, usually as a
+  square corner on a rounded card. Give the clipping parent padding that covers
+  the largest shadow and ring, compensated with a negative margin when the
+  alignment must hold, or move the clip to an inner element. Check the first
+  and last item, hovered and focused, in each theme: a dark theme hides a cut
+  shadow that the light one shows, and the reverse for a glow.
+
+### Labels survive a narrow container
+
+When a table or grid collapses to a stack, its column headers usually go with
+it. Every control that relied on a header then shows its own visible label, and
+every value carries its unit: `15m`, `30m`, `1h`, `1h30`, never `15 30 45 60 90
+120`. Show the local label only where the header is hidden, so the wide layout
+does not say it twice, and keep the accessible name in both. Why: a bare number
+in a narrow card has no column to explain it, and the person has to guess
+between minutes, hours and a price.
+
+A group that opens a wide control (a time picker, a date range) inside a
+multi-column grid spans the full row while open (`grid-column: 1 / -1`) instead
+of being squeezed into one track.
+
+Check: at the narrowest real host, capture one stacked row on its own and read
+each control without the header. Each one still says what it sets and in which
+unit.
+
+### Copy follows the flow state
+
+Titles, step labels, placeholders, banners and exit links are written for the
+first visit and go stale in every other state. Walk the flow in four states:
+empty, filled, reopened for editing, and final review. In each one:
+
+- A step counter appears only while the person is moving through the steps, not
+  when one step was reopened from the summary.
+- A placeholder or prompt asks only for what is still missing, and says so when
+  nothing is ("6 of 6 ready").
+- A provenance banner ("filled in by the assistant") appears only on the steps
+  that source actually wrote.
+- A focused flow carries no exit link that belongs to another role or journey
+  at its top.
+- A summary shows the real stored values: ranges as ranges, totals computed
+  from the data (including fractions), and split shifts with their gap.
+
+Check: capture each of the four states and read every string in it as a person
+arriving in that state. Any sentence that is only true on the first visit is a
+finding.
+
+### Parity across modes and surfaces
+
+Two surfaces that edit the same thing (an assistant and a form, a wizard and a
+settings page) and two arrangements of one surface (one column and two) are
+siblings. A polish, transition or fix applied to one is applied to the others in
+the same change, at the shared owner where one exists, and each is inspected.
+Controls that were already on the screen get the same relief, hover, contrast
+and transition as the ones the change adds; an older flat control beside a new
+raised one reads as unfinished. Bring it in line through its owner, or report
+it as a gap when that owner is outside the requested scope.
+
+Check: list the sibling surfaces and arrangements before delivery and state
+which were rendered. Compare one old and one new control side by side in each
+theme.
 
 ## Prove redesign parity
 

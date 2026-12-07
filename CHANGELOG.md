@@ -6,6 +6,39 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.37.0 — 2026-12-07
+
+Interaction-pass release for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+It records six patterns that accounted for nearly all of an owner's review
+corrections on an assistant-plus-form onboarding screen, so the build checklist
+catches them before delivery.
+
+- New section [exercise the build in motion](skills/frontend-craft/references/review.md#exercise-the-build-in-motion):
+  after the static checks, drive the changed surface in a live browser (open and
+  close, add and remove, act mid-scroll, reach both scroll ends, each grid
+  arrangement, each theme). An interaction that was not driven is reported as
+  not checked.
+- [Scroll geometry and edges](skills/frontend-craft/references/review.md#scroll-geometry-and-edges):
+  no dead space at either end, a "scroll to end" control that disappears at the
+  true end, and no shadow or focus ring cut by `overflow`, `content-visibility`
+  or `contain`.
+- [Labels survive a narrow container](skills/frontend-craft/references/review.md#labels-survive-a-narrow-container):
+  when a container query hides column headers, each control shows its own label
+  and unit; an open wide control spans the full grid row.
+- [Copy follows the flow state](skills/frontend-craft/references/review.md#copy-follows-the-flow-state):
+  titles, step counters, placeholders, banners and exit links are checked in
+  empty, filled, reopened and review states.
+- [Parity across modes and surfaces](skills/frontend-craft/references/review.md#parity-across-modes-and-surfaces):
+  a polish applied to one sibling surface or grid arrangement reaches the
+  others, and older controls on the screen match the new finish.
+- [One editor on every surface](skills/frontend-craft/references/reuse-consistency.md#one-editor-on-every-surface):
+  an assistant, side panel or wizard renders the product's full editor for the
+  data it edits instead of a reduced picker; AI interfaces point to it.
+- Six new rows in the [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery),
+  three failure signatures, a weekday-badge worst case, and a pointer in the
+  skill's "Before delivery" section.
+- Five new cases in [scenarios](evals/scenarios.md#interaction-pass-cases).
+
 ## frontend-craft 0.36.0, video-craft 0.5.0 and content-ops 0.2.0 — 2026-12-05
 
 Shared attention-triggers release for all three skills. A new shared guide,

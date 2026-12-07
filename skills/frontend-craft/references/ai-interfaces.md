@@ -76,6 +76,12 @@ already at the bottom; if they scrolled up, leave the view alone and offer a
 delay added after the content has arrived only slows reading and is the first
 thing to remove under reduced motion.
 
+When a turn asks for or edits structured data the product already has an
+editor for, render that editor in the conversation, per
+[one editor on every surface](reuse-consistency.md#one-editor-on-every-surface),
+and check the message list's ends with
+[scroll geometry and edges](review.md#scroll-geometry-and-edges).
+
 Check: cut the connection halfway, stop a stream, send twice quickly and scroll
 up during generation. Each state keeps the input, the partial output and a
 next step.

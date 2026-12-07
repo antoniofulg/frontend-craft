@@ -54,6 +54,26 @@ Check: search the codebase for the setting's field name, schema key and label.
 Every editor uses the same control, and an off-preset stored value renders as
 selected.
 
+### One editor on every surface
+
+When the product already has a full editor for some data (opening hours with
+split shifts, prices with exceptions, sports per court), every other surface
+that edits that data renders the same component: an assistant or chat turn, a
+side panel, a wizard step, an inline edit in a summary. Do not build a reduced
+picker for the secondary surface. Hydrate the real editor from the same draft
+or store so both stay live. Why: the reduced version cannot show the
+exceptions the full one stores, so the person sees less than what will be
+saved, and every later fix has to be made twice.
+
+When the editor does not fit the smaller host, adapt it at its owner (a
+compact variant, a container query) instead of forking it, and keep
+[labels and units visible](review.md#labels-survive-a-narrow-container).
+
+Check: for each entity the secondary surface edits, find the product's fullest
+editor of it. The surface imports that component, and a value only the full
+editor can express (an exception price, a second shift) is visible and editable
+there.
+
 ## Keep shared decisions in their owner
 
 Recurring appearance follows the same ownership rule as behavior: consume the
