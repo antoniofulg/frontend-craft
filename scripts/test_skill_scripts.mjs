@@ -533,10 +533,10 @@ test("gpu probe: computed styles that create layer candidates, and which are 3D"
 });
 
 test("gpu probe: context states are counted and a leak fails the default budget", () => {
-  const states = ["live", "released", "detached", "released", "collected"];
+  const states = ["live", "released", "detached", "released", "collected", "offscreen"];
   const contexts = probe.summarizeContexts(states.map((state, i) => ({ id: i + 1, state })));
   assert.deepEqual({ ...contexts, list: undefined },
-    { created: 5, live: 1, detached: 1, released: 2, collected: 1, list: undefined });
+    { created: 6, live: 1, offscreen: 1, detached: 1, released: 2, collected: 1, list: undefined });
   const verdict = probe.check({ contexts });
   assert.equal(verdict.ok, false);
   assert.equal(verdict.failures.length, 2);
@@ -545,6 +545,11 @@ test("gpu probe: context states are counted and a leak fails the default budget"
   const clean = probe.summarizeContexts([{ state: "live" }, { state: "live" }, { state: "released" }]);
   assert.equal(probe.check({ contexts: clean }).ok, true);
   assert.equal(probe.check({ contexts: clean }, { live: 1 }).ok, false);
+  // A shared renderer's canvas never enters the document: offscreen, not a leak,
+  // but it still counts toward an explicit live budget.
+  const shared = probe.summarizeContexts([{ state: "live" }, { state: "offscreen" }]);
+  assert.equal(probe.check({ contexts: shared }).ok, true);
+  assert.equal(probe.check({ contexts: shared }, { live: 1 }).ok, false);
 });
 
 test("gpu probe: layer budget reads the worst scroll step and warns on an empty page", () => {

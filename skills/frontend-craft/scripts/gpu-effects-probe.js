@@ -14,20 +14,24 @@
  * on, which still covers mount/unmount and mode-toggle cycles.
  *
  *   GpuProbe.contexts()
- *     -> { created, live, detached, released, collected, list: [{ id, type, state, stack }] }
+ *     -> { created, live, offscreen, detached, released, collected, list: [{ id, type, state, stack }] }
  *   await GpuProbe.layers({ root = 'body', scroller, step = 500, wait = 400 })
  *     -> { steps, max: { count, threeD, screens, canvasMegapixels }, worst: [{ selector, reasons }] }
  *   GpuProbe.check({ contexts, layers }, budget)
  *     -> { ok, failures, warnings }
  *   budget defaults: { detached: 0, collected: 0, layers: 30, threeD: 8 };
- *   optional keys: live, screens, canvasMegapixels.
+ *   optional keys: live (counts live and offscreen), screens, canvasMegapixels.
  *
  * Context states:
  *   live       the canvas is in the document and the context is not lost
- *   detached   the canvas left the document but its context was never
- *              released: the leak this probe exists to catch. A canvas kept
- *              off the document on purpose for reuse also lands here; release
- *              it or state why it stays.
+ *   offscreen  a live context whose canvas was never in the document: an
+ *              OffscreenCanvas, or a shared renderer that copies its frames
+ *              into visible 2D canvases. Not a leak while the effect runs;
+ *              after the effect unmounts it should read released.
+ *   detached   the canvas was in the document, left it, and its context was
+ *              never released: the leak this probe exists to catch. A canvas
+ *              parked off the document on purpose for reuse also lands here;
+ *              release it or state why it stays.
  *   released   lost through WEBGL_lose_context, three.js forceContextLoss or
  *              the browser
  *   collected  garbage-collected without a release: the page relied on the
@@ -67,7 +71,7 @@
   const isThreeD = (reasons) => reasons.some((reason) => THREE_D.has(reason));
 
   function summarizeContexts(list) {
-    const summary = { created: list.length, live: 0, detached: 0, released: 0, collected: 0 };
+    const summary = { created: list.length, live: 0, offscreen: 0, detached: 0, released: 0, collected: 0 };
     for (const item of list) summary[item.state] += 1;
     return { ...summary, list };
   }
@@ -93,7 +97,7 @@
     if (contexts) {
       over(contexts.detached, b.detached, 'WebGL contexts whose canvas left the document without a release');
       over(contexts.collected, b.collected, 'WebGL contexts garbage-collected without a release');
-      over(contexts.live, b.live, 'live WebGL contexts');
+      over(contexts.live + (contexts.offscreen || 0), b.live, 'live WebGL contexts');
     }
     const layers = report.layers;
     if (layers) {
@@ -116,7 +120,15 @@
   // Context tracking: wrap getContext so every WebGL context is recorded once.
   const records = [];
   const byContext = new WeakMap();
+  const byCanvas = new WeakMap();
   const weak = typeof WeakRef === 'function' ? (value) => new WeakRef(value) : (value) => ({ deref: () => value });
+
+  // Keep the page's frames only: drop the Error line and frames from this
+  // script, whose URL depends on how it was injected.
+  const ownSource = (String(new Error().stack || '').match(/([^\s()@]+):\d+:\d+/) || [])[1];
+  const appFrames = (stack) => String(stack || '').split('\n')
+    .filter((line) => line.trim() && !/^Error\b/.test(line.trim()) && !(ownSource && line.includes(ownSource)))
+    .slice(0, 4).join('\n');
 
   function track(context, type, canvas) {
     if (!context || byContext.has(context)) return;
@@ -126,9 +138,11 @@
       ref: weak(context),
       lost: false,
       offscreen: typeof HTMLCanvasElement === 'undefined' || !(canvas instanceof HTMLCanvasElement),
-      stack: String(new Error().stack || '').split('\n').slice(2, 6).join('\n'),
+      attached: Boolean(canvas.isConnected),
+      stack: appFrames(new Error().stack),
     };
     byContext.set(context, record);
+    if (!record.offscreen) byCanvas.set(canvas, record);
     canvas.addEventListener?.('webglcontextlost', () => { record.lost = true; });
     records.push(record);
   }
@@ -162,6 +176,23 @@
     };
   }
 
+  // A canvas counts as attached once it has been in the document: seen at
+  // creation, on insertion, or on removal (only a connected node is removed).
+  const markCanvases = (node) => {
+    if (node.nodeType !== 1) return;
+    const canvases = node.tagName === 'CANVAS' ? [node] : node.querySelectorAll('canvas');
+    for (const canvas of canvases) {
+      const record = byCanvas.get(canvas);
+      if (record) record.attached = true;
+    }
+  };
+  new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      mutation.addedNodes.forEach(markCanvases);
+      mutation.removedNodes.forEach(markCanvases);
+    }
+  }).observe(document, { childList: true, subtree: true });
+
   wrapGetContext(window.HTMLCanvasElement?.prototype);
   wrapGetContext(window.OffscreenCanvas?.prototype);
   wrapLoseContext(window.WebGLRenderingContext?.prototype);
@@ -171,8 +202,9 @@
     const context = record.ref.deref();
     if (!context) return record.lost ? 'released' : 'collected';
     if (record.lost || context.isContextLost()) return 'released';
-    if (record.offscreen) return 'live';
-    return context.canvas.isConnected ? 'live' : 'detached';
+    if (record.offscreen) return 'offscreen';
+    if (context.canvas.isConnected) return 'live';
+    return record.attached ? 'detached' : 'offscreen';
   }
 
   function contexts() {

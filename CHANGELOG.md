@@ -6,6 +6,24 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.39.1 — 2026-12-08
+
+Probe fix for [`frontend-craft`](skills/frontend-craft/SKILL.md), found by
+running it on the production landing page behind 0.39.0.
+
+- [`gpu-effects-probe.js`](skills/frontend-craft/scripts/gpu-effects-probe.js)
+  reported a shared three.js renderer, whose canvas never enters the document
+  by design, as a `detached` leak. A context whose canvas was never in the
+  document now reads `offscreen`; `detached` is kept for a canvas that was in
+  the document and left it without a release. An explicit `live` budget
+  counts both.
+- Context stack traces now start at the page's own code instead of the
+  probe's wrapper, in Chromium and WebKit.
+- The [leak check](skills/frontend-craft/references/gpu-effects.md#verify-in-three-tiers)
+  cycles through the product's own unmount paths and confirms each cycle
+  stayed in the same document, since a link that reloads the page resets the
+  probe and proves nothing.
+
 ## frontend-craft 0.39.0 — 2026-12-08
 
 GPU-effects release for [`frontend-craft`](skills/frontend-craft/SKILL.md).

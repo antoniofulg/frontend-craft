@@ -223,10 +223,15 @@ risk left. The probe referred to below is
 - Unit tests for the pure functions: form decision (including iOS, iPadOS and
   missing signals), step-down tiers, crash-guard states and kill-switch values.
 - Leak check: inject the probe before the page's scripts, then mount and
-  unmount the effect five times (navigate away and back, toggle the lite mode,
-  switch theme if it rebuilds the scene). `GpuProbe.contexts()` shows no
-  `detached` or `collected` context, and `live` never exceeds the number of
-  visible surfaces.
+  unmount the effect five times through the product's own paths (toggle the
+  lite mode, navigate away and back inside the app, switch theme if it
+  rebuilds the scene). Confirm each cycle stayed in the same document: set a
+  marker on `window` first and check it survives, since a link that reloads
+  the page resets the probe and proves nothing. `GpuProbe.contexts()` shows no
+  `detached` or `collected` context, every context reads `released` while the
+  effect is unmounted, and `live` never exceeds the number of visible
+  surfaces. An `offscreen` context belongs to a shared renderer or an
+  `OffscreenCanvas`; count it toward the context budget.
 - Layer check: with a phone viewport and user agent and the light form forced,
   `await GpuProbe.layers()` stays within the layer budget; compare it with the
   full form to see what the light form removed.

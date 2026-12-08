@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.39.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.39.1** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
@@ -845,6 +845,10 @@ The [0.39.0 verification record](evals/verification-0.39.0.md) covers the
 GPU-heavy effects reference, the `gpu-effects-probe.js` helper run in Chromium
 and WebKit on a test page, and what was not run (no production page measured
 with the probe, no iOS device or Simulator, no fresh-context agent benchmark).
+
+The [0.39.1 verification record](evals/verification-0.39.1.md) covers the
+probe's new `offscreen` context state and its stack traces, and a run of the
+probe on a production landing page's full and phone forms.
 
 ## License and sources
 
