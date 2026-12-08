@@ -20,6 +20,8 @@ const { scanText } = await import(join(SCRIPTS, "detect-token-drift.mjs"));
 const { scanSources, compareInventories } = await import(join(SCRIPTS, "check-redesign-parity.mjs"));
 // review-dock.js is a classic browser script; under Node it only exports its pure core.
 const dock = createRequire(import.meta.url)(join(SCRIPTS, "review-dock.js"));
+// gpu-effects-probe.js is also a classic browser script with a pure core under Node.
+const probe = createRequire(import.meta.url)(join(SCRIPTS, "gpu-effects-probe.js"));
 
 const cli = (script, ...args) => {
   const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { encoding: "utf8" });
@@ -511,4 +513,57 @@ test("review dock: a dropped box docks to the nearer side by its nearer edge", (
 test("review dock: loads without a DOM and defines no global outside a top-level window", () => {
   assert.equal(globalThis.ReviewDock, undefined);
   assert.deepEqual(Object.keys(dock).sort(), ["buildSearch", "dockPosition", "followTarget", "resolveState"]);
+});
+
+test("gpu probe: computed styles that create layer candidates, and which are 3D", () => {
+  const none = { transform: "none", transformStyle: "flat", perspective: "none", willChange: "auto",
+    filter: "none", backdropFilter: "none", position: "static" };
+  assert.deepEqual(probe.layerReasons(none), []);
+  assert.deepEqual(probe.layerReasons({ ...none, transform: "matrix(1, 0, 0, 1, 10, 0)" }), []);
+  assert.deepEqual(probe.layerReasons({ ...none, transform: "matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,5,1)" }), ["3d-transform"]);
+  assert.deepEqual(probe.layerReasons({ ...none, transformStyle: "preserve-3d", perspective: "800px" }), ["preserve-3d", "perspective"]);
+  // A will-change hint promotes only for properties the compositor animates.
+  assert.deepEqual(probe.layerReasons({ ...none, willChange: "scroll-position" }), []);
+  assert.deepEqual(probe.layerReasons({ ...none, willChange: "transform" }), ["will-change"]);
+  assert.deepEqual(probe.layerReasons({ ...none, backdropFilter: undefined, webkitBackdropFilter: "blur(12px)" }), ["backdrop-filter"]);
+  assert.deepEqual(probe.layerReasons({ ...none, filter: "blur(4px)", position: "fixed" }, { tag: "canvas", animating: true }),
+    ["filter", "fixed", "canvas", "animation"]);
+  assert.equal(probe.isThreeD(["filter", "preserve-3d"]), true);
+  assert.equal(probe.isThreeD(["filter", "canvas"]), false);
+});
+
+test("gpu probe: context states are counted and a leak fails the default budget", () => {
+  const states = ["live", "released", "detached", "released", "collected"];
+  const contexts = probe.summarizeContexts(states.map((state, i) => ({ id: i + 1, state })));
+  assert.deepEqual({ ...contexts, list: undefined },
+    { created: 5, live: 1, detached: 1, released: 2, collected: 1, list: undefined });
+  const verdict = probe.check({ contexts });
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.failures.length, 2);
+  assert.match(verdict.failures[0], /without a release: 1 \(budget 0\)/);
+  // A live budget is opt-in; released contexts never fail.
+  const clean = probe.summarizeContexts([{ state: "live" }, { state: "live" }, { state: "released" }]);
+  assert.equal(probe.check({ contexts: clean }).ok, true);
+  assert.equal(probe.check({ contexts: clean }, { live: 1 }).ok, false);
+});
+
+test("gpu probe: layer budget reads the worst scroll step and warns on an empty page", () => {
+  const step = (count, threeD, screens = 1, canvasMegapixels = 0) =>
+    ({ count, threeD, screens, canvasMegapixels, items: [{ selector: `s${count}`, reasons: ["filter"] }] });
+  const layers = probe.summarizeLayers([step(12, 1), step(41, 9, 2.5, 1.2), step(20, 2)]);
+  assert.deepEqual(layers.max, { count: 41, threeD: 9, screens: 2.5, canvasMegapixels: 1.2 });
+  assert.equal(layers.worst[0].selector, "s41");
+  const verdict = probe.check({ layers }, { canvasMegapixels: 1 });
+  assert.equal(verdict.failures.length, 3);
+  assert.equal(probe.check({ layers: probe.summarizeLayers([step(19, 2)]) }).ok, true);
+  const empty = probe.check({ layers: probe.summarizeLayers([{ ...step(0, 0), items: [] }]) });
+  assert.equal(empty.ok, true);
+  assert.equal(empty.warnings.length, 1);
+});
+
+test("gpu probe: loads without a DOM and defines no global", () => {
+  assert.equal(globalThis.GpuProbe, undefined);
+  assert.deepEqual(Object.keys(probe).sort(),
+    ["DEFAULT_BUDGET", "check", "isThreeD", "layerReasons", "summarizeContexts", "summarizeLayers"]);
+  assert.deepEqual(probe.DEFAULT_BUDGET, { detached: 0, collected: 0, layers: 30, threeD: 8 });
 });

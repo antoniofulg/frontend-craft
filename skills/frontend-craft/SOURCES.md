@@ -1423,6 +1423,37 @@ Revenue-Centric Design license exclusions), unverified vendor or guru lift
 percentages, forced non-self-serve cancellation walls, em-dash quotas, and
 leaked client artifacts.
 
+## GPU-heavy effects
+
+The 0.39.0 [GPU-heavy effects](references/gpu-effects.md) reference and
+[`scripts/gpu-effects-probe.js`](scripts/gpu-effects-probe.js) generalize the
+repair of one production landing page whose WebGL cloth and CSS 3D device
+mockups crashed iPhones and iPads in a reload loop. Its commit history, code
+comments and recorded measurements were read on 2026-12-08: the causes (a
+probe context per scene never released, about 128 compositing layers per CSS 3D
+phone, a CSS blur and veil over the canvas, a capability check built on
+signals Safari does not report), the three page forms, the runtime step-down,
+the crash guard and kill switch, and the layer budget and GPU-memory
+comparison it verified with. The starting defaults are that project's values
+and are labeled as such; product names, code and the reference site it was
+compared against are not bundled. The probe is written for this package; it
+adds a count of contexts that were never released, which that project's tests
+did not have.
+
+Platform facts were checked against MDN on 2026-12-08:
+[`WEBGL_lose_context.loseContext()`](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/loseContext),
+the [`getContext` context attributes](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext)
+(`failIfMajorPerformanceCaveat`, `powerPreference`), the
+[`webglcontextlost` event](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event)
+and [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility).
+Safari's missing `navigator.deviceMemory` and its generic "Apple GPU" renderer
+string come from that project's observations; the
+[Device Memory page](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory)
+marks the API as not Baseline, but its compatibility table was not read. The
+browser cap on live WebGL contexts is stated without a number because no
+browser source was read for it. This guidance retains CC BY 4.0 with the other
+technical guidance.
+
 ## Instruction and reference-loading evidence
 
 Research and official format/host documentation were consulted on 2026-10-28:

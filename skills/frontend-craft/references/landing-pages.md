@@ -76,6 +76,12 @@ be selected, sourced or prepared.
 With an approved direction, refine within it. A review can identify a generic
 execution and propose a change; a narrow repair does not reopen art direction.
 
+When the concept calls for a WebGL, canvas or CSS 3D hero (moving cloth, a
+shader background, a 3D device), the hero is complete at first paint with a
+still image of the effect, and phones get a light or static form. Build it
+with [GPU-heavy effects](gpu-effects.md); a public page that crashes phones
+loses the visitors it was built for.
+
 ### Ground real brands in fetched truth, never memory
 
 Existing project design tokens or an adopted `DESIGN.md` always take precedence

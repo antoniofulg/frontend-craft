@@ -156,6 +156,10 @@ This is the product's own setting; `prefers-reduced-motion` keeps its separate
 Check: run the query in each theme with the mode on, after scrolling the page
 once so lazy sections mount.
 
+A WebGL, canvas or CSS 3D effect needs more than this list: in the mode, its
+canvas is unmounted so no context survives, and a still image takes its place.
+See [GPU-heavy effects](gpu-effects.md#ship-three-forms).
+
 ### Reveal conditional content smoothly
 
 When implementing or changing a conditional reveal inside a form (a
@@ -371,7 +375,9 @@ build time. Work down it in order:
    recalculates style for every descendant that inherits it; set `transform` on
    the moving element instead. Count the elements animating at once and the
    layers they create: each promoted layer costs memory, and a phone runs out
-   long before a laptop does. See
+   long before a laptop does. An object built from many faces with
+   `transform-style: preserve-3d` makes every face a layer; budget them with
+   [GPU-heavy effects](gpu-effects.md#budget-the-effect). See
    [web.dev on layer count](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count).
 8. **Paint on every frame.** A loading shimmer moved with `background-position`,
    an animated gradient, an SVG stroke or filter and a pulsing `box-shadow` all

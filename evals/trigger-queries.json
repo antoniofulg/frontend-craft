@@ -222,6 +222,17 @@
         "Write an organic LinkedIn carousel series and schedule weekly newsletter broadcasts via official APIs.",
         "Audit our React checkout form's keyboard focus order and dark-mode input border contrast."
       ]
+    },
+    "gpu-effects.md": {
+      "should_route": [
+        "Our landing page has a WebGL fabric background and now iPhones keep reloading the page until Safari shows an error; find the cause and stop it.",
+        "Add a three.js product mockup to the hero without leaking WebGL contexts when the route unmounts or lite mode is toggled.",
+        "Review our animated mesh-gradient canvas hero: does it pause off screen, cap the pixel ratio and fall back to a still image on low-end phones?"
+      ],
+      "should_not_route": [
+        "Our sidebar slide-in animation drops frames during scroll; find the CSS property causing jank.",
+        "Make a 12-second looping hero video from our product clips with a poster frame."
+      ]
     }
   }
 }

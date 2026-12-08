@@ -154,7 +154,14 @@ benchmark suite on every small fix.
   sync CSS layout size with the drawing buffer multiplied by a capped device
   pixel ratio (`dpr <= 2`), pause `requestAnimationFrame` loops when offscreen
   or hidden, and keep an accessible DOM/keyboard alternative when the canvas
-  conveys information or controls.
+  conveys information or controls. For a decorative WebGL, canvas or CSS 3D
+  effect, follow [GPU-heavy effects](gpu-effects.md): release every context,
+  budget pixels and layers, and ship light and static forms.
+- **A page that reloads by itself on a phone** is usually a tab killed for
+  memory, not a script error: nothing reaches the console, and iOS Safari
+  reloads it until it gives up. Look for GPU memory first (WebGL contexts,
+  large canvases, blurred or 3D layers) using
+  [GPU-heavy effects](gpu-effects.md#verify-in-three-tiers).
 - **Main-thread compute offloading (Web Workers):** when an INP trace isolates
   CPU-heavy client work (large JSON/CSV parsing, image/audio transforms, heavy
   client-side search, indexing or sorting), consider moving it to a Web

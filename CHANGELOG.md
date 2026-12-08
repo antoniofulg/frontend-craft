@@ -6,6 +6,37 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.39.0 — 2026-12-08
+
+GPU-effects release for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+It turns the repair of one production landing page, whose WebGL cloth and CSS
+3D device mockups made iPhones reload in a loop, into guardrails for any
+WebGL, canvas, three.js or CSS 3D effect.
+
+- New reference [GPU-heavy effects](skills/frontend-craft/references/gpu-effects.md):
+  full, light and static forms chosen in a head script before first paint,
+  with a still image of the effect as the base layer; device detection that
+  works on iPhone and iPadOS, where Safari reports no device memory or real
+  GPU name; pixel, layer and context budgets; no blur or veil over a canvas
+  and no `preserve-3d` slices in the phone form; a release for every context;
+  a loop that runs only while visible; a runtime step-down that never steps
+  back up; a crash guard and a server-side kill switch; and starting defaults
+  labeled as one project's values.
+- Verification in three tiers: checks that always run (unit tests, leak and
+  layer probes, a frame sample), checks that run only when available and
+  after asking once (WebKit GPU memory against a reference page, the iOS
+  Simulator crash path, a real device), and an explicit "not checked" with
+  the risk.
+- New helper [`gpu-effects-probe.js`](skills/frontend-craft/scripts/gpu-effects-probe.js),
+  injected before the page's scripts: it counts WebGL contexts that were
+  never released and the compositor-layer candidates at each scroll step, and
+  checks them against a budget. Tested in Node and run in Chromium and WebKit.
+- New routing row in `SKILL.md`, links from performance (a page that reloads
+  by itself on a phone), motion (`preserve-3d` layers, reduced-effects mode),
+  landing pages (WebGL heroes) and a new [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  row; three new cases in [scenarios](evals/scenarios.md#gpu-heavy-effect-cases)
+  and an internal route in the trigger queries.
+
 ## frontend-craft 0.38.0 — 2026-12-07
 
 Scroll-glitch release for [`frontend-craft`](skills/frontend-craft/SKILL.md).
