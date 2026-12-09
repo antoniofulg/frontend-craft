@@ -233,6 +233,17 @@
         "Our sidebar slide-in animation drops frames during scroll; find the CSS property causing jank.",
         "Make a 12-second looping hero video from our product clips with a poster frame."
       ]
+    },
+    "web-platform.md": {
+      "should_route": [
+        "Replace our hand-written tooltip positioning script with something native, but keep it working in browsers that lack it.",
+        "Is it safe to ship the Popover API and @starting-style exit animations without a fallback for our customers?",
+        "Scan the frontend for legacy web patterns we could replace with modern platform features and report what is worth changing."
+      ],
+      "should_not_route": [
+        "Our sidebar slide-in animation drops frames during scroll; find the CSS property causing jank.",
+        "Write the pricing page headline and CTA for our new team plan."
+      ]
     }
   }
 }

@@ -235,7 +235,10 @@ press that does nothing reads as a broken control. See [MDN aria-disabled](https
 
 Menus, popovers, hover cards, tooltips, comboboxes and steppers carry behavior
 that a styled container does not. Use the installed primitive, the `popover`
-attribute or `<dialog>`, and keep its dismissal, focus and pointer handling. The
+attribute or `<dialog>`, and keep its dismissal, focus and pointer handling.
+Newer declarative pieces (`closedby`, `commandfor`, `interestfor`, anchor
+positioning) need the fallbacks in the [web platform feature map](web-platform.md#feature-map),
+and a modal opens through `showModal()`, never the `open` attribute. The
 rules below are what to check in a primitive and what a hand-built control has
 to reproduce.
 
@@ -405,7 +408,9 @@ correction suggestions unless security or purpose would be jeopardized
 ([3.3.1 A](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html),
 [3.3.3 AA](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html)).
 Choose validation timing for the task; avoid scolding untouched fields or
-disrupting composition. Keep submitted values after recoverable failure and
+disrupting composition. For native constraint validation, style `:user-invalid`
+rather than `:invalid`, so a field shows its error only after the user has
+interacted with it or tried to submit. Keep submitted values after recoverable failure and
 focus errors deliberately. Remove an error as soon as its field passes, and
 recheck fields that depend on it, such as a confirmation.
 
@@ -423,8 +428,13 @@ confirms the text: check `isComposing`, and the legacy `keyCode` 229 that some
 engines report for that key, before submitting, and keep a visible submit
 control. See [MDN isComposing](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing).
 
-Use meaningful input types and autocomplete where applicable. Support paste
-and password managers. Use the [locale-sensitive value contract](#locale-sensitive-values-and-messages)
+Use meaningful input types and autocomplete where applicable: `username` on
+the sign-in identifier (even when it is an email), `current-password` or
+`new-password` by purpose, `one-time-code` on a code field, and a `shipping` or
+`billing` prefix when an address repeats (`shipping address-line1`). Support
+paste and password managers. A field that should grow with its value can use
+`field-sizing: content` with a minimum and maximum inline size, behind a fixed
+width where unsupported. Use the [locale-sensitive value contract](#locale-sensitive-values-and-messages)
 for localized entry and formatting. Destructive operations need protection
 proportional to their consequence: use [real undo](components.md#undo-and-reversibility)
 where supported, or appropriate confirmation.
@@ -567,7 +577,10 @@ are conditional requirements, distinct from additional ergonomic recommendations
   managers and paste, including codes pasted into segmented inputs. Object
   recognition and personal-content identification are AA exceptions, not blanket
   proof of an accessible flow; the enhanced AAA criterion is stricter. Verify the
-  actual login, MFA and recovery paths. See
+  actual login, MFA and recovery paths. Passkeys involve no cognitive function
+  test; when the product offers them, let the sign-in field suggest saved ones
+  with `autocomplete="username webauthn"` and conditional mediation, and keep
+  the password path working. See
   [accessible authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html).
 
 ### Target sizes: requirement versus recommendation

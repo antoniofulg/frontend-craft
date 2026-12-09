@@ -1454,6 +1454,46 @@ browser cap on live WebGL contexts is stated without a number because no
 browser source was read for it. This guidance retains CC BY 4.0 with the other
 technical guidance.
 
+## Web platform features
+
+The 0.40.0 [web platform features](references/web-platform.md) reference and
+the platform notes added to [motion](references/motion.md),
+[interaction and accessibility](references/interaction-accessibility.md),
+[performance](references/performance.md), [security](references/security.md),
+[visual details](references/visual-details.md) and the
+[build checklist](references/review.md#check-a-build-before-delivery) adapt
+Google Chrome's Apache-2.0
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) at
+commit `583b65a` (2026-12-07; guide corpus `2026_12_03-43a3eefc`), with the
+[upstream notice](licenses/google-modern-web-guidance.txt) retained. Taken and
+rewritten: the default support policy (Baseline Widely available without a
+fallback, detection and a fallback otherwise, the `Baseline YYYY` reading and
+the suggestion to record a policy), the framework adaptation notes, the CLI's
+search, retrieve and `legacy-scan` usage with its `keepWhen`/`dropWhen`
+verification, the Baseline status of each feature in the map as the guides
+state it, and these techniques: the `closedby` click fallback, `overlay` and
+`display` in top-layer transitions, the dialog and backdrop scroll lock,
+`scheduler.yield()` with a `setTimeout` fallback, speculation-rule eagerness and
+exclusions, `setHTML()` with DOMPurify loaded only when missing, the Trusted
+Types report-only rollout, `field-sizing` bounds, autofill tokens and
+`username webauthn`.
+
+Changed: every platform feature sits under this skill's reuse rule (an installed
+owner that fits is extended rather than replaced), the companion's instruction
+to run before every web task is subordinate to project contracts, the CLI is
+optional and never installed unasked, and its scan is limited to explicit broad
+modernization audits that stay read-only unless fixing is requested. Not
+bundled: the guide files, the CLI, the scanner and the built-in AI, WebAssembly,
+WebMCP, PWA and extension guidance.
+
+Two facts were checked on 2026-12-09: the 30-month rule for Baseline Widely
+available in the web-features
+[Baseline definition](https://github.com/web-platform-dx/web-features/blob/main/docs/baseline.md),
+and, on MDN's [`<dialog>` page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog),
+that a dialog opened through its `open` attribute is non-modal. Statuses were not re-checked against MDN's compatibility tables for this release;
+the reference labels them as a snapshot. This guidance retains CC BY 4.0 with the
+other technical guidance, and the adapted Apache-2.0 facts keep their notice.
+
 ## Instruction and reference-loading evidence
 
 Research and official format/host documentation were consulted on 2026-10-28:

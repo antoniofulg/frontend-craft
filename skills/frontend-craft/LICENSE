@@ -62,3 +62,10 @@ The learn-from-corrections guidance in 0.27.0 adapts Emil Kowalski's MIT-license
 learn-taste skill. Retain the upstream notice in:
 licenses/emilkowalski-skills.txt
 See SOURCES.md for the source revision and adaptation boundary.
+The web platform guidance in 0.40.0 adapts facts from Google Chrome's
+Apache-2.0 Modern Web Guidance (feature support status, fallback techniques and
+the companion CLI usage). Retain the upstream notice in:
+licenses/google-modern-web-guidance.txt
+The Apache-2.0 material was changed: rewritten in this skill's own words,
+reduced to the rules named in SOURCES.md and placed under this skill's reuse
+rule. No upstream guide file, script or CLI is bundled.

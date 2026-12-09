@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.39.1** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.40.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
@@ -850,6 +850,11 @@ The [0.39.1 verification record](evals/verification-0.39.1.md) covers the
 probe's new `offscreen` context state and its stack traces, and a run of the
 probe on a production landing page's full and phone forms.
 
+The [0.40.0 verification record](evals/verification-0.40.0.md) covers the web
+platform features reference adapted from Modern Web Guidance, the facts checked
+at their source, and what was not run (no MDN compatibility cross-check, no code
+built with the guidance, no fresh-context agent benchmark).
+
 ## License and sources
 
 Copyright 2026 Antonio Fulgêncio. This package has [mixed license terms](LICENSE).
@@ -897,6 +902,13 @@ The learn-from-corrections guidance adapts Emil Kowalski's MIT-licensed
 `learn-taste` skill, with the [upstream notice](skills/frontend-craft/licenses/emilkowalski-skills.txt)
 retained and the [adaptation boundary](skills/frontend-craft/SOURCES.md#learn-from-corrections)
 recorded.
+
+The web platform guidance adapts Apache-2.0 material from Google Chrome's
+Modern Web Guidance, with the
+[upstream notice](skills/frontend-craft/licenses/google-modern-web-guidance.txt)
+retained and the [adaptation boundary](skills/frontend-craft/SOURCES.md#web-platform-features)
+recorded. No upstream guide, script or CLI is bundled; the CLI is an optional
+companion run with `npx` only when installed or approved.
 
 [Source notes](skills/frontend-craft/SOURCES.md) identify the adaptation scope,
 upstream revision and changes. No third-party skill bundle, recipe library,

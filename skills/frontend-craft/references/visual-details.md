@@ -144,6 +144,11 @@ Treat dark as its own scene, not light inverted. Start from who uses it and when
 it, follow the system setting and do not over-design. Inverting with
 `filter: invert()` breaks images and gradients and is not a theme.
 
+Declare `color-scheme: light dark` (or the single scheme a theme supports) so
+form controls, scrollbars and the canvas follow the theme. `light-dark()` lets a
+semantic token hold both values in one declaration, resolved by the
+`color-scheme` of the element.
+
 Define the theme at the token owner: primitives stay shared and only the
 semantic roles are remapped per theme (surface, text, border, action, status,
 focus, disabled), following [change a shared style](shared-ui-patterns.md#change-a-shared-style).

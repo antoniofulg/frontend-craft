@@ -121,14 +121,17 @@ See [DevTools performance analysis](https://developer.chrome.com/docs/devtools/p
   do not assume it is the hero image. Separate time to first byte, resource load
   delay, resource load duration and element render delay. Make the critical
   resource discoverable early, avoid lazy-loading the LCP image, and use preload
-  or priority hints selectively when the waterfall supports them. Check server
+  or priority hints (`fetchpriority="high"` on the LCP image, `"low"` on
+  competing ones) selectively when the waterfall supports them. Check server
   latency, render-blocking work and font/media delivery before assuming smaller
   image bytes alone fix the problem. See [optimize LCP](https://web.dev/articles/optimize-lcp).
 - **INP:** reproduce slow clicks, taps and keyboard interactions during loading
   and normal use. Separate input delay, event-processing duration and presentation
   delay. Trace blocking work, expensive handlers and style/layout/paint costs;
   reduce or split the responsible work rather than automatically adding
-  memoization or delaying every action. Time to the next paint does not prove
+  memoization or delaying every action. Split a long loop with
+  `await scheduler.yield()`, feature-detected with a `setTimeout` fallback, so
+  input and paint run between chunks. Time to the next paint does not prove
   that an asynchronous save or navigation has completed. See [optimize INP](https://web.dev/articles/optimize-inp).
 - **CLS:** inspect shift clusters during loading, scrolling and later updates.
   The element that moved may be the victim of content inserted above it. Check
@@ -137,6 +140,14 @@ See [DevTools performance analysis](https://developer.chrome.com/docs/devtools/p
   reuse the [loading-state geometry contract](#match-the-smallest-meaningful-geometry).
   A clean initial-load trace does not establish stability over the page's life.
   See [optimize CLS](https://web.dev/articles/optimize-cls).
+
+When the slow step is the next navigation, speculation rules
+(`<script type="speculationrules">`) can prefetch or prerender likely links.
+Start with prefetch at `moderate` or `conservative` eagerness, exclude links with
+side effects (sign-out, cart and state-changing URLs), and check that analytics
+and other first-view work wait for activation (`document.prerendering`).
+Unsupported browsers ignore the rules. Status for these features is in the
+[web platform feature map](web-platform.md#feature-map).
 
 Choose corrections from the observed bottleneck and recheck the other metrics
 and affected behavior. Faster loading must preserve indexable content, access

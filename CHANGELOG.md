@@ -6,6 +6,43 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.40.0 — 2026-12-09
+
+Web platform release for [`frontend-craft`](skills/frontend-craft/SKILL.md),
+adapting Google Chrome's Apache-2.0
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance).
+
+- New reference [web platform features](skills/frontend-craft/references/web-platform.md):
+  an installed owner that fits is extended before any native rewrite; a default
+  browser support policy (Baseline Widely available without a fallback, feature
+  detection and a working fallback otherwise, `Baseline YYYY` targets, a policy
+  line offered for `AGENTS.md`); a feature map of 32 needs with the native
+  feature, its Baseline status from the 2026-12-03 corpus and what the page does
+  without it; framework adaptation (new attributes, `showModal()` through a ref,
+  per-instance anchor names, server rendering, built CSS).
+- Modern Web Guidance is an optional companion: `search` and `retrieve` for one
+  primitive when installed or approved, and `legacy-scan` only for an explicit
+  broad modernization audit, with findings verified and the audit read-only.
+- Platform notes in the existing references:
+  [motion](skills/frontend-craft/references/motion.md#implement-the-smallest-mechanism)
+  (`overlay` and `display` in top-layer exits, view transitions,
+  `interpolate-size` behind `@supports`),
+  [interaction and accessibility](skills/frontend-craft/references/interaction-accessibility.md#forms-and-feedback)
+  (`showModal()` over `open`, `:user-invalid`, autofill tokens, `field-sizing`,
+  passkey autofill), [performance](skills/frontend-craft/references/performance.md#diagnose-the-affected-metric)
+  (`fetchpriority`, `scheduler.yield()`, speculation rules),
+  [security](skills/frontend-craft/references/security.md#guard-untrusted-html-dom-sinks-and-urls)
+  (`setHTML()` with DOMPurify on demand, Trusted Types rollout) and
+  [visual details](skills/frontend-craft/references/visual-details.md#design-a-dark-theme)
+  (`color-scheme`, `light-dark()`).
+- The [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  asks whether a feature outside the support policy sits behind detection with
+  a working fallback, inside its owner.
+- The upstream notice is bundled in
+  [`licenses/google-modern-web-guidance.txt`](skills/frontend-craft/licenses/google-modern-web-guidance.txt);
+  see [SOURCES](skills/frontend-craft/SOURCES.md#web-platform-features) and the
+  [verification record](evals/verification-0.40.0.md).
+
 ## frontend-craft 0.39.1 — 2026-12-08
 
 Probe fix for [`frontend-craft`](skills/frontend-craft/SKILL.md), found by

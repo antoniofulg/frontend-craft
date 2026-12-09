@@ -45,8 +45,12 @@ justification: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, `outerHTML`,
 - **Sanitize rich HTML with an allowlist.** When user-authored, markdown or CMS
   HTML must render as markup, sanitize it with a maintained allowlist sanitizer
   configured for the minimum allowed tags, attributes and URI schemes. Never
-  rely on regex stripping or tag denylists. Match escaping to the output context
-  (HTML text, attribute, URL or inline script/JSON-LD per
+  rely on regex stripping or tag denylists. Where the native Sanitizer API
+  exists, `element.setHTML()` parses, sanitizes and inserts in one step and its
+  default removes XSS-unsafe markup; load DOMPurify through a dynamic `import()`
+  only where `setHTML` is missing, so supported browsers do not download it.
+  Match escaping to the output context (HTML text, attribute, URL or inline
+  script/JSON-LD per
   [truthful metadata](technical-seo.md#publish-truthful-metadata)).
 - **Validate untrusted URL schemes.** Before binding user- or API-supplied URLs
   to `href`, `src`, `formAction`, `window.open` or `location`, parse the URL and
@@ -67,6 +71,11 @@ justification: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, `outerHTML`,
   in [landing pages](landing-pages.md)), apply SSRF safeguards: allow `https://`
   only and block private, loopback, link-local and metadata IPs on every
   redirect hop.
+- **Lock the sinks with Trusted Types** when the project can adopt a CSP
+  header. `require-trusted-types-for 'script'` makes the browser reject strings
+  passed to HTML and script sinks unless a named policy produced them. Roll out
+  through `Content-Security-Policy-Report-Only` first, route each reported sink
+  to a policy that sanitizes or escapes, and enforce once reports stop.
 
 Check: test HTML sinks with script/event-handler payloads, URL fields with
 `javascript:` and `data:` values, and redirect parameters with `https://evil.example`,

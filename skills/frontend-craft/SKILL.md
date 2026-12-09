@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth, and build or
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.39.1"
+  version: "0.40.0"
 ---
 
 # Frontend Craft
@@ -67,6 +67,7 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Review a whole page across screen sizes: small viewports, overlapping or cut elements, "is it responsive" | [viewport sweep](references/review.md#sweep-a-page-across-viewports) | Per-viewport measurements and captures triaged into fixed, recorded, dismissed-with-proof and not checked, with the engine named |
 | Break a component or screen with worst-case data: long names, huge counts, empty lists, every status at once | [stress a real component](references/review.md#stress-a-real-component) | Observed breaks graded by consequence, their layout causes and the truncate/wrap decisions they expose; read-only unless a harness is authorized |
 | Change deep links, Back/Forward behavior, restored views or unsaved drafts | [navigation resilience](references/interaction-accessibility.md#navigation-and-draft-resilience) | Useful restoration with protected drafts and current authorization |
+| Use a native HTML, CSS or browser feature in place of a script or dependency (dialog, popover, anchor positioning, view transitions, autofill, priority hints, sanitizer); decide whether a feature is safe without a fallback; set a browser support policy; modernize legacy web patterns | [web platform features](references/web-platform.md) | The existing owner kept or extended, each feature placed under the project's support policy with detection and a working fallback, and modernization findings verified before any change |
 | Build or review auth boundaries, untrusted HTML/URLs, redirects, browser storage, file uploads, CSP/CSRF, third-party scripts or frontend dependency advisories | [security](references/security.md) | Server-enforced boundaries, safe rendering and storage choices, triaged risk and explicit static-versus-runtime evidence limits |
 | Change localized numbers, currencies, messages, dates or scheduled times | [locale-sensitive values](references/interaction-accessibility.md#locale-sensitive-values-and-messages) | Correct display, input round trips and explicit time/currency contracts |
 | Clarify labels, instructions, empty states or errors; cut AI slop from interface copy, badges or decorative cues | [content restraint](references/interaction-accessibility.md#content-restraint); for charts, [labels and comparisons](references/charts.md#preserve-truthful-comparisons); Impeccable's `clarify`, when available, for wording | Remove only cues that add no information; preserve real state, accessible feedback and recovery |

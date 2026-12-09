@@ -80,7 +80,11 @@ continues through this guide and the existing project workflow.
 Climb the ladder only as far as the effect needs: a CSS transition for a state
 change; `@starting-style`, with `transition-behavior: allow-discrete` when
 `display` changes, for entering content without JavaScript, behind a
-mounted-attribute fallback where support is missing; a CSS animation when the
+mounted-attribute fallback where support is missing (a `<dialog>` or `popover`
+also lists `display` and `overlay` in `transition-property` so its exit stays in
+the top layer; where those are unsupported the exit is instant); the View
+Transition API for a swap between two states of a view or two pages, wrapped in
+`prefers-reduced-motion: no-preference`; a CSS animation when the
 page is busy during the motion; the Web Animations API for scripted sequences;
 the installed motion library when gestures, coordinated layout or exits need it.
 Adding a dependency requires a real capability gap. Isolate and lazy-load heavy
@@ -89,7 +93,9 @@ outside the initial above-the-fold bundle whenever they are not needed at first
 paint. Check current library/browser behavior for the chosen mechanism; do not
 assume every CSS animation runs off the main thread. See
 [MDN @starting-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style)
-and [transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior).
+and [transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior);
+support status and fallbacks for these features are in the
+[web platform feature map](web-platform.md#feature-map).
 
 Specify transitioned properties rather than animating every property changed by
 a state update. Give one controller sole ownership of an element's animated
@@ -166,7 +172,9 @@ When implementing or changing a conditional reveal inside a form (a
 validation message, a dependent field group, a collapsible section), animate it
 by default. Change the height smoothly (a `grid-template-rows` transition from
 `0fr` to `1fr`, whose child needs `min-height: 0; overflow: hidden`, or the
-shared collapsible primitive) with an opacity fade. Use the project's
+shared collapsible primitive) with an opacity fade. `interpolate-size:
+allow-keywords` animates to `height: auto` directly, but its support is limited,
+so it goes behind `@supports` with the grid row as the fallback. Use the project's
 expand/collapse motion token; without one, 150–200 ms `ease-out`. Make it
 instant under `prefers-reduced-motion`. Why: content that pops in
 shoves the field under the pointer or caret, and users lose their place.
