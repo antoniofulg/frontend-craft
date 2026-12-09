@@ -6,6 +6,35 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.41.0 — 2026-12-09
+
+QA coverage release for [`frontend-craft`](skills/frontend-craft/SKILL.md),
+from two QA rounds on a production onboarding wizard where the first round
+missed defects the second found.
+
+- [Every step of a multi-step flow](skills/frontend-craft/references/review.md#every-step-of-a-multi-step-flow):
+  list steps `1..N` from the flow's source, render each at the narrowest and the
+  widest width (and in a second locale when the product ships one), read each
+  step's accessible text, and compare the step state across summary, stepper,
+  sticky bar and review. An unrendered step is not checked.
+- [Exercise the build in motion](skills/frontend-craft/references/review.md#exercise-the-build-in-motion)
+  adds two passes: leave every layer by each exit with focus landing where the
+  person continues, and measure scrolled-to headings against fixed or floating
+  bars, with no ring on containers focused by script.
+- [Verify a recovery path](skills/frontend-craft/references/review.md#verify-a-recovery-path)
+  injects one real failure in the browser for a changed resource fallback and
+  captures the error and the restored state.
+- New [smoke the built bundle](skills/frontend-craft/references/review.md#smoke-the-built-bundle):
+  console, failed chunks and assets, keyed resources, one language and theme,
+  and horizontal scroll on the hosted or locally built bundle, with missing
+  access reported.
+- [Consolidate findings](skills/frontend-craft/references/review.md#consolidate-findings)
+  keeps QA captures in a gitignored directory and offers a self-contained
+  before and after index with tier badges.
+- Two build-checklist rows and one review-lens route point to the new passes.
+  See [SOURCES](skills/frontend-craft/SOURCES.md#qa-coverage-from-a-wizard-review)
+  and the [verification record](evals/verification-0.41.0.md).
+
 ## frontend-craft 0.40.1 — 2026-12-09
 
 Description fix for [`frontend-craft`](skills/frontend-craft/SKILL.md).

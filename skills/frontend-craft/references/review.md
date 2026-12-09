@@ -101,6 +101,7 @@ guidance.
 | Feature scope, adoption and differentiation | [product strategy](product-strategy.md) |
 | Audience fit, channels and sales motion | [positioning and distribution](positioning-distribution.md) |
 | Defaults, framing, confidence, halo effect, cognitive load/fluency, peak-end, change resistance or service-recovery claims | [behavioral design](behavioral-design.md) |
+| Rendered QA of a wizard, onboarding, checkout or any flow with steps, tabs or modes | [every step of a multi-step flow](#every-step-of-a-multi-step-flow) |
 | Onboarding review: first-useful-result philosophy, guidance/pattern choice and path to value, even without analytics | [activation](activation.md) |
 | Plans, trial, checkout and upgrade decisions | [monetization](monetization.md) |
 | Continued value, renewal and cancellation | [retention](retention.md) |
@@ -427,6 +428,32 @@ critique with measurement; do not start a second review loop.
    not checked (other browser engines, real devices, the open keyboard). Name the
    engine that ran.
 
+### Every step of a multi-step flow
+
+Applies when the target is a wizard, onboarding, checkout or any surface with
+steps, tabs or modes. Defects collect in the steps a first pass reaches least:
+the later ones, the optional ones and the ones reached only through a branch.
+
+1. **List the steps from the source.** Before measuring, list every step `1..N`
+   and each branch-only step from the flow's definition, not from what a first
+   pass happened to reach.
+2. **Fill one row per step.** Columns: narrowest width, widest width and, when
+   the product ships more than one language, a second locale. Run the
+   measurements of step 3 above on each cell, with one width in light and the
+   other in dark. Run the second locale at the narrowest and the widest width,
+   as for any extra axis: longer strings truncate, and a hardcoded string shows
+   up as a second language on the screen.
+3. **Read each step's accessible text once** in the accessibility tree: visually
+   hidden text that repeats the visible text ("/mo per month") is a finding.
+4. **Compare the surfaces that show the same state.** On each step, the step
+   number, the count and the values agree in every surface that shows them: a
+   side summary, the stepper, a sticky bar and the review screen. The strings
+   themselves follow [copy follows the flow state](#copy-follows-the-flow-state).
+
+Done when every cell holds a capture or `not checked` with its reason. A step
+counts as checked only when it was rendered; sharing a layout with a checked
+step does not cover it.
+
 ## Compare a render with a binding design
 
 Use when a design came with the request (a mockup, frame, capture or live page)
@@ -615,6 +642,7 @@ there outside the change as gaps without fixing them. In a review, report each
 | When the change redesigns or replaces an existing form, flow or screen, does the delivery include a code-derived inventory (with `path:line`), a side-by-side render and a parity table with every removal listed first? | [redesign parity](#prove-redesign-parity) |
 | When a full editor for the same data already exists, does every other surface that edits it (assistant, side panel, wizard, summary) render that editor instead of a reduced picker that hides fields or exceptions? | [one editor on every surface](reuse-consistency.md#one-editor-on-every-surface) |
 | Where a container query or breakpoint hides column headers, does each control still show its own label and unit (`15m`, `1h30`, not `15`, `90`), with no label left duplicated or orphaned? | [labels in a narrow container](#labels-survive-a-narrow-container) |
+| In a multi-step flow, was every step `1..N` rendered at the narrowest and the widest width (and in a second locale when the product ships one), with each unrendered step reported as not checked? | [every step of a multi-step flow](#every-step-of-a-multi-step-flow) |
 | Was every click that shows, hides, adds or removes content exercised in a live browser, mid-scroll as well as at rest, with an eased transition, a smooth scroll and no jump? | [interaction pass](#exercise-the-build-in-motion) |
 | At the top and the end of every scroll container, open and closed, is there no dead space, no "scroll to end" control left showing and no shadow or focus ring cut by a clipping parent, in each theme? | [scroll geometry and edges](#scroll-geometry-and-edges) |
 | Do title, step label, placeholder, banner and exit links match the flow's state when it is empty, filled, reopened for editing and at the final review? | [copy follows state](#copy-follows-the-flow-state) |
@@ -622,6 +650,7 @@ there outside the change as gaps without fixing them. In a review, report each
 | When the product has a reduced-effects mode, is the list of elements with a computed `backdrop-filter`, blur filter or running animation empty in that mode, or each entry justified? | [reduced-effects mode](motion.md#honor-a-reduced-effects-mode) |
 | When the change adds or alters a WebGL, canvas or CSS 3D effect, does the page paint complete with a still image, choose full, light or static before first paint (iPhone and iPad detected by name), release every context it creates, and stay within its layer and pixel budgets, with each verification tier reported as checked or not? | [GPU-heavy effects](gpu-effects.md) |
 | When the change uses a platform feature that is not Baseline Widely available (or outside the project's stated policy), does it sit behind feature detection with a fallback that keeps the task working, inside the existing owner rather than beside it? | [web platform features](web-platform.md#browser-support-policy) |
+| When the change ships to a hosted build the agent can open, or the production build runs locally, did a short pass on the built bundle find no console errors or failed chunk and asset requests, keyed resources loaded, one language and theme throughout and no horizontal scroll, or is the missing access reported? | [smoke the built bundle](#smoke-the-built-bundle) |
 | Does a polish or transition applied on one surface or mode also reach its siblings (assistant and form, one-column and two-column grid), and do older controls on the screen match the new ones in relief, hover, contrast and transition? | [parity across modes](#parity-across-modes-and-surfaces) |
 
 ## Exercise the build in motion
@@ -646,6 +675,19 @@ end state:
    open and closed.
 5. Repeat the steps that changed layout at the narrowest and widest host the
    component really has, including each grid arrangement (one column and two).
+6. Leave every layer by each exit it offers: confirm, cancel, close, Escape and
+   a click outside. Each exit eases out as the entry eased in. Focus lands where
+   the person continues: on the trigger after a plain close, or inside the panel
+   the exit opened (closing a sheet to open an inline picker moves focus into
+   the picker), with the ring drawn only there.
+7. After every action that scrolls a target into view (`scrollIntoView`, an
+   anchor, an inline panel opening), measure the target heading's top against
+   the bottom of each fixed or floating bar over it once the scroll settles. The
+   heading clears the bar through `scroll-margin-top` on the target or
+   `scroll-padding-top` on its container, sized to the bar plus a gap (see
+   [layout](interaction-accessibility.md#layout-typography-and-color)). A
+   section, card or heading focused by script (`tabindex="-1"`) moves the
+   reading position and draws no ring; rings belong to controls.
 
 Every show, hide, add or remove uses the project's expand/collapse primitive and
 easing token ([conditional reveals](motion.md#reveal-conditional-content-smoothly));
@@ -886,6 +928,16 @@ duplicate effects and the return destination where applicable. Follow the
 [async contract](components.md#async-state-and-recovery) and, for payments,
 [outcome recovery](checkout.md#recover-the-payment-outcome).
 
+When the change adds or alters the fallback or retry for a resource the page
+loads (map tiles, an upload, an AI call, a payment widget, a lazy-loaded chunk),
+inject one real failure in the browser: route the resource's URL to an HTTP 500,
+abort the request, or go offline (Playwright `page.route`, DevTools request
+blocking). Capture two states at the narrowest and the widest width: the error,
+with its message and retry control placed and readable, and the state after a
+successful retry, with the resource actually restored. A unit test proves the
+branch, not the layout or the restoration. Intercept in the browser of a local
+or preview build; leave shared services untouched.
+
 Require evidence of the actual effect and accessible outcome feedback.
 Screenshots establish presentation and source inspection establishes source
 facts; a fixture establishes only the behavior exercised, not authoritative
@@ -899,6 +951,27 @@ restoration of a prior level and outperformance of an error-free comparison.
 Name the comparison supported by evidence and include unresolved/repeated
 failures rather than selecting only successfully recovered users; apply
 [behavioral measurement](behavioral-design.md#separate-perception-performance-and-recall).
+
+## Smoke the built bundle
+
+Applies when the change ships to a hosted preview, staging or production that
+the agent can open, or when the project's production build runs locally (its
+build and preview scripts). The development server hides what the bundler,
+environment variables and host change. Run one short pass on the changed routes
+at the narrowest and the widest width:
+
+- The console shows no errors, and no chunk, font, image or stylesheet request
+  fails (HTTP `>= 400` or a request failure).
+- Resources that need a production key or token (maps, an image CDN, hosted
+  fonts) load.
+- One language and one theme hold throughout: the header, the body and every
+  panel follow the active locale and theme. A string that stays in the default
+  language under another locale is hardcoded.
+- `document.documentElement.scrollWidth <= innerWidth`.
+
+Use only the account and data the user provides and change no shared data; a
+read-only review stays read-only. Without access (no URL, sign-in or network),
+report the route and what blocked it under not checked.
 
 ## Consolidate findings
 
@@ -943,6 +1016,14 @@ clean result means no confirmed findings in that scope, not blanket product
 approval. Evidence collection failures are limitations, not defects in the UI.
 Use the repository's report when one already exists; no separate guidance ledger
 is needed.
+
+When a QA round produces several captures, especially before and after pairs,
+keep them in the project's gitignored QA directory, and propose one when none
+exists, so they outlive a temporary folder. Offer a self-contained HTML index
+beside them: before and after side by side for each finding, the finding's tier
+(Floor, Default or Finish) as a badge, and a click that opens the full-size
+image. It links the images by relative path and loads nothing from the network.
+It serves the owner's review; commit it only when asked.
 
 Review alone does not authorize fixes. When fixes are requested, repair the
 owning cause, recheck failing states and relevant consumers, and update affected

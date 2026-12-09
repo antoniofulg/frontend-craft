@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth; build or rev
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.40.1"
+  version: "0.41.0"
 ---
 
 # Frontend Craft

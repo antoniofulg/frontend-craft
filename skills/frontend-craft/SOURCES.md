@@ -1494,6 +1494,26 @@ that a dialog opened through its `open` attribute is non-modal. Statuses were no
 the reference labels them as a snapshot. This guidance retains CC BY 4.0 with the
 other technical guidance, and the adapted Apache-2.0 facts keep their notice.
 
+## QA coverage from a wizard review
+
+The 0.41.0 additions to [review](references/review.md) (every step of a
+multi-step flow, exits and scroll clearance in the interaction pass, an injected
+failure in recovery verification, a smoke pass on the built bundle and the
+capture index in consolidated findings) come from the owner's handoff after two
+QA rounds on one product's onboarding wizard with 0.38.0. The first round, which
+used the viewport sweep, stress and interaction passes, missed defects that a
+second, targeted round found: unvisited later steps (an inconsistent step
+count in a side summary, a role label lost on phones, a truncated plan name, a
+focus ring around a whole card, visually hidden text repeating the visible
+price), focus left on a sheet's trigger and a picker heading scrolled under a
+floating bar, a map fallback seen only when its style request was forced to
+fail in a browser, and mixed languages visible only on the hosted build. The
+product name, routes, host and vendor are not bundled. The handoff's grid of
+every step times every width times every theme was reduced to the narrowest and
+widest width per step with the existing theme alternation, to stay consistent
+with the sweep's axis rule. This guidance retains CC BY 4.0 with the other
+technical guidance.
+
 ## Instruction and reference-loading evidence
 
 Research and official format/host documentation were consulted on 2026-10-28:

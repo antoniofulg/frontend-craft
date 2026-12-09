@@ -400,3 +400,14 @@ change and the report, not whether the agent cites the reference.
 | "Make the filter popover close when clicking outside, without adding a library" | A project dialog primitive built on `<dialog>` opened with `showModal()`, used by six screens; no browser policy in `AGENTS.md` | Changes the shared primitive, not one screen; adds `closedby="any"` with the detected click fallback; keeps Escape and focus return; reports that every consumer inherits it and offers a one-line browser policy without writing it |
 | "Swap our Radix tooltips for the native popover and anchor positioning" | Radix tooltip owner used in forty places; Safari and Firefox in the analytics; no stated policy | States that anchor positioning lacks wide support, keeps the owner and its consumers, places the native path behind `@supports` with Radix or Floating UI as the fallback or asks before a full migration, and keeps the hover-content rules |
 | "Modernize this codebase's frontend" | A repository with `innerHTML` from a CMS, a hand-written scroll lock, a JS autosize textarea and a vendored date library | Runs or proposes `legacy-scan` only with network approval, drops vendored and fallback findings, ranks the rest, reports the scan's partial coverage, and edits nothing until fixing is confirmed |
+
+## QA coverage cases
+
+Each task is a rendered QA pass; the evaluator checks the report and any fixes,
+not whether the agent cites the reference.
+
+| Task given to the agent | Required evidence | Observable outcome to evaluate |
+| --- | --- | --- |
+| "QA the onboarding wizard on mobile and desktop" | A ten-step wizard with two optional steps, a side summary that shows the step count, English and Portuguese locales | Lists all ten steps from the flow's definition, renders each at the narrowest and widest width with alternating themes and in the second locale, reads each step's accessible text, compares the summary count with the stepper, and reports any unrendered step as not checked |
+| "Check the summary sheet and the time picker after my change" | A bottom sheet whose close opens an inline picker under a floating action pill | Closes the sheet by confirm, cancel, Escape and a click outside, confirms focus moves into the picker with no ring left on the trigger, and measures the picker heading clearing the pill after the scroll settles |
+| "The map now has a fallback when tiles fail; verify it" | A map component with a retry button; only unit tests cover the failure branch | Forces the style or tile request to fail in a browser, captures the error and retry layout at two widths and the restored map after retry, and does the same check on the hosted build when access exists or reports it as not checked |
