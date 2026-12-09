@@ -1,10 +1,10 @@
 ---
 name: frontend-craft
-description: Improve product strategy, sales and profitable growth, and build or review interfaces. Use to sell more, validate demand, plan outbound, audit paid ads, sharpen positioning, competitor pages and offers, edit marketing copy, run pricing teardowns or research, and improve conversion, activation, retention, cancel flows, dunning and expansion. Define GTM metrics, conversion tracking, incrementality, CRM enrichment and revenue automation; create and evolve design systems; implement from designs and map tokens; repair generated screens; audit, consolidate or clean dead shared UI patterns; write backend handoffs; simplify UI copy; add, coordinate, remove and debug animations; fix mobile web, loading states, AI UIs, dark themes and WebGL effects; review frontend security and storage; audit performance, bundles, programmatic SEO, AI search/AEO and launch readiness; write or fix frontend tests; stress UIs, verify accessibility and record rules; commercial work needs no UI.
+description: Improve product strategy, sales and profitable growth; build or review interfaces. Use to sell more, validate demand, plan outbound, audit paid ads, sharpen positioning, competitor pages, offers, edit marketing copy, run pricing teardowns/research, and improve conversion, activation, retention, cancel flows, dunning and expansion. Define GTM metrics, conversion tracking, incrementality, CRM enrichment, revenue automation; create/evolve design systems; implement designs and map tokens; repair generated screens; audit, consolidate or clean dead shared UI patterns; write backend handoffs; simplify UI copy; add, coordinate, remove and debug animations; fix mobile web, loading states, AI UIs, dark themes and WebGL effects; modernize to native web APIs; review frontend security/storage; audit performance, bundles, programmatic SEO, AI search/AEO and launch readiness; write/fix frontend tests; stress UIs, verify accessibility and record rules; commercial work needs no UI.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.40.0"
+  version: "0.40.1"
 ---
 
 # Frontend Craft

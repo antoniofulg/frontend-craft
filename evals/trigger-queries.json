@@ -15,7 +15,8 @@
       "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states.",
       "Should we ship an llms.txt and restructure our public docs for AI search citation and agent readability, or fix our SSR metadata and crawlable links first?",
       "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
-      "Should we run a Van Westendorp pricing study and build a competitor comparison page before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?"
+      "Should we run a Van Westendorp pricing study and build a competitor comparison page before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?",
+      "Modernize our frontend: replace hand-rolled modal, tooltip and scroll-lock scripts with native web APIs where browsers support them."
     ],
     "should_not_trigger": [
       "Edit this 15-minute Loom screen recording with FFmpeg, cut dead air, reframe to 9:16 for Instagram Reels, and burn in Whisper captions.",

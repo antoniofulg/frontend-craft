@@ -6,6 +6,18 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.40.1 — 2026-12-09
+
+Description fix for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+
+- The skill description now names modernizing to native web APIs, so a request
+  that only asks to modernize can load the
+  [web platform features](skills/frontend-craft/references/web-platform.md)
+  route added in 0.40.0. Eight phrases were shortened to stay inside the
+  description's soft budget (`979/1024`) with every trigger term kept.
+- A modernization request joins the skill's trigger queries. See the
+  [verification record](evals/verification-0.40.1.md).
+
 ## frontend-craft 0.40.0 — 2026-12-09
 
 Web platform release for [`frontend-craft`](skills/frontend-craft/SKILL.md),
