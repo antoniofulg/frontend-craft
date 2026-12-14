@@ -15,7 +15,7 @@ maintainer-controlled.
   control text, stable ids, approval by people only and labeled illustrative
   data. It is tool-agnostic: it uses the project's preview tool and falls back to
   the existing temporary-harness rules; the package ships no server or script.
-- [Compare a render with a binding design](../skills/frontend-craft/references/review.md#compare-a-render-with-a-binding-design)
+- [Compare a render with a binding design](../skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design)
   gains the rule that a design binds visual language only, with content, data,
   copy, brand marks and which controls exist left to their owners.
 - [Prove redesign parity](../skills/frontend-craft/references/review.md#prove-redesign-parity)

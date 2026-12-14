@@ -29,10 +29,10 @@ bundled here. Installed project copies may differ from their recorded upstream.
 
 | Source | Recorded reference | Contribution |
 | --- | --- | --- |
-| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | Initial: `267330e1adfc66a718fb65fa6918c1f06d0a689e`; [0.28.0 review](#upstream-refresh): `672ae44`, read again for [0.29.0](#layered-controls-and-interaction-details) | Interface inspection, domain review, explanation evidence, and relevant component stress axes |
+| [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) | Initial: `267330e1adfc66a718fb65fa6918c1f06d0a689e`; [0.28.0 review](#upstream-refresh): `672ae44`, read again for [0.29.0](#layered-controls-and-interaction-details); [0.42.0 review](#clean-build-verification-reactive-transitions-and-upstream-refresh): `f8457b0` | Interface inspection, domain review, explanation evidence, component stress axes, viewport audit and scroll/flex layout precision |
 | [Anthropic skills](https://github.com/anthropics/skills) | `8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4` | Purposeful content structure and consistent interface vocabulary |
 | [Felipe Basurto's unslop-ui](https://github.com/felipebasurto/unslop-ui/blob/cd891160453f26aaacc569bad96a8d10d595076d/skills/unslop-ui/SKILL.md) (MIT) | Initial: `cd89116`; [0.28.0 review](#upstream-refresh): `78cf65d` | Distinguishing decorative copy from state, editing strings at their owner, and simplifying chart labels without losing comparison context |
-| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180`; [0.28.0 review](#upstream-refresh): `64eb3de`, read again for [0.29.0](#layered-controls-and-interaction-details) | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison) |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) | Initial: `e8a175de22ae1e49370fc144c1f3bb9aeedf988d`; 0.18.0 review: `5206a95`; 0.19.0 review: `715c180`; [0.28.0 review](#upstream-refresh): `64eb3de`, read again for [0.29.0](#layered-controls-and-interaction-details); [0.42.0 review](#clean-build-verification-reactive-transitions-and-upstream-refresh): `8660ace` | Motion purpose, frequency and interruption as design questions; [0.18.0 motion and mobile web additions](#motion-coordination-performance-and-mobile-web); [0.19.0 worst-case data, motion craft and variant comparison](#worst-case-data-motion-craft-and-variant-comparison); [0.42.0 mid-flight interruption and layout-shift stability](#clean-build-verification-reactive-transitions-and-upstream-refresh) |
 | [Tech Leads Club agent skills](https://github.com/tech-leads-club/agent-skills) (`tlc-spec-lean` and `tlc-spec-driven`, CC BY 4.0) | `e74dc8a` | [0.20.0 binding-design comparison](#binding-design-comparison) |
 | [Compozy](https://github.com/compozy/compozy) (MIT) | `b153f4a` | [0.21.0 prototype doctrine](#prototype-doctrine) |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills) (`skills/mine/ui-craft`, MIT) | `682e738` | [0.22.0 AI interfaces and dark theme](#ai-interfaces-and-dark-theme); [0.23.0 helper scripts](#bundled-helper-scripts) |
@@ -645,7 +645,7 @@ retains CC BY 4.0 with the other technical guidance.
 ## Prototype doctrine
 
 The 0.21.0 [prototyping with production components](references/reuse-consistency.md#prototype-with-production-components)
-section, the [content-ownership rule](references/review.md#compare-a-render-with-a-binding-design)
+section, the [content-ownership rule](references/build-verification.md#compare-a-render-with-a-binding-design)
 of the binding comparison and the [transcription baseline](references/review.md#prove-redesign-parity)
 of redesign parity adapt practice from [Compozy](https://github.com/compozy/compozy)
 (MIT, Copyright (c) 2026 NauckGroup LTDA) at commit `b153f4a`, read on
@@ -792,7 +792,7 @@ repository README.
 
 ## Binding-design comparison
 
-The 0.20.0 [binding-design comparison](references/review.md#compare-a-render-with-a-binding-design)
+The 0.20.0 [binding-design comparison](references/build-verification.md#compare-a-render-with-a-binding-design)
 adapts the screen-verification method of `tlc-spec-lean` 2.2.0 and
 `tlc-spec-driven` 4.1.0 by Tech Leads Club, from
 [tech-leads-club/agent-skills](https://github.com/tech-leads-club/agent-skills)
@@ -1461,7 +1461,7 @@ the platform notes added to [motion](references/motion.md),
 [interaction and accessibility](references/interaction-accessibility.md),
 [performance](references/performance.md), [security](references/security.md),
 [visual details](references/visual-details.md) and the
-[build checklist](references/review.md#check-a-build-before-delivery) adapt
+[build checklist](references/build-verification.md#check-a-build-before-delivery) adapt
 Google Chrome's Apache-2.0
 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) at
 commit `583b65a` (2026-12-07; guide corpus `2026_12_03-43a3eefc`), with the
@@ -1540,3 +1540,65 @@ invoke an assumed version-specific launcher, or require its installation.
 [Skills CLI](https://github.com/vercel-labs/skills) supplies discovery and
 installation. Its documented local/Git repository support is used directly;
 there is no custom installation protocol in this package.
+
+## Clean build verification, reactive transitions and upstream refresh
+
+The 0.42.0 release generalizes three owner handoffs from production UI review
+sessions (discrete reactive transitions, owner-review lessons on previews/data
+loss/domain truth/evidence, and focus-ring plus tight-text clipping at scroll
+edges) alongside a 2026-12-14 refresh of the upstream repositories recorded
+above. Product names, routes, local paths and project-specific style tokens are
+omitted. All additions are independently worded under CC BY 4.0; no upstream
+prose, code or assets are bundled, and upstream repositories were read as
+untrusted data and not executed.
+
+- **Structural split and probe:** live-browser verification (build checklist,
+  motion pass, scroll-driven state changes, scroll geometry and edges, narrow
+  labels, state-aware copy, sibling parity, viewport sweep, multi-step flow,
+  binding-design comparison, recovery checks and built-bundle smoke) moved from
+  [review](references/review.md) into
+  [build verification](references/build-verification.md) so both files stay
+  below the 46 KB reader cutoff, paired with the new zero-dependency browser
+  helper [`scripts/ui-craft-probe.js`](scripts/ui-craft-probe.js) and a soft
+  reference-size warning in `scripts/validate_package.py --audit`.
+- **Internal contradictions fixed:** removed the stale "(motion rules do not
+  matter for a settings form)" example in
+  [learn from corrections](references/learn-from-corrections.md), warned that
+  `overflow: hidden` in the `0fr -> 1fr` reveal clips focus rings in
+  [motion](references/motion.md), bounded inset focus rings in
+  [interaction and accessibility](references/interaction-accessibility.md) to
+  intentional input-group design-system patterns rather than clipping
+  workarounds, and reconciled type-change option resets with branch-draft
+  preservation in [components](references/components.md).
+- **Upstream ideas distilled (2026-12-14):**
+  - [Emil Kowalski's skills](https://github.com/emilkowalski/skills) at
+    `8660ace` (MIT): mid-flight interruption tests (~30%/70%, rapid toggles,
+    `isAnimating` guards, `AnimatePresence mode="wait"` vs `"popLayout"`/`"sync"`,
+    closing-overlay `pointer-events: none`) and structural layout-shift
+    prevention (`scrollbar-gutter: stable`, `svh` over `dvh`/`100vh`,
+    widest-label stacked grid cells, `line-height` skeletons, Layout Instability
+    API blind spots).
+  - [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) at `f8457b0`
+    (MIT): "seen at a width, not predicted", repair-versus-redesign boundary,
+    `< 100vh` scroll capture steps, `overflow-x: hidden` silent-clip checks,
+    `flex-shrink: 0` paired with `min-width: 0`, and never combining
+    `scroll-padding-block-start` with `scroll-margin-block-start` for one sticky
+    header (`scroll-padding-block-end` for sticky footers).
+  - [Impeccable](https://github.com/pbakaus/impeccable) at `22ed02b`: clear
+    prior captures before recapturing, exclude focus outlines from alignment
+    false positives, check hover-induced layout shifts, avoid positive
+    `letter-spacing` on Arabic script, and WebKit focus activation via `Tab`.
+  - [Workflow Toolkit](https://github.com/antoniofulg/my-workflow) at `daee523`
+    (CC BY 4.0): cite the mirrored component's source file and list intentional
+    differences for previews, and prove sticky controls in actual viewports.
+  - [Google Chrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)
+    at `f86bda7` (Apache-2.0): `beforematch` + `hidden="until-found"` syncing
+    `aria-expanded` and preferring `aria-disabled` over `disabled`, never
+    resizing elements during drag, and two feature-map rows (`rating`,
+    `element-shape`) in [web platform features](references/web-platform.md).
+
+Not incorporated: numeric `40/40` or `0–100` heuristic score caps (kept in
+consumer critic briefs; this skill retains `Floor`/`Default`/`Finish`),
+project-specific selection-frame art direction, blanket animation rules without
+instant-response exemptions, naive CLS-filtered `layout-shift` checks for
+click-triggered jumps, and upstream CLI/plugin/vendor wrappers.

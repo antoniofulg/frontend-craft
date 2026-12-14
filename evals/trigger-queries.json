@@ -116,13 +116,24 @@
     },
     "review.md": {
       "should_route": [
-        "Review this pull request's dashboard page across mobile and desktop viewports and stress-test it with long names and empty states.",
         "Audit why this onboarding screen looks like generic AI slop and give a prioritized repair plan without editing files yet.",
-        "Compare our built checkout render pixel-for-pixel against the attached binding mockup and list every discrepancy."
+        "Stress-test this dashboard table with long names, missing avatars, empty lists and RTL layout.",
+        "Redesign our billing settings screen while proving hard and soft parity with the existing form."
       ],
       "should_not_route": [
         "Create a brand-new design system from scratch with semantic tokens and button variants.",
         "Write cold email outreach copy for enterprise procurement leads."
+      ]
+    },
+    "build-verification.md": {
+      "should_route": [
+        "Run a clean browser verification pass on our new settings page: check focus rings at scroll edges, tight text clipping, motion transitions in a throttled tab, and data-loss paths.",
+        "Sweep this page across desktop and mobile viewports and compare the built checkout screen against the attached binding mockup.",
+        "Exercise the booking drawer open/close and mid-flight interruptions, inject a failed map tile request to test retry, and smoke the hosted preview build."
+      ],
+      "should_not_route": [
+        "Choose a pricing tier architecture and run Van Westendorp willingness-to-pay analysis.",
+        "Draft a cold LinkedIn outreach sequence for enterprise buyers."
       ]
     },
     "design-systems.md": {

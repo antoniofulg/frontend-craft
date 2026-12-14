@@ -88,6 +88,8 @@ the feature is missing; it is the fallback to build under the default policy.
 | No layout shift when a scrollbar appears | `scrollbar-gutter: stable` | Newly, 2024-12-11 | The shift remains |
 | Scrollbar color and width | `scrollbar-color`, `scrollbar-width` | Newly, 2025-12-12 and 2024-12-11 | The engine's default scrollbar |
 | Balanced headline lines | `text-wrap: balance` | Widely | n/a |
+| Star or numeric rating display / input | `<meter>` for read-only ratings; radio group or `<input type="range">` for interactive ratings | Widely | n/a |
+| Non-rectangular / squircle / notched element shape | `corner-shape` / `border-shape` (preserves borders and shadows, unlike `clip-path`) | Limited | Standard `border-radius` or SVG mask where borders are not needed |
 | Tell the browser which resource matters | `fetchpriority` on `<img>`, `<link>`, `<script>` and `fetch()` | Newly, 2024-10-29 | Default priority |
 | Keep a long task from blocking input | `await scheduler.yield()` inside the loop | Limited | `await new Promise((r) => setTimeout(r, 0))` |
 | Load the next page before the click | `<script type="speculationrules">` | Limited | Ignored; normal navigation |

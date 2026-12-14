@@ -19,6 +19,7 @@ TRIGGER_QUERIES = ROOT / "evals" / "trigger-queries.json"
 DESCRIPTION_LIMIT = 1024
 DESCRIPTION_WARN_CHARS = 980
 SKILL_WARN_LINES = 300
+REF_WARN_BYTES = 46_080
 STOPWORDS = frozenset({
     "a", "an", "and", "are", "as", "at", "be", "before", "but", "by", "do",
     "does", "each", "for", "from", "has", "have", "in", "into", "is", "it",
@@ -35,6 +36,7 @@ REQUIRED_SCRIPTS = {
         "scripts/check-redesign-parity.mjs",
         "scripts/review-dock.js",
         "scripts/gpu-effects-probe.js",
+        "scripts/ui-craft-probe.js",
     ],
     "video-craft": [
         "scripts/analyze_video.py",
@@ -463,11 +465,15 @@ def inspect():
                 pending.extend(graph.get(path, []))
         refs = sorted((skill / "references").glob("*.md"))
         reachable_refs = 0
+        oversized_refs = []
         for reference in refs:
             if reference in reached:
                 reachable_refs += 1
             else:
                 errors.append(f"Unreachable reference: {reference.relative_to(ROOT)}")
+            size_bytes = reference.stat().st_size
+            if size_bytes > REF_WARN_BYTES:
+                oversized_refs.append((reference.name, size_bytes, len(reference.read_text().splitlines())))
         info = skill_info[skill.name]
         pos_count, neg_count = trigger_counts.get(skill.name, (0, 0))
         audit_rows.append({
@@ -478,6 +484,7 @@ def inspect():
             "desc_remaining": DESCRIPTION_LIMIT - len(info["description"]),
             "reachable_refs": reachable_refs,
             "total_refs": len(refs),
+            "oversized_refs": oversized_refs,
             "should_trigger": pos_count,
             "should_not_trigger": neg_count,
         })
@@ -522,6 +529,11 @@ def format_audit(audit):
             warnings.append(
                 f"WARN {row['name']}: description is {row['desc_chars']}/{DESCRIPTION_LIMIT} chars "
                 f"(soft budget <= {DESCRIPTION_WARN_CHARS})"
+            )
+        for ref_name, ref_bytes, ref_lines in row.get("oversized_refs", []):
+            warnings.append(
+                f"WARN {row['name']}: references/{ref_name} is {ref_bytes} bytes ({ref_lines} lines; "
+                f"soft reader budget <= {REF_WARN_BYTES} bytes)"
             )
         refs_cell = f"{row['reachable_refs']}/{row['total_refs']}"
         queries_cell = f"{row['should_trigger']} / {row['should_not_trigger']}"

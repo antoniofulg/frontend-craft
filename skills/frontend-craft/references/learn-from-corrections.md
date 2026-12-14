@@ -147,8 +147,11 @@ Write to the owner the project already reads, in this order:
    Create the file or section when missing.
 
 When a section grows past roughly 40 lines and matters to only some tasks
-(motion rules do not matter for a settings form), propose moving it to a
-project skill or a focused document and leaving a one-line pointer.
+(for example, charting or map-styling rules that do not apply to an ordinary
+settings form), propose moving it to a project skill or a focused document and
+leaving a one-line pointer. Keep cross-cutting rules such as motion continuity
+and focus visibility in the shared contract so they apply to every state change
+of that class, not only the page where the preference was first recorded.
 
 Make sure it gets read. The same pass proposes the pointer for design and build
 agents, unless an agent instruction file already has it: `Before designing or

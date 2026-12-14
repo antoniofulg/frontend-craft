@@ -31,8 +31,12 @@ layer just to inflate counts.
   boundaries: sign-in, checkout and billing, permission enforcement and core
   create/edit/delete paths. Keep fine-grained field or helper assertions in
   lower layers rather than slow browser specs, and exercise failure recovery
-  per [recovery verification](review.md#verify-a-recovery-path) where mutations
-  can fail.
+  per [recovery verification](build-verification.md#verify-a-recovery-path)
+  where mutations can fail. When fixing a real focus-clipping, scroll-edge or
+  text-overhang bug in a repository that already runs browser layout tests, add
+  a scoped regression test at that real-browser layer (unit/jsdom tests lack
+  real layout and font geometry) and prove it fails before the fix and passes
+  afterward.
 - **Never run destructive or real-money suites against production.** Execute
   mutating, billing or outbound-notification end-to-end tests only against
   isolated local, preview or staging environments with synthetic accounts and

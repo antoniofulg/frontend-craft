@@ -67,12 +67,24 @@ saved, and every later fix has to be made twice.
 
 When the editor does not fit the smaller host, adapt it at its owner (a
 compact variant, a container query) instead of forking it, and keep
-[labels and units visible](review.md#labels-survive-a-narrow-container).
+[labels and units visible](build-verification.md#labels-survive-a-narrow-container).
 
 Check: for each entity the secondary surface edits, find the product's fullest
 editor of it. The surface imports that component, and a value only the full
 editor can express (an exception price, a second shift) is visible and editable
 there.
+
+### Reuse the real render path for previews and helpers
+
+Before building a preview, mock or sample of another surface, find the component
+tree that renders the real one and reuse it via opt-in props for the new context
+(sample data, read-only/preview mode, hidden chrome, extra comparison lines)
+with its default behavior unchanged. Do not build a local look-alike: copies
+drift in edge fades, scrollbar spacing and selected states, and drift is what
+owners spot first. Cite the mirrored component's source file and list every
+intentional difference before review. Apply the same search before adding a
+shared animation, height-reveal or state hook—reuse or extend the existing
+primitive instead of writing a parallel copy.
 
 ## Keep shared decisions in their owner
 
@@ -131,7 +143,7 @@ whole-product audit or new synchronization/persistence infrastructure.
 Use before coding when a request supplies a design source (design tool frame,
 spec, screenshot or live reference). This prepares the implementation;
 post-build fidelity verification follows
-[binding design comparison](review.md#compare-a-render-with-a-binding-design).
+[binding design comparison](build-verification.md#compare-a-render-with-a-binding-design).
 
 **Assess the design source first.** Prefer structured design context (variables,
 real dimensions, layout constraints and exported assets via available design
@@ -147,7 +159,7 @@ the visual source conflicts with them or omits states.
 layout structure, visual hierarchy, color and type roles, spacing rhythm, media
 slots, interactive states and responsive risks. Follow the binding versus
 non-binding boundary in
-[binding design comparison](review.md#compare-a-render-with-a-binding-design):
+[binding design comparison](build-verification.md#compare-a-render-with-a-binding-design):
 the design governs visual language, not product truth. Never copy unreadable
 text, fake placeholder data, broken contrast or uninspectable mockup artifacts
 as literal product content. Use real exported assets from the design tool when
@@ -245,7 +257,7 @@ re-export hooks that reach the network.
 **Declare states.** A prototype lists the states it shows (populated, empty,
 loading, error, permission denied, long content), and each is reachable. The
 declared list feeds the [stress test](review.md#stress-a-real-component) and
-the [binding comparison](review.md#compare-a-render-with-a-binding-design),
+the [binding comparison](build-verification.md#compare-a-render-with-a-binding-design),
 which judges only drawn states. A state the production view cannot express is
 noted, not faked. A prototype of an implemented surface follows
 [redesign parity](review.md#prove-redesign-parity).

@@ -156,16 +156,27 @@ order:
   accessible name, role, state and value, including icon-only actions.
 - Follow the correct keyboard pattern for the control type. Check tab order,
   activation, arrow navigation where applicable, Escape, and focus restoration.
-- Keep focus visible and unobscured by sticky regions or overlays. Dialogs
+- Keep focus visible and unobscured by sticky regions, overlays or clipping
+  ancestors: the **whole control and its entire outward focus ring** must stay
+  visible at the first, middle and last positions of scrollable rows, tabs,
+  menus, timelines and dialogs—forward, reverse and after restored focus once
+  scrolling settles (see [scroll geometry and edges](build-verification.md#scroll-geometry-and-edges)).
+  Fix clearance or scroll positioning at the owning container rather than
+  shrinking, hiding or insetting an approved outward ring just to pass. Dialogs
   need appropriate initial focus, containment and return to a useful location.
 - Ensure pointer-accessible actions have keyboard/touch alternatives. Hover
-  reveals and dragging must not be the sole path to essential operations.
+  reveals, dragging, click-on-preview hotspots and hover chips are shortcuts on
+  top of visible, labelled controls—never the sole path to editing a property
+  or performing essential operations.
 - Preserve navigation expectations, link destinations, and back behavior.
   A button performs an action; a link navigates, using the stack's conventions.
   Changes to history or editable views also use [navigation resilience](#navigation-and-draft-resilience).
 - For affected conditional controls, verify actual visibility, focusability and
   validation behavior in each state. Author CSS can override the default
   rendering of `hidden`; DOM presence or that attribute alone is not readiness.
+  When using `hidden="until-found"`, handle `beforematch` to sync
+  `aria-expanded="true"`, and prefer `aria-disabled="true"` over `disabled` on
+  non-toggleable triggers so keyboard focus is not dropped.
   See [hidden semantics](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden).
 
 ### Keyboard shortcuts
@@ -451,8 +462,10 @@ Keep field geometry stable and readable across states:
 - **Zero-jitter focus and state transitions:** keep `border-width` constant
   across rest, hover, focus and error states so controls never jitter; reserve
   `outline: 2px solid transparent` at rest, and use a negative `outline-offset`
-  (inset ring) on inputs where an outer ring would collide with adjacent
-  controls.
+  (inset ring) only as an intentional design-system pattern for flush or joined
+  inputs where an outer ring would collide with adjacent controls—never as an
+  ad-hoc workaround to hide clipping of an approved outward ring by a scroll or
+  overflow container.
 - **Reserved feedback and icon space:** reserve `min-height: 1lh` for compact
   inline error/helper swaps (alongside `0fr`→`1fr` reveals for multi-line
   blocks), reserve inline-end padding for trailing clear/error/loading icons so
@@ -501,12 +514,18 @@ the existing parser contract for grouping, decimal separators and supported
 digits; report ambiguous pasted amounts without silently changing their meaning,
 and preserve recoverable input. Currency formatting does not convert its value.
 Derive the code, precision and rounding from the authoritative money contract;
-two decimal places and multiplication by 100 are not universal. See
+two decimal places and multiplication by 100 are not universal. Format derived
+values (ranges, before/after comparisons, totals) with the exact same formatter
+and precision as their neighboring values, and never transform formatted strings
+with a regex. See
 [Unicode number and currency data](https://www.unicode.org/reports/tr35/tr35-numbers.html).
 
 Translate complete messages with reorderable placeholders and the project's
 plural rules rather than concatenated fragments or an English singular/plural
-branch. Check relevant zero, fractional and plural categories. See
+branch. Use non-breaking spaces to keep count-and-noun phrases together
+(never splitting `"+2"` from its noun), and never apply positive
+`letter-spacing` to predominantly Arabic-script text (it breaks connected
+letterforms). Check relevant zero, fractional and plural categories. See
 [Unicode plurals](https://cldr.unicode.org/index/cldr-spec/plural-rules) and
 [composite messages](https://www.w3.org/International/articles/composite-messages/).
 
@@ -632,8 +651,10 @@ Prevent common CSS layout and overflow breaks at the structural level:
   non-overlay vertical scrollbars (Windows and Linux) and causes horizontal
   overflow.
 - **Coordinate sticky headers and panes:** pair sticky headers with matching
-  `scroll-padding-top` on `html` so hash anchors and focused elements are not
-  buried behind the bar; offset nested sticky panes by the header height and
+  `scroll-padding-block-start` (`scroll-padding-top`) on the scroller OR
+  `scroll-margin-block-start` on targets—never set both for the same sticky
+  header, because they add up—and use `scroll-padding-block-end` for sticky
+  footers or bottom bars; offset nested sticky panes by the header height and
   unstick them when stacked on narrow screens.
 - **Separate section and container padding ownership:** let the outer section
   own background and vertical padding while the inner container owns `max-width`

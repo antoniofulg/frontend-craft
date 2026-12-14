@@ -6,25 +6,78 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 0.42.0 — 2026-12-14
+
+Clean verification, deterministic browser probe, reactive transitions and
+upstream refresh release for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+
+- **Split `review.md` to eliminate truncation:** extracted the build checklist
+  (condensed to 24 rows at the top), clean verification workflow, motion pass,
+  scroll-driven state checks, scroll geometry and edges, narrow-container
+  labels, state-aware copy, sibling parity, viewport sweep, multi-step flow,
+  binding-design comparison, recovery checks and built-bundle smoke into
+  [`references/build-verification.md`](skills/frontend-craft/references/build-verification.md)
+  so both `review.md` and `build-verification.md` stay below the 46 KB reader
+  limit. Added a soft `46,080`-byte reference-size warning in
+  `scripts/validate_package.py --audit`.
+- **New zero-dependency browser probe [`scripts/ui-craft-probe.js`](skills/frontend-craft/scripts/ui-craft-probe.js):**
+  inspects the motion environment (`prefers-reduced-motion`, root lite/calm
+  flags, background-tab throttling), steps `document.getAnimations()` via
+  `animation.currentTime` while diffing `getBoundingClientRect()` to separate
+  smooth transitions from unanimated snaps even in 3 fps background tabs, checks
+  whole outward focus indicators (`outline` and non-inset `box-shadow` rings)
+  against the viewport, clipping ancestors and sticky/fixed overlays, audits
+  horizontal scroll strips and silent `overflow-x: hidden` clipping, and flags
+  tight-label text `Range` overhang candidates for native-zoom pixel review.
+- **Fixed four internal contradictions:** removed the stale "(motion rules do
+  not matter for a settings form)" example in
+  [`learn-from-corrections.md`](skills/frontend-craft/references/learn-from-corrections.md),
+  replaced bare `overflow: hidden` in the `0fr -> 1fr` reveal recipe with
+  `overflow: clip` + `overflow-clip-margin` or animating-only clipping in
+  [`motion.md`](skills/frontend-craft/references/motion.md), bounded inset focus
+  rings in [`interaction-accessibility.md`](skills/frontend-craft/references/interaction-accessibility.md)
+  to intentional input-group patterns rather than clipping workarounds, and
+  reconciled type-change option resets with inactive branch draft preservation
+  in [`components.md`](skills/frontend-craft/references/components.md).
+- **Merged handoff and upstream upgrades (`emilkowalski/skills` `8660ace`,
+  `jakubkrehel/skills` `f8457b0`, `pbakaus/impeccable` `22ed02b`,
+  `antoniofulg/my-workflow` `daee523`, `GoogleChrome/modern-web-guidance`
+  `f86bda7`):** default smooth transitions for discrete reactive changes paired
+  with explicit instant-response exemptions and structural stability-before-motion;
+  mid-flight interruption testing (~30%/70%, rapid toggles, closing-overlay
+  `pointer-events: none`); real render-path reuse and faithful scroll strips for
+  live previews; visible labelled controls above preview hotspots; "try to lose
+  data" pass with complete removal summaries and single-use undo; domain-model
+  truth for quotas/groupings; sibling-matched formatters, `&nbsp;` count+noun
+  phrases and no positive `letter-spacing` on Arabic script; whole focus-ring
+  checks across first/middle/last controls and scoped browser layout regression
+  tests in [`verification-testing.md`](skills/frontend-craft/references/verification-testing.md);
+  capture freshness, native-resolution gallery inspection and interactive-review
+  `Floor`/`Default` tiers in [`review.md`](skills/frontend-craft/references/review.md);
+  and `beforematch`/`hidden="until-found"`, drag sizing and two feature-map rows
+  (`rating`, `element-shape`) in [`web-platform.md`](skills/frontend-craft/references/web-platform.md).
+- See [SOURCES](skills/frontend-craft/SOURCES.md#clean-build-verification-reactive-transitions-and-upstream-refresh)
+  and the [verification record](evals/verification-0.42.0.md).
+
 ## frontend-craft 0.41.0 — 2026-12-09
 
 QA coverage release for [`frontend-craft`](skills/frontend-craft/SKILL.md),
 from two QA rounds on a production onboarding wizard where the first round
 missed defects the second found.
 
-- [Every step of a multi-step flow](skills/frontend-craft/references/review.md#every-step-of-a-multi-step-flow):
+- [Every step of a multi-step flow](skills/frontend-craft/references/build-verification.md#every-step-of-a-multi-step-flow):
   list steps `1..N` from the flow's source, render each at the narrowest and the
   widest width (and in a second locale when the product ships one), read each
   step's accessible text, and compare the step state across summary, stepper,
   sticky bar and review. An unrendered step is not checked.
-- [Exercise the build in motion](skills/frontend-craft/references/review.md#exercise-the-build-in-motion)
+- [Exercise the build in motion](skills/frontend-craft/references/build-verification.md#exercise-the-build-in-motion)
   adds two passes: leave every layer by each exit with focus landing where the
   person continues, and measure scrolled-to headings against fixed or floating
   bars, with no ring on containers focused by script.
-- [Verify a recovery path](skills/frontend-craft/references/review.md#verify-a-recovery-path)
+- [Verify a recovery path](skills/frontend-craft/references/build-verification.md#verify-a-recovery-path)
   injects one real failure in the browser for a changed resource fallback and
   captures the error and the restored state.
-- New [smoke the built bundle](skills/frontend-craft/references/review.md#smoke-the-built-bundle):
+- New [smoke the built bundle](skills/frontend-craft/references/build-verification.md#smoke-the-built-bundle):
   console, failed chunks and assets, keyed resources, one language and theme,
   and horizontal scroll on the hosted or locally built bundle, with missing
   access reported.
@@ -76,7 +129,7 @@ adapting Google Chrome's Apache-2.0
   (`setHTML()` with DOMPurify on demand, Trusted Types rollout) and
   [visual details](skills/frontend-craft/references/visual-details.md#design-a-dark-theme)
   (`color-scheme`, `light-dark()`).
-- The [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+- The [build checklist](skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery)
   asks whether a feature outside the support policy sits behind detection with
   a working fallback, inside its owner.
 - The upstream notice is bundled in
@@ -129,7 +182,7 @@ WebGL, canvas, three.js or CSS 3D effect.
   checks them against a budget. Tested in Node and run in Chromium and WebKit.
 - New routing row in `SKILL.md`, links from performance (a page that reloads
   by itself on a phone), motion (`preserve-3d` layers, reduced-effects mode),
-  landing pages (WebGL heroes) and a new [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  landing pages (WebGL heroes) and a new [build checklist](skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery)
   row; three new cases in [scenarios](evals/scenarios.md#gpu-heavy-effect-cases)
   and an internal route in the trigger queries.
 
@@ -140,7 +193,7 @@ It adapts a second round of visual-QA suggestions from one project, keeping
 what generalizes and leaving out a fixed nine-width matrix and open-ended
 review rounds.
 
-- New subsection [scroll-driven state changes](skills/frontend-craft/references/review.md#scroll-driven-state-changes),
+- New subsection [scroll-driven state changes](skills/frontend-craft/references/build-verification.md#scroll-driven-state-changes),
   for pages whose scroll position changes what they draw: capture
   mid-transition frames, scroll in small steps and jitter around each
   threshold while recording document height, state flips and layout shift,
@@ -150,11 +203,11 @@ review rounds.
 - New rule [honor a reduced-effects mode](skills/frontend-craft/references/motion.md#honor-a-reduced-effects-mode):
   when the product has such a mode, the list of elements with a computed
   `backdrop-filter`, blur filter or running animation is empty or justified.
-- The [viewport sweep](skills/frontend-craft/references/review.md#sweep-a-page-across-viewports)
+- The [viewport sweep](skills/frontend-craft/references/build-verification.md#sweep-a-page-across-viewports)
   adds extra axes (signed in or out, reduced effects) only when they change
   the page, at the narrowest and widest width, and distinguishes an
   accidental mid-transition capture from a deliberate one.
-- Two new rows in the [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+- Two new rows in the [build checklist](skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery)
   and two new cases in [scenarios](evals/scenarios.md#interaction-pass-cases).
 
 ## frontend-craft 0.37.0 — 2026-12-07
@@ -164,28 +217,28 @@ It records six patterns that accounted for nearly all of an owner's review
 corrections on an assistant-plus-form onboarding screen, so the build checklist
 catches them before delivery.
 
-- New section [exercise the build in motion](skills/frontend-craft/references/review.md#exercise-the-build-in-motion):
+- New section [exercise the build in motion](skills/frontend-craft/references/build-verification.md#exercise-the-build-in-motion):
   after the static checks, drive the changed surface in a live browser (open and
   close, add and remove, act mid-scroll, reach both scroll ends, each grid
   arrangement, each theme). An interaction that was not driven is reported as
   not checked.
-- [Scroll geometry and edges](skills/frontend-craft/references/review.md#scroll-geometry-and-edges):
+- [Scroll geometry and edges](skills/frontend-craft/references/build-verification.md#scroll-geometry-and-edges):
   no dead space at either end, a "scroll to end" control that disappears at the
   true end, and no shadow or focus ring cut by `overflow`, `content-visibility`
   or `contain`.
-- [Labels survive a narrow container](skills/frontend-craft/references/review.md#labels-survive-a-narrow-container):
+- [Labels survive a narrow container](skills/frontend-craft/references/build-verification.md#labels-survive-a-narrow-container):
   when a container query hides column headers, each control shows its own label
   and unit; an open wide control spans the full grid row.
-- [Copy follows the flow state](skills/frontend-craft/references/review.md#copy-follows-the-flow-state):
+- [Copy follows the flow state](skills/frontend-craft/references/build-verification.md#copy-follows-the-flow-state):
   titles, step counters, placeholders, banners and exit links are checked in
   empty, filled, reopened and review states.
-- [Parity across modes and surfaces](skills/frontend-craft/references/review.md#parity-across-modes-and-surfaces):
+- [Parity across modes and surfaces](skills/frontend-craft/references/build-verification.md#parity-across-modes-and-surfaces):
   a polish applied to one sibling surface or grid arrangement reaches the
   others, and older controls on the screen match the new finish.
 - [One editor on every surface](skills/frontend-craft/references/reuse-consistency.md#one-editor-on-every-surface):
   an assistant, side panel or wizard renders the product's full editor for the
   data it edits instead of a reduced picker; AI interfaces point to it.
-- Six new rows in the [build checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery),
+- Six new rows in the [build checklist](skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery),
   three failure signatures, a weekday-badge worst case, and a pointer in the
   skill's "Before delivery" section.
 - Five new cases in [scenarios](evals/scenarios.md#interaction-pass-cases).
@@ -633,7 +686,7 @@ applied while the animation is written.
 - New section [build inside the frame budget](skills/frontend-craft/references/motion.md#build-inside-the-frame-budget):
   five decisions before writing an animation (property, driver, count, moment,
   surface). A row that cannot pass is measured or reported as a risk. The
-  [delivery checklist](skills/frontend-craft/references/review.md#check-a-build-before-delivery)
+  [delivery checklist](skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery)
   and the motion row of the routing table point at it.
 - [Dropped frames](skills/frontend-craft/references/motion.md#diagnose-dropped-frames)
   gains four causes: renders around an open or close (a drawer that renders
@@ -735,7 +788,7 @@ A refresh against the upstream sources recorded in
   keyboard as layout, input keyboards and autofill, Back order, system edges,
   thumb reach, press feedback, interruptions and target sizes. Native platform
   APIs stay out of scope.
-- The [viewport sweep](skills/frontend-craft/references/review.md#sweep-a-page-across-viewports)
+- The [viewport sweep](skills/frontend-craft/references/build-verification.md#sweep-a-page-across-viewports)
   checks bottom actions against the keyboard in code and lists the open keyboard
   as not checked, since emulation never opens it.
 
@@ -777,7 +830,7 @@ A refresh against the upstream sources recorded in
 
 ## frontend-craft 0.27.2 — 2026-11-13
 
-- New routed method in [review](skills/frontend-craft/references/review.md#sweep-a-page-across-viewports):
+- New routed method in [review](skills/frontend-craft/references/build-verification.md#sweep-a-page-across-viewports):
   a viewport sweep for "review this page on every screen size", small viewports and
   overlapping or cut elements. Widths come from the page's own breakpoints plus the
   edges; a visitor-style scroll mounts lazy content; one in-page script measures
@@ -1020,7 +1073,7 @@ Release package checks and remaining limits are recorded in
   journeys name edges by the real control text, regions carry stable ids, people
   approve and illustrative data is labeled. It uses the project's own preview
   tool; the package ships no server or script.
-- The [binding comparison](skills/frontend-craft/references/review.md#compare-a-render-with-a-binding-design)
+- The [binding comparison](skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design)
   now says a design binds visual language only: content, data, copy, brand marks
   and which controls exist stay with their owners, and a mockup's placeholder or
   omission is never an instruction.
@@ -1035,7 +1088,7 @@ Release package checks and remaining limits are recorded in
 
 ## 0.20.0 — 2026-11-11
 
-- [Compare a render with a binding design](skills/frontend-craft/references/review.md#compare-a-render-with-a-binding-design):
+- [Compare a render with a binding design](skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design):
   a design supplied with the request binds unless the user called it
   inspiration, and approved departures are listed before judging; each state
   the design draws is captured at its pixel size over its scale, never resized;

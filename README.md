@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.41.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.42.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
@@ -377,9 +377,11 @@ existing inspection loop, checks the relevant viewports and scroll positions,
 and distinguishes functional/contract failures from preferences. It does not
 convert a screenshot judgment into a measured sales result.
 When a design came with the request, the
-[binding-design comparison](skills/frontend-craft/references/review.md#compare-a-render-with-a-binding-design)
+[binding-design comparison](skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design)
 adds a separate fidelity judgement: pictures at the design's size, a judge
-without the code and an inventory marked `same` or `differs`.
+without the code and an inventory marked `same` or `differs`. Live build
+verification, the pre-delivery checklist and the clean verifier workflow live in
+[build verification](skills/frontend-craft/references/build-verification.md).
 
 The [AI and agent interfaces reference](skills/frontend-craft/references/ai-interfaces.md)
 covers expectations, correction, every streaming and failure state, sources,
@@ -400,7 +402,14 @@ aids, never gates; a project's own lint wins. A fourth file,
 draggable review control that a prototype loads so its states, story steps,
 theme and real viewport size are one click away without a frame or a pinned
 bar; the [top-level review guidance](skills/frontend-craft/references/reuse-consistency.md#review-states-top-level)
-explains how to wire it. Check all four with
+explains how to wire it. Two injectable browser probes also ship with zero
+dependencies: `gpu-effects-probe.js` counts unreleased WebGL contexts and
+compositor-layer candidates, and `ui-craft-probe.js` inspects the motion
+environment, steps `document.getAnimations()` through `currentTime` to separate
+smooth transitions from layout jumps in throttled tabs, checks full outward
+focus rings against clipping ancestors and overlays, audits horizontal scroll
+strips and silent `overflow-x: hidden` clipping, and flags tight-label text
+`Range` overhang candidates. Check all six scripts with
 `node --test scripts/test_skill_scripts.mjs`.
 
 ## Commercial reviews
@@ -862,6 +871,11 @@ shortened to keep it inside the soft budget; no trigger benchmark was run.
 The [0.41.0 verification record](evals/verification-0.41.0.md) covers the QA
 additions to the review reference drawn from a wizard review, and what was not
 run (no QA round repeated with the new rules, no fresh-context agent benchmark).
+
+The [0.42.0 verification record](evals/verification-0.42.0.md) covers the
+`build-verification.md` split, `ui-craft-probe.js` (unit-tested and run in a
+real headless browser against synthetic clipping/motion fixtures), the four
+internal contradiction fixes, and the merged handoff and upstream updates.
 
 ## License and sources
 

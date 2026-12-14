@@ -22,6 +22,8 @@ const { scanSources, compareInventories } = await import(join(SCRIPTS, "check-re
 const dock = createRequire(import.meta.url)(join(SCRIPTS, "review-dock.js"));
 // gpu-effects-probe.js is also a classic browser script with a pure core under Node.
 const probe = createRequire(import.meta.url)(join(SCRIPTS, "gpu-effects-probe.js"));
+// ui-craft-probe.js is a classic browser script with a pure core under Node.
+const uiProbe = createRequire(import.meta.url)(join(SCRIPTS, "ui-craft-probe.js"));
 
 const cli = (script, ...args) => {
   const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { encoding: "utf8" });
@@ -571,4 +573,170 @@ test("gpu probe: loads without a DOM and defines no global", () => {
   assert.deepEqual(Object.keys(probe).sort(),
     ["DEFAULT_BUDGET", "check", "isThreeD", "layerReasons", "summarizeContexts", "summarizeLayers"]);
   assert.deepEqual(probe.DEFAULT_BUDGET, { detached: 0, collected: 0, layers: 30, threeD: 8 });
+});
+
+test("ui probe: environment flags reduced motion, app lite mode and background tab throttling", () => {
+  const clean = uiProbe.analyzeEnvironment({
+    reducedMotion: false, visibilityState: "visible", hasFocus: true, appFlags: [],
+  });
+  assert.equal(clean.motionReliable, true);
+  assert.deepEqual(clean.warnings, []);
+
+  const throttled = uiProbe.analyzeEnvironment({
+    reducedMotion: false, visibilityState: "hidden", hasFocus: false, appFlags: [".lite-mode"],
+  });
+  assert.equal(throttled.motionReliable, false);
+  assert.equal(throttled.warnings.length, 2);
+  assert.match(throttled.warnings[0], /lite-mode/);
+  assert.match(throttled.warnings[1], /stepAnimations/);
+});
+
+test("ui probe: focus ring detects clipped 4px outward ring in 3px container, box-shadow rings, off-screen focus and overlays", () => {
+  // Handoff 3 example: 2px outline + 2px offset = 4px needed, container only gives 3px clearance.
+  const clippedTab = uiProbe.evaluateFocusClip({
+    selector: "button.tab-first",
+    rect: { left: 3, top: 10, right: 83, bottom: 42, width: 80, height: 32 },
+    style: { outlineStyle: "solid", outlineWidth: "2px", outlineOffset: "2px", outlineColor: "rgb(10, 100, 250)" },
+    viewport: { width: 390, height: 844 },
+    clipAncestors: [{
+      selector: "div.tab-strip",
+      rect: { left: 0, top: 6, right: 390, bottom: 46 },
+      overflowX: "auto", overflowY: "hidden", overflowClipMargin: "0px", clipsX: true, clipsY: true,
+    }],
+  });
+  assert.equal(clippedTab.ok, false);
+  assert.equal(clippedTab.haloPx, 4);
+  assert.equal(clippedTab.ancestorClips.length, 1);
+  assert.equal(clippedTab.ancestorClips[0].ringClipped.left, 1);
+
+  // Same tab with 4px clearance (or overflow: clip + overflow-clip-margin: 4px) passes cleanly.
+  const paddedTab = uiProbe.evaluateFocusClip({
+    selector: "button.tab-first",
+    rect: { left: 4, top: 10, right: 84, bottom: 42, width: 80, height: 32 },
+    style: { outlineStyle: "solid", outlineWidth: "2px", outlineOffset: "2px", outlineColor: "rgb(10, 100, 250)" },
+    viewport: { width: 390, height: 844 },
+    clipAncestors: [{
+      selector: "div.tab-strip",
+      rect: { left: 0, top: 6, right: 390, bottom: 46 },
+      overflowX: "auto", overflowY: "clip", overflowClipMargin: "0px", clipsX: true, clipsY: true,
+    }],
+  });
+  assert.equal(paddedTab.ok, true);
+
+  // Tailwind box-shadow ring (0 0 0 2px #fff, 0 0 0 4px #2563eb) expands outward by 4px.
+  assert.equal(uiProbe.parseOutwardShadowHalo("rgb(255, 255, 255) 0px 0px 0px 2px, rgb(37, 99, 235) 0px 0px 0px 4px"), 4);
+  assert.equal(uiProbe.parseOutwardShadowHalo("inset 0px 0px 0px 2px rgb(37, 99, 235)"), 0);
+
+  // Partial mobile timeline clip: only 63px of 188px visible, plus sticky overlay.
+  const partialBooking = uiProbe.evaluateFocusClip({
+    selector: "button.booking-slot",
+    rect: { left: 327, top: 100, right: 515, bottom: 180, width: 188, height: 80 },
+    style: { outlineStyle: "solid", outlineWidth: "2px", outlineOffset: "2px", outlineColor: "#000" },
+    viewport: { width: 390, height: 844 },
+    overlays: [{ selector: "header.sticky-bar", position: "sticky", rect: { left: 0, top: 0, right: 390, bottom: 110 } }],
+  });
+  assert.equal(partialBooking.ok, false);
+  assert.ok(partialBooking.visibleRatio < 0.35);
+  assert.equal(partialBooking.overlayClips.length, 1);
+});
+
+test("ui probe: scroll container audit catches accidental y-scroll, scrollbar overlap and silent overflow-x hidden", () => {
+  const strayY = uiProbe.evaluateScrollContainer({
+    selector: "div.time-strip",
+    overflowX: "auto", overflowY: "auto",
+    scrollWidth: 640, clientWidth: 320,
+    scrollHeight: 88, clientHeight: 80, offsetHeight: 92, borderY: 0, paddingBottom: 4,
+    isHorizontalStrip: true,
+  });
+  assert.equal(strayY.some(i => i.kind === "stray-vertical-scroll"), true);
+  assert.equal(strayY.some(i => i.kind === "scrollbar-overlap-risk"), true);
+
+  const silentClip = uiProbe.evaluateScrollContainer({
+    selector: "section.cards",
+    overflowX: "hidden", overflowY: "visible",
+    scrollWidth: 420, clientWidth: 375, scrollHeight: 200, clientHeight: 200,
+  });
+  assert.equal(silentClip.length, 1);
+  assert.equal(silentClip[0].kind, "silent-horizontal-clip");
+});
+
+test("ui probe: text overhang catches 17px label in 16px line without false-positiving clean multi-line text", () => {
+  // Handoff 3 example: "até 07:59" measured 17px inside a 16px clipped line.
+  const tight = uiProbe.evaluateTextRange({
+    selector: "span.slot-time",
+    text: "até 07:59",
+    rangeRect: { left: 10, top: 9.5, right: 70, bottom: 26.5, width: 60, height: 17 },
+    maxLineHeight: 17,
+    boxRect: { left: 10, top: 10, right: 70, bottom: 26, width: 60, height: 16 },
+    lineHeight: 16,
+    clipsX: true, clipsY: true,
+  });
+  assert.ok(tight);
+  assert.equal(tight.severity, "clipped-candidate");
+  assert.equal(tight.overhang.lineOverhangPx, 1);
+
+  // Clean 2-line paragraph (36px total, 18px per line inside 20px line-height) is NOT flagged.
+  const multiline = uiProbe.evaluateTextRange({
+    selector: "p.body",
+    text: "Two lines of clean body text",
+    rangeRect: { left: 0, top: 0, right: 200, bottom: 38, width: 200, height: 38 },
+    maxLineHeight: 18,
+    boxRect: { left: 0, top: 0, right: 200, bottom: 40, width: 200, height: 40 },
+    lineHeight: 20,
+    clipsX: false, clipsY: false,
+  });
+  assert.equal(multiline, null);
+});
+
+test("ui probe: layout transition classification separates stepped smooth animations from unanimated jumps", () => {
+  const before = {
+    dock: { selector: "div.save-dock", rect: { left: 0, top: 500, right: 300, bottom: 500, width: 300, height: 0 }, opacity: 0, transform: "none" },
+    note: { selector: "p.derived-note", rect: { left: 0, top: 200, right: 300, bottom: 220, width: 300, height: 20 }, opacity: 1, transform: "none" },
+  };
+  const mid = {
+    dock: { selector: "div.save-dock", rect: { left: 0, top: 470, right: 300, bottom: 500, width: 300, height: 30 }, opacity: 0.5, transform: "none" },
+    note: { selector: "p.derived-note", rect: { left: 0, top: 240, right: 300, bottom: 260, width: 300, height: 20 }, opacity: 1, transform: "none" },
+  };
+  const after = {
+    dock: { selector: "div.save-dock", rect: { left: 0, top: 440, right: 300, bottom: 500, width: 300, height: 60 }, opacity: 1, transform: "none" },
+    note: { selector: "p.derived-note", rect: { left: 0, top: 240, right: 300, bottom: 260, width: 300, height: 20 }, opacity: 1, transform: "none" },
+  };
+
+  const result = uiProbe.classifyLayoutTransition(before, [before, mid, after], after);
+  assert.equal(result.ok, false);
+  assert.equal(result.animatedCount, 1);
+  assert.equal(result.animated[0].selector, "div.save-dock");
+  assert.equal(result.snappedCount, 1);
+  assert.equal(result.snapped[0].selector, "p.derived-note");
+
+  // A newly appeared element pushed down by an animated sibling above it still counts as snapped
+  // when its own size, opacity and transform never transition.
+  const popped = uiProbe.classifyLayoutTransition(
+    {},
+    [
+      { note: { selector: "div#jumped-note", rect: { left: 0, top: 100, right: 200, bottom: 124, width: 200, height: 24 }, opacity: 1, transform: "none" } },
+      { note: { selector: "div#jumped-note", rect: { left: 0, top: 160, right: 200, bottom: 184, width: 200, height: 24 }, opacity: 1, transform: "none" } },
+    ],
+    { note: { selector: "div#jumped-note", rect: { left: 0, top: 160, right: 200, bottom: 184, width: 200, height: 24 }, opacity: 1, transform: "none" } },
+  );
+  assert.equal(popped.ok, false);
+  assert.equal(popped.snappedCount, 1);
+  assert.equal(popped.snapped[0].selector, "div#jumped-note");
+
+  const verdict = uiProbe.check({ motion: result });
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.defaultFindings.length, 1);
+});
+
+test("ui probe: loads without a DOM and defines no global", () => {
+  assert.equal(globalThis.UiProbe, undefined);
+  assert.deepEqual(Object.keys(uiProbe).sort(), [
+    "analyzeEnvironment",
+    "check",
+    "classifyLayoutTransition",
+    "evaluateFocusClip",
+    "evaluateScrollContainer",
+    "evaluateTextRange",
+    "parseOutwardShadowHalo",
+  ]);
 });

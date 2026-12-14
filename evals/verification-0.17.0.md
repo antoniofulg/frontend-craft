@@ -6,7 +6,7 @@ remains maintainer-controlled.
 
 ## Included coverage
 
-- [Build checklist](../skills/frontend-craft/references/review.md#check-a-build-before-delivery),
+- [Build checklist](../skills/frontend-craft/references/build-verification.md#check-a-build-before-delivery),
   routed from the entrypoint before implementation and before delivery, scoped to
   what a change adds or alters.
 - [Conditional reveals](../skills/frontend-craft/references/motion.md#reveal-conditional-content-smoothly),

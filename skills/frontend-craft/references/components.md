@@ -27,9 +27,12 @@ invalid records and forces users to work around the interface.
   multi-select. One list uses one kind of control; a mix of checkboxes and radios
   in the same group hides which rule applies.
 - **Type first, then its options.** When a choice changes what else is valid,
-  ask for it first and show only the options that type allows. Changing the type
-  resets its dependent options to that type's defaults. Enforce the same rule on
-  the server; the interface is not the only writer.
+  ask for it first and show only the options that type allows. Preserve
+  user-entered draft values per branch in UI draft memory so switching modes or
+  sources and switching back restores prior input instead of silently discarding
+  it, while validating and submitting only the active branch's domain-valid
+  payload. Enforce the same rule on the server; the interface is not the only
+  writer.
 - **Defaults match the common real case.** Preselect what most real instances
   have, such as every activity a multi-purpose room supports, keeping it visible and
   editable under [smart defaults](behavioral-design.md#user-behavior-and-decision-making).
@@ -39,8 +42,15 @@ invalid records and forces users to work around the interface.
   the default"; remove toggles that duplicate the base. Keep at least one valid
   option selected when the domain requires one.
 
-Check: for each choice, name the real object's cardinality and dependencies, and
-confirm the control, the reset on type change and the server validation agree.
+- **Derive business concepts from the real domain model.** Before adding
+  limits, quotas, plan wording or groupings, confirm them in the actual data
+  and billing model. Group by the domain's own entity rather than a nearby
+  proxy (for example, a court or resource type, not a loosely related sport or
+  category).
+
+Check: for each choice, name the real object's cardinality, quotas and
+dependencies, and confirm the control, draft preservation, active-branch
+validation and server rules agree.
 
 ## Summaries and live previews
 
@@ -51,8 +61,20 @@ number of categories, not of items. In dense summaries, show short localized
 display labels ("Room 1"), keep any name the user set explicitly, and leave
 stored names unchanged; the shortening is display only.
 
+When a preview mirrors another surface in the product, render that surface's
+[real component tree](reuse-consistency.md#reuse-the-real-render-path-for-previews-and-helpers)
+via props and keep its layout behavior unchanged: scroll strips, edge fades,
+truncation, density and selection. Do not "fix" clipping at the edge of a
+horizontal scroll strip by wrapping it into a grid—a partially visible item at
+the edge is the scroll affordance. If the preview needs extra context (such as
+a before-and-after price), pass it into the real component via an opt-in prop.
+Click-on-preview hotspots and hover chips are shortcuts on top of visible,
+labelled controls, never the only way to edit a property.
+
 Check: fill the form with realistic maximum content and confirm the preview
-shows every part of the entity without growing per item.
+reuses the real surface component, preserves scroll strips and fades, exposes
+every editable property through a visible control, and shows every part of the
+entity without growing per item.
 
 ## Keep the smallest useful API
 
@@ -185,6 +207,11 @@ effect or reliably prevent its deferred commitment. Make its scope and any
 supported deadline clear at the action. Restore through the existing state/
 persistence authority and [async recovery contract](#async-state-and-recovery),
 preserving newer edits and successful actions rather than a whole stale snapshot.
+Consume undo once used so it cannot repeat, and keep status labels and counts
+truthful after undo and retry (never `"0 of 0"`). Switching a mode, source or
+option never discards user data: retain inactive branch values in draft memory
+so switching back restores them. When a save destroys or removes items, name
+every removal in the save summary—never collapse deletions behind `"+N more"`.
 Toast dismissal and client request abort alone are not authoritative undo.
 
 Acknowledge reversal only after it is confirmed; expose pending, failed or unknown

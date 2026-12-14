@@ -168,21 +168,39 @@ See [GPU-heavy effects](gpu-effects.md#ship-three-forms).
 
 ### Reveal conditional content smoothly
 
-When implementing or changing a conditional reveal inside a form (a
-validation message, a dependent field group, a collapsible section), animate it
-by default. Change the height smoothly (a `grid-template-rows` transition from
-`0fr` to `1fr`, whose child needs `min-height: 0; overflow: hidden`, or the
-shared collapsible primitive) with an opacity fade. `interpolate-size:
-allow-keywords` animates to `height: auto` directly, but its support is limited,
-so it goes behind `@supports` with the grid row as the fallback. Use the project's
-expand/collapse motion token; without one, 150–200 ms `ease-out`. Make it
-instant under `prefers-reduced-motion`. Why: content that pops in
-shoves the field under the pointer or caret, and users lose their place.
+When implementing or changing a discrete reactive layout change — a field error,
+dependent field group, collapsible section, derived summary or note, live
+preview swap, editor column, save dock or list reorder — animate the transition
+by default rather than waiting for motion to be requested. Prevent avoidable
+layout jumps structurally first: reserve compact inline error/helper space
+(`min-height: 1lh`), keep state-changing buttons at their widest label using a
+stacked grid cell (`grid-area: 1 / 1` with `visibility: hidden` on inactive
+labels), use `scrollbar-gutter: stable` so scrollbars do not shove content, use
+`svh` over `dvh`/`100vh` on static sections, and size skeleton text lines to
+`line-height` rather than `font-size`.
 
-Implement this once in the shared primitive (the field-error and collapsible
-owners) so every screen inherits it; a per-screen transition drifts and the
-next screen ships the jump again. When no shared primitive exists, extend the
-nearest owner; introduce a shared primitive through the
+For remaining height, swap or reorder changes, change height smoothly (a
+`grid-template-rows` transition from `0fr` to `1fr`, or the shared collapsible
+primitive) with an opacity fade, or FLIP for reorders. Because `overflow: hidden`
+on the `0fr` child clips focus rings and raised shadows, prefer `overflow: clip`
+with `overflow-clip-margin` covering the ring/shadow, or apply `overflow: hidden`
+only while animating height and restore `overflow: visible` once open.
+`interpolate-size: allow-keywords` animates to `height: auto` directly, but its
+support is limited, so put it behind `@supports` with the grid row as the
+fallback. Use the project's expand/collapse motion token; without one,
+150–200 ms `ease-out`.
+
+Keep instant updates where transitions hurt responsiveness: typing and
+filter-as-you-type keystrokes (such as command-palette result lists), rapid
+keyboard arrow navigation, high-frequency bulk or operational edits, large table
+re-sorts, and `prefers-reduced-motion`. Why: for discrete choices, a person's
+eye is on the control they just activated, so an unanimated jump makes them lose
+their place; for continuous keystroke work, animation adds lag.
+
+Implement this once in the shared primitive (the field-error, collapsible and
+reveal owners) so every screen inherits it; a per-screen transition drifts and
+the next screen ships the jump again. When no shared primitive exists, extend
+the nearest owner; introduce a shared primitive through the
 [ownership contract](shared-ui-patterns.md#ownership-contract) when two or more
 consumers need it. A `0fr` row still renders its children: mark collapsed
 content `inert`, or switch it to `hidden` after the exit transition. Keep an
@@ -190,17 +208,24 @@ error's `aria-describedby`/`aria-invalid` association and its existing
 [announcement path](interaction-accessibility.md#choose-announcement-priority),
 without delaying it until the animation ends.
 
-Check: search the changed scope for conditional renders of errors and
-dependent content (`&&`, ternaries, `v-if`, `{#if}`, `hidden`). Each one goes
-through the shared primitive and eases in and out; with reduced motion it
-switches instantly.
+Check: search the changed scope for conditional renders and reactive swaps
+(`&&`, ternaries, `v-if`, `{#if}`, `hidden`) driven by discrete controls. Each
+one goes through the shared primitive and eases in and out without clipping
+focus rings when settled; instant-response paths and reduced motion switch
+immediately.
 
 ## Handle interruption and alternatives
 
 Rapid toggles, reversal and repeated notifications must start from a coherent
 current state. Preserve gesture continuity, cancel obsolete work, and check that
-completion callbacks cannot apply stale state after interruption or unmount. In
-imperative animation engines, resolve overlapping property writes on the same
+completion callbacks cannot apply stale state after interruption or unmount.
+Prefer interruptible transitions (and `@starting-style` for entry) over
+`@keyframes` that restart from zero on reversal, avoid `isAnimating` click
+guards that drop input, use `AnimatePresence` `"popLayout"` or `"sync"` rather
+than `"wait"` when input should stay responsive, set `pointer-events: none` on
+closing overlays as soon as exit begins so clicks reach what is behind them,
+and do not change an element's size while it is being dragged. In imperative
+animation engines, resolve overlapping property writes on the same
 target (for example, property-scoped `overwrite: "auto"` in GSAP) and watch for
 stacked `from()`/`fromTo()` calls whose eager initial-state write
 (`immediateRender`) overwrites an earlier tween's endpoint before it runs.
@@ -702,10 +727,14 @@ places where adding animation would delay frequent work, distract from reading,
 obscure a value or compete with another signal. An audit need not produce new
 animations and remains read-only unless implementation is requested.
 
-Judge feel before judging values. Play the interaction at two to five times its
-duration and step through frames; a curve, a stagger and an exit read differently
-in slow motion. Check on a real phone, and look again the next day with fresh
-eyes before calling a tuning final.
+Judge feel before judging values—but verify the motion environment first
+(`prefers-reduced-motion`, root lite/calm flags and tab visibility/throttling;
+use [`ui-craft-probe.js`](../scripts/ui-craft-probe.js) `currentTime` stepping
+in background/agent tabs, per
+[exercise the build in motion](build-verification.md#exercise-the-build-in-motion)).
+Play the interaction at two to five times its duration and step through frames;
+a curve, a stagger and an exit read differently in slow motion. Check on a real
+phone, and look again the next day with fresh eyes before calling a tuning final.
 
 ### Remove or reduce motion
 

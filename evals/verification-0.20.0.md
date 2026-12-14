@@ -6,7 +6,7 @@ remains maintainer-controlled.
 
 ## Included coverage
 
-- [Compare a render with a binding design](../skills/frontend-craft/references/review.md#compare-a-render-with-a-binding-design)
+- [Compare a render with a binding design](../skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design)
   is a new review section, separate from and complementary to
   [rendered critique](../skills/frontend-craft/references/review.md#critique-the-rendered-composition).
   It covers what binds and the approved departures list, captures at the

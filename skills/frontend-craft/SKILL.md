@@ -4,7 +4,7 @@ description: Improve product strategy, sales and profitable growth; build or rev
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.41.0"
+  version: "0.42.0"
 ---
 
 # Frontend Craft
@@ -59,12 +59,12 @@ mandatory agent rounds. Tailwind and framework API manuals are outside its scope
 | Design or review filters, configurators or other surfaces where users weigh trade-offs | [choice surfaces](references/components.md#choice-surfaces-and-decision-support), following its collection, chart and accessibility routes | Context, controls and outcome previews tied to the decision, with truthful counts and evidence limits |
 | Change controls, forms, onboarding, authentication, blocked/limit states, layout adaptation, keyboard shortcuts or keyboard behavior; build or fix a menu, submenu, popover, tooltip, hover card, toast or stepper | [interaction and accessibility](references/interaction-accessibility.md), including [limits and unavailable states](references/interaction-accessibility.md#limits-and-unavailable-states) and [layers and composite controls](references/interaction-accessibility.md#layers-and-composite-controls) when applicable | Usable behavior in the relevant states and environments |
 | Fix a web app that feels wrong on a phone: sticky hover, tap flash, viewport height, input zoom, safe areas, overscroll, keyboard covering an action, wrong phone keyboard, Back leaving an open sheet; mobile principles for a native app | [mobile web](references/interaction-accessibility.md#mobile-web), including [principles that carry to native](references/interaction-accessibility.md#mobile-principles-that-carry-to-native-apps) | Capability-gated platform fixes with device verification stated |
-| Implement a screen or component from a supplied design (frame, spec, screenshot or reference) and map design values to tokens | [implement from a design](references/reuse-consistency.md#implement-from-a-design-and-map-tokens), then [binding design comparison](references/review.md#compare-a-render-with-a-binding-design) after building | Source assessment, matched/unmatched/proposed token map, pre-edit implementation plan grounded in existing owners and open gaps, and post-build render verification |
-| Check that a built screen matches a design supplied with the request (mockup, frame, capture or live page) | [binding design comparison](references/review.md#compare-a-render-with-a-binding-design) | Pictures of each drawn state at the design's size, judged without the code by a fresh reviewer as a same/differs inventory; one fix round, then what still differs goes to the user |
+| Implement a screen or component from a supplied design (frame, spec, screenshot or reference) and map design values to tokens | [implement from a design](references/reuse-consistency.md#implement-from-a-design-and-map-tokens), then [binding design comparison](references/build-verification.md#compare-a-render-with-a-binding-design) after building | Source assessment, matched/unmatched/proposed token map, pre-edit implementation plan grounded in existing owners and open gaps, and post-build render verification |
+| Check that a built screen matches a design supplied with the request (mockup, frame, capture or live page) | [binding design comparison](references/build-verification.md#compare-a-render-with-a-binding-design) | Pictures of each drawn state at the design's size, judged without the code by a fresh reviewer as a same/differs inventory; one fix round, then what still differs goes to the user |
 | Prepare a frontend-to-backend requirements handoff from a UI design, prototype or feature flow | [backend handoff](references/backend-handoff.md) | Domain-level display, action, state and rule requirements grounded in real sources, with open questions separated from agreed decisions and no uncontracted API/schema prescriptions |
 | Make a concept, prototype or journey for a project that has a component library | [prototype with production components](references/reuse-consistency.md#prototype-with-production-components) | Real views rendered from shared typed fixtures with declared states, using the project's own preview tool; drafts graduate and are deleted, nothing prototype-only reaches production, people approve |
 | Let people review a prototype in a browser with an annotation tool, or apply a batch of annotations or pasted design feedback | [review states top-level](references/reuse-consistency.md#review-states-top-level) | Every state at a stable top-level URL with the bundled draggable review dock and an honest viewport readout, the iframe gallery kept for size comparison; each annotation answered, applied and re-inspected in a browser |
-| Review a whole page across screen sizes: small viewports, overlapping or cut elements, "is it responsive" | [viewport sweep](references/review.md#sweep-a-page-across-viewports) | Per-viewport measurements and captures triaged into fixed, recorded, dismissed-with-proof and not checked, with the engine named |
+| Review a whole page across screen sizes: small viewports, overlapping or cut elements, "is it responsive" | [viewport sweep](references/build-verification.md#sweep-a-page-across-viewports) | Per-viewport measurements and captures triaged into fixed, recorded, dismissed-with-proof and not checked, with the engine named |
 | Break a component or screen with worst-case data: long names, huge counts, empty lists, every status at once | [stress a real component](references/review.md#stress-a-real-component) | Observed breaks graded by consequence, their layout causes and the truncate/wrap decisions they expose; read-only unless a harness is authorized |
 | Change deep links, Back/Forward behavior, restored views or unsaved drafts | [navigation resilience](references/interaction-accessibility.md#navigation-and-draft-resilience) | Useful restoration with protected drafts and current authorization |
 | Use a native HTML, CSS or browser feature in place of a script or dependency (dialog, popover, anchor positioning, view transitions, autofill, priority hints, sanitizer); decide whether a feature is safe without a fallback; set a browser support policy; modernize legacy web patterns | [web platform features](references/web-platform.md) | The existing owner kept or extended, each feature placed under the project's support policy with detection and a working fallback, and modernization findings verified before any change |
@@ -154,19 +154,22 @@ it does not require a new growth strategy.
    list page and assigning a task owner. Locate any existing frontend map and
    follow its links; verify relevant entries against current source.
 2. Trace the nearest matching pages into their real components, variants,
-   tokens, and state owners. Search domain synonyms and usages as well as names.
-   A generic select is not equivalent to a domain-specific assignee picker merely
-   because both return an identifier.
+   tokens, hooks/reveal primitives, and state owners. Search domain synonyms
+   and usages as well as names. A generic select is not equivalent to a
+   domain-specific assignee picker merely because both return an identifier.
 3. Establish what carries over: shell, header composition, title styling,
    description policy, action placement, interaction, and applicable states.
-   Prefer explicit adopted contracts; treat conflicting precedents as evidence
-   to resolve, not permission to pick a new style.
+   Prefer explicit adopted contracts—extending recorded style and motion rules
+   to every state change of that class, not only the example where they were
+   noted; treat conflicting precedents as evidence to resolve, not permission
+   to pick a new style.
 4. Choose reuse, extension, or new implementation using the reuse reference.
    State the important choice briefly, naming the source and any real gap.
    New requirements can justify a difference; document its boundary.
-5. Read the [build checklist](references/review.md#check-a-build-before-delivery)
-   before building, so its applicable rules shape the first version rather than
-   a later repair.
+5. Read the [build checklist](references/build-verification.md#check-a-build-before-delivery)
+   before building—including default smooth transitions for discrete reactive
+   changes ([conditional reveals](references/motion.md#reveal-conditional-content-smoothly))—so
+   its rules shape the first version rather than a later repair.
 
 Keep recurring UI decisions in one shared owner: the existing component, style
 recipe or token responsible for that concern. Consumers inherit its defaults;
@@ -231,21 +234,26 @@ deliverables, economic assumptions and how the next evidence will change the
 decision. A recommendation can be to improve distribution or sales rather than
 build another feature or redesign a page.
 
-For changed interfaces, run the [build checklist](references/review.md#check-a-build-before-delivery)
-and fix each "no" the change introduces at its shared owner; report existing ones
-as gaps. Compare with the selected precedents in corresponding states
-and viewport/theme conditions. A shared import does not prove visual consistency:
-inspect variant selection, wrapper composition, and local overrides too. Use the
-relevant checks and existing browser workflow, with screenshots as
+For changed interfaces, run the [build checklist](references/build-verification.md#check-a-build-before-delivery)
+and [clean verification workflow](references/build-verification.md#clean-verification-workflow)
+(with [`ui-craft-probe.js`](scripts/ui-craft-probe.js) in a live browser, and a
+fresh verifier pass on interactive/multi-step/preview changes), fixing each "no"
+the change introduces at its shared owner; report existing ones as gaps.
+Compare with the selected precedents in corresponding states and viewport/theme
+conditions. A shared import does not prove visual consistency: inspect variant
+selection, wrapper composition, and local overrides too. Use the relevant checks
+and existing browser workflow, with fresh native-resolution screenshots as
 [review evidence](references/review.md#critique-the-rendered-composition); reuse
 unchanged valid evidence.
-When the change adds or alters something that opens, closes, scrolls or adds and
-removes content, also [exercise it in motion](references/review.md#exercise-the-build-in-motion)
+When the change adds or alters anything that opens, closes, scrolls, adds,
+removes, resizes, reorders or swaps what a region shows as a consequence of an
+input (including derived previews, notes, docks and editor panes), also
+[exercise it in motion](references/build-verification.md#exercise-the-build-in-motion)
 in a live browser; a still capture does not cover it. Where scroll position
 changes what the page draws, include its
-[scroll-driven state changes](references/review.md#scroll-driven-state-changes).
+[scroll-driven state changes](references/build-verification.md#scroll-driven-state-changes).
 When a binding design came with the request, also
-[compare the render with it](references/review.md#compare-a-render-with-a-binding-design).
+[compare the render with it](references/build-verification.md#compare-a-render-with-a-binding-design).
 For shared-pattern consolidation, account for all intended consumers in the
 declared scope and verify propagation through the shared owner; report remaining
 gaps rather than treating sampled renders as complete application coverage.
@@ -253,7 +261,7 @@ Record family, state and theme inspection separately from source-traced adoption
 Coordinate with Impeccable's inspection pass rather than adding a second polish loop.
 For visual creation/refinement, use the relevant [rendered critique](references/review.md#critique-the-rendered-composition)
 questions in that pass; a narrow behavioral repair does not need a page-wide critique.
-Changed recovery paths also use [recovery verification](references/review.md#verify-a-recovery-path),
+Changed recovery or editable paths also use [recovery verification](references/build-verification.md#verify-a-recovery-path),
 including narrow behavioral changes, without starting a page-wide visual critique.
 
 Report the useful result: reused/extended owners, deliberate differences, checks
@@ -264,7 +272,9 @@ open slot and the single piece of real material that would most improve the page
 When the session holds corrections worth keeping, add the one-line
 [offer to record them](references/learn-from-corrections.md#when-it-runs);
 run that workflow only if the user accepts. Source inspection supports source claims;
-rendered behavior requires rendered evidence. Never report unvisited states as passed.
+rendered behavior requires inspected rendered evidence (captures opened at
+native resolution, cleanup/CSS claims verified via diff, grep or computed
+styles). Never report unvisited states as passed.
 
 For commercial work, state the objective, prioritized changes and validation
 status. A functioning interface does not prove improved conversion or revenue;
