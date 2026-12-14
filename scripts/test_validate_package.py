@@ -191,6 +191,19 @@ class CheckHiddenContentTests(unittest.TestCase):
     def test_live_repository_has_zero_hidden_content_findings(self):
         self.assertEqual(validator.check_hidden_content(ROOT), [])
 
+    def test_rejects_unquoted_colon_space_in_skill_description(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = Path(tmp) / "demo-skill"
+            skill_dir.mkdir()
+            (skill_dir / "SKILL.md").write_text(
+                "---\nname: demo-skill\ndescription: Match idioms: stacks and sheets.\n---\n# Demo\n",
+                encoding="utf-8",
+            )
+            (skill_dir / "LICENSE").write_text("MIT\n", encoding="utf-8")
+            (skill_dir / "SOURCES.md").write_text("# Sources\n", encoding="utf-8")
+            errors, _ = validator.check_skill(skill_dir)
+            self.assertTrue(any("unquoted YAML description" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

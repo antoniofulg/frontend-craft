@@ -1,10 +1,10 @@
 ---
 name: mobile-craft
-description: Craft, audit and ship native iOS and Android apps regardless of framework or UI library. Match Apple HIG and Material 3 idioms: navigation stacks, sheets, detents, swipe-back, Predictive Back, Dynamic Island, safe areas, edge-to-edge WindowInsets, thumb reach, touch targets, gestures, haptics, IME keyboard avoidance and native-versus-WebView boundaries. Build VoiceOver and TalkBack semantics, Dynamic Type and font scaling, 60/120Hz virtualized lists, cold-start speed, memory and thermal budgets, offline queues, OS process-death recovery, runtime permissions, Universal and App Links, and Keychain/Keystore secrets. Run iOS Simulator (simctl) and Android Emulator (adb, UIAutomator, Maestro) captures, accessibility-tree geometry checks, and App Store or Google Play release preflight (PrivacyInfo, Data Safety, IAP disclosures, targetSdk).
+description: Craft, audit and ship native iOS and Android apps regardless of framework or UI library. Match Apple HIG and Material 3 idioms including navigation stacks, sheets, detents, swipe-back, Predictive Back, Dynamic Island, safe areas, edge-to-edge WindowInsets, thumb reach, touch targets, gestures, haptics, IME keyboard avoidance and native-versus-WebView boundaries. Build VoiceOver and TalkBack semantics, Dynamic Type and font scaling, 60/120Hz virtualized lists, cold-start speed, memory and thermal budgets, offline queues, OS process-death recovery, runtime permissions, Universal and App Links, and Keychain/Keystore secrets. Run iOS Simulator (simctl) and Android Emulator (adb, UIAutomator, Maestro) captures, accessibility-tree geometry checks, and App Store or Google Play release preflight (PrivacyInfo, Data Safety, IAP disclosures, targetSdk).
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Mobile Craft

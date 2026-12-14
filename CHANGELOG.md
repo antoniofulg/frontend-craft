@@ -6,6 +6,18 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
 `video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
 
+## mobile-craft 0.1.1 — 2026-12-14
+
+Frontmatter YAML fix for [`mobile-craft`](skills/mobile-craft/SKILL.md) so the
+`skills` CLI discovers it cleanly.
+
+- Replaced `idioms: navigation stacks` with `idioms including navigation stacks`
+  in `SKILL.md` `description` (an unquoted `: ` inside a plain YAML scalar
+  causes a nested-mapping parse error in `skills@1.11.0`).
+- Added an unquoted `: ` frontmatter guard to `scripts/validate_package.py` and
+  a unit test in `scripts/test_validate_package.py` so future releases cannot
+  ship the same YAML parse error.
+
 ## mobile-craft 0.1.0 — 2026-12-14
 
 Initial release of [`mobile-craft`](skills/mobile-craft/SKILL.md), a

@@ -6,7 +6,7 @@ and cooperate when present together.
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
 | [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.42.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.42.0`) |
-| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.0`) |
+| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.1** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.1`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
@@ -879,7 +879,7 @@ internal contradiction fixes, and the merged handoff and upstream updates.
 
 ## Mobile Craft
 
-[`mobile-craft`](skills/mobile-craft/SKILL.md) (`0.1.0`) is a stack-neutral
+[`mobile-craft`](skills/mobile-craft/SKILL.md) (`0.1.1`) is a stack-neutral
 companion to `frontend-craft` focused on native iOS and Android apps regardless
 of framework or UI library (deferring framework/library API manuals to official
 docs or a stack companion skill). Its seven references cover

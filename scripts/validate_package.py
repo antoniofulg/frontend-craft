@@ -165,6 +165,12 @@ def check_skill(skill):
             errors.append(f"{skill.name}: skill name must match its directory")
         if not 1 <= len(info["description"]) <= DESCRIPTION_LIMIT:
             errors.append(f"{skill.name}: description must contain 1–{DESCRIPTION_LIMIT} characters")
+        desc = info["description"]
+        if desc and not (desc[0] in ("'", '"') and desc[-1] == desc[0]):
+            if ": " in desc or desc.endswith(":"):
+                errors.append(
+                    f"{skill.name}: unquoted YAML description contains ': ' (nested-mapping syntax error in skills CLI)"
+                )
     for required in [skill / "LICENSE", skill / "SOURCES.md",
                      *(skill / name for name in REQUIRED_SCRIPTS.get(skill.name, [])),
                      *(skill / "licenses" / name for name in REQUIRED_LICENSES.get(skill.name, []))]:
