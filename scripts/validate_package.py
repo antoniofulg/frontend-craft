@@ -44,6 +44,10 @@ REQUIRED_SCRIPTS = {
     "content-ops": [
         "scripts/content_ledger.py",
     ],
+    "mobile-craft": [
+        "scripts/mobile_preflight.py",
+        "scripts/mobile_device_qa.py",
+    ],
 }
 # License notices a skill must bundle for adapted material, keyed by skill name.
 REQUIRED_LICENSES = {
@@ -61,6 +65,15 @@ REQUIRED_LICENSES = {
         "anthropic-knowledge-work-plugins.txt",
         "coreyhaines-marketingskills.txt",
         "mbfinotti-sales-skills.txt",
+    ],
+    "mobile-craft": [
+        "android-skills.txt",
+        "app-store-preflight-skills.txt",
+        "callstack-agent-device.txt",
+        "callstack-agent-skills.txt",
+        "ehmo-platform-design-skills.txt",
+        "emilkowalski-skills.txt",
+        "expo-skills.txt",
     ],
 }
 

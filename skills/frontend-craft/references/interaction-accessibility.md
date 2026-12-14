@@ -737,9 +737,11 @@ Expo, Swift, Kotlin) are outside this guidance; the principles below carry over.
 ### Mobile principles that carry to native apps
 
 These hold for a phone layout of a web app and for a native app; only the
-mechanism changes. In native code, use the platform's own equivalent (for
-example React Native `KeyboardAvoidingView`, `keyboardType`, `autoComplete` and
-`BackHandler`) and check its documentation.
+mechanism changes. For full native iOS and Android craft (HIG/Material 3 idioms,
+Dynamic Type/`fontScale`, offline/process-death resilience, simulator/emulator
+QA and store release preflight), hand off to the companion `mobile-craft` skill
+when installed. In native code, use the platform's own equivalent and check its
+documentation.
 
 - **The keyboard is part of the layout.** When it opens, free space shrinks first,
   then only the content scrolls; the focused field and the primary action stay

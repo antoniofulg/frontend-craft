@@ -1,10 +1,54 @@
 # Changelog
 
-This repository ships three skills. Entries from 0.25.0 are headed by the skill
+This repository ships four skills. Entries from 0.25.0 are headed by the skill
 name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z`,
-`video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
-`content-ops-vX.Y.Z`.
+`mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
+`video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
+
+## mobile-craft 0.1.0 — 2026-12-14
+
+Initial release of [`mobile-craft`](skills/mobile-craft/SKILL.md), a
+stack-neutral native iOS and Android companion to `frontend-craft`.
+
+- **Stack-neutral native craft (7 references, all `< 10 KB`):**
+  [platform idioms](skills/mobile-craft/references/platform-idioms.md) (Apple
+  HIG vs Material 3 parity, safe areas, API 35+ edge-to-edge `WindowInsets`,
+  Predictive Back, native-vs-WebView/OAuth boundaries),
+  [interaction and gestures](skills/mobile-craft/references/interaction-and-gestures.md)
+  (44pt/48dp targets, thumb reach, IME keyboard avoidance, edge-swipe
+  arbitration, 1:1 60/120Hz springs, haptics),
+  [accessibility and typography](skills/mobile-craft/references/accessibility-and-typography.md)
+  (VoiceOver/TalkBack, Dynamic Type AX5 & Android `fontScale` 200%, Reduce
+  Motion, RTL),
+  [architecture and resilience](skills/mobile-craft/references/architecture-and-resilience.md)
+  (offline queues, OS process-death restoration, interruption survival,
+  permissions/Photo Picker, cold-start Universal/App Links, Keychain/Keystore,
+  web-to-mobile token parity),
+  [performance and device tiers](skills/mobile-craft/references/performance-and-device-tiers.md)
+  (60/120Hz budgets, virtualized lists, downsampled images, cold-start TTI,
+  release-mode profiling, ANR proof, 16KB `.so` alignment, low-end Android &
+  OEM battery killers),
+  [verification and QA](skills/mobile-craft/references/verification-and-qa.md)
+  (clean verifier workflow, `testID` + fixture deep links, simulator vs
+  real-device `not checked` boundary) and
+  [store release readiness](skills/mobile-craft/references/store-release-readiness.md)
+  (app-type-scoped App Store + Google Play preflight, Play 12-tester/14-day
+  closed-test gate, staged rollouts & OTA boundaries).
+- **Two zero-dependency Python helpers** (tested offline in
+  `scripts/test_mobile_scripts.py`):
+  [`scripts/mobile_preflight.py`](skills/mobile-craft/scripts/mobile_preflight.py)
+  (`store-check` + `hygiene-scan`) and
+  [`scripts/mobile_device_qa.py`](skills/mobile-craft/scripts/mobile_device_qa.py)
+  (`env`, `audit-tree` with Android px-to-dp density conversion, subtree
+  accessible names and large-text content-loss diff, `capture` with automatic
+  restoration and honest iOS hierarchy reporting, and zero-CDN `report` HTML
+  matrix).
+- Added native-mobile handoff row in [`frontend-craft/SKILL.md`](skills/frontend-craft/SKILL.md)
+  (description untouched at `979/1024`) and pointer in
+  [`interaction-accessibility.md`](skills/frontend-craft/references/interaction-accessibility.md#mobile-principles-that-carry-to-native-apps).
+- See [SOURCES](skills/mobile-craft/SOURCES.md) and the
+  [verification record](evals/verification-mobile-craft-0.1.0.md).
 
 ## frontend-craft 0.42.0 — 2026-12-14
 

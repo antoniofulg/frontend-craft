@@ -29,7 +29,9 @@
       "Fix a deadlock in our Tokio async TCP connection pool when handling graceful shutdown signals in Rust.",
       "Set up Terraform modules for multi-region AWS RDS read replicas with automated snapshot retention.",
       "Set up an autonomous daily LinkedIn and Instagram carousel publishing loop with cryptographic approval hashes, an idempotent dispatch ledger, and a global kill switch.",
-      "Run a context-isolated Maker-Checker clinical fact-check on our nutrition drafts with DOI/PMID retraction checks and CEBM evidence ceilings before scheduling them."
+      "Run a context-isolated Maker-Checker clinical fact-check on our nutrition drafts with DOI/PMID retraction checks and CEBM evidence ceilings before scheduling them.",
+      "Audit our native iOS and Android manifests, PrivacyInfo.xcprivacy, Android 16KB page-size libraries and Predictive Back before App Store and Google Play submission.",
+      "Run an iOS Simulator and Android Emulator accessibility-tree audit at Dynamic Type AX5 and font_scale 2.0 and test process-death restoration with adb shell am kill."
     ]
   },
   "video-craft": {
@@ -88,7 +90,35 @@
       "Animate a lower-third title card and UI callout zoom in HyperFrames and export a looping WebM hero video with a frame-0 poster.",
       "Implement a Kafka dead-letter queue consumer in Go with Avro schema validation and Prometheus metrics.",
       "Tune PostgreSQL autovacuum and index bloat on a 90M-row billing events table without downtime.",
-      "Migrate our AWS CloudFront Terraform configuration from Origin Access Identity to Origin Access Control."
+      "Migrate our AWS CloudFront Terraform configuration from Origin Access Identity to Origin Access Control.",
+      "Run an Android Emulator UIAutomator audit and iOS Simulator Dynamic Type AX5 pass on our native booking screen before App Store review."
+    ]
+  },
+  "mobile-craft": {
+    "should_trigger": [
+      "Design the iOS and Android navigation shell, bottom sheets and safe-area edge-to-edge WindowInsets for our native booking app so each OS feels native.",
+      "Our Android app clips the primary CTA behind the 3-button navigation bar on API 35 and the software keyboard covers the checkout form.",
+      "Audit our native iOS and Android screens for VoiceOver, TalkBack, Dynamic Type AX5 and Android fontScale 200% reflow without clipping.",
+      "Run a clean iOS Simulator and Android Emulator QA pass across light and dark themes, audit the accessibility tree for sub-48dp targets and unlabeled icons, and build a local review.html matrix.",
+      "Prepare our iOS and Android app for App Store and Google Play submission: check PrivacyInfo.xcprivacy, NS*UsageDescription, Sign in with Apple parity, Data Safety, targetSdk and foregroundServiceType.",
+      "Our horizontal date strip fights with iOS swipe-back and Android Predictive Back, and sheet drag dismissal stutters below 120Hz.",
+      "Fix our native app losing form drafts after Android kills the backgrounded process (adb shell am kill / Don't keep activities) and dropping cold-start Universal Links when signed out.",
+      "Diagnose slow cold-start TTI, unvirtualized feed scroll jank, high bitmap memory on 3GB RAM Android phones and ANRs on our mobile app.",
+      "Decide which screens should stay native versus embedded WebView without risking App Store Guideline 4.2 rejection, and fix Google OAuth blocked inside WKWebView.",
+      "Set up a consistent testID convention and dev-only fixture deep links so Maestro and our simulator QA script can capture empty, error and long-text states automatically.",
+      "Audit our mobile app's offline queue, idempotent retries and biometric/incoming-call interruption recovery on checkout.",
+      "Check whether our Android native .so libraries satisfy 16KB page-size alignment and whether our app should replace READ_MEDIA_IMAGES with the Android Photo Picker."
+    ],
+    "should_not_trigger": [
+      "Fix iOS Safari 100dvh viewport jumping and sticky hover states on our responsive marketing website.",
+      "Design our B2B SaaS pricing tiers, run a Van Westendorp survey, and rewrite the landing page hero headline.",
+      "Edit a 30-second vertical App Preview clip in FFmpeg, add Whisper captions, and normalize audio to -14 LUFS.",
+      "Operate our weekly Instagram carousel and LinkedIn publishing calendar with Maker-Checker fact-checking and a kill switch.",
+      "Audit our Next.js bundle chunks, Core Web Vitals LCP regression, and technical SEO canonical tags.",
+      "Review our web SPA's Content-Security-Policy header and localStorage XSS exposure.",
+      "Write a zero-downtime PostgreSQL migration to partition our 50M-row bookings table by month.",
+      "Debug a Kubernetes ingress TLS termination failure in our staging cluster.",
+      "Build a desktop React data table with server-side sorting, column pinning and keyboard shortcuts."
     ]
   },
   "internal_routes": {

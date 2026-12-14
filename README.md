@@ -1,18 +1,19 @@
-# Frontend Craft, Video Craft and Content Ops
+# Frontend Craft, Mobile Craft, Video Craft and Content Ops
 
-This repository ships three independent agent skills. They install separately
+This repository ships four independent agent skills. They install separately
 and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.42.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.34.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.42.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.42.0`) |
+| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.0`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
-has always used, `video-craft` uses the `video-craft-` prefix, and `content-ops`
-uses the `content-ops-` prefix.
+has always used, `mobile-craft` uses the `mobile-craft-` prefix, `video-craft`
+uses the `video-craft-` prefix, and `content-ops` uses the `content-ops-` prefix.
 
 ## Frontend Craft
 
@@ -45,8 +46,7 @@ direction and operational UI conventions remain authoritative within their scope
 ## Install
 
 From your consuming project's directory, install through the
-[skills CLI](https://github.com/vercel-labs/skills). Install one, two or all
-three skills:
+[skills CLI](https://github.com/vercel-labs/skills). Install one or more skills:
 
 ```bash
 npx skills add antoniofulg/frontend-craft
@@ -876,6 +876,34 @@ The [0.42.0 verification record](evals/verification-0.42.0.md) covers the
 `build-verification.md` split, `ui-craft-probe.js` (unit-tested and run in a
 real headless browser against synthetic clipping/motion fixtures), the four
 internal contradiction fixes, and the merged handoff and upstream updates.
+
+## Mobile Craft
+
+[`mobile-craft`](skills/mobile-craft/SKILL.md) (`0.1.0`) is a stack-neutral
+companion to `frontend-craft` focused on native iOS and Android apps regardless
+of framework or UI library (deferring framework/library API manuals to official
+docs or a stack companion skill). Its seven references cover
+[platform idioms](skills/mobile-craft/references/platform-idioms.md) (Apple HIG
+vs Material 3 parity, safe areas, API 35+ edge-to-edge, WebView/OAuth
+boundaries), [interaction and gestures](skills/mobile-craft/references/interaction-and-gestures.md)
+(touch targets, IME keyboard avoidance, 1:1 gesture physics, haptics),
+[accessibility and typography](skills/mobile-craft/references/accessibility-and-typography.md)
+(VoiceOver/TalkBack, Dynamic Type AX5 / Android `fontScale` 200%),
+[architecture and resilience](skills/mobile-craft/references/architecture-and-resilience.md)
+(offline queues, OS process-death recovery, permissions, deep links,
+Keychain/Keystore), [performance and device tiers](skills/mobile-craft/references/performance-and-device-tiers.md),
+[verification and QA](skills/mobile-craft/references/verification-and-qa.md) and
+[store release readiness](skills/mobile-craft/references/store-release-readiness.md).
+
+Two zero-dependency Python helpers ship in
+[`skills/mobile-craft/scripts/`](skills/mobile-craft/scripts):
+`mobile_preflight.py` (`store-check` + `hygiene-scan`) audits native iOS/Android
+manifests, Gradle configs and source hygiene, and `mobile_device_qa.py` (`env`,
+`audit-tree`, `capture`, `report`) runs deterministic px-to-dp accessibility-tree
+checks, manages clean simulator/emulator captures with automatic restoration,
+and generates a zero-CDN local `review.html` matrix. Check both offline with
+`python3 -I scripts/test_mobile_scripts.py`. See the
+[Mobile Craft 0.1.0 verification record](evals/verification-mobile-craft-0.1.0.md).
 
 ## License and sources
 

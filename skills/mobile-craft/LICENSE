@@ -1,0 +1,47 @@
+Copyright 2026 Antonio Fulgêncio
+
+The original Mobile Craft guidance and bundled scripts are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+License: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Retain attribution and indicate modifications when sharing adapted material.
+See SOURCES.md in this directory for attribution, adaptation boundaries and the
+recorded source revisions. The upstream notices below apply to the adapted
+concepts named; no upstream prose, code or assets are bundled, and all text is
+independently authored.
+
+- Google LLC's Apache-2.0 Android Skills (`android/skills`): API 35+
+  edge-to-edge WindowInsets, Predictive Back, adaptive Window Size Classes,
+  ANR root-cause proof discipline, runtime permissions/Photo Picker/IPC safety
+  and Google Play policy preflight categories. Text was rewritten, condensed
+  and paired with iOS parity rules. License notice:
+  licenses/android-skills.txt
+
+- Emil Kowalski's MIT-licensed skills (`emilkowalski/skills`): touch gesture
+  physics (1:1 tracking and velocity projection), UI-thread 120Hz springs,
+  haptics discipline and reduced-motion alternatives. License notice:
+  licenses/emilkowalski-skills.txt
+
+- Callstack's MIT-licensed Agent Skills (`callstackincubator/agent-skills`) and
+  Agent Device (`callstackincubator/agent-device`): performance triage
+  hierarchy, virtualized lists, cold-start TTI, memory/view hierarchy, 16KB
+  page-size alignment, R8/ProGuard shrinking, and the accessibility-tree-first
+  verification loop. License notices:
+  licenses/callstack-agent-skills.txt
+  licenses/callstack-agent-device.txt
+
+- Expo's MIT-licensed skills (`expo/skills`): native-controls-first principle,
+  semantic platform colors, web-to-native migration framing and explicit
+  release-target authorization boundaries. License notice:
+  licenses/expo-skills.txt
+
+- ehmo's MIT-licensed Platform Design Skills (`ehmo/platform-design-skills`):
+  Apple HIG versus Material 3 platform-idiom parity taxonomy. License notice:
+  licenses/ehmo-platform-design-skills.txt
+
+- truongduy2611's MIT-licensed App Store Preflight Skills
+  (`truongduy2611/app-store-preflight-skills`): app-type-scoped iOS store
+  review preflight modules. License notice:
+  licenses/app-store-preflight-skills.txt
