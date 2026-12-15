@@ -6,6 +6,11 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
 `video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.0.2 — 2026-12-15
+
+- Check changes inside open panels and controls displaced by notices. A fade
+  on one element no longer counts as evidence that the layout moved smoothly.
+
 ## frontend-craft 1.0.1 — 2026-12-15
 
 - Restore smooth transitions by default for discrete interaction changes,

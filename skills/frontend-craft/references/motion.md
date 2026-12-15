@@ -208,6 +208,14 @@ those changes without delaying input, focus, dismissal or the underlying action.
 When the same container persists, transition the changing content rather than
 replaying its entrance. Keep the current value legible during rapid updates.
 
+For a step swap, prefer a stable shell. When the variants are small, stack
+them in the same grid area so both contribute to intrinsic size. Use `inert`
+and hidden visibility for the inactive step, not opacity alone. If reserving
+the larger footprint wastes space, transition the wrapper from its current
+rendered height to the incoming height, then release the explicit height.
+Retarget from the current frame on interruption. Avoid hardcoded heights,
+stale focus targets and clipping at narrow widths or increased text size.
+
 Honor explicit static contracts. Keep typing, live filtering, rapid key repeats
 and other high-frequency feedback immediate. Under reduced motion, remove
 displacement and scaling; preserve meaning and usability without animation.

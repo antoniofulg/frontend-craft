@@ -136,6 +136,13 @@ even if the final state is correct. Distinguish deliberate instant feedback,
 static contracts and unsupported-platform fallbacks from missing transitions.
 Repeat under reduced motion, including programmatic scrolling.
 
+For conditional content and step swaps, compare `getBoundingClientRect()` of
+the shell and the nearest displaced control before input, at the first paint,
+mid-transition and after settling. A stable box passes. When it moves, verify
+intermediate positions rather than a single jump on mount or cleanup. Check
+the incoming content separately: an unrelated hover, backdrop or entry effect
+is not evidence. Exercise a wrapping message, its removal and rapid reversal.
+
 Report the environment, affected interaction, method (live playback or stepped
 frames), and relevant width/theme. Mark material unexercised interactions
 `not checked`.

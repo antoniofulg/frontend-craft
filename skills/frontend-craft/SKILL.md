@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Frontend Craft
@@ -53,7 +53,13 @@ draft owner and inactive values across mode changes. Static copy fixes skip this
 **Build continuity into new or changed interactions, even when motion isn't
 requested.** Give controls immediate feedback. By default, use brief, interruptible
 transitions when a layer opens or closes, a selection moves, or content appears,
-resizes or changes steps. Design the return path and dependent changes too.
+resizes or changes steps. Check **content and geometry separately**:
+- A notice appearing or clearing must not teleport the controls below it.
+  Reserve enough room for wrapped text or ease the space it occupies.
+- When an open panel changes steps, transition the replacement content **and**
+  keep the panel bounds stable or interpolate their change. A fade alone
+  doesn't fix a height jump; opening and closing effects don't cover a swap.
+
 Keep input, focus and values immediate. Respect intentional static patterns and
 reduced motion; don't add decorative choreography or retrofit unrelated surfaces.
 For dialogs and popovers, design [entry and exit together](references/motion.md#keep-layers-visible-through-dismissal):
@@ -117,8 +123,9 @@ Use [build verification](references/build-verification.md) for the applicable ri
 at matched dimensions, [sweep viewports](references/build-verification.md#sweep-a-page-across-viewports)
 for responsive reviews, and [exercise dynamic changes live](references/build-verification.md#exercise-the-build-in-motion),
 including repeated or interrupted input and reduced motion. Inspect intermediate
-frames in both directions and between steps, not just the first entrance or
-settled states. For edits or mutations, [test recovery](references/build-verification.md#verify-a-recovery-path)
+frames in both directions and between steps. Compare the container and displaced
+controls before, during and after the change; fix snaps even if another element
+is animating. For edits or mutations, [test recovery](references/build-verification.md#verify-a-recovery-path)
 through failure, retry and stale responses; protect drafts and avoid duplicate effects.
 Use [testing guidance](references/verification-testing.md) for test design or failing checks.
 
