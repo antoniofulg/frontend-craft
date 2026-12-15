@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.0.0** | Web interface design, implementation and review; product strategy, sales, growth and SEO | `vX.Y.Z` (for example `v1.0.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.0.1** | Web interface design, implementation and review; product strategy, sales, growth and SEO | `vX.Y.Z` (for example `v1.0.1`) |
 | [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.1** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.1`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
@@ -625,6 +625,9 @@ skills (`frontend-craft`, `video-craft` and `content-ops`) consume
 [`offer-brief.md`](skills/frontend-craft/references/offer-brief.md). Behavioral evaluation tasks and their distinct failure criteria live in
 [evals/scenarios.md](evals/scenarios.md). Static checks and successful installation
 do not prove better agent decisions; report behavioral evidence separately.
+Before relaxing a rule learned from a production failure, use the
+[handoff regression check](evals/scenarios.md#handoff-regression-check).
+It separates improvements in the model from the effect of removing guidance.
 
 The [review-routing and recovery evaluation](evals/review-routing-validation.md)
 records fresh-context landing/onboarding/recovery probes and their actual

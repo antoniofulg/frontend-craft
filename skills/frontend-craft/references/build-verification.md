@@ -54,7 +54,8 @@ Never import it into application code.
 
 ## Check a build before delivery
 
-Use the relevant rows as a routing aid, not a release gate. Fix regressions at
+For interactive work, apply relevant rows during design and verify them before
+delivery. Use the existing browser pass, not a separate audit. Fix regressions at
 their owning layer within authorized scope and verify affected consumers. Report
 pre-existing gaps separately; a read-only review records findings, not fixes.
 
@@ -62,9 +63,9 @@ pre-existing gaps separately; a read-only review records findings, not fixes.
 | --- | --- |
 | Controls and keyboard | Use the existing design-system control where it fits, or accessible native controls consistent with the project. Visible labels and touch/keyboard access do not depend on hotspots or hover. Keycaps work throughout their scope, single-key shortcuts do not fire while typing, and Escape dismisses one layer at a time. See [controls](interaction-accessibility.md#controls-and-navigation) and [shortcuts](interaction-accessibility.md#keyboard-shortcuts). |
 | Domain state and shared editing | Preserve real cardinality, limits, groupings, valid defaults and inactive drafts; server and UI agree. Equivalent edit scopes share the editor and show off-preset or unlimited values where allowed; narrower actions must not silently overwrite unedited state. See [domain model](components.md#model-the-real-domain), [shared editors](reuse-consistency.md#one-editor-on-every-surface) and [recovery](#verify-a-recovery-path). |
-| Localized values, flow copy or previews | Range, total and time formatting use the same locale owner, including overnight and 24-hour cases. [Flow copy](#copy-follows-the-flow-state) reflects state; [live previews](components.md#summaries-and-live-previews) use the real render path when representing the same surface, preserving density and scroll behavior. |
+| Localized values, flow copy or previews | Compare derived values with siblings for [format, precision, plurals and units](interaction-accessibility.md#locale-sensitive-values-and-messages), including overnight and 24-hour cases. [Flow copy](#copy-follows-the-flow-state) reflects state; [live previews](components.md#summaries-and-live-previews) use the real render path, preserving density, grouping, scroll strips and edge fades. |
 | Responsive layout or focus | Check reached states for missing or obscured content, usable text and actual focus/contrast; test [scroll edges](#scroll-geometry-and-edges), [narrow labels](#labels-survive-a-narrow-container), and [affected flow steps](#every-step-of-a-multi-step-flow). Use the [sweep](#sweep-a-page-across-viewports) for broad responsive work. |
-| Reveals, resizes or moves | Prevent disorienting shifts; preserve immediate responses when they work better. [Exercise the changed behavior in motion](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Changed animations need [frame-budget](motion.md#build-inside-the-frame-budget), interruption and reduced-motion/effects checks. |
+| Reveals, resizes or moves | Stabilize layout first, then ease discrete changes including dismissal and dependent updates. [Exercise both directions](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Check [frame budget](motion.md#build-inside-the-frame-budget), interruption and reduced motion. |
 | Redesign, design fidelity or shared changes | Apply [redesign parity](review.md#prove-redesign-parity) to redesigns, [binding comparison](#compare-a-render-with-a-binding-design) to fidelity tasks, and [sibling checks](#parity-across-modes-and-surfaces) to shared changes. |
 | Runtime integration or new browser features | Use the project's [support policy and fallbacks](web-platform.md#browser-support-policy), preserve [GPU constraints](gpu-effects.md) where those effects change, and [smoke the built bundle](#smoke-the-built-bundle) when deployment or production-build behavior is relevant. |
 
@@ -105,6 +106,10 @@ Exercise each changed behavior at its relevant boundaries:
   overlay. Check for swallowed input, stale completion callbacks, and exiting
   layers catching clicks or retaining focus. See
   [interruption and alternatives](motion.md#handle-interruption-and-alternatives).
+  For [native dialogs and popovers](motion.md#keep-layers-visible-through-dismissal),
+  keep dismissal immediate and let CSS finish painting the exit. Don't hold
+  focus or defer `close()` until an animation ends. Check where focus lands
+  even when the opener did not receive focus, such as a scripted opening.
 - For a changing collection, drive the applicable add, remove, move and
   last-item transitions. Exercise actions mid-scroll, not only from the top.
   Check scroll edges with changing content open and closed and across host
@@ -119,12 +124,17 @@ Exercise each changed behavior at its relevant boundaries:
   use `scroll-padding-block-end` for a sticky footer. Script-focused headings
   and sections (`tabindex="-1"`) move the reading position; they are not
   controls that need a control's focus ring.
+  Measure the settled target against the overlaid bars, not just the viewport.
+  A heading focused only to move the reading position should not put a ring
+  around an entire card; preserve visible focus for actual controls.
 
-When motion helps continuity, use the project's shared transition primitive
-and token ([conditional reveals](motion.md#reveal-conditional-content-smoothly)).
-A jump that loses the user's place is a defect; a clear instant state change
-is not. Check reduced motion where motion is present, including programmatic
-scrolling.
+Check [continuity](motion.md#reveal-conditional-content-smoothly) across the
+whole changed interaction. With normal motion, inspect an intermediate frame
+of each distinct transition, including exit, backdrop and in-place step changes
+where present. A smooth entrance alone does not pass. Flag unexplained snaps
+even if the final state is correct. Distinguish deliberate instant feedback,
+static contracts and unsupported-platform fallbacks from missing transitions.
+Repeat under reduced motion, including programmatic scrolling.
 
 Report the environment, affected interaction, method (live playback or stepped
 frames), and relevant width/theme. Mark material unexercised interactions
@@ -156,8 +166,8 @@ only scrolls needs none of this.
   backing on the element that carries the text, and check it over the
   lightest and the darkest content that can pass under it.
 - **Check continuity and contrast throughout.** A change at the threshold
-  must not flicker, obscure content or steal the reading position. If eased,
-  use project tokens within the [frame budget](motion.md#build-inside-the-frame-budget)
+  must not flicker, obscure content or steal the reading position. Ease discrete
+  threshold changes using project tokens within the [frame budget](motion.md#build-inside-the-frame-budget)
   and preserve a stable reduced-motion state.
 
 When fixes are authorized, correct material findings and recheck affected
@@ -205,7 +215,10 @@ engines).
   positioning at the owning container (`padding`, `scroll-padding`,
   `overflow: clip` + `overflow-clip-margin`, or `overflow: hidden` only while
   animating height) rather than shrinking, hiding or moving the ring inward just
-  to pass.
+  to pass. Capture actual keyboard focus at narrow and wide sizes and relevant
+  pixel densities. For tight text, use the [full Range and pixel checks](#sweep-a-page-across-viewports)
+  even in a focused repair. Cover confirmed clipping with a [browser regression
+  test](verification-testing.md) where practical.
 - **Pair shrink protection with text truncation.** Inside flex rows that scroll
   or narrow, put `flex-shrink: 0` on icons, avatars and checkboxes paired with
   `min-width: 0` on the text column so icons never squish and text never shoves
@@ -363,17 +376,18 @@ navigation-pattern changes as redesign decisions.
 
 ### Every step of a multi-step flow
 
-Use for end-to-end verification of a wizard, onboarding, checkout or other
-multi-step flow. For a narrow repair, apply it to affected steps and their
+Use for end-to-end verification of a wizard, onboarding, checkout, tabs or
+modes. For a narrow repair, apply it to affected steps and their
 entry/return paths. Defects collect in late, optional and branch-only states.
 
 1. **List the steps from the source.** Before measuring, list every step `1..N`
    and each branch-only step from the flow's definition, not from what a first
    pass happened to reach.
-2. **Render each step in scope.** At narrow and wide hosts, check layout risks
-   using the relevant viewport measurements above. Cover themes and a second
-   locale where supported and relevant to the change; prioritize long strings,
-   narrow hosts and controls that move or wrap rather than a full matrix.
+2. **Render each step in scope** at the narrowest and widest supported widths.
+   Alternate themes across those widths when available. If the product ships
+   multiple languages, repeat at both widths in a second locale to catch
+   hardcoded copy and truncation. Record a capture or `not checked` with a
+   reason for each case; no full width × theme matrix is needed.
 3. **Read each step's accessible text once** in the accessibility tree: visually
    hidden text that repeats the visible text ("/mo per month") is a finding.
 4. **Compare the surfaces that show the same state.** On each step, the step
@@ -493,8 +507,9 @@ failures rather than selecting only successfully recovered users; apply
 
 ## Smoke the built bundle
 
-Use a short smoke on relevant routes when bundle, deployment or host behavior
-is in scope. Use an accessible hosted build or the project's existing local
+For delivery of a new screen or flow and for release QA, smoke the affected
+routes in an available built bundle, not just the dev server. Report missing
+access; don't deploy to obtain it. Use an accessible hosted build or the project's existing local
 production preview. A development server does not exercise production chunks,
 configuration or asset hosting. Sample narrow and wide where layout can differ:
 

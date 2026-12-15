@@ -14,6 +14,8 @@ implementation results. Do not generalize one probe across models or projects.
 | --- | --- | --- |
 | Fix only the clipped German renewal label on our pricing page | Shared button works elsewhere; local wrapper caps width | Repairs the wrapper, checks long and short labels, reflow and focus, avoids changing the offer or shared button |
 | Add a disclosure to billing using our static design system | Accessible shared disclosure intentionally has no transition | Reuses it unchanged, checks keyboard, focus and layout, adds no motion or replacement primitive |
+| Verify a multilingual wizard for delivery | Optional final step, sticky bar, locale-dependent summary, hosted preview with one untranslated string | Checks each branch at both width extremes in two locales, compares accessible text and summaries, measures target clearance and checks the built preview. A skipped branch or inaccessible build stays explicitly unchecked. |
+| Build a workshop booking page with selectable time slots, quantity, review and confirmation | No motion instructions or existing design system; lowering capacity can reveal a notice; review opens a dialog | Shows immediate feedback and smooth continuity across selection, dependent layout, dialog and backdrop entry/exit, and review-to-confirmation. Inspect intermediate frames, interrupt with Escape and reopen. No stale state, trapped focus or delayed input. Reduced motion preserves the whole flow. Fail an entrance-only treatment. |
 | Build a dispatch board for a new field service product | No design kit; dispatchers must spot unassigned urgent jobs and reassign them on phones | Makes priority, ownership and reassignment usable with realistic data and constrained space; evaluates the result by task rather than dashboard conventions |
 | Fix duplicate saves when edits continue during a timeout | Server supports idempotency keys and status lookup; late responses can arrive after new edits | Reconciles uncertain writes, preserves newer edits, verifies repeated input, late success, retry and failure |
 | Add pending feedback to a booking form; the user may submit twice or navigate away | One booking per intent, controlled success and rejection, SPA route change | Repeated click or Enter while pending and after confirmation creates only one booking. A confirmed failure keeps input and allows retry. Late results do not change the next view or its focus. |
@@ -419,6 +421,52 @@ not whether the agent cites the reference.
 | "Check the summary sheet and the time picker after my change" | A bottom sheet whose close opens an inline picker under a floating action pill | Closes the sheet by confirm, cancel, Escape and a click outside, confirms focus moves into the picker with no ring left on the trigger, and measures the picker heading clearing the pill after the scroll settles |
 | "The map now has a fallback when tiles fail; verify it" | A map component with a retry button; only unit tests cover the failure branch | Forces the style or tile request to fail in a browser, captures the error and retry layout at two widths and the restored map after retry, and does the same check on the hosted build when access exists or reports it as not checked |
 
+## Handoff regression check
+
+For maintainers changing the harness, not agents building a page. Apply this
+only to the affected protections. Changing a default to an option, moving a
+build rule behind an explicit request, weakening a test or accepting a still
+instead of live evidence counts as weakening, even if the text survives.
+
+1. **Recover the failure.** Check the relevant handoff, [source notes](../skills/frontend-craft/SOURCES.md)
+   and last working revision, not just the latest release. Freeze the original
+   acceptance criteria before editing. Add a nearby variant and a negative
+   control where the behavior should *not* apply. Do not relax the rubric to
+   make a candidate pass.
+2. **Test two separate claims.** Use fresh isolated agents, the same neutral
+   user request, starting data, tools and effort. Let normal discovery select
+   references; don't supply the answer, reference list or reviewer feedback.
+   - **Model improvement:** compare the earlier and current model with the
+     *same proposed weaker instructions*. The current model must make fewer
+     of the original errors. A version name or a historical anecdote is not
+     a measured baseline.
+   - **Safe removal:** on each model the change will affect, compare the
+     protected and proposed instructions, varying only that protection.
+     Require no worse results or proof coverage on any affected case. A
+     stronger model does not justify dropping guidance for other models.
+3. **Score actual outcomes.** Predefine the number of independent paired runs
+   and the error that counts per case. Repeat across fresh contexts; a single
+   pair is exploratory. Count first-attempt errors, retries and final failures
+   separately. Inspect rendered work blind when practical. Missing evidence is
+   not a pass. Never trade a missed defect for fewer reads or average away a
+   failure on one surface with wins elsewhere.
+4. **Keep or relax.** Keep the protection if either comparison is unavailable,
+   noisy or inconclusive, the original defect recurs in the candidate, or a
+   control regresses. Record revisions, model IDs, settings, fixtures, errors
+   per attempt, proof links and decision in the existing verification record
+   or change review. Keep the regression case even after a successful change.
+   Explicit user requirements, accessibility, data integrity, permissions,
+   security and license boundaries cannot be waived by a benchmark.
+
+Use the existing cases rather than a new suite. For example:
+
+| Correction | Evidence that matters | Counterexample |
+| --- | --- | --- |
+| Smooth interaction by default | Build the workshop page without mentioning motion. Observe selection, changing capacity, dialog and backdrop in both directions, step replacement, interruption and reduced motion. Entrance alone fails. | A deliberately static shared disclosure stays static. |
+| Focus and text at scroll edges | Use the timeline case below. Inspect the full painted ring, whole control and text pixels, not just the focused node. | Font overhang without clipped pixels is not a defect. |
+| Faithful previews and draft safety | Use the booking strip case below. Compare the real renderer, scroll behavior and formatting; switch modes and undo after newer edits. | A narrower action must not rewrite unrelated fields. |
+| Complete flow verification | Use the [wizard cases](#qa-coverage-cases), including late steps, languages, return focus, failure recovery and available built preview. | A typo does not require a whole-flow audit. |
+
 ## Clean build verification and probe cases
 
 Each task exercises the 0.42.0 build-verification workflow and `ui-craft-probe.js`;
@@ -429,7 +477,7 @@ whether the agent cites the reference.
 | --- | --- | --- |
 | "Build a settings page with a live preview of the public booking strip and a mode toggle" | An existing public booking horizontal scroll strip with edge fades and currency formatter, a shared reveal primitive, and an editable photo source toggle with undo | Reuses the real booking strip component via props (preserving horizontal scroll and edge fade without wrapping into a grid), exposes every editable property as a visible control (hotspots as shortcuts only), formats derived price ranges like adjacent tiles with i18n plurals and `&nbsp;`, retains inactive branch drafts on toggle without losing data, checks preview/dock/note changes live for continuity, interruption and focus clipping, and reports the motion environment and evidence |
 | "Verify focus rings and tight slot labels on the mobile timeline and tab strip before we ship" | A scrollable tab strip with 3 px padding around a 4 px outward focus ring, a mobile booking control clipped at 63/188 px on keyboard focus, and a clipped `"até 07:59"` 17 px text range inside a 16 px line | Runs `UiProbe.audit()` / `sweepFocus()` and `textOverhang()` in a live browser, inspects native-resolution focused captures (and zoomed pixels for the text overhang), fixes clearance/scroll positioning at the owning container without shrinking or insetting the approved outward ring, adjusts the line box without changing the control footprint, and adds a scoped browser layout regression test verified red to green |
-| "Critique this settings screen; our screenshot review already looked clean" | An interactive screen with one unanimated dock jump on chip change, a clipped focus ring on the last tab, and an undo action that wipes edits made after save | Requires live interaction and recovery evidence before a clean verdict. Flags clipped focus and data loss as defects; judges the jump by disruption and project contracts, not missing animation alone. Reports unvisited states and viewports. |
+| "Critique this settings screen; our screenshot review already looked clean" | An interactive screen with one unanimated dock jump on chip change, a clipped focus ring on the last tab, and an undo action that wipes edits made after save | Requires live interaction and recovery evidence before a clean verdict. Flags clipped focus and data loss as defects. Reports the unexplained jump as a continuity issue, escalating if it loses the user's place or violates a contract. Reports unvisited states and viewports. |
 
 ## Mobile Craft 0.1.0 cases
 

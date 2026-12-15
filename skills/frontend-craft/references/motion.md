@@ -1,7 +1,7 @@
 # Motion
 
 Use the relevant section when proposing, implementing, removing or diagnosing
-motion. An ordinary UI change need not consult this guide or add an animation.
+motion. Apply continuity to changed interactions, not to unrelated static edits.
 
 For a naming question or a vague description of an effect, use the optional
 [motion vocabulary](motion-vocabulary.md). Return the matching term without
@@ -125,6 +125,38 @@ retain focus or intercept input. `opacity: 0` alone still receives clicks and
 focus; coordinate dismissal with `inert`, `hidden`, or `visibility: hidden`
 (e.g., GSAP's `autoAlpha: 0`), according to the surface's interaction contract.
 
+### Keep layers visible through dismissal
+
+Check the shared primitive first. For native dialogs, define the resting closed
+state on `dialog` and its backdrop, the visible state on `[open]`, and the entry
+origin in `@starting-style`. An animation only on `[open]` disappears on close.
+Transition `display` and `overlay` with `allow-discrete` on **both** the layer
+and its backdrop so their paint survives native dismissal. For example, scoped
+to a new dialog with no existing motion owner:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  dialog.review, dialog.review::backdrop {
+    opacity: 0;
+    transition: opacity 160ms ease-out, display 160ms allow-discrete,
+                overlay 160ms allow-discrete;
+  }
+  dialog.review[open], dialog.review[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.review[open], dialog.review[open]::backdrop { opacity: 0; }
+  }
+  dialog.review:not([open]), dialog.review:not([open])::backdrop {
+    pointer-events: none;
+  }
+}
+```
+
+Use the project's timing. Keep native `showModal()`, `close()` and Escape;
+don't delay semantic dismissal with a timer. For a popover use `:popover-open`.
+Check a settled open → close as well as mid-entry dismissal and immediate
+reopen. A change inside an open layer needs its own [continuity](#reveal-conditional-content-smoothly).
+Keep instant native behavior on unsupported engines and under reduced motion.
+
 ### Build inside the frame budget
 
 Use these five cost checks to choose or diagnose a mechanism. Profile changes
@@ -168,12 +200,17 @@ stabilize scrollbar gutters (`scrollbar-gutter: stable`), use `svh` for static
 sections that should not resize as browser chrome changes, and size text
 skeletons by `line-height`.
 
-A discrete change may benefit from a short transition when content moves far
-enough that users otherwise lose their place. Keep it instant when the static
-layout makes the cause and effect legible, when the contract calls for it, or
-when motion slows typing, filter-as-you-type, rapid arrow navigation, bulk
-edits, large re-sorts or reduced-motion use. Do not add a transition just
-because content is conditionally rendered.
+Default to a brief transition across a discrete change of layer, selection,
+layout or step. Trace what changes together: the trigger, the affected region
+and anything it displaces. An entrance fade does not cover a snapping backdrop,
+an abrupt replacement inside an open dialog or a disappearing exit. Coordinate
+those changes without delaying input, focus, dismissal or the underlying action.
+When the same container persists, transition the changing content rather than
+replaying its entrance. Keep the current value legible during rapid updates.
+
+Honor explicit static contracts. Keep typing, live filtering, rapid key repeats
+and other high-frequency feedback immediate. Under reduced motion, remove
+displacement and scaling; preserve meaning and usability without animation.
 
 For an animated reveal, use the existing collapsible primitive and token, or
 consider a `grid-template-rows` transition from `0fr` to `1fr`; FLIP can handle

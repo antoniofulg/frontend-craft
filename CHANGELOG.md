@@ -6,6 +6,18 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
 `video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.0.1 — 2026-12-15
+
+- Restore smooth transitions by default for discrete interaction changes,
+  including dialog dismissal and in-place steps. Keep reduced motion and
+  intentional instant responses.
+- Bring preview fidelity, draft preservation, focus and text clipping back
+  into interactive build checks. Verify late flow steps in a second supported
+  locale and smoke available builds before delivering new screens or flows.
+- Restore explicit skill discovery for modernizing legacy UI with native web APIs.
+- Require evidence of fewer model errors and no loss of coverage before
+  maintainers relax protections learned from production handoffs.
+
 ## frontend-craft 1.0.0 — 2026-12-15
 
 First stable release of [Frontend Craft](skills/frontend-craft/SKILL.md).

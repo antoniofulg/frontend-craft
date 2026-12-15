@@ -488,9 +488,11 @@ Classify every finding into one of three tiers and rank by impact within them:
 - **Floor (non-waivable):** accessibility, correctness, claim/data honesty and
   broken states or wiring (task blockers, loss of essential access/information,
   data loss, off-screen focus, clipped active/selected/focus states or a state
-  change that loses the user's place). Never waived for taste.
+  change that loses the user's place). A jump that violates an explicit
+  interaction contract also belongs here. Never waived for taste.
 - **Default (context-dependent):** evidenced friction in comprehension,
-  orientation or efficiency, including problems exposed by
+  orientation or efficiency, including abrupt layer, layout or step changes
+  without a task-specific reason for instant feedback and problems exposed by
   [generated-interface patterns](#check-generated-interface-defaults).
   Distinguish an actual problem from a justified tradeoff; project conventions
   and surface-specific evidence outweigh generic heuristics. A repeated,

@@ -1,10 +1,10 @@
 ---
 name: frontend-craft
-description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI copy, interactions, accessibility, animation, frontend security, performance, testing, SEO and backend handoffs. Also use for standalone product and growth decisions, positioning, sales, outbound, paid ads, GTM measurement and automation, marketing copy, landing pages, pricing, conversion, activation and retention.
+description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI copy, interactions, accessibility, animation, modernizing legacy UI with native web APIs, frontend security, performance, testing, SEO and backend handoffs. Also use for standalone product and growth decisions, positioning, sales, outbound, paid ads, GTM measurement and automation, marketing copy, landing pages, pricing, conversion, activation and retention.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Frontend Craft
@@ -44,6 +44,22 @@ publish, spend, contact prospects, change live accounts or release software.
   proof or hide costs or exits. Deliver the requested change or sales material
   with a way to test the hypothesis against downstream value and customer harm.
 
+Before building an interactive surface, use the applicable rows of the
+[build checklist](references/build-verification.md#check-a-build-before-delivery).
+For previews, use the [real render path](references/components.md#summaries-and-live-previews),
+including scroll behavior. For editors, keep visible controls, the existing
+draft owner and inactive values across mode changes. Static copy fixes skip this.
+
+**Build continuity into new or changed interactions, even when motion isn't
+requested.** Give controls immediate feedback. By default, use brief, interruptible
+transitions when a layer opens or closes, a selection moves, or content appears,
+resizes or changes steps. Design the return path and dependent changes too.
+Keep input, focus and values immediate. Respect intentional static patterns and
+reduced motion; don't add decorative choreography or retrofit unrelated surfaces.
+For dialogs and popovers, design [entry and exit together](references/motion.md#keep-layers-visible-through-dismissal):
+an opening animation alone still snaps shut. Apply the [frame budget](references/motion.md#build-inside-the-frame-budget)
+while building, not only after a stutter report.
+
 ## Choose references by decision
 
 Use the section that answers the open question or covers a material risk. Cover
@@ -57,7 +73,7 @@ Reuse current evidence; follow links only when the next decision needs them.
 - [components.md](references/components.md) covers component contracts, collections, decision support, [pending submissions, async recovery and undo](references/components.md#async-state-and-recovery). For API requirements use [backend handoff](references/backend-handoff.md).
 - [interaction-accessibility.md](references/interaction-accessibility.md) covers forms, keyboard, feedback, layers, mobile web, [navigation and drafts](references/interaction-accessibility.md#navigation-and-draft-resilience), localization and UI wording.
 - [Dashboards](references/dashboards.md), [charts and maps](references/charts.md), [AI and streaming UI](references/ai-interfaces.md), [loading states](references/performance.md#skeletons-and-loading-states).
-- [Typography, color and dark themes](references/visual-details.md), [imagery and provenance](references/imagery.md), [motion and gestures](references/motion.md), [effect names](references/motion-vocabulary.md), [GPU-heavy effects](references/gpu-effects.md). Use motion to explain change or honor an existing contract, not as a requirement for every update.
+- [Typography, color and dark themes](references/visual-details.md), [imagery and provenance](references/imagery.md), [motion and gestures](references/motion.md), [effect names](references/motion-vocabulary.md), [GPU-heavy effects](references/gpu-effects.md).
 - [Web platform and browser support](references/web-platform.md), [security boundaries](references/security.md), [performance](references/performance.md), [technical SEO, AI discovery and public launch](references/technical-seo.md).
 - [Review](references/review.md) for critique, [screen repair](references/review.md#repair-a-generated-looking-screen), [redesign parity](references/review.md#prove-redesign-parity) or [stress data](references/review.md#stress-a-real-component). Use relevant journey guidance for landing page and onboarding reviews even without analytics.
 - For recurring user corrections, [offer to record them](references/learn-from-corrections.md#when-it-runs) once. Never persist rules without approval.
@@ -89,12 +105,20 @@ captures at native resolution: does attention follow the intended task, and does
 the hierarchy survive actual content? Fix observed regressions at their owner and
 recheck. Don't infer propagation from an import or full coverage from a sample.
 
+For interactive work, make a [clean pass](references/build-verification.md#clean-verification-workflow)
+against the user's task. For scrollable or tight layouts, measure [whole focus
+rings at the edges](references/build-verification.md#scroll-geometry-and-edges)
+and full text bounds, not just element visibility. For flows, [visit every
+in-scope step](references/build-verification.md#every-step-of-a-multi-step-flow)
+including branches and returns. Try to lose edits through toggles, undo and failure.
+
 Use [build verification](references/build-verification.md) for the applicable risks:
 [compare binding designs](references/build-verification.md#compare-a-render-with-a-binding-design)
 at matched dimensions, [sweep viewports](references/build-verification.md#sweep-a-page-across-viewports)
 for responsive reviews, and [exercise dynamic changes live](references/build-verification.md#exercise-the-build-in-motion),
-including repeated or interrupted input and reduced motion. Stills cannot prove
-interaction. For edits or mutations, [test recovery](references/build-verification.md#verify-a-recovery-path)
+including repeated or interrupted input and reduced motion. Inspect intermediate
+frames in both directions and between steps, not just the first entrance or
+settled states. For edits or mutations, [test recovery](references/build-verification.md#verify-a-recovery-path)
 through failure, retry and stale responses; protect drafts and avoid duplicate effects.
 Use [testing guidance](references/verification-testing.md) for test design or failing checks.
 
