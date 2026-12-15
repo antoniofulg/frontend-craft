@@ -1,6 +1,9 @@
 {
   "frontend-craft": {
     "should_trigger": [
+      "Fix only the clipped German renewal label in the pricing page footer without changing the offer.",
+      "Explore two ways to browse an archive with missing images and recommend a web layout without implementing it.",
+      "Inside our iOS WebView the HTML checkout page clips the pay button. Fix the document CSS, not the native shell.",
       "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
       "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
       "Audit our React design system for agent usability — check where tokens, variants, and component docs disagree with the actual implementation.",
@@ -19,6 +22,7 @@
       "Modernize our frontend: replace hand-rolled modal, tooltip and scroll-lock scripts with native web APIs where browsers support them."
     ],
     "should_not_trigger": [
+      "Fix the SwiftUI WebView shell's native swipe-back gesture without changing the web page.",
       "Edit this 15-minute Loom screen recording with FFmpeg, cut dead air, reframe to 9:16 for Instagram Reels, and burn in Whisper captions.",
       "Create a 12-second looping hero background video from our raw product clips with frame-0 poster extraction and MP4 and WebM compression.",
       "Clean up room echo in this voiceover track, duck the background music, and master loudness to -14 LUFS.",

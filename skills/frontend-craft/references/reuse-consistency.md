@@ -1,19 +1,21 @@
 # Reuse and consistency
 
-Read before implementing a page or component, or when checking consistency
-across equivalent interfaces.
+Use the relevant section for substantive reuse, new surfaces, supplied designs,
+prototypes or consistency reviews. A narrow repair can follow the nearest
+applicable project contract without loading this reference or auditing siblings.
 
 ## Select a precedent by responsibility
 
-Start with current user requirements and governing project contracts, then the
-matching page family and domain flow. Inspect at least the nearest actual use
-and its implementation; expand to other consumers when ownership or variation
-is unclear. A marketing hero is not a dashboard-header precedent.
+Current user requirements and governing project contracts take precedence over
+this guide's defaults. Adopted design rules govern their scope; observed UI is
+evidence of a precedent, not proof of a rule. Follow the local reuse policy, if
+present. Inspect the closest actual use and implementation in the matching
+domain flow; widen only when equivalence, ownership or shared impact is unclear.
+A marketing hero is not a dashboard-header precedent.
 
-Check local reuse policy, if present, instead of creating a competing policy.
-Find semantic equivalents through domain terms, labels, importers, and handlers.
-Compare inputs, outputs, behavior, state ownership and runtime boundaries before
-declaring an implementation interchangeable.
+Find semantic equivalents through domain terms, labels, importers and handlers.
+Compare behavior, data/actions, state ownership and runtime boundaries before
+declaring implementations interchangeable.
 
 Choose the first suitable option:
 
@@ -21,70 +23,55 @@ Choose the first suitable option:
 2. Compose the existing shell, primitives and shared patterns as established.
 3. Extend the owning component for a genuine missing requirement; inspect its
    consumers and preserve their contracts.
-4. Create a new owner when existing ones cannot meet the requirement. Explain
-   the mismatch and the scope of the new responsibility.
+4. Build the smallest new composition or component when existing owners do not
+   fit. Keep it local until it has a real shared responsibility; explain the
+   mismatch if introducing a shared owner.
 
-Match the project's construction order when it has one. Do not introduce a
-generic primitive to bypass a richer domain component, or extract a universal
-abstraction merely because two pages look similar.
-
-Do not hand-roll a solved problem: focus-trapped dialogs, menus and popovers,
-toasts, command palettes, animated numbers and long-list virtualization carry
-accessibility and edge-case work that an installed, maintained library already
-does. Check the installed dependencies and existing owners first and recommend
-one option, not a menu; flag a competing library already installed instead of
-adding a third. Choose by accessibility handled, maintenance, bundle cost and
-fit with the project's styling, and say when a need falls outside what the
-known libraries cover.
+Do not bypass a richer domain component with a generic primitive or extract
+an abstraction solely because two pages look alike. For behavior with hidden
+edge cases (focus management, keyboard menus, virtualization), check project
+owners, supported platform primitives and installed libraries before building
+or adding a dependency. Choose by supported behavior and accessibility,
+maintenance, bundle cost and fit with the current stack.
 
 ### Same setting, same control
 
-Search for every place that edits the same setting, not only the same page
-family: onboarding, admin create/edit, settings and bulk editors are siblings
-for that field. Reuse one shared control for the setting everywhere it is
-edited; preset chips in one place and a bare number input in another is a
-defect. Why: users learn a setting once, and two controls drift in validation,
-units and allowed values.
+When adding or changing how a setting is edited, search by field name, schema
+key and label across surfaces such as onboarding, admin and bulk editing, not
+just the page family. Equivalent editors share a control so validation, units
+and allowed values stay consistent. A genuinely different action, such as a bulk
+command that can only apply a preset, can compose the shared rules without
+pretending to be a full editor. Do not migrate unrelated consumers unasked.
 
-A shared preset control always offers the domain's "no limit" or empty choice
-when the setting allows one, and shows a current value that falls outside the
-presets (45 min among 30/60/90) as selected instead of hiding it.
-
-Check: search the codebase for the setting's field name, schema key and label.
-Every editor uses the same control, and an off-preset stored value renders as
-selected.
+A full preset editor offers the domain's "no limit" or empty choice when allowed
+and shows an off-preset stored value as the current selection rather than
+discarding it. Verify those cases and consistent behavior in affected editors.
 
 ### One editor on every surface
 
-When the product already has a full editor for some data (opening hours with
-split shifts, prices with exceptions, sports per court), every other surface
-that edits that data renders the same component: an assistant or chat turn, a
-side panel, a wizard step, an inline edit in a summary. Do not build a reduced
-picker for the secondary surface. Hydrate the real editor from the same draft
-or store so both stay live. Why: the reduced version cannot show the
-exceptions the full one stores, so the person sees less than what will be
-saved, and every later fix has to be made twice.
+When a secondary surface (assistant, side panel, wizard, inline summary) offers
+the same edit as an existing full editor, render that editor against the same
+authoritative draft or store. Do not substitute a reduced picker that hides
+stored exceptions or saves a different result from what it shows. An explicitly
+narrower action may edit only its stated field using the shared control and
+validation; it must leave other stored values intact and must not claim to edit
+the whole entity.
 
-When the editor does not fit the smaller host, adapt it at its owner (a
-compact variant, a container query) instead of forking it, and keep
+If the smaller host needs different layout, adapt the owner (for example, a
+compact variant or container query) and keep
 [labels and units visible](build-verification.md#labels-survive-a-narrow-container).
-
-Check: for each entity the secondary surface edits, find the product's fullest
-editor of it. The surface imports that component, and a value only the full
-editor can express (an exception price, a second shift) is visible and editable
-there.
+Exercise a value the simpler-looking controls could lose, such as an exception
+price or a second shift, and verify its visibility, editability and persistence
+as applicable to that surface's scope.
 
 ### Reuse the real render path for previews and helpers
 
-Before building a preview, mock or sample of another surface, find the component
-tree that renders the real one and reuse it via opt-in props for the new context
-(sample data, read-only/preview mode, hidden chrome, extra comparison lines)
-with its default behavior unchanged. Do not build a local look-alike: copies
-drift in edge fades, scrollbar spacing and selected states, and drift is what
-owners spot first. Cite the mirrored component's source file and list every
-intentional difference before review. Apply the same search before adding a
-shared animation, height-reveal or state hook—reuse or extend the existing
-primitive instead of writing a parallel copy.
+A preview that represents an implemented surface uses the real render path.
+Pass sample data and use supported options for differences such as read-only
+behavior or hidden chrome; extend the owner when needed without changing its
+default behavior. Cite the mirrored source and list intentional differences
+before review. A draft exploring an unbuilt direction is not a fidelity preview.
+Check for existing shared primitives before adding another state or motion hook.
 
 ## Keep shared decisions in their owner
 
@@ -99,14 +86,11 @@ For a requested visual change across consumers, follow
 [change a shared style](shared-ui-patterns.md#change-a-shared-style) to select
 the owner at the intended scope and check its variants and propagation.
 
-Interactive elements look interactive: each has hover, active and
-`focus-visible` states. Build them from the design system's button, link or
-control with its variant and size. A raw `<button>` or `<a>` with a custom class
-usually lacks those states, and restyling classes on the shared Button bypass
-its states the same way; add or reuse a variant or size instead. Why: a control
-without hover and focus feedback reads as static text, and keyboard users lose
-their place. Check: search the changed scope for raw interactive elements and
-class overrides on the shared control; hover, press and tab to each one.
+Use the project's button, link or field when it fits; use its variant or size
+rather than overriding shared states at the caller. Native controls are valid
+where the project uses them or no shared owner fits. In the changed scope,
+verify visible keyboard focus and applicable hover, press and other feedback
+regardless of how the control is implemented.
 
 ## Compare the whole pattern
 
@@ -138,22 +122,33 @@ the existing [navigation/draft contract](interaction-accessibility.md#navigation
 Preserve meaningful family variants; this scoped comparison does not require a
 whole-product audit or new synchronization/persistence infrastructure.
 
+## Design a new interface
+
+Start with who is using it, what decision or action it must support and what
+information makes that possible. Ground candidate layouts in realistic content,
+relevant states and the available data/actions. Use adopted foundations and
+compatible components without forcing a new task into an old composition.
+
+Where direction is delegated, choose and implement the best fit. Where no
+established family applies, set a local direction from the product, audience
+and constraints; a new surface does not by itself require a new design system
+or style migration. Compare alternatives when they could materially change
+usefulness, fit or implementation cost, not to generate options for their own
+sake. Escalate conflicts that change an approved requirement or need authority
+the task did not grant.
+
 ## Implement from a design and map tokens
 
-Use before coding when a request supplies a design source (design tool frame,
-spec, screenshot or live reference). This prepares the implementation;
-post-build fidelity verification follows
+When implementing a supplied source (design frame, spec, screenshot or live
+reference), assess it before coding. Post-build fidelity verification follows
 [binding design comparison](build-verification.md#compare-a-render-with-a-binding-design).
 
-**Assess the design source first.** Prefer structured design context (variables,
-real dimensions, layout constraints and exported assets via available design
-tooling or MCP) over flat images. For multi-section pages from screenshots, work
-from clear section-level or detail captures instead of guessing typography,
-spacing or control states from a compressed full-page screenshot; ask for closer
-captures when details cannot be read. Distinguish an authoritative product
-design from an inspiration or reference capture, and state up front which
-project tokens, component contracts and accessibility requirements govern when
-the visual source conflicts with them or omits states.
+**Assess the design source.** Distinguish a binding design from inspiration.
+Prefer structured variables, dimensions, layout constraints and exports when
+available. Use detailed section captures rather than guessing from a compressed
+overview. Request missing detail only if a material fidelity decision cannot be
+resolved from the design or project. Identify conflicts with adopted tokens,
+component contracts or accessibility before implementing the affected detail.
 
 **Extract structure and reject lossy artifacts.** Before writing code, note the
 layout structure, visual hierarchy, color and type roles, spacing rhythm, media
@@ -182,68 +177,61 @@ After implementation, check for raw color drift with the project's lint or token
 rule, or as an optional first pass with
 [detect-token-drift.mjs](../scripts/detect-token-drift.mjs).
 
-**Produce a brief implementation plan before editing.** Ground the plan in the
-codebase before touching files:
-
-- **Files and components.** List affected files and whether each part reuses,
-  extends or adds an owner under
-  [select a precedent](#select-a-precedent-by-responsibility), checking core
-  families: controls, overlays, collections, shells and empty/loading states.
-- **State, data flow and responsiveness.** Name state and data owners,
-  interactive states omitted from the design, and responsive behavior across
-  breakpoints.
-- **Token mapping and open gaps.** Record matched, unmatched and proposed
-  tokens, plus design ambiguities or contract conflicts that need user input
-  instead of guessing.
-
-Check: the highest-fidelity available design source was inspected, lossy mockup
-artifacts were not copied as product content, design values were mapped against
-existing tokens before adding literals or variables, and the plan named owners,
-state/data flow, token decisions and open gaps before editing.
+**Resolve implementation decisions before editing.** Identify affected owners,
+relevant state and data flow, responsive behavior and applicable states the
+design omits. Record mappings, unresolved gaps and material trade-offs in
+proportion to the work. A substantial or requested plan can make those
+decisions reviewable; a clear local match needs no separate planning artifact
+or approval. Check that the best available source informed the implementation,
+mockup artifacts did not become product content, and existing owners and tokens
+were considered before adding new ones.
 
 ## Compare variants when direction is open
 
-When the user has not decided how a component should work, build a small set of
-genuinely different variants rather than one guess. Diverge on a named axis:
-layout, density, interaction model or motion. Two variants that differ only in
-color or copy are one variant. Each variant works fully with realistic content;
-a mock-up with placeholder text hides the differences that matter.
+Compare variants when requested or when competing approaches could materially
+change the outcome. Name the axis and the decision it affects: layout, density,
+flow, emphasis or feedback, for example. A difference in color or copy matters
+when it tests the actual question (such as contrast or offer clarity), not when
+it merely recolors the same answer. Use realistic content and enough fidelity to
+test the trade-off; a comparison of interactions needs working controls and
+relevant states, not just stills. Call out draft-only behavior.
 
-View one variant at a time, at full size, inside the real page or a scratch
-surface that reproduces its context; side-by-side thumbnails distort density and
-hide interaction. Switch between them instantly (number or arrow keys outside
-text fields, a URL parameter that survives reload) so the comparison stays in
-working memory. For each, state when it wins and what it costs: a short table,
-not a verdict. After the user picks, a second round can diverge around that
-choice. Promote the chosen variant into the real owner and delete the others and
-the switcher; the scratch surface follows the
-[harness lifecycle](review.md#stress-a-real-component). Page-level compositions
-follow [compare compositions](commercial-visuals.md#compare-compositions-when-direction-is-open).
+Inspect each at full size in its real or representative context; thumbnails
+can orient a reviewer but cannot prove density or interaction. Make comparison
+easy with the existing preview workflow or stable links when useful. Explain
+where each fits and what it costs, and recommend a choice when helpful. If
+selection is delegated, choose and finish the requested implementation; if the
+user reserved the choice or sign-off is required, keep alternatives in review
+and do not promote one as accepted. When a choice is implemented, keep it in the
+real owner and remove temporary alternatives and controls unless the project
+needs them as supported variants or examples. Follow the
+[harness lifecycle](review.md#stress-a-real-component); for page-level work see
+[compare compositions](commercial-visuals.md#compare-compositions-when-direction-is-open).
 
 ## Prototype with production components
 
-When the project has a component library, a concept or prototype renders the
-real views, not look-alike markup. Why: a prototype made of its own markup
-drifts from the product, so approval says little about what will ship. Use the
-preview tool the project already has (Storybook, an installed prototype
-gallery, or a route or page of the app itself); this skill ships no gallery or
-server, only the [review dock](#review-states-top-level). With none, use the temporary harness rules in
-[stress a real component](review.md#stress-a-real-component), which also cover
-read-only reviews and servers.
+Use the project's existing preview tooling and production views when the
+prototype claims to represent implementation. If there is no preview tool, use
+the temporary harness rules in
+[stress a real component](review.md#stress-a-real-component), which also govern
+read-only reviews and servers. This skill ships a [review dock](#review-states-top-level),
+not a gallery or server.
 
-**Pick a kind.** A *component prototype* uses only library and view
-components, with no raw markup; layout a view lacks belongs in the view or in a
-primitive. An *exploratory draft* may use free markup with tokens, for
-direction before a view exists. When a draft is approved, build the real view,
-rewrite it as a component prototype under the same name so comments and links
-survive, keep equivalent states, say which state the real view cannot express,
-and delete the draft.
+**Pick a kind.** A *component prototype* renders library and production
+components, not duplicate view markup. An *exploratory draft* can use local
+markup and tokens while the view is undecided or absent; do not claim product
+parity for it. If the draft progresses to implementation, replace it with a
+prototype of the real view when the preview is still needed. Preserve review
+links and equivalent states, report states the real view cannot express, and
+remove the superseded draft.
 
-**Render a pure view.** A view takes data and callbacks as props. When the one
-you need is bound to queries, stores, preload or OS menus, first split a pure
-view out of the container without changing behavior, and keep the container as
-the production entry. Import leaf components directly, since a barrel can
-re-export hooks that reach the network.
+**Render in isolation.** Use existing preview seams to supply data and inert
+callbacks. Where needed and in scope, split a pure view from a container that
+owns queries, stores, preload or OS menus without changing its production
+behavior or entry point. Import the leaf when a barrel pulls in runtime
+dependencies. If isolation would require work outside the authorized scope,
+report that limit rather than bypassing safeguards or inferring parity from a
+draft.
 
 **Fixtures and isolation.**
 - Typed fixtures live with the owning module and are shared with its stories,
@@ -274,11 +262,10 @@ in the product. Each state is reachable from the start, and a state with no
 exit is marked as an end. Report states no journey reaches as a gap, not a
 failure.
 
-**Feedback and approval.** Give meaningful regions and controls stable ids so
-comments name them precisely and survive edits; refine the same files in place.
-People approve a direction; an agent applies comments and never approves.
-Reviewed in a browser, each state also opens top-level; see
-[review states top-level](#review-states-top-level).
+**Feedback and approval.** Keep reviewed regions and controls identifiable
+across iterations. Apply comments in the owning files. Only people can grant
+required sign-off; making a delegated design choice is not sign-off. For
+browser annotation, use [top-level state URLs](#review-states-top-level).
 
 **Honest content.** Label illustrative data as illustrative. Never invent
 sources, endorsements, metrics or backend guarantees, and use the correct asset
@@ -288,54 +275,47 @@ translate its declared states, actions and domain assumptions into a
 [backend handoff](backend-handoff.md) rather than letting fixture shapes dictate
 backend schemas.
 
-Check: every prototype state is declared and renders from a shared fixture, a
-component prototype contains no raw markup, nothing in the production build
-imports it, and a preview of each state was inspected, or the report says it
-could not be.
+Check: declared prototype states are reachable with isolated fixtures, the
+component prototype uses the real views, and production does not import or
+include it. Inspect each declared state in preview and name any missing proof.
 
 ### Review states top-level
 
-A gallery that frames each state in an iframe applies real media queries at
-preset widths, but element-level annotation tools (browser annotators, DevTools
-pickers, Orca's Annotate) cannot reach elements inside a frame, so feedback falls
-back to screenshots. Build the following by default when people review a
-prototype in a browser.
+For element-level browser annotation, provide a stable, unframed URL per
+reviewed state. Many annotators cannot target elements inside an iframe.
+Keep the relevant prototype, state, theme, input density and story step in the
+URL so reports can point to what was observed. If the project uses an iframe
+gallery for size comparison, link each frame to its top-level equivalent with
+the same state and story step. Do not build a gallery just to review a state.
 
-- **A stable top-level URL per state.** Keep the selection in the URL
-  (prototype, state, theme, input density, story step). The same parameters plus
-  a frame flag render one state alone with the real components and shell. The
-  gallery keeps its iframe for side-by-side size comparison and links to that
-  URL; both URLs carry the story step.
-- **One floating review dock, top-level only.** Use the bundled
-  [review-dock.js](../scripts/review-dock.js) instead of writing an overlay per
-  prototype, unless the project's preview tool already has an equivalent. A bar
-  pinned to the top or bottom is not one: it covers the screen's own header or
-  bottom actions, or pushes content and changes full-height, sticky and fixed
-  layout. Collapsed, the dock is a small bubble showing the position (n/N)
-  that reserves no space; the reviewer drags it to either side and it remembers
-  the place. A click expands it: the step's story and what to evaluate,
-  previous/next through the story steps when following a story, otherwise
-  through the screen's states, a state picker (which leaves the story), theme,
-  and the viewport readout. ←/→ move outside text fields, Escape collapses and
-  `.` hides it for an unobstructed screen. It does nothing inside a frame.
+Use the project's existing review controls if they leave the real layout and
+elements inspectable. When repeated state or story navigation needs an overlay,
+use [review-dock.js](../scripts/review-dock.js) rather than building another one:
+
+- **Float it top-level only.** A pinned bar covers or displaces the app's own
+  chrome and changes full-height, sticky or fixed layout. The collapsed dock
+  shows the position (n/N) without reserving space; drag it aside and it
+  remembers the position. Expand it for story guidance, previous/next, state
+  picker, theme and viewport. ←/→ move outside text fields, Escape collapses and
+  `.` hides it. It does nothing inside a frame.
 - **Wire it from the declared states.** Copy the file into the preview harness,
   load it with a script tag and call `ReviewDock.mount()` with the states, the
   story steps (each naming the exact text of the real control that leads to it),
   themes and layout breakpoints; its header comment lists the options. Real
   controls in the prototype call `ReviewDock.goTo(stateId)`, so clicking the
   actual button advances the story. A modal opened with `showModal()` makes the
-  dock inert while it is open; the keys still work. Render a dialog state
-  without the top layer when the reviewer needs the dock on that state.
-- **Be honest about viewport.** Without an iframe the width is the window's, and
-  the page cannot emulate another. The dock shows the current size and the
-  layout it maps to. Change it from outside the page: resize the pane, use the
-  browser's responsive mode, or emulate a device with the browser tool (Orca:
-  `orca set device --name "iPhone 12" --page <id>`). Such emulation can reset on
-  reload, so move between states with the dock and read the size back before
-  judging a layout.
-- **A guided story for flows.** Chapters of steps, each pointing at an existing
-  state with its story text and what to evaluate, walk the reviewer end to end.
-  Drop and report a step whose state no longer resolves.
+  dock inert while it is open; the keys still work. If a separate inspection
+  state omits the top layer to expose the dock, label the difference and verify
+  the real modal behavior separately.
+- **Guide flows when useful.** Each step points at an existing state with its
+  story text and what to evaluate. Drop and report a step whose state no longer
+  resolves.
+
+**Be honest about viewport.** A top-level preview uses the browser's actual
+viewport. Resize the pane, use responsive mode, or emulate a device with the
+browser tool (Orca: `orca set device --name "iPhone 12" --page <id>`). Emulation
+can reset on reload; read the actual size back before judging layout. Keep the
+dock's readout tied to the actual width and its matching layout.
 
 **Apply batched annotations.** The reviewer annotates many elements and sends
 them at once. Read the batch from the tool (Orca:
@@ -348,10 +328,10 @@ annotation UI itself: claim that annotation reaches the elements only once the
 reviewer confirms it or their notes come back, and otherwise report it as
 unverified.
 
-Check: every state opens top-level at a stable URL with no frame around it, the
-dock drags clear of any element under review, is absent inside the gallery and
-shows the real width rather than an emulated one, arrow keys move between steps
-or states, and every annotation has an answer.
+Check that each reviewed state opens unframed at a stable URL and every
+annotation has an answer. When using the dock, verify it drags clear of the
+reviewed elements, is absent from frames, reports actual viewport width and
+navigates steps or states with arrow keys.
 
 ## Exceptions and evolution
 
@@ -378,10 +358,12 @@ entries after implementation.
 
 ## Prove the result
 
-Compare source composition and render relevant sibling pages under corresponding
-states, viewport, theme, and realistic content. Inspect both the changed use and
-representative consumers of changed shared owners. State the selection and gaps;
-a snapshot of one page proves nothing about unvisited siblings.
+Verify the changed use. When comparing a family or changing a shared owner,
+trace intended consumers and render representative affected uses under comparable
+states, viewport, theme and realistic content. Exercise changed interactions,
+including their [in-motion states](build-verification.md#exercise-the-build-in-motion).
+State the selection and gaps; a snapshot of one page proves nothing about
+unvisited siblings.
 
 For a finding, cite both locations, the common responsibility, the concrete
 difference, its user/maintenance consequence, and the smallest owner-level fix.

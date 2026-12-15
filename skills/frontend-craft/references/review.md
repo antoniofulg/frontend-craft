@@ -1,13 +1,12 @@
 # Interface and commercial review
 
-Read for reviews of a page, component, flow, change, or consistency; also for
-authorized whole-screen repair and focused component stress inspection.
-Build-time checklists, live-browser motion/interaction checks, viewport sweeps,
-binding-design comparison, recovery checks and built-bundle smokes live in
-[build verification](build-verification.md).
-For standalone strategy, offer or sales reviews, use commercial findings below
-and [growth and sales](growth-sales.md); component tracing and rendering apply
-only when an interface is part of the requested scope.
+Use for interface reviews, authorized whole-screen repair or component stress
+inspection. A routine fix needs only its affected contracts and verification,
+not this workflow. [Build verification](build-verification.md) owns live-browser
+motion and interaction, viewport sweeps, binding-design comparison, recovery and
+built-bundle checks. For standalone strategy, offer or sales reviews, use
+[commercial findings](#commercial-findings) and the relevant specialty; trace
+components and render only when an interface is in scope.
 
 ## Resolve the unit
 
@@ -29,24 +28,19 @@ not a fabricated verdict.
   outputs, dependencies, generated files and third-party directories, and work
   in bounded batches.
 
-State the selected mode, target scope, exclusions and unreviewed areas up
-front. Reading callers or running lint/typecheck/tests does not count as manual
-review of untouched files; label batch-limited passes partial and list remaining
-modules. Read available project product/design contracts (including Impeccable's
-resolved documents) without repeating setup or inventing missing files; label
-material gaps or conflicts. Trace changed components into actual consumers with
-affected variants/states and record what stayed out of scope.
+Lead the report with the selected mode, inspected scope and material exclusions.
+Reading callers or running checks is not manual review of untouched files; label
+batch-limited passes partial and list remaining modules. Use applicable project
+product/design contracts (including already resolved Impeccable context) without
+repeating setup; name material gaps or conflicts. Trace changed components into
+actual consumers and affected variants/states.
 
-Classify each inspected region by its job: acquisition (a visitor who is not yet
-a customer), repeated work (a task done daily), reading (docs, help, long-form)
-or trust (money, permissions, identity or destructive actions). Classify by
-region, not file: a billing row inside a listing is a trust region. Emphasis and
-persuasion suited to acquisition slow repeated work and bury reading content;
-density suited to repeated work can under-explain a trust decision. Repeated-work
-surfaces keep their established kit unless a redesign was requested. For each element in scope, name what it helps the user understand,
-decide, do or recover from, or the business result it affects. An element that
-names nothing is a removal candidate under
-[content restraint](interaction-accessibility.md#content-restraint).
+Judge each region by the decision it supports, not by its route or visual style.
+A billing row inside a dense work list needs enough context for a trust decision;
+acquisition-style emphasis can bury the actions people repeat all day. Keep the
+established kit for ordinary work. Before recommending removal, identify what
+the element helps someone understand, decide, do or recover from; a subtle cue
+may be doing useful work. See [content restraint](interaction-accessibility.md#content-restraint).
 
 Read the removed and added sides of a diff. A lost focus cue or disabled state
 may be a regression even when the final screenshot looks clean. Check for a
@@ -54,11 +48,13 @@ replacement elsewhere in the change before reporting the removal as a defect.
 
 ## Apply only relevant lenses
 
-Select cumulatively: identify every named surface/journey and requested lens,
-then read each matching reference below (follow further pointers only when
-applicable; narrow fixes stay scoped to affected contracts). Generic review
-supplements—never replaces—a surface owner (landing pages and onboarding always
-load their surface rows).
+Start with the decision, risk or failure the review must explain. Use the
+surface owner when reviewing its purpose or journey (for example, visitor
+decision on a landing page or first useful result in onboarding). Add only the
+sections below that govern a material question not already covered by the
+project's contracts or a selected reference. The table is a lookup, not a
+reading list: a screenshot review of a clipped pricing label does not require a
+pricing teardown, and a whole-journey review does not end at label legibility.
 
 | Concern | Reference |
 | --- | --- |
@@ -78,20 +74,20 @@ load their surface rows).
 | Matching a design supplied with the request, state by state | [binding design comparison](build-verification.md#compare-a-render-with-a-binding-design) |
 | Live-browser motion, focus clipping, scroll edges, recovery and built-bundle checks | [build verification](build-verification.md) |
 | Motion, timing, interruption and reduced motion | [motion](motion.md) |
-| Landing-page review: visitor decision path, including visual-only reviews | [landing pages](landing-pages.md) |
+| Public-page argument, visitor decision path or public redesign contracts | [landing pages](landing-pages.md) |
 | Marketing wording, brand voice, naturalness or stale commercial copy | [marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy) |
 | Public indexing, SSR content, metadata, canonical/discovery URLs and response policies | [technical SEO and discovery](technical-seo.md) |
 | Media selection, representation, provenance, crops and delivery | [imagery](imagery.md) |
 | Commercial review or objective, audience, persuasion and growth priorities | [commercial strategy](commercial-strategy.md) |
 | Business constraint, offer, sales process and full strategic audit | [growth and sales](growth-sales.md) |
-| Visual/conversion review of landing pages or onboarding; commercial hierarchy, proof imagery, pricing emphasis and success feedback | [commercial visuals](commercial-visuals.md) |
+| Commercial hierarchy, proof placement, visual comparison of plans or success feedback | [commercial visuals](commercial-visuals.md) |
 | Purchase/lead completion, perceived effort, trust or payment outcome recovery | [checkout and forms](checkout.md) |
 | Dashboard decisions, context and role-specific actions | [dashboards](dashboards.md) |
 | Feature scope, adoption and differentiation | [product strategy](product-strategy.md) |
 | Audience fit, channels and sales motion | [positioning and distribution](positioning-distribution.md) |
 | Defaults, framing, confidence, halo effect, cognitive load/fluency, peak-end, change resistance or service-recovery claims | [behavioral design](behavioral-design.md) |
 | Rendered QA of a wizard, onboarding, checkout or any flow with steps, tabs or modes | [every step of a multi-step flow](build-verification.md#every-step-of-a-multi-step-flow) |
-| Onboarding review: first-useful-result philosophy, guidance/pattern choice and path to value, even without analytics | [activation](activation.md) |
+| Onboarding guidance and path to the first useful result, even without analytics | [activation](activation.md) |
 | Plans, trial, checkout and upgrade decisions | [monetization](monetization.md) |
 | Continued value, renewal and cancellation | [retention](retention.md) |
 | Commercial metrics, causal claims and experiment design | [experimentation](experimentation.md) |
@@ -219,20 +215,18 @@ Truncation decisions follow the per-field rule in
 
 ## Critique the rendered composition
 
-For page creation, visual refinement or a visual review, inspect screenshots of
-the actual rendered page through the existing browser/Impeccable pass: the
-opening view and relevant full-page or scroll-position views at a wide and narrow
-viewport, intermediate widths where the layout changes, and project-supported
-sizes, states, themes and representative content. Rendered screenshots are
-inspection evidence for this review. Take them with the browser workflow and
-don't encode them as automated tests or gate steps. Automated proof follows the
-project's test contract. A screenshot pass clears visual composition only—it
-cannot verify focus order, clipped focus/active states, destinations, motion or
-data-loss resilience; interactive surfaces require a live pass in
-[build verification](build-verification.md) before any clean verdict. If fresh
-rendering is unavailable, inspect supplied screenshots and report their
-viewport/state and freshness limits. Keep conclusions conditional where actual
-rendered evidence is missing.
+Inspect actual renders through the project's browser workflow or existing
+Impeccable pass. For page composition, capture the opening view and relevant
+scroll positions at representative wide and narrow sizes, intermediate widths
+where layout changes, and applicable states, themes and real content. For a
+localized issue, inspect the affected region in its actual context. These
+captures are review evidence, not automated gates. Screenshots alone cannot
+verify focus order, changing focus/active states, destinations, motion or
+recovery. Exercise changed or reviewed behavior in a live browser, including
+in-motion checks and probes where applicable, through
+[build verification](build-verification.md). If fresh rendering is unavailable,
+inspect supplied screenshots, name their viewport/state and freshness limits,
+and keep conclusions conditional.
 
 Choose the questions relevant to the surface:
 
@@ -265,13 +259,13 @@ Choose the questions relevant to the surface:
   legibility and labels. Use [imagery](imagery.md) when asset decisions are involved.
   Use [visual details](visual-details.md#display-typography-and-optical-alignment)
   when display spacing or optical alignment needs refinement.
-- **Adaptation and collisions:** check mobile reading order, sticky regions,
-  zoom/long text, horizontal clipping and intermediate scroll positions. Check
-  missing media and disabled/reduced motion when they can hide essential content.
-  Measure horizontal overflow on the document, not one element, at the narrowest
-  supported viewport after fonts load, and again after each fix; a clipping parent
-  can hide an element's overflow or cut its text. Check every supported theme,
-  especially the one the team uses least.
+- **Adaptation and collisions:** check relevant reading order, sticky regions,
+  zoom/long text and intermediate scroll positions. Check missing media and
+  disabled/reduced motion when they can hide essential content. For responsive
+  or clipping changes, measure horizontal overflow on the document at the
+  narrowest supported width after fonts load and after fixes; inspect clipping
+  parents too, since they can hide overflow without fixing it. For appearance
+  changes, inspect affected supported themes, not just the default.
 - **Measurement validity:** confirm the measured state before trusting a result.
   Read the viewport width from the page, not the tool's resize response; wait
   for a hydration signal from the app rather than `readyState`; compare the
@@ -298,44 +292,32 @@ a visible defect. Distinguish broken access or an adopted contract from a taste
 preference. Aesthetic scores and counts of ornaments are not usability or sales
 evidence, and generic no-gradient/no-border rules do not override the brief.
 
-When implementation is authorized, fix the highest-consequence causes first,
-normally the top three material issues from the pass, then inspect affected
-states again. Coordinate with the existing polish loop; do not start a second
-one. Stop when the relevant issues are resolved or only optional preferences
-remain. Limit open-ended aesthetic iteration to three rounds; report material
-issues still unresolved, without treating the limit as a pass. A read-only review
-ends with findings and does not enter the fix loop.
+When implementation is authorized, fix the highest-consequence causes first
+and inspect affected states again. Use the existing inspection loop instead of
+starting another. Continue while evidence shows material defects within scope;
+keep effective choices and stop when the requested outcome is evidenced or the
+remaining differences are optional preferences. Report any unresolved defect
+or missing evidence rather than calling it a pass. A read-only review stops at
+findings.
 
 ### Hero-first checkpoint
 
-Optional for new public pages and full redesigns: inspect the opening viewport
-(`375×812`, `1280×800`, `1440×900`, `1920×1080`) before building below-the-fold
-sections, while weak hierarchy or generic framing is still cheap to replace.
-Apply the **delete the visual in your head** test: if the hero communicates the
-exact same thing without its visual, that visual is decorative or too weak and
-needs to carry real subject evidence before you build the rest of the page.
+If the opening establishes a new public page's argument or identity, preview it
+at representative sizes while changing direction is still cheap. Ask what the
+visual adds beyond the copy: evidence, explanation, orientation or a recognizable
+tone can all be useful. If it adds none of these or hides the task, simplify it.
+Also inspect the transition into the next decision; the hero need not contain
+the whole argument.
 
 ### Fresh-context visual review
 
-Optional complement to [binding design comparison](build-verification.md#compare-a-render-with-a-binding-design)
-when an independent visual check is helpful and the host can start a fresh
-reviewer without builder context or source code (clears visual composition only;
-interactive surfaces still require [build verification](build-verification.md)):
-
-- **Blind comprehension opener:** before reading the brief, the fresh reviewer
-  writes two lines from the captures alone—*what the page is about* and *the one
-  thing a visitor remembers*—then checks **Seen before** (template convergence),
-  **Clean** (elements without a job or empty scroll screens) and **Carried**
-  (whether the visual idea survives past the hero).
-- **Four-state verdict (`recapture | rebuild | fix | ship`):** `recapture` (blank
-  frame, unhydrated view, broken image or HTTP `>= 400` font/CSS fallback)
-  invalidates the evidence and does not burn a review or fix round. After fixes,
-  re-invoke the fresh reviewer only on `rebuild` or Floor/blocking defects;
-  otherwise the builder self-scores each fix against recaptures as `resolved`,
-  `partial` or `unresolved`.
-- **Closing anti-dilution line:** end the critique with one line naming **what
-  must not be diluted while fixing** so repair passes do not sand away what
-  already works.
+An independent look can help when familiarity obscures the first impression,
+but does not require another agent or a separate pass. Start with the render
+before builder notes or source: what is this about, what stands out, and does that
+match the user's task? Then compare with the brief. Recapture blank, partial,
+unhydrated or failed-asset views before judging. Name one effective choice to
+preserve during a substantial repair. This checks composition, not interaction
+or [fidelity to a binding design](build-verification.md#compare-a-render-with-a-binding-design).
 
 ## Repair a generated-looking screen
 
@@ -396,8 +378,8 @@ design checker, token generator, editor hook or finding-count target.
    states/themes and wide/narrow layouts, with long supported-language content
    where relevant. Exercise changed actions, keyboard access and failure recovery;
    fit content by wrapping, stacking or intentional contained scrolling, not by
-   shrinking essential text, removing data or clipping overflow. Follow the
-   existing [critique iteration limit](#critique-the-rendered-composition) and
+   shrinking essential text, removing data or clipping overflow. Use the same
+   [rendered critique](#critique-the-rendered-composition) pass and applicable
    [recovery evidence](build-verification.md#verify-a-recovery-path), not a
    second polish loop. Report concrete before/after consequences and what was
    preserved, together with checks and remaining gaps; a lower issue count is
@@ -443,26 +425,22 @@ recommends a `full` redesign rather than smuggling one in.
    matching states, viewport and theme. When no visual-diff tool exists, a
    disposable local side-by-side HTML diff view helps before/after inspection.
    When rendering is unavailable, say so and compare source states.
-3. **Include a parity table** in the proposal or delivery report. Mark each
-   inventory item kept, moved, changed or removed, with the reason. List every
-   removal at the top, so the owner approves it explicitly.
+3. **Include a parity table** for a substantial redesign, or track the affected
+   items directly for a localized change. Mark each item kept, moved, changed
+   or removed, with the reason. Lead with removals; an unapproved removal
+   outside the authorized scope needs the owner's decision, not silent omission.
 4. **Keep the scope.** Change only what the stated depth and problem require.
 5. **Ask: "What did the old page do better?"** Every post-redesign review must
    answer this explicitly—listing anything a visitor could do, read or find
    before that is harder now—before calling the redesign ready.
 
-A prototype or redesign of a surface that is already implemented starts as a
-transcription of its current anatomy and the components that ship it, plus
-labeled deltas; it is never a reinterpretation. Check the target page's git
-history before proposing concepts: when a page was recently rebuilt, version 1
-of any concept is the current page with targeted improvements (same controls,
-same flow), and divergent alternatives state explicitly what changes and why.
-Without that baseline a reviewer cannot tell a proposal from drift, and the
-build that follows rolls back shipped behavior. Do not seed from an archived
-mockup or hand-roll a near copy of an exported component. Scale the baseline to
-the scope: a substantial redesign needs the full inventory above, a small change
-only the affected region. A requested surface the spec leaves out of scope is
-drawn and labeled as new, not refused; a delta is never left unmarked.
+Use the current shipped anatomy, behavior and component owners as the baseline
+for an existing surface, not an archived mockup. Check history when a recent
+migration or an unclear source makes the baseline uncertain. An authorized
+concept may depart from that baseline; mark what changes and why so a proposal
+cannot roll back shipped behavior unnoticed. Label genuinely new requested
+surfaces as new. Scale the inventory to the affected region; a substantial
+redesign needs the full procedure above.
 
 During a legacy or structural migration, **never change architecture, UI
 behavior and backend APIs simultaneously**. Preserve functional equivalence
@@ -475,44 +453,24 @@ item is missing from the new version without appearing in the removals list, and
 
 ## Check generated-interface defaults
 
-These defaults recur in generated and template interfaces. They pass linters
-because they are decisions, not syntax. In the [finding tiers](#consolidate-findings),
-a match is a **Default** finding—waivable only with concrete, surface-specific
-guard evidence (approved direction, a marketing piece, an overlay on imagery or
-a contrast reference), never generic boilerplate. Confirm the match at its
-source and rendered state and record the reason beside the code or in the
-finding. When a project intentionally waives the same default repeatedly for a
-consistent product reason, propose recording it as a house rule through
-[learn from corrections](learn-from-corrections.md) or the design system instead
-of re-flagging it every session.
+Treat familiar generated patterns as diagnostic leads, not defects just because
+they appear. Compare with approved direction and the project's tokens, then name
+the actual consequence in the affected state. For example:
 
-| Default | Consequence | Prefer |
-| --- | --- | --- |
-| Hover that scales a card, tile or button | Reads as template motion; the enlarged box can cover neighbors and ignores reduced motion | A color, border or shadow change inside the existing box |
-| Hover growth over neighboring content | Hover runs over text instead of revealing | Reserve the space at rest and grow inside it |
-| Best state (glow, preview, open menu) only on hover | Absent on touch, keyboard and screenshots | Render the useful state at rest; hover intensifies it |
-| Text arrows (`→`) or hand-drawn SVG as interface icons | Glyphs drift with font metrics and have no weight or size control | The project's icon library |
-| An arrow glyph or icon after the text of every link or button | The text already says where the control leads, assistive technology announces the glyph as noise, and a mark repeated on every action distinguishes none | The label alone. Keep an arrow that carries meaning: an outbound mark on a link that leaves the site, an icon-only previous/next control with an accessible name, a breadcrumb or step separator |
-| A thick colored stripe on one edge of a card, row, quote or alert | The stripe looks like a status code, so readers search for a meaning the color does not have | Selection from background and weight, or a full one-pixel outline; an alert with a full border in its state color. Keep a stripe that encodes real state or follows an established quote convention. Test: remove it; if the selected item no longer reads as selected, design the selection |
-| Transitions of all properties | Animates layout and properties nobody chose | List the animated properties; timing follows [motion](motion.md) |
-| Blur or translucency on ordinary cards | Compositing cost with nothing behind to read through | A solid surface token; keep blur for overlays on content |
-| Emphasis token used for hover, borders or chrome | Emphasis becomes noise; check the token's role first | The neutral hover/border role from [shared owners](shared-ui-patterns.md#ownership-contract) |
-| Fixed `active`/`highlighted` value in an item factory | Every item lights up, so none stands out | Derive it from the real state; one highlight per region |
-| Every figure in its own hue | No color means anything | Neutral values; color only for real exceptions such as overdue or over limit |
-| Monospace for currency or ordinary numbers | Reads as a terminal; clashes with the type system | Tabular figures in the body font; monospace for IDs and code |
-| Spinner that collapses its container | Layout jumps; nothing to read while waiting | [Loading states](performance.md#skeletons-and-loading-states) that keep the structure |
-| Two entry points for the same data on one screen | Users pick by chance when they write to different places | One entry point, or labels that state the difference |
-| Non-wrapping label in an overlay inside a clipping parent | Text is cut, often only once fonts load | Constrain its width and let it wrap |
-| Clickable element without a pointer cursor | A CSS reset removed the affordance | One rule in the shared owner for interactive roles |
-| Title, intro and label repeating the page chrome | The page explains itself instead of showing content | [Content restraint](interaction-accessibility.md#content-restraint) |
-| Showcase in a fake frame, with "hover me" captions or stacked variations | The explanation hides the piece | One piece large and centered, with a quiet selector |
-| Framework default title or favicon, `href="#"`, `example.com`, lorem ipsum or invented contact details on a public page | The site reads as an unfinished template and its links lead nowhere | Owner-supplied content and the [launch readiness](technical-seo.md#check-public-launch-readiness) pass |
-| Badges or pills on every card | Labels stop meaning anything | A badge only when it filters or changes a decision |
-| Dividers between blocks that spacing already separates | Visual noise doing spacing's job | Space and alignment; lines for tables and dense lists |
-| Four or more opacity steps of one color in a block | Hierarchy by transparency is an untokenized color | Two or three text roles from the tokens |
+| Signal | What to check |
+| --- | --- |
+| Hover enlarges a tile or reveals its best state | Does it cover a neighbor, hide a necessary control from touch/keyboard, or ignore reduced motion? Keep useful content reachable; the right visual feedback depends on the context. |
+| Accents, edge stripes, badges, translucency or colored values everywhere | Can readers still distinguish real status, emphasis and layer? Keep an established cue that carries meaning; repair a measured contrast or compositing problem, not a style in isolation. |
+| Arrows or hand-drawn symbols repeated on actions | Are they needed for direction, disclosure or destination? Keep meaningful marks, silence decorative duplicates for assistive technology and prefer existing icons where they fit. |
+| Title, intro and label repeat; two entry points look identical | Is there a real difference in scope or destination? Make it visible or use one entry point; do not discard needed context. |
+| A pending row collapses, an overlay clips its label or every item looks active | Exercise the real state and repair the sizing, clipping or selection owner. Check [loading states](performance.md#skeletons-and-loading-states) or [shared owners](shared-ui-patterns.md#ownership-contract) as relevant. |
+| Default favicon/title, `href="#"`, placeholder domains or invented contact details on a public page | Verify launch content and destinations. Use the owner's real material and the [launch readiness](technical-seo.md#check-public-launch-readiness) check where applicable. |
 
-Public pages have their own decorative defaults; see
-[landing pages](landing-pages.md#question-generated-marketing-defaults).
+A pattern can be right in one context and wrong in another: a translucent
+photo caption can preserve composition while an identical operational treatment
+makes labels hard to read over variable data. Report the harmed task or contract,
+not a count of translucent boxes. See
+[public-page examples](landing-pages.md#question-generated-marketing-defaults).
 
 ## Consolidate findings
 
@@ -529,17 +487,15 @@ Classify every finding into one of three tiers and rank by impact within them:
 
 - **Floor (non-waivable):** accessibility, correctness, claim/data honesty and
   broken states or wiring (task blockers, loss of essential access/information,
-  data-loss paths, off-screen focus, clipped active/selected/focus states, or
-  unanimated jumps that violate an explicit project contract or cause lost
-  place). Never waived for taste.
-- **Default (waivable with guard evidence):** recurring
-  [generated-interface defaults](#check-generated-interface-defaults),
-  unanimated discrete layout jumps where continuity is expected, and impaired
-  comprehension or efficiency patterns. Keeping one requires concrete,
-  surface-specific evidence rather than generic boilerplate; when the same
-  default is intentionally waived repeatedly in a project, propose recording it
-  as a house rule via [learn from corrections](learn-from-corrections.md) or the
-  design system.
+  data loss, off-screen focus, clipped active/selected/focus states or a state
+  change that loses the user's place). Never waived for taste.
+- **Default (context-dependent):** evidenced friction in comprehension,
+  orientation or efficiency, including problems exposed by
+  [generated-interface patterns](#check-generated-interface-defaults).
+  Distinguish an actual problem from a justified tradeoff; project conventions
+  and surface-specific evidence outweigh generic heuristics. A repeated,
+  intentional exception may warrant an agreed house rule through
+  [learn from corrections](learn-from-corrections.md).
 - **Finish (non-blocking craft detail):** typographic polish, micro-alignment
   and minor spacing refinements. Report these clearly without inflating blocking
   severity.
@@ -578,11 +534,11 @@ map entries. Avoid another audit of unchanged surfaces without a causal reason.
 
 ## Commercial findings
 
-For a strategy, sales, offer, landing-page or commercial-flow review, read
-[commercial strategy](commercial-strategy.md) and the relevant specialty.
-Lead with the intended outcome, audience and inspected business evidence or path.
-Present one prioritized report with the relevant business and interface findings.
-Each actionable item contains:
+For a commercial review, lead with the intended outcome, audience and inspected
+business evidence or path. Use [commercial strategy](commercial-strategy.md) when
+the objective or constraint is in question; use the specialty that owns the
+actual barrier. Present one prioritized report rather than separate visual and
+commercial verdicts. Each actionable item contains:
 
 - **Location and evidence:** the segment, offer, channel, sales stage, element
   or step, observed problem and source;

@@ -24,11 +24,9 @@ consider a verified product capture, relevant archival/open material, a clearly
 illustrative generated image or a purpose-built diagram. Select by relevance,
 accuracy and available rights rather than a universal ordering of these sources.
 An honest static explanation is preferable to unrelated stock or a fake product
-image. Do not invent claims or product details to fill the layout. Avoid
-wireframe-grid placeholder walls (more than 4–5 empty image frames on a page):
-switch a photo-less team, venue or feature grid to typography and lists, keeping
-1–2 high-value visual slots. Never repeat N identical icons as a counting device
-to represent a number—set the figure instead.
+image. Do not invent claims or product details to fill the layout. When images
+are missing, make the content work without them rather than designing around
+empty frames. Reserve space where the real asset is essential and identify it.
 
 ## Source relevant material
 

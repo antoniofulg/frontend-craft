@@ -122,10 +122,9 @@ different component:
 The same correction on two or more different components is evidence for the
 class level. When two levels both seem right, ask.
 
-Write the rule strictly, with values and token names from this codebase and
-"always" or "never". Use softer wording only when the user framed it as a
-preference. Use the user's reason in their words; otherwise propose one marked
-*inferred*.
+State the scope, observable result and relevant project tokens. Distinguish
+preferences from requirements; reserve absolutes for confirmed invariants.
+Use the user's reason in their words; otherwise propose one marked *inferred*.
 
 Self-test: read only the rule and its reason, then picture the original task.
 If an agent knowing nothing else could still produce the wrong version, add the
@@ -142,23 +141,13 @@ Write to the owner the project already reads, in this order:
 2. The existing owner documentation for that concern: design-system docs, the
    component's documented contract or the voice/copy guide. Impeccable owns its
    context files; propose edits there rather than writing them.
-3. Otherwise `DESIGN.md` at the repository root, under the matching section:
-   Surfaces, Color, Typography, Spacing and layout, Motion, Interaction, Copy.
-   Create the file or section when missing.
+3. If no owner exists, propose a scoped destination consistent with project
+   policy. Get approval for a new file as well as its contents.
 
-When a section grows past roughly 40 lines and matters to only some tasks
-(for example, charting or map-styling rules that do not apply to an ordinary
-settings form), propose moving it to a project skill or a focused document and
-leaving a one-line pointer. Keep cross-cutting rules such as motion continuity
-and focus visibility in the shared contract so they apply to every state change
-of that class, not only the page where the preference was first recorded.
-
-Make sure it gets read. The same pass proposes the pointer for design and build
-agents, unless an agent instruction file already has it: `Before designing or
-building a page, component or concept, read <rules file> and stay within it
-unless the user explicitly asks otherwise.` Add it to whichever instruction file
-the project uses (`AGENTS.md`, `CLAUDE.md`, a designer agent definition). Respect repository documentation policy; if the
-project keeps agent files elsewhere or forbids them, ask where rules belong.
+If future agents would otherwise miss a rule, propose a conditional pointer
+at the narrowest applicable scope. Name the task and relevant section rather
+than requiring every interface change to load a whole guide. Include any
+agent instruction change explicitly in the approval request.
 
 Entry format, with the date and the user's words in a comment so a later
 conflict shows which rule is newer:

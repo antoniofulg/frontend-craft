@@ -1,8 +1,7 @@
 # Motion
 
-Read when finding opportunities for motion, adding, changing, coordinating,
-removing and reviewing movement and transitions, or diagnosing animation that
-drops frames.
+Use the relevant section when proposing, implementing, removing or diagnosing
+motion. An ordinary UI change need not consult this guide or add an animation.
 
 For a naming question or a vague description of an effect, use the optional
 [motion vocabulary](motion-vocabulary.md). Return the matching term without
@@ -19,15 +18,13 @@ response. Consider frequency: frequent operational actions should not accumulate
 waiting or distraction. An immediate static update is a valid result when motion
 adds no useful signal.
 
-Inspect comparable interactions and existing motion tokens. Match the token's
-semantic role, not just the nearest numeric duration. Follow Impeccable's approved
-motion direction and the project's density and interaction conventions.
-
-Motion carries the product's personality: a dense operational tool stays crisp
-and short, while a consumer or marketing surface can afford more travel and a
-little bounce. Keep one family of curves and durations per product; when
-hand-typed curves differ by a few hundredths across components, consolidate
-them into the existing tokens rather than adding another.
+Inspect comparable interactions and match the semantic role of existing
+motion tokens, not just their numeric duration. Follow project conventions and
+approved direction (including Impeccable's when adopted); suggestions here do
+not override them. Tune to the task, not the page category: repeated work
+needs fast recognition, while a deliberate narrative beat may benefit from
+more travel or time. Prefer an existing token where it expresses the same
+behavior; do not normalize distinct effects or restyle siblings unasked.
 
 ## Find animation opportunities
 
@@ -47,11 +44,11 @@ available and identify any source-only uncertainty.
 | --- | --- |
 | Activation feedback | Acknowledgment missing from a press or action; retain immediate response and existing keyboard/touch feedback. A scale change is one option, not a required button treatment. |
 | Confirmation/progress | A consequential action or progress state is hard to understand; do not replace the approved confirmation behavior with a hold gesture merely to create an animation. |
-| Appearing/disappearing content | Conditional regions, disclosures, route content or occasional collection changes jump without a useful connection; keep content readable and available without animation. Form conditional reveals have a [default treatment](#reveal-conditional-content-smoothly); discovery still weighs frequency before proposing it. |
+| Appearing/disappearing content | A disclosure, route change or collection update loses context; first stabilize the layout, then consider a [conditional transition](#reveal-conditional-content-smoothly) if it would help. |
 | Anchoring and dismissal | A panel loses its relationship to its trigger or exits in a confusing direction; follow the real geometry, primitive and dismissal contract. |
 | Group entrances | Related items arrive without a useful sequence; a small stagger may clarify grouping but must not delay interaction or repeated work. [Coordinate](#coordinate-several-moving-elements) the group as one motion. |
 | Gesture boundaries | Drag/release, reorder or dismissal loses continuity; use the existing gesture owner and retain cancellation and non-drag access. |
-| Scroll-triggered reveals | A public first-visit page may introduce selected sections once as they enter view, with the content readable without it; daily-use product UI gains nothing from reveals and loses scanning speed. Avoid repeating the identical reveal direction, delay and easing on every section of a long page. |
+| Scroll-triggered reveals | Reveal only when it helps introduce or relate information. Keep content readable without it and test whether repeated reveals impede scanning. |
 | Rare explanatory or success moments | Motion could explain a result or acknowledge meaningful progress; preserve truthful state and avoid animation that competes with the user's next task. |
 
 Judge each candidate by purpose, frequency, response cost and function. Name the
@@ -118,49 +115,43 @@ measure before/after geometry once, invert with a transform and animate only
 `transform`, via the View Transition API, GSAP `Flip` or Motion layout) rather
 than animating layout dimensions on every frame.
 
-Tie anchored surfaces to their trigger: a popover or menu grows from the
-trigger's side (its `transform-origin`), while a centered dialog has no trigger
-geometry and fades and settles in place. Nothing enters from `scale(0)`; start
-near full size (about 0.9–0.97) with opacity so the surface appears rather than
-materializing from a point. Express offsets with `translate()` percentages,
-which are relative to the element's own size, so a drawer or toast needs no
-hardcoded pixel distance. Preserve understandable entry and exit paths. Do not
-let hidden/exiting controls remain focusable or intercept input: `opacity: 0`
-alone still receives clicks and focus, so pair fade-out with `visibility: hidden`
-(e.g., GSAP's `autoAlpha: 0`), `inert` or `hidden` once concealed. Coordinate
-visual state with accessible visibility and interaction state.
+When animated, keep a surface's origin understandable: an anchored popover can
+use its trigger-side `transform-origin`, while a centered dialog can settle in
+place. Near-rest scaling (e.g. 0.9–0.97 with opacity) can avoid the distraction of
+materializing from a point; `translate()` percentages are relative to the
+element's own size and can keep a travel distance tied to a drawer's geometry.
+These are options, not required treatments. Hidden or exiting controls must not
+retain focus or intercept input. `opacity: 0` alone still receives clicks and
+focus; coordinate dismissal with `inert`, `hidden`, or `visibility: hidden`
+(e.g., GSAP's `autoAlpha: 0`), according to the surface's interaction contract.
 
 ### Build inside the frame budget
 
-Decide five things before writing an animation and state them in the delivery
-report. Why: each cause below costs a line to avoid while writing and a
-profiling session to find afterwards.
+Use these five cost checks to choose or diagnose a mechanism. Profile changes
+that risk frame loss; do not turn straightforward transitions into a reporting
+template.
 
-| Decide | Passes when |
+| Cost | Look for |
 | --- | --- |
-| **Property** | Only `transform` and `opacity` change per frame. A layout property (a size, `grid-template-rows`, an offset) is for content that has to push its neighbors, and passes when what reflows on each frame is small: a field group, a card, a row. When it would reflow a page or a long list (a sidebar pushing the main area), the layout changes in one step and the panel moves by `transform`, or the panel overlays the content; where the content has to follow the panel, it moves by `transform` too, at its final width |
-| **Driver** | One controller owns each element's animated properties (no CSS transitions competing with a script or library over the same `transform` or `opacity`), driven by CSS, the Web Animations API or the library's accelerated path. Code that runs every frame (a `requestAnimationFrame` loop, a scroll or pointer handler) is for gestures, and it writes to the element or a motion value, not to component state |
-| **Count** | The report states how many elements move at once. A stagger covers the first few items, and a long list moves as one container |
-| **Moment** | What else runs when it starts is named: mount, hydration, a fetch resolving, a route change. Motion that overlaps heavy work is carried by CSS or WAAPI, or starts once the work is done. A surface that opens or closes does it in one state change held by that surface, so the page does not render with it |
-| **Surface** | What moves, and what it moves over, is cheap to draw: no animated blur beyond the few pixels of a [crossfade](#coordinate-several-moving-elements), no animated shadow or gradient, no `backdrop-filter` layer over or under the moving content, no promoted layer larger than the viewport |
+| **Property** | Prefer `transform` and `opacity`; limit per-frame layout (e.g. size or `grid-template-rows`) to a small region that must push neighbors. For a page or long list, lay out once and animate transforms at final widths, or overlay the panel when appropriate. |
+| **Driver** | One controller owns each property. Prefer CSS, WAAPI or the library's accelerated path. For pointer tracking that needs per-frame writes, update the element or a motion value, not component state. |
+| **Count** | Assess simultaneous elements and promoted layers. If staggering a long list is useful, stagger the first few items or move the group without one animation per row. |
+| **Moment** | Check overlap with mount, hydration, fetch completion and route work. Use compositor-friendly motion or separate heavy work from it without delaying readiness. Keep open/close state with the surface so a toggle needn't rerender the page. |
+| **Surface** | Animated gradients, shadows and blur can repaint; moving under `backdrop-filter` can re-filter every frame. Check painted area and layer memory, especially viewport-sized or larger layers. |
 
-A row that cannot pass is a decision, not a ban. Keep the effect, name the row
-it fails and [measure it](#diagnose-dropped-frames) on a throttled CPU or a
-phone before delivery; an unmeasured failing row goes in the report as a risk.
+If an expensive choice is necessary, [measure it](#diagnose-dropped-frames)
+under representative load, preferably on a phone or with CPU throttling.
+Without measurement, report the cost as a risk, not proven smoothness.
 
 ### Honor a reduced-effects mode
 
-When the product offers a mode that promises fewer effects (a "lite" setting,
-a low-power or reduced-transparency path), verify it by measurement rather than
-by eye. Turn it on and list every element whose computed `backdrop-filter` or
-`filter` is not `none`, and every animation still running. The list is empty,
-or each entry has a stated reason. Why: a mode that removes one expensive
-effect and keeps another still drops frames on the devices it was made for.
-This is the product's own setting; `prefers-reduced-motion` keeps its separate
-[handling](#handle-interruption-and-alternatives).
-
-Check: run the query in each theme with the mode on, after scrolling the page
-once so lazy sections mount.
+When the change affects a product's lite, low-power or reduced-transparency
+path, verify the promise with computed styles and running animations, not by
+eye. In affected surfaces (or across the relevant mode if its policy changed),
+check for `backdrop-filter` or `filter` values other than `none` and animations
+that still run after lazy content mounts. Inspect themes that alter effects;
+justify any remaining effects against the mode's purpose and budget. This is
+separate from [handling `prefers-reduced-motion`](#handle-interruption-and-alternatives).
 
 A WebGL, canvas or CSS 3D effect needs more than this list: in the mode, its
 canvas is unmounted so no context survives, and a still image takes its place.
@@ -168,51 +159,41 @@ See [GPU-heavy effects](gpu-effects.md#ship-three-forms).
 
 ### Reveal conditional content smoothly
 
-When implementing or changing a discrete reactive layout change — a field error,
-dependent field group, collapsible section, derived summary or note, live
-preview swap, editor column, save dock or list reorder — animate the transition
-by default rather than waiting for motion to be requested. Prevent avoidable
-layout jumps structurally first: reserve compact inline error/helper space
-(`min-height: 1lh`), keep state-changing buttons at their widest label using a
-stacked grid cell (`grid-area: 1 / 1` with `visibility: hidden` on inactive
-labels), use `scrollbar-gutter: stable` so scrollbars do not shove content, use
-`svh` over `dvh`/`100vh` on static sections, and size skeleton text lines to
-`line-height` rather than `font-size`.
+For field errors, dependent groups, disclosures, summaries, editor/preview
+swaps, save docks and reorders, preserve context before choosing motion.
+Prevent avoidable shifts structurally: reserve inline error/helper space
+(`min-height: 1lh`) when it fits, keep changing button labels in a stacked
+grid cell (`grid-area: 1 / 1` with `visibility: hidden` on inactive labels),
+stabilize scrollbar gutters (`scrollbar-gutter: stable`), use `svh` for static
+sections that should not resize as browser chrome changes, and size text
+skeletons by `line-height`.
 
-For remaining height, swap or reorder changes, change height smoothly (a
-`grid-template-rows` transition from `0fr` to `1fr`, or the shared collapsible
-primitive) with an opacity fade, or FLIP for reorders. Because `overflow: hidden`
-on the `0fr` child clips focus rings and raised shadows, prefer `overflow: clip`
-with `overflow-clip-margin` covering the ring/shadow, or apply `overflow: hidden`
-only while animating height and restore `overflow: visible` once open.
-`interpolate-size: allow-keywords` animates to `height: auto` directly, but its
-support is limited, so put it behind `@supports` with the grid row as the
-fallback. Use the project's expand/collapse motion token; without one,
-150–200 ms `ease-out`.
+A discrete change may benefit from a short transition when content moves far
+enough that users otherwise lose their place. Keep it instant when the static
+layout makes the cause and effect legible, when the contract calls for it, or
+when motion slows typing, filter-as-you-type, rapid arrow navigation, bulk
+edits, large re-sorts or reduced-motion use. Do not add a transition just
+because content is conditionally rendered.
 
-Keep instant updates where transitions hurt responsiveness: typing and
-filter-as-you-type keystrokes (such as command-palette result lists), rapid
-keyboard arrow navigation, high-frequency bulk or operational edits, large table
-re-sorts, and `prefers-reduced-motion`. Why: for discrete choices, a person's
-eye is on the control they just activated, so an unanimated jump makes them lose
-their place; for continuous keystroke work, animation adds lag.
+For an animated reveal, use the existing collapsible primitive and token, or
+consider a `grid-template-rows` transition from `0fr` to `1fr`; FLIP can handle
+reorders without per-frame layout. `interpolate-size: allow-keywords` can
+animate to `height: auto` behind `@supports`, with a grid transition or
+instant change as the fallback. `overflow: hidden` on the grid child clips
+outward rings and shadows: use `overflow: clip` with `overflow-clip-margin`
+where supported, or clip only during the transition. A collapsed `0fr` row
+still contains its children: use `inert` while inaccessible or `hidden` once
+closed. Keep `aria-describedby`, `aria-invalid` and the
+[announcement path](interaction-accessibility.md#choose-announcement-priority)
+in sync with the state; never wait for motion to end before announcing it.
 
-Implement this once in the shared primitive (the field-error, collapsible and
-reveal owners) so every screen inherits it; a per-screen transition drifts and
-the next screen ships the jump again. When no shared primitive exists, extend
-the nearest owner; introduce a shared primitive through the
-[ownership contract](shared-ui-patterns.md#ownership-contract) when two or more
-consumers need it. A `0fr` row still renders its children: mark collapsed
-content `inert`, or switch it to `hidden` after the exit transition. Keep an
-error's `aria-describedby`/`aria-invalid` association and its existing
-[announcement path](interaction-accessibility.md#choose-announcement-priority),
-without delaying it until the animation ends.
-
-Check: search the changed scope for conditional renders and reactive swaps
-(`&&`, ternaries, `v-if`, `{#if}`, `hidden`) driven by discrete controls. Each
-one goes through the shared primitive and eases in and out without clipping
-focus rings when settled; instant-response paths and reduced motion switch
-immediately.
+Use the existing field-error, collapsible or reveal owner when its contract
+fits. Make reuse decisions through the
+[ownership contract](shared-ui-patterns.md#ownership-contract); do not add an
+app-wide transition policy for one reveal. Check the changed state in a
+[live browser](build-verification.md#exercise-the-build-in-motion), including
+continuity, interruption where applicable, focus/paint clipping and the instant
+reduced-motion path.
 
 ## Handle interruption and alternatives
 
@@ -257,18 +238,19 @@ owner: solid surfaces and stronger borders replace blur and tint. See
 and [prefers-contrast](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-contrast).
 
 Continuous decoration (a pulse, a drifting background, a status glow) runs only
-while someone can see it: pause it when its element leaves the viewport
-(`IntersectionObserver`) and when the tab is hidden (`visibilitychange`), stop
-its timers on unmount and rest in a static state under reduced motion. For any
-looping or auto-advancing motion lasting longer than 5 seconds
-([2.2.2 (A)](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)),
-also pause on pointer hover and `focus-within`, and provide a visible Play/Pause
-control (hidden when JavaScript is unavailable or reduced motion is active).
-Why: a loop nobody sees still spends battery and frame time, timers and canvas
-loops keep working off screen, and unpausable motion blocks reading. A loop runs
-for as long as the screen is open, so a skeleton shimmer, a pulse or a glow has
-to pass the [frame budget](#build-inside-the-frame-budget) first: it moves a
-pre-drawn element with `transform` or `opacity` and repaints nothing.
+while visible: pause it offscreen (`IntersectionObserver`) and in a hidden tab
+(`visibilitychange`), clean up timers on unmount, and use a static state under
+reduced motion. [2.2.2 (A)](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+calls for a mechanism to pause, stop or hide nonessential automatic movement,
+blinking or scrolling that lasts over five seconds and runs alongside other
+content. Automatic updates shown alongside other content have no five-second
+exemption; allow pause, stop, hide or frequency control unless essential. For
+an auto-advancing interface, use a visible operable control such as Play/Pause;
+pausing on hover and `focus-within` helps people interact but does not replace
+that control. Do not render a control for animation that cannot run. A loop can
+spend battery and frame time as long as the page is open: prefer a pre-drawn
+shimmer or glow moved with `transform` or `opacity` and check the
+[frame budget](#build-inside-the-frame-budget).
 
 Restrict hover-only motion to `@media (hover: hover) and (pointer: fine)` and
 keep the action usable on touch and keyboard. Essential meaning must remain when
@@ -484,9 +466,9 @@ parallel. Give each element a role before choosing timing:
 
 | Role | Treatment |
 | --- | --- |
-| Lead: what the user must notice | Starts first and travels furthest |
-| Support: secondary content | Follows with smaller, shorter motion |
-| Decoration: badges, dividers, accents | Fades in place or stays static |
+| Lead: what the user must notice | Make its timing, direction or emphasis distinct; it need not move furthest |
+| Support: secondary content | Tie it to the lead without competing for attention |
+| Decoration: badges, dividers, accents | Keep static unless changing it helps the group read |
 | Static: everything else | Does not animate |
 
 Two competing leads signal a hierarchy problem that motion cannot fix.
@@ -521,10 +503,11 @@ Choreography rules:
   direction, delay and easing: uniform per-section reveals create a
   generated-template feel ([generated defaults](review.md#check-generated-interface-defaults))
   and slow scanning. Leave routine sections static or vary treatment by role.
-- An exiting element leaves the layout immediately (Motion's
-  `AnimatePresence mode="popLayout"`, whose exiting child forwards its ref inside
-  a positioned parent; or absolute positioning at its current place), so siblings
-  close the gap while it fades rather than after.
+- When siblings should close the gap during an exit, remove the exiting element
+  from layout as it fades: use `AnimatePresence mode="popLayout"` (the exiting
+  child forwards its ref inside a positioned parent), or position it absolutely
+  at its current place. If a collapse is meant to push neighbors, use a bounded
+  [conditional reveal](#reveal-conditional-content-smoothly) instead.
 - In a shared-element move (Motion's `layoutId`), each pair has its own id.
   Derive list ids from the item key and name two groups on one page
   differently, or elements never meant to pair will morph into one another.
@@ -532,14 +515,15 @@ Choreography rules:
   so an opacity exit makes it vanish halfway. Position and size come from each
   state's own layout; a value interpolated through the move, such as the
   radius, goes through `animate`.
-- Swapping views in one container crossfades: the old view exits while the new
-  one enters. A blur of a few pixels on both layers softens the moment both are
-  half visible, at the cost noted under [dropped frames](#diagnose-dropped-frames).
-- Direction follows the user's model: forward moves content left, back moves it
-  right. Pass the direction to exiting elements (Motion's `custom` on both
-  `AnimatePresence` and the child), since an exit reads state when it starts.
-- Exits run simultaneously, shorter and simpler than entrances; an element leaves
-  the way it came in.
+- A crossfade can connect a swap within one container if half-visible layers
+  do not obscure meaning. A small blur can soften the overlap but costs paint
+  in some engines; measure it ([dropped frames](#diagnose-dropped-frames)).
+- Direction follows the user's spatial model, including reading direction and
+  the project's navigation convention. For directional exits in Motion, pass
+  `custom` through `AnimatePresence` and the child; an exiting child cannot
+  receive new props through the usual render path.
+- Short, coordinated exits often preserve context without delaying the next
+  action. Match entry and exit when that explains where the surface went.
 - Secondary effects land on the event they belong to (a pulse on the click, not
   on the preceding hover). A repeated action skips the buildup.
 - When a container resizes by varying amounts, scale the duration by distance
@@ -548,13 +532,14 @@ Choreography rules:
 - Every element is usable as soon as it is visible; choreography never blocks a
   control the user is reaching for.
 
-Interrupt each sequence: re-trigger it mid-flight, click Next twice, switch views
-quickly. Stop in-flight animations before starting new ones, await completion
-before chaining an idle loop, and keep keys stable so rapid swaps do not leave two
-children mounted. Under reduced motion, collapse the choreography: drop delays
-and movement and show the group together. Write the timeline (element, role,
-start, duration, motion, relationship) before implementing, then scrub a
-recording: a wave and a queue only look different frame by frame.
+Try the relevant interruptions: re-trigger mid-flight, click Next twice or
+switch views quickly. Retarget from the current state or cancel obsolete work;
+guard completion before starting an idle loop and keep keys stable so rapid
+swaps do not leave stale children mounted. Under reduced motion, drop
+nonessential delays and movement.
+For complex sequences, sketch the timeline (element, role, start, duration
+and relationship) and scrub a recording: a wave and a queue can look identical
+in stills.
 
 ### Scroll-driven CSS choreography
 
@@ -653,13 +638,11 @@ official GSAP documentation) supplies exact GSAP API syntax and plugin options.
 Frontend Craft stays stack-neutral and owns whether to animate, the
 smallest-mechanism ladder, accessibility, frame budget and verification; do not
 default to GSAP where CSS or WAAPI is simpler, and do not adopt blanket
-`will-change: transform` hints or scroll hijacking. If the repository already
-depends on `gsap` with heavy plugin usage (such as `MorphSVG`, `DrawSVG`,
-`MotionPath` or `ScrollTrigger.batch()`) and `greensock/gsap-skills` is not
-installed, mention once that installing `npx skills add greensock/gsap-skills`
-locally in that project (not globally, to avoid its GSAP-by-default triggers in
-non-GSAP repos) can supply offline plugin syntax; do not suggest it for
-projects without GSAP. Note for dependency planning: following Webflow's
+`will-change: transform` hints or scroll hijacking. If offline plugin guidance
+would solve a recurring problem in a project that already uses GSAP heavily,
+`npx skills add greensock/gsap-skills` is a project-local option, not a
+prerequisite or a reason to install it globally. Note for dependency planning:
+following Webflow's
 acquisition, GSAP and all formerly Club GSAP plugins (`SplitText`, `Flip`,
 `MorphSVG`, `DrawSVG`, etc.) ship free for commercial use in the public `gsap`
 npm package with no private registry or `.npmrc` auth token required.
@@ -676,10 +659,10 @@ Choose by distance, size, frequency and input method, then inspect the real resu
 | Press/hover feedback | CSS transition, 80–140 ms, `ease-out` | Fast reversal; hover enhancement only on capable pointers |
 | Popover/menu | Opacity plus small anchored transform, 120–220 ms, `ease-out` | Remain anchored; preserve primitive focus and dismissal behavior |
 | Tooltip | Opacity plus a 2–4 px offset, 100–150 ms, `ease-out`, after a hover delay | Keyboard `:focus` opens immediately (`0 ms`) rather than inheriting the hover delay; once one tooltip in a group is open, neighbors open at once without delay or animation, and the delay returns when the pointer leaves the group |
-| Tab indicator | One indicator element translated between tabs, 150–250 ms, `ease-out` | When the active label also changes color, clip a duplicate of the list styled as active to the indicator's bounds instead of timing separate color transitions |
+| Tab indicator | One indicator element translated between tabs, 150–250 ms, `ease-out` | Update selection semantics immediately; if a color wipe is part of the design, clip a decorative copy of the active styling to the indicator rather than duplicating interactive controls |
 | Dialog/drawer | Short displacement/fade, 180–300 ms, decelerating entrance | Exit can be shorter; focus and input state must match visibility |
-| Expand/collapse | Content-sized transition, 150–250 ms, `ease-in-out` | Retarget when content changes; avoid clipping focused descendants. Inside a form, use the form conditional reveal row |
-| Form conditional reveal | Height plus fade, 150–200 ms, `ease-out` | [Default treatment](#reveal-conditional-content-smoothly) through the shared primitive |
+| Expand/collapse | Content-sized transition, 150–250 ms, `ease-in-out` | Retarget when content changes; avoid clipping focused descendants |
+| Form conditional reveal, if useful | Height plus optional fade, 150–200 ms, `ease-out` | [Preserve layout context](#reveal-conditional-content-smoothly) and keep validation and feedback immediate |
 | Toast | Modest translate/fade, 150–220 ms | Repeated items update/reflow coherently; essential information survives dismissal |
 | Drag/snap | Damped spring following gesture velocity | Constrain movement, settle predictably and provide a non-drag action |
 
@@ -732,18 +715,19 @@ Judge feel before judging values—but verify the motion environment first
 use [`ui-craft-probe.js`](../scripts/ui-craft-probe.js) `currentTime` stepping
 in background/agent tabs, per
 [exercise the build in motion](build-verification.md#exercise-the-build-in-motion)).
-Play the interaction at two to five times its duration and step through frames;
-a curve, a stagger and an exit read differently in slow motion. Check on a real
-phone, and look again the next day with fresh eyes before calling a tuning final.
+Inspect normal-speed behavior first. Slow or step the frames when continuity,
+overlap or exit cleanup is unclear; slow playback does not prove real-time
+performance. Use a real phone for touch, device cost or device-specific behavior
+when available; report what emulation did not establish.
 
 ### Remove or reduce motion
 
 When asked to tone motion down, or when an audit verdict is remove or adjust,
-work by subtraction only: delete the motion or shrink it to a smaller version of
-the same effect (hover lift to a color change, a slide to a fade, a long
-duration shortened, a stagger collapsed, an infinite loop run once). Badly built
-motion that should stay gets reported for a separate fix. Keep motion that has a
-documented reason. If a reduction would lose the purpose, delete it instead.
+start by subtracting: delete an unnecessary effect or reduce travel, duration,
+stagger or looping. Replace movement with a simpler signal (e.g. a static color
+change) when it serves the same purpose. Keep meaningful feedback and repair its
+mechanism if that is necessary for the requested reduction; do not expand into
+unrelated motion work.
 
 Removal is not find-and-replace. Before each deletion, check what depends on it:
 
@@ -755,9 +739,11 @@ Removal is not find-and-replace. Before each deletion, check what depends on it:
   moment the change happens.
 - **Unmount and focus timing.** Without an exit, `AnimatePresence` unmounts at
   once; focus moved in an animation callback must move immediately.
-- **Masked layout jumps.** A `layout` or FLIP animation may hide a layout shift.
-  If removal exposes the jump, keep the animation and report the shift.
-- **Tests** that wait for animation classes or durations.
+- **Masked layout jumps.** A `layout` or FLIP animation may hide a shift.
+  Preserve the reading position structurally rather than reintroducing unwanted
+  movement to conceal it.
+- **Tests** that wait for animation classes or durations: synchronize on
+  observable state instead.
 
 Then remove what the removals orphaned: unreferenced `@keyframes`, animation
 utilities and tokens, `motion.*` elements without motion props, empty
@@ -766,12 +752,9 @@ perform, uninstalling a motion library that is no longer imported. Verify with
 the type checker and tests, grep every removed name, and report removals,
 reductions and the deliberately kept animations with the purpose that saved each.
 
-Inspect at normal speed first. When jumps, overlap, easing or exit cleanup are
-hard to diagnose, use the browser's animation tools or a recording at slow speed
-and scrub frame by frame. Identify the problematic state/frame and input sequence;
-then recheck at normal speed and with reduced motion. Slow playback diagnoses
-composition and continuity, not real-time performance. Name unavailable inspection
-tools and untested states rather than reporting a visual pass.
+Recheck the changed input sequence and final state at normal speed and with
+reduced motion. Name unavailable inspection tools or untested states instead of
+reporting a visual pass.
 
 For a claimed motion benefit, name the task: detecting feedback, following an
 object, interpreting change or completing repeated work. Compare an equally
@@ -793,11 +776,11 @@ reported; a visually preferred effect is not automatically more usable.
   with focus restored according to their primitive's contract?
 - Can keyboard, touch and reduced-motion users obtain the same outcome?
 - Do dynamic content and resize preserve legibility and spatial continuity?
-- Does a group of moving elements read as one motion, with exiting elements out
-  of the layout and every visible control usable at once?
-- Does each animation pass the five [frame-budget](#build-inside-the-frame-budget)
-  rows, with a failing row measured under a throttled CPU or on a phone, and is
-  any smoothness claim backed by that measurement, not by the property name?
+- Does a group read as one motion, with layout and focus changing coherently and
+  no choreography blocking a control the user can act on?
+- Do the [frame-budget](#build-inside-the-frame-budget) checks flag costly
+  properties or scenarios, and are smoothness claims backed by measurement
+  rather than by the property name?
 - For imperative engines, split-text reveals or JS scroll triggers: are
   selectors scoped to the component root, inline styles/triggers reverted on
   unmount and media-query exit, split text screen-reader-safe and font/resize

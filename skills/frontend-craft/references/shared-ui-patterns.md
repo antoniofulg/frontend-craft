@@ -1,12 +1,10 @@
 # Shared UI patterns
 
-Read to audit reuse gaps, consolidate duplicated components or styles, migrate
-an application to shared patterns, or change shared styles. For ordinary feature
-work, use the ownership contract when choosing or extending a shared owner; the full audit is conditional
-on the requested scope.
-For explicit design-system review, creation or evolution, use
-[design systems](design-systems.md) for selection rules and authoring; this guide
-owns the audit, consolidation and propagation mechanics.
+Consult the relevant branch for reuse audits, consolidation, migrations,
+cleanup or shared style changes. Routine fixes follow local owners; consult
+the [ownership contract](#ownership-contract) when shared scope is unclear.
+[Design systems](design-systems.md) covers system selection rules and authoring;
+this guide covers auditing, consolidation and propagation.
 
 ## Scope and authority
 
@@ -15,19 +13,20 @@ and apply, consolidate, refactor or migrate authorizes implementation within its
 stated scope; carry it through verification without adding a separate approval
 checkpoint. Follow the consuming repository's workflow and release authority.
 
-For an application-wide request, establish its first-party routes, packages,
-shells and themes, including separately built surfaces. Record exclusions such as
-vendor code, generated files or independently governed brands. For a focused
-request, inspect its family and affected shared consumers. Resolve the actual
-stack, installed versions and adopted design system before selecting mechanisms.
+Use the project's actual stack, installed versions and adopted contracts rather
+than imposing the examples in this guide. For an application-wide request,
+inventory first-party routes, packages, shells and themes, including separately
+built surfaces. Record exclusions such as vendor code, generated files and
+independently governed brands. For a focused request, trace the affected family,
+shared owner and consumer impact, not the whole application.
 
 ## Ownership contract
 
-Each recurring semantic UI decision has one authoritative owner. Reuse an
-existing owner first; extend it when a real requirement is missing. Create the
-smallest new owner for an actual shared responsibility or an explicitly requested
-application default. Similar utility strings alone do not establish that two
-elements have the same purpose or should share behavior.
+Each shared semantic UI decision has one authoritative owner at the scope of
+that decision. Prefer the existing owner when it handles the same job; extend it
+for a genuine variation. Create a shared owner for an actual shared responsibility
+or an explicitly requested default, not similar markup alone. Keep new
+composition local unless it needs a shared contract.
 
 | Concern | Owner |
 | --- | --- |
@@ -134,11 +133,12 @@ request, finish with findings, the migration order and verification gaps.
 
 ## Consolidate when implementation is requested
 
-Choose the target from adopted contracts and required behavior. If existing
-implementations disagree, resolve the difference before encoding a default;
-frequency alone does not make one implementation authoritative. Keep a structural
-consolidation visually and behaviorally equivalent unless a design change is also
-requested. Making card borders removable does not itself request their removal.
+Choose the target from adopted contracts and required behavior; frequency alone
+does not give a precedent authority. Resolve meaningful differences first,
+preserving intentional variants. Where an unresolved choice would change a
+governing requirement, leave that decision with its owner rather than encoding
+a silent default. Keep a structural consolidation visually and behaviorally
+equivalent unless a design change is requested.
 
 Work in coherent pattern groups. Extend the existing owner or introduce the
 smallest suitable component or recipe, then migrate every equivalent consumer
@@ -182,13 +182,11 @@ task, auto-remove only `Safe` items inside the declared scope; report `Caution`
 and `Danger` candidates with the searches run, remaining uncertainty and likely
 blast radius unless the request explicitly authorizes removing them.
 
-**Work in small, isolated batches.** Remove related items in small verifiable
-batches—one local module or style group at a time—and run the project's
-typecheck, lint, build and relevant tests after each batch. If a check fails,
-stop expanding the cleanup and resolve or revert the failing batch first. Keep
-dead-code deletion separate from major dependency upgrades, formatting sweeps,
-renames or structural refactors of live code so regressions stay attributable
-and easy to revert.
+**Keep deletion attributable.** Group related removals and run the project's
+checks that cover the affected entrypoints, imports and styling. Use a build when
+bundling, routing or CSS generation could hide a dependency. Resolve a failure
+before expanding the cleanup. Keep deletion separate from upgrades, formatting
+sweeps and unrelated live refactors so regressions are easy to trace.
 
 ## Change a shared style
 
@@ -196,9 +194,9 @@ Use this path for requests such as changing card borders, heading typography,
 field focus rings, navigation density, overlay layers or chart colors. A targeted
 update needs its affected families, not a fresh application-wide audit.
 
-1. Resolve the requested role, property and scope against the existing design
-   contract and caller inventory. State which families, variants and themes are
-   included and which intentional differences remain. Reuse known evidence;
+1. Resolve the role, property and scope against the adopted design contract and
+   affected callers. Account for included families, variants and themes and
+   preserve intentional differences outside that scope. Reuse known evidence;
    clarify only a material ambiguity that the request and source cannot resolve.
 2. Trace the style from real consumers through wrappers, variants, semantic
    tokens/theme mappings and primitive values to its authoritative definition.
@@ -261,13 +259,15 @@ installed version's rules for scoped styles and class generation.
 
 Guard against Tailwind v4 and shadcn/ui token footguns:
 
-- **Never define `--spacing-<name>` inside `@theme`:** named spacing tokens
-  break Tailwind v4's `w-`, `max-w-`, `p-` and `gap-` scale calculations (for
-  example, `--spacing-xl` overrides `max-w-xl`).
-- **Scope colliding `@theme` overrides on single-page additions:** watch the 9
-  colliding `@theme` names (`--text-xs` through `--text-3xl` and `--ease-*`)
-  that globally mutate existing pages in an established app; scope overrides to
-  a page root when the change is not application-wide.
+- **Check `@theme` spacing-name collisions.** Named spacing tokens change
+  generated utilities as well as theme values; a name such as `--spacing-xl`
+  can affect sizing utilities such as `max-w-xl`. Check the installed compiler's
+  output and existing callers before adding names that overlap the built-in
+  utility vocabulary.
+- **Keep local styling out of global theme overrides.** Redeclaring existing
+  `@theme` names such as `--text-*` or `--ease-*` can change other screens'
+  utilities. For a page-local change use its scoped styling or variables
+  rather than replacing a shared utility definition.
 - **Preserve cascade layers and `@import` order:** wrap global base element
   rules in `@layer base` (or `layer(base)` on imports) so they do not outrank
   Tailwind v4 utilities, and place `@import` statements above any CSS rule
@@ -281,10 +281,11 @@ Guard against Tailwind v4 and shadcn/ui token footguns:
 Trace every intended consumer in the declared change scope to the selected
 owner, including wrappers, conditional classes and variants. Re-run the relevant
 searches to explain remaining copies and overrides. Use existing checks to cover
-component contracts; render representative affected consumers across relevant
-states, viewports and themes selected from the coverage matrix through the normal
-inspection pass. Reuse the
-[review](review.md) evidence rules rather than creating a second review loop.
+component contracts, and render representative affected consumers under relevant
+states, viewports and themes. Exercise affected transitions and interactions
+[in motion](build-verification.md#exercise-the-build-in-motion) when a still
+would miss their behavior. Use the existing [review](review.md) evidence rules
+in the same inspection pass.
 
 Where feasible, temporarily change a shared property in an isolated preview or
 scratch harness. Select a probe from the changed families: for example, card
@@ -303,9 +304,6 @@ normal documentation location, subject to its policy. Link to implementation
 rather than copying token values or entire utility lists; follow
 [mapping](mapping.md) for the destination and evidence shape.
 
-Future interface work must find and consume these owners, extend real variation
-points and verify affected consumers. Keep corrections within that task's scope;
-an unrelated feature does not require repeating the application-wide audit.
 Report owners established or reused, migrated consumers, intentional exceptions,
 remaining gaps and checks actually performed. Claim application-wide adoption
 only when the declared consumer inventory supports it.

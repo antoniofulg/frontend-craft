@@ -5,7 +5,7 @@ and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **0.42.0** | Product strategy, sales, paid ads, AI search/SEO and the interfaces that support them | `vX.Y.Z` (for example `v0.42.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.0.0** | Web interface design, implementation and review; product strategy, sales, growth and SEO | `vX.Y.Z` (for example `v1.0.0`) |
 | [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.1** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.1`) |
 | [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
 | [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
@@ -217,7 +217,13 @@ usable with the project's contracts and its bundled references.
 
 ## What loads when
 
-Review routing combines the named surfaces with every requested lens; the generic
+Discovery uses each skill's name and description. Once selected, Frontend Craft
+starts with the requested outcome, not a reading list. A local fix can go straight
+to the owning component and its checks. For new interfaces, use realistic content
+and compare approaches when the choice matters; examples aren't house styles.
+Open reference sections for unresolved decisions and risks.
+
+Reviews cover named surfaces and requested criteria; the generic
 review guide is not a substitute for the relevant journey guidance. The
 [review preflight](skills/frontend-craft/references/review.md#apply-only-relevant-lenses)
 owns those combinations. Landing-page and onboarding reviews use their respective
@@ -350,7 +356,7 @@ locale-sensitive amounts, messages and dates. Large-collection optimization stay
 with performance. These sections reuse project contracts and apply only to the
 affected behavior; they add no required library, offline queue or broad audit.
 
-Interface wording routes to Impeccable's `clarify` when available. Motion work
+Interface wording can use Impeccable's `clarify` when helpful. Motion work
 can consult an installed `transitions-dev` for a selected recipe, or
 `greensock/gsap-skills` when a project already uses GSAP; Frontend Craft keeps
 direction, the smallest-mechanism ladder, component ownership, accessibility
@@ -376,10 +382,10 @@ connects screenshots to located defects and concrete corrections. It reuses the
 existing inspection loop, checks the relevant viewports and scroll positions,
 and distinguishes functional/contract failures from preferences. It does not
 convert a screenshot judgment into a measured sales result.
-When a design came with the request, the
+When the user supplies a binding design rather than inspiration, the
 [binding-design comparison](skills/frontend-craft/references/build-verification.md#compare-a-render-with-a-binding-design)
-adds a separate fidelity judgement: pictures at the design's size, a judge
-without the code and an inventory marked `same` or `differs`. Live build
+checks matched-size captures against the design and approved departures.
+An independent reviewer can help but isn't a prerequisite. Live build
 verification, the pre-delivery checklist and the clean verifier workflow live in
 [build verification](skills/frontend-craft/references/build-verification.md).
 
@@ -399,7 +405,7 @@ forms and interactive contracts across a redesign. They are referenced from the
 dark-theme, accessibility, shared UI patterns and redesign-parity guidance as
 aids, never gates; a project's own lint wins. A fourth file,
 `review-dock.js`, is a browser script rather than a Node helper: a floating,
-draggable review control that a prototype loads so its states, story steps,
+draggable review control a prototype can load so its states, story steps,
 theme and real viewport size are one click away without a frame or a pinned
 bar; the [top-level review guidance](skills/frontend-craft/references/reuse-consistency.md#review-states-top-level)
 explains how to wire it. Two injectable browser probes also ship with zero
@@ -589,7 +595,7 @@ cd "$install_probe"
 npx skills add "$skill_source" --skill frontend-craft --agent codex claude-code --copy --yes
 ```
 
-Repeat with `--skill video-craft` and `--skill content-ops` to probe the other
+Repeat with `--skill mobile-craft`, `--skill video-craft` and `--skill content-ops` to probe the other
 skills. Inspect the installed skill and references, then remove only that
 temporary directory.
 

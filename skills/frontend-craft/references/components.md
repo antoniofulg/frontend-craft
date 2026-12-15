@@ -158,6 +158,12 @@ Verify duplicate protection through operation identity, unchanged retry payload
 and authoritative effects; raw network-request counts alone do not prove that
 the same logical action was committed twice.
 
+For a one-time commitment such as a booking, pending and confirmed are distinct.
+After confirmation, another Enter or click must not replay the same intent.
+Keep the confirmation until an explicit new action starts another booking.
+On confirmed rejection, preserve input and restore retry. Keep keyboard focus
+usable when controls become unavailable; don't steal it back after navigation.
+
 Keep optimistic changes provisional. Reverse only the failed operation's change,
 preserving newer edits and successful operations; otherwise reconcile with the
 authoritative state and expose the conflict. Honor existing version/conditional

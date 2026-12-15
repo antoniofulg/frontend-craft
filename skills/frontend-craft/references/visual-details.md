@@ -155,16 +155,13 @@ focus, disabled), following [change a shared style](shared-ui-patterns.md#change
 Components keep reading semantic roles; a component that needs a primitive or a
 raw value to look right in dark is a missing token.
 
-- **Elevation is lightness.** Cast shadows have little to fall on. Give each
-  layer (page, subtle, raised, overlay) a slightly lighter surface and, where
-  needed, a faint hairline; keep any shadow soft and only to anchor a floating
-  element. A shadow as the sole depth cue reads as a smudge. Avoid cards darker
-  than the base canvas (they read as sunken holes), and verify hairline/border
-  contrast against raised surfaces as well as the base canvas.
-- **Avoid the extremes.** A pure `#000` page and `#fff` text produce harsh
-  contrast and halation for some readers and leave no darker step below the page.
-  Use a near-black surface and an off-white text role, and keep secondary text on
-  a defined token rather than `opacity`.
+- **Check layer separation.** Inspect a raised surface on its actual backdrop.
+  A shadow alone may disappear. Try a lighter surface or a contrasting edge
+  when the project's existing elevation treatment fails. Verify borders against
+  both adjacent surfaces.
+- **Check reading comfort.** If pure white on black causes halation, compare a
+  near-black surface and off-white text without compromising required contrast
+  or overriding a high-contrast preference. Use explicit secondary text tokens.
 - **Retune accents.** A saturated accent that suits white can vibrate on dark.
   Keep the hue so the brand survives; raise lightness and lower chroma a little,
   then retest status colors (error, success, warning, info) at text and icon
@@ -192,7 +189,7 @@ raw value to look right in dark is a missing token.
   contrast *over* the textured composite, and flip `feTurbulence` color-matrix
   rows to light specks on dark grounds so dark grain does not vanish.
 
-Respect `prefers-color-scheme` as the default and offer System, Light and Dark;
+Keep the product's theme policy. For a System, Light and Dark selector,
 wire the cascade cleanly with an explicit override selector (`[data-mode="dark"]`)
 paired with `@media (prefers-color-scheme: dark) { :root:not([data-mode]) { ... } }`
 so an unset attribute follows the OS while an explicit choice always wins.

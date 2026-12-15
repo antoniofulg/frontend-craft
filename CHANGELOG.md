@@ -6,6 +6,21 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
 `video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.0.0 — 2026-12-15
+
+First stable release of [Frontend Craft](skills/frontend-craft/SKILL.md).
+The skill name, installation path and bundled helpers are unchanged.
+
+- Choose references by the decision at hand. Narrow repairs need no design
+  audit or mandatory reading list.
+- Ground new designs and alternatives in the task, content and project contracts.
+  Verify changed behavior and fidelity without prescribing motion, a separate
+  reviewer or a fixed number of repair attempts.
+- Distinguish pending, confirmed and failed one-time actions. Check repeat
+  submissions after success, safe retries and late responses after navigation.
+- Clarify the boundaries between web work, native apps, video production and
+  editorial operations. Companion skills remain independently versioned.
+
 ## mobile-craft 0.1.1 — 2026-12-14
 
 Frontmatter YAML fix for [`mobile-craft`](skills/mobile-craft/SKILL.md) so the

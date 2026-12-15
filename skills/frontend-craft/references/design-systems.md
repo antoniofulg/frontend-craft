@@ -1,27 +1,30 @@
 # Agent-usable design systems
 
-Read when asked to review, create or evolve a design system. Use the scope rules
-and the requested branch below; ordinary page/component work follows existing
-owners through [reuse and consistency](reuse-consistency.md), without generating
-a system or running a broad audit.
+Use for explicit design-system review, creation or evolution. Consuming or
+extending an existing owner for a feature does not require this workflow, a new
+inventory or a broad audit; follow the local contracts.
 
 ## Scope and authority
 
-Establish the product families, intended consumers, supported environments and
-whether the request is review, proposal or implementation. Find the actual stack,
-installed foundations, design guidance, stories and existing inventory first.
-Keep adopted visual direction authoritative, including Impeccable's resolved
-context when available. Without it, use supplied brand requirements and observed
-UI; name consequential unresolved decisions rather than inventing companion files.
-A system-creation request does not authorize a brand redesign or replacing an
-installed library. Use compatible existing foundations before introducing new ones.
+Identify the product families, consumers and environments in scope and whether
+the request authorizes review, proposal or implementation. Start from the actual
+stack, adopted foundations, design guidance and available examples. User
+requirements and governing project contracts take precedence over generic
+heuristics and optional companion advice. Reuse an adopted visual direction
+(including Impeccable's resolved context if the project uses it); otherwise use
+supplied requirements and relevant UI as evidence, without inventing companion
+files. Creating a system does not authorize a brand redesign or library
+replacement. Use compatible existing foundations before introducing new ones.
 
 ## Review a design system
 
-A review produces prioritized findings and an improvement proposal, not edits.
-Use [style coverage](shared-ui-patterns.md#style-coverage) and the existing
-[application audit](shared-ui-patterns.md#audit-the-application) for source owners,
-consumers, bypasses and inspection depth. Add these agent-usability questions:
+A review alone produces prioritized findings and an improvement proposal, not
+edits. If implementation is also requested, carry the authorized scope through
+without a separate approval round. Apply the relevant
+[style coverage](shared-ui-patterns.md#style-coverage) and
+[audit method](shared-ui-patterns.md#audit-the-application) at the declared
+scope for owners, consumers, bypasses and inspection depth. Add these usability
+questions:
 
 - Can a consumer find the right semantic role without choosing raw palette values
   or copying another page's utility bundle? Are theme mappings and scope clear?
@@ -44,25 +47,23 @@ load it when a creation/evolution proposal is part of the requested deliverable.
 
 ## Create or evolve a design system
 
-Use this branch for an explicit system-creation/evolution proposal or authorized
-implementation. A proposal names intended owners and unresolved decisions without
-claiming they were built. Implementation carries each included change through
-consumers and verification.
+A proposal names intended owners and unresolved decisions without claiming they
+were built. An authorized implementation carries the applicable decisions below
+through consumers and verification.
 
-1. **Ground the system in real work.** Select representative product screens and
-   tasks within scope, their content and reachable states. For greenfield work,
-   compose concrete examples from the supplied product brief before extracting
-   patterns. Identify what is adopted, observed, conflicting or missing using the
+1. **Ground the system in real work.** Select representative tasks, screens,
+   content and reachable states. When the system is new, compose examples from
+   the product brief before extracting patterns; use contrasting cases where
+   they expose meaningful variation. Prefer bounded families over a speculative
+   catalog. Separate adoption, observation and gaps using the
    [mapping evidence rules](mapping.md#record-evidence-and-authority-separately).
-   Finish with bounded families and concrete compositions, not a speculative
-   component catalog. Resolve material choices from project evidence first; ask
-   only when an unresolved choice changes the requested result.
-2. **Establish foundations.** Reuse or define the needed color, typography,
-   spacing/sizing, shape, elevation and motion scales at their existing source.
-   Derive choices from the approved direction and those compositions, not a
-   universal palette, font, framework or arbitrary completeness target. Identify
-   supported themes, density and responsive behavior; use the applicable
-   [accessibility contracts](interaction-accessibility.md) for material decisions.
+   Resolve choices from the brief and project evidence; ask only when a material
+   decision remains blocked or requires authority the request did not grant.
+2. **Establish the foundations the compositions need.** Reuse or extend the
+   project's source for visual roles, sizing and theme behavior; do not invent a
+   universal palette, type scale or motion scheme to fill a catalog. Account for
+   supported themes, density, responsive behavior and applicable
+   [accessibility contracts](interaction-accessibility.md).
 3. **Give shared values meaning.** Where roles need independent control, map
    semantic surface, text, action, focus, status and layout roles to foundations.
    Consumers choose the role; supported themes change its mapping. Preserve status
@@ -76,11 +77,11 @@ consumers and verification.
    separator needs no loading state; a mutation control needs its reachable
    pending/outcome behavior. Distinguish visual feedback from authoritative domain
    state so success or approval text cannot outlive the underlying state.
-5. **Extract useful domain blocks.** Recognize recurring compositions in the
-   representative screens: for example, an approval panel or task row. Name their
-   job and preserve data/actions, state owners and accessibility. Reuse, extend or
-   extract through [reuse and consistency](reuse-consistency.md); a screen need
-   not be forced into existing blocks when the user's task needs a new pattern.
+5. **Extract useful domain blocks.** Name the job of a recurring composition and
+   preserve its data/actions, state owners and accessibility. Keep local
+   composition local when only a surface treatment is shared. Use
+   [reuse and consistency](reuse-consistency.md) for owner selection; build a
+   new composition when the product task needs it.
 6. **Record selection rules and reasons.** Use the documentation contract below
    for implemented owners. Describe a recurring decision as a short rule with its
    rationale, scope and meaningful exceptions. For example, make a task's current
@@ -110,8 +111,9 @@ For each included shared component or domain block, make these discoverable:
 - Purpose, scope, source owner and representative consumer/story.
 - Selection rule, default/supported variants and when to choose an alternative.
 - Applicable states, themes and interaction behavior, with reachable examples.
-- A correct usage and an explained misuse/correction, grounded in the real API;
-  an incorrect usage is guidance, not a broken fixture to ship.
+- A grounded use example; explain a plausible misuse and its correction where it
+  would help a consumer choose. Examples illustrate the selection rule rather
+  than prescribing a page template; do not ship broken fixtures.
 - Rationale, intentional exceptions and unresolved decisions where relevant.
 
 For stories and catalog previews, wrap components that depend on router, theme,

@@ -1,52 +1,42 @@
 # Visual composition for commercial decisions
 
-Read when creating or reviewing the visual hierarchy of a landing page, pricing
-offer, onboarding screen or activation feedback. Apply the audience, objective
-and source terms in [commercial strategy](commercial-strategy.md). This guidance
-adapts Richard's (@richardrx) ideas curated in Revenue-Centric Design; see
+Use the relevant section when composition affects a landing-page, pricing or
+activation decision. Work from the known audience, offer, objective and approved
+direction; use [commercial strategy](commercial-strategy.md) if those choices
+are in scope and unresolved. This guidance adapts Richard's (@richardrx) ideas
+curated in Revenue-Centric Design; see
 [sources](../SOURCES.md#commercial-expansion-in-050) and the
-[preserved license](../licenses/revenue-centric-design.txt).
+[preserved license](../licenses/revenue-centric-design.txt). The source-use
+exclusions apply even to a visual-only task.
 
 ## Assign attention before choosing decoration
 
-Identify what the visitor should understand first, what evidence supports that
-understanding, and which action follows. Inspect the actual composition before
-rewriting copy: competing emphasis, distant proof or an inconspicuous action can
-weaken an otherwise clear message. Diagnose both argument and presentation rather
-than assuming either is always the cause.
+Name what a visitor should notice, understand and do in the affected region.
+Inspect the render before assuming the copy is weak: a strong claim can be
+lost among equally loud cards, and a prominent claim does not become credible
+if the proof is elsewhere. Change the argument when it is wrong, the presentation
+when it is getting in the way, and both only when the brief permits it.
 
-Use scale, weight, whitespace, grouping, position and relative contrast to give
-the intended decision priority. A saturated button can still disappear among
-equally saturated cards. Reduce competing emphasis before increasing every
-element's size. Keep secondary actions visible at a lower emphasis appropriate
-to their role; essential navigation and disclosures remain usable.
-Use spacing to expose real relationships: keep labels with controls and proof
-with the claim it supports, while separating distinct groups and priorities.
-Judge density changes by findability, comprehension and correct action, not the
-quantity of empty space or resemblance to a premium brand.
-
-Use the project's tokens and approved visual direction to express this hierarchy.
-Impeccable can supply art direction; this skill still makes composition decisions
-without it. Explain any needed exception through the commercial objective and
-authorized scope, rather than generating an unrelated palette or font system.
+Use relative emphasis and proximity to show real relationships. Try reducing
+nearby emphasis before increasing every element's size. Keep navigation,
+secondary choices and disclosures usable. Judge density by whether people can
+find, compare and act, not by how much empty space reads as premium. Express the
+hierarchy with adopted tokens and direction; use Impeccable's direction when
+adopted and make composition decisions from the project context when it isn't.
 
 ## Compose the promise, proof and action
 
-Give the opening view one dominant message, concise supporting context, a clearly
-prioritized next action and a relevant presentation of the actual product or
-outcome. Typography, spacing, imagery and navigation should support that focus.
-Match explanation to audience familiarity: a recognized product may lead with its
-name; an unfamiliar offer needs its value explained. Choose the composition for
-the subject, not a centered Apple-style template, mandatory giant image or fixed
-element/word count. Preserve legibility rather than forcing everything into one
-viewport. Common scanning patterns are hypotheses about attention, not fixed
-coordinates for every language, device or audience.
+Make the opening understandable at its entry point. A returning buyer on a plan
+page may need terms and a way to compare before a recommendation; someone new to
+the category may first need to see what a result looks like. Neither needs all
+proof and every action packed into the first viewport. Common scanning patterns
+are hypotheses, not fixed coordinates for every language or device.
 
-Use section rhythm, headings and spacing to make objections and answers easy
-to find. Put an applicable result, testimonial or reassurance beside the decision
-it supports. Repeat the action after meaningful evidence on a long page, rather
-than filling every section with competing buttons. Route claim verification and
-public-page contracts to [landing pages](landing-pages.md).
+Position proof and reassurance where they explain a claim or answer an
+objection. Use hierarchy to make the next useful action findable; repeat it when
+new evidence creates another decision point, not at fixed intervals. See
+[landing pages](landing-pages.md) for the argument, claim verification and
+public-page contracts.
 
 Choose imagery for what it proves: a readable product view for a workflow, an
 annotated detail for an unfamiliar mechanism, or an attributable customer example
@@ -57,27 +47,23 @@ Label mockups and illustrative data where viewers could mistake them for evidenc
 
 ## Structure surfaces, mass and grid rhythm
 
-- **Surface ladder:** separate groups with the lightest rung that holds the
-  hierarchy—whitespace → hairline rule → tinted well (no border) → card (border
-  or shadow, rarely both). Reserve cards for independently interactive or
-  distinct units, and avoid nesting bordered boxes inside tinted wells.
-- **Section mass and squint check:** a heading and short blurb alone is a head
-  block, not a balanced section; a narrow text column leaving half a wide
-  viewport empty signals unbalanced mass. Generous vertical rhythm requires real
-  visual mass so gaps do not read as holes. Scroll one viewport at a time and
-  squint to confirm alternating visual density—such as a dense grid, table or
-  index alternating with a quiet statement or showcase—rather than repeating the
-  same section skeleton.
-- **Grid orphans and pricing alignment:** avoid single-item orphans on the final
-  row of multi-column logo or feature grids by adjusting the column count or
-  splitting rows evenly. Align pricing-tier CTAs along the bottom baseline, and
-  align taller featured tiers with CSS Grid rows or subgrid rather than fragile
-  negative margins.
-- **Positive alternatives to reflexive eyebrows:** when cutting decorative
-  eyebrow labels above headings, open the section with a real structural
-  choice—a flush heading with generous top air, a subject-first heading, a bold
-  inline lead-in, a hairline or surface-band shift, a real ordered counter
-  (`<ol>`), a caption below instead of a label above, or marginalia.
+- **Grouping:** use a separation that matches the content. Space may suffice
+  between label/value pairs; dense comparisons may need rules for tracking rows;
+  independently actionable units may need clear boundaries. Adding another
+  surface should clarify a relationship or affordance.
+- **Rhythm:** step back or scroll through representative viewports to see where
+  emphasis accumulates. A quiet, asymmetric region can intentionally pause
+  the reading flow; empty space is a problem when it strands information or
+  disconnects related sections. Vary section composition when the content job
+  changes, not to enforce an alternating pattern.
+- **Comparison geometry:** align like attributes and actions when alignment aids
+  comparison. Shared Grid tracks or subgrid can align tiers with unequal content
+  without brittle negative margins. Inspect incomplete grid rows: change a
+  layout if a lone tile looks accidentally featured, not merely because a row
+  is uneven.
+- **Labels above headings:** keep a label that identifies a series, stage or
+  category readers need. If it repeats the heading, let a stronger heading,
+  alignment or section boundary do the work.
 
 ## Express positioning visually
 
@@ -102,21 +88,21 @@ marketing prominence is not a substitute for accurate data representation.
 
 ## Compare compositions when direction is open
 
-For a new public page or an authorized change of direction, use the
-[subject inventory](landing-pages.md#ground-the-visual-concept-in-the-subject)
-to compare a small set of genuinely different compositions. Two or three can
-clarify a real choice; a clear approved direction needs no alternatives exercise.
-Use relevant, source-linked page examples or an available curated reference to
-show geometry and hierarchy rather than relying on adjectives such as premium.
-Inspect the relevant example or image; a title or remembered trend is not evidence
-of its layout. If browsing is unavailable, describe proposals as proposals.
+Explore when the user asks for options or an open decision materially changes
+the outcome. Compare distinct approaches along the uncertainty that matters,
+such as proof-led versus comparison-led, not palette swaps presented as
+strategies. Use the cheapest representation that answers the question: an
+outline for sequencing, a sketch with real copy for hierarchy, a rendered
+variant for wrapping or behavior. No minimum option count or external research
+is required. If an example informs a claim about a layout, inspect and link
+the actual example; borrow the principle, not the asset or whole arrangement.
 
-Compare each option by its argument, dominant element, actual copy length, proof
-placement, available imagery, mobile reading order and implementation effort.
-Reject a composition whose assumptions require invented testimonials, extra plans
-or missing product photography. State why the selected option fits the subject
-and what compatible owners/tokens it reuses. A familiar layout is acceptable when
-it best serves those constraints; randomness is not evidence of fit.
+Use realistic copy and available proof. Compare what comes first, what gets
+harder on mobile, what real content or implementation each option needs and
+how it fits project owners. Do not recommend a composition that needs invented
+testimonials or extra plans. Treat genuinely missing material as a condition,
+not a claim it exists. Make a reasoned choice when delegated; preserve a binding
+direction, and surface any choice that changes the offer or authorized scope.
 
 Use Impeccable's existing design workflow and context for this decision when
 available. Save an authorized choice in the existing brief instead of creating a
@@ -132,10 +118,11 @@ compare without reconstructing the offer. Lead with the differentiators that
 explain fit; place a relevant deciding benefit near the action. Retain material
 limits and total charges in readable text.
 
-Give a justified recommended plan prominence through a restrained combination
-of position, border/background, scale or a truthful label. Preserve contrast,
-readability and equivalent access to other plans. Use the offer's real structure
-to choose the number of cards; styling does not justify inventing a tier.
+Give a recommendation prominence only when there is a truthful fit rationale.
+The design can show that rationale through position, emphasis or a label while
+keeping other plans legible and reachable. Use the offer's real structure; a
+comparison table, plan selector or individual cards may suit different decisions.
+Styling does not justify inventing a tier or an unsupported “most popular” claim.
 
 A distinctive price treatment can be an experiment for a genuine promotion,
 including the upstream suggestion of less-fluent typography. Treat it as a
@@ -145,21 +132,22 @@ terms, and compare comprehension as well as purchases. Apply
 
 ## Show the path and acknowledge useful progress
 
-Compose empty states around the useful result and one clear next action. An
-example preview can show the destination; distinguish it visibly from real
-account activity. Keep the current step, completed work and remaining necessary
-effort understandable without making the screen a tour of every feature.
+At first use, show the useful result people can reach and make the next action
+clear. An example preview can show the destination; distinguish it visibly from
+real account activity. Show progress or remaining effort when it helps people
+decide or resume, not as a compulsory tour or stepper.
 
 At a meaningful first result, make the actual outcome perceptible and show the
 next useful action. Carry this through the requested journey endpoint, not
 automatically the page footer: communicate accurately what happens next and leave
-a useful end state. A changed result view, concise summary or proportional
-celebration can reinforce achievement. Preserve accurate data; an animated rising
-chart needs actual values that support the shape. Follow [activation](activation.md)
-for the result definition, [checkout](checkout.md) for purchase completion and
-[motion](motion.md) for interruption and reduced motion. See
-[user behavior and decision-making](behavioral-design.md#user-behavior-and-decision-making)
-for the peak-end principle and its limits.
+a useful end state. A real result view or concise summary can acknowledge
+achievement without movement. Use celebration only when it suits the moment and
+does not delay the task; an animated chart must still reflect actual values.
+Use [activation](activation.md) if the first useful result is in question,
+[checkout](checkout.md) for purchase completion, or [motion](motion.md) when
+adding movement. A memorable ending is a hypothesis about the user's experience,
+not behavior established by a screenshot; see
+[user behavior and decision-making](behavioral-design.md#user-behavior-and-decision-making).
 
 For failed, cancelled or unresolved endings, show the actual outcome, preserved
 work and available next action. Acknowledging an attempt is not confirming success.
@@ -168,16 +156,16 @@ not delay access to the result or recovery.
 
 ## Inspect composition and validate the hypothesis
 
-Check desktop and mobile reading order, realistic text, image crops, CTA
-visibility and nearby proof. Stacked pricing cards must retain comparable labels,
-charges and recommendation context. Sticky elements must not conceal terms,
-content or focus. Use [interaction and accessibility](interaction-accessibility.md)
-for contrast, keyboard and target checks.
+Inspect the affected composition in the existing browser pass, with realistic
+text, crops and reading order at relevant widths. Check that stacked plans
+retain comparable labels, charges and recommendation context, and that sticky
+elements do not conceal terms, content or focus. Use
+[rendered critique](review.md#critique-the-rendered-composition) to diagnose
+composition and live interaction where behavior or access changes.
 
-For each visual recommendation, identify the element, the attention or comprehension
-problem, the concrete composition change and the expected commercial mechanism.
-Use the existing [commercial findings](review.md#commercial-findings) format.
-Mark screenshot findings as visual observations; task behavior requires interaction
-evidence, and sales impact requires [commercial validation](experimentation.md).
-Use the [rendered critique](review.md#critique-the-rendered-composition) for visual
-inspection and corrections as part of the existing review pass.
+For a commercial finding, link the observed attention or comprehension problem
+to a concrete change and a testable mechanism. For example, moving setup effort
+beside the booking action could clarify what the commitment is; only interaction
+evidence verifies the path, and only appropriate research or
+[commercial validation](experimentation.md) supports a user or revenue claim.
+Report this in the same [commercial findings](review.md#commercial-findings) pass.

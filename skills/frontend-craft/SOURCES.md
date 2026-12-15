@@ -806,11 +806,10 @@ over its scale, never resized, with smaller text as the tell-tale; a fresh judge
 sees the design, pictures and departures but not code, diff or builder notes and
 takes no new captures; an inventory marked `same`/`differs` by kind is the whole
 judgement; undrawn states are proven by tests or interaction; the verdict is tied
-to a commit, with one regression-aware second round and no third. The text is
-adapted: condensed, reworded and reorganized around this skill's review
-sections, with a size example, a no-subagent fallback and the separation from
-the critique's iteration limit added; the billing example rows follow the
-source's illustration. No endorsement is implied.
+to a commit. This adaptation retains regression checks but does not require
+a separate agent or the source's fixed round limit. It adds a size example
+and reorganizes the method around this skill's review sections; the billing
+example rows follow the source's illustration. No endorsement is implied.
 
 Not incorporated: the `.specs/` files and their formats (`plan.md`, `checks.md`,
 `screens.md`, `STATE.md` decisions and `AD-NNN` confirmations), the
@@ -1175,7 +1174,8 @@ patterns, informed independently authored additions under CC BY 4.0:
 - [Frontend verification and testing](references/verification-testing.md):
   risk-based test layering, accessible query preference, anti-flake and
   visual-baseline stabilization, no production real-money E2E, dependency-ordered
-  validation repairs, anti-silencing rules and the three-strike stop rule.
+  validation repairs and anti-silencing rules. Reassessment replaces the
+  source's three-strike stop rule.
 - [Implement from a design and map tokens](references/reuse-consistency.md#implement-from-a-design-and-map-tokens):
   pre-implementation source fidelity checks, section-level screenshot guidance,
   matched/unmatched/proposed token mapping and pre-edit owner plans paired with

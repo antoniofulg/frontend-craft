@@ -1,9 +1,9 @@
 # Frontend verification and testing
 
-Read when writing or reviewing frontend tests, stabilizing flaky suites or
-visual baselines, or repairing lint, typecheck, build or test failures. Use the
-repository's existing runners, harnesses and CI workflow; this reference adds no
-release gates, mandatory report files or arbitrary coverage targets.
+Use for writing or reviewing tests, stabilizing flaky suites or visual baselines,
+or diagnosing validation failures. Follow the project's runners, harnesses and
+CI requirements; this reference adds no release gates or coverage targets.
+For rendered interaction and design evidence, see [build verification](build-verification.md).
 
 ## Layer tests by risk, not ceremony
 
@@ -26,17 +26,15 @@ layer just to inflate counts.
   see [controls and navigation](interaction-accessibility.md#controls-and-navigation).
   Assert user-visible outcomes and contract behavior rather than private
   component internals or hook call counts so refactoring does not break tests.
-- **End-to-end browser tests for critical cross-page journeys.** Reserve full
-  browser runs for flows that cross routing, session, layout and real API
-  boundaries: sign-in, checkout and billing, permission enforcement and core
-  create/edit/delete paths. Keep fine-grained field or helper assertions in
-  lower layers rather than slow browser specs, and exercise failure recovery
-  per [recovery verification](build-verification.md#verify-a-recovery-path)
-  where mutations can fail. When fixing a real focus-clipping, scroll-edge or
-  text-overhang bug in a repository that already runs browser layout tests, add
-  a scoped regression test at that real-browser layer (unit/jsdom tests lack
-  real layout and font geometry) and prove it fails before the fix and passes
-  afterward.
+- **Browser tests for real integration or layout.** Use end-to-end tests for
+  critical paths crossing routing, session or API boundaries: sign-in,
+  checkout, permission enforcement and core create/edit/delete paths. Cover
+  [recovery](build-verification.md#verify-a-recovery-path) for consequential
+  failures. Test focus clipping, scroll edges or text overhang in the project's
+  real-browser layout harness when available; unit/jsdom tests lack layout and
+  font geometry. Keep field and helper assertions at lower layers. For a
+  regression test, establish that it catches the original failure when that
+  state is reproducible safely.
 - **Never run destructive or real-money suites against production.** Execute
   mutating, billing or outbound-notification end-to-end tests only against
   isolated local, preview or staging environments with synthetic accounts and
@@ -82,9 +80,10 @@ or widening diff thresholds.
   by generating and comparing baselines in one consistent environment rather
   than relaxing diff tolerances globally.
 
-Check: re-running affected tests in a different order or on a slower runner
-produces the same result without fixed timers, shared leftover records or
-unmasked volatile UI.
+When diagnosing an order- or load-sensitive failure, vary test order or runner
+speed to verify the suspected cause. A screenshot baseline does not replace
+live interaction checks; freezing animation for a baseline does not verify
+timing or interruption.
 
 ## Fix validation failures without thrashing
 
@@ -92,16 +91,14 @@ Automated checks fail in chains: one broken export or type mismatch can trigger
 dozens of downstream test and build errors. Diagnose from the earliest cause
 outward instead of editing files reactively.
 
-- **Run existing checks in dependency order.** Execute the repository's
-  configured checks from earliest and cheapest to broadest as applicable:
-  `lint → typecheck → unit/component tests → build → E2E`. Remember that fast
-  transpilers and bundlers often strip type annotations without running a full
-  typecheck, so a green build or unit suite does not replace the dedicated
-  typecheck command.
-- **Fix the earliest cascading root cause first.** Form one hypothesis, change
-  one variable at a time and re-run the narrowest affected check to confirm
-  before widening to the full suite. Reading the first error completely avoids
-  chasing secondary stack traces.
+- **Start with the narrowest existing check that can distinguish the cause.**
+  Respect actual prerequisites and required CI checks, not a fixed sequence.
+  Fast transpilers and bundlers often strip annotations without checking them,
+  so a green build or unit test does not substitute for typechecking.
+- **Fix the earliest cascading root cause first.** Read the full diagnostic and
+  isolate the smallest relevant case. Change the responsible code or test,
+  then rerun the affected check before widening only where dependencies or risk
+  justify it.
 - **Never silence checks to make CI green.** Do not disable lint rules, weaken
   types with `any`, `@ts-ignore` or broad casts, delete or soften meaningful
   assertions, skip failing specs, or raise visual-diff tolerances to hide a
@@ -111,12 +108,12 @@ outward instead of editing files reactively.
 - **Keep validation repairs scoped.** Never mix unrelated dependency upgrades,
   lockfile rewrites, config changes or broad formatting sweeps into a bug fix or
   repair; unrelated churn hides the real change and complicates rollback.
-- **Stop after three failed attempts on the same root cause.** If three targeted
-  hypotheses fail to resolve the same underlying error, stop patching blindly.
-  Report the exact failing command and relevant output, each hypothesis tested,
-  what has been ruled out, and the decision, specification detail or missing
-  environment fact needed to move forward.
+- **Change approach when a hypothesis fails.** Collect a trace, inspect inputs
+  or compare with a known-good case rather than repeating unsupported patches.
+  Continue while evidence points to an actionable path within scope. When a
+  missing dependency, permission or product decision prevents progress, report
+  the failing command, relevant output, what was ruled out and what would
+  unblock verification.
 
-Check: every repair targets a named root cause, preserves type and assertion
-strength, leaves unrelated files untouched and re-runs the affected checks in
-order after the fix.
+Report the checks actually run and any relevant gaps. A repair preserves type
+and assertion strength and leaves unrelated files untouched.

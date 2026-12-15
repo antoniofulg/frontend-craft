@@ -2,9 +2,8 @@
 
 Read when creating, changing or reviewing first-run onboarding, empty states or
 the journey from signup to useful product use, including visual and commercial
-reviews without analytics or reported drop-off. Apply the brief and reuse terms
-in [commercial strategy](commercial-strategy.md). Reviews follow the cumulative
-surface/lens routes in [review](review.md#apply-only-relevant-lenses); first-value
+reviews without analytics or reported drop-off. Use [commercial strategy](commercial-strategy.md)
+for unresolved audience or outcome questions. In a [review](review.md#apply-only-relevant-lenses), first-value
 philosophy and guidance/pattern choice are part of onboarding review, not merely
 control checks or funnel measurement. Use the relevant project product, design
 and onboarding guidance already recovered before proposing a different approach.
