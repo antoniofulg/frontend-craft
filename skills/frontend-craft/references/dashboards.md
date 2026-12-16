@@ -30,6 +30,15 @@ For each component, answer: what decision changes because this is here? Move
 rarely needed detail to a reachable drilldown. Keep audit, diagnostic and expert
 workflows accessible even when the overview becomes simpler.
 
+For dense operational surfaces (internal tools, admin consoles, back-office
+queues and monitoring views), enforce an **app shell barrier**: pair structural
+navigation, a filter/search and action toolbar, and a focused work area on
+opaque, high-contrast surfaces separated cleanly by spacing or crisp rules.
+Exclude decorative `backdrop-blur`/glassmorphism and marketing hero or
+promotional blocks unless the governing contract explicitly requires them;
+follow `Operate` mode in
+[design a new interface](reuse-consistency.md#design-a-new-interface).
+
 ## Turn data into context and action
 
 Pair the relevant number with a meaningful baseline: target, prior comparable
@@ -52,10 +61,24 @@ and F-pattern prescriptions are layout hypotheses, not universal coordinates.
 Remove redundant decoration, nested tabs and competing emphasis when they obscure
 the signal. Make the selected period and active filters obvious.
 
+Break the default *"KPI card row + generic table"* reflex by matching the visual
+encoding to the shape of the information and the decision it supports:
+
+| Information shape | Preferred visual encoding |
+| --- | --- |
+| Count or usage against a quota | Threshold gauge or meter with a visible limit line |
+| Parts of a whole | Proportional distribution bar with explicit totals |
+| Chronological events or audit history | Daily/period-grouped timeline with progressive loading |
+| Nested ownership or parent-child items | Indented tree with structural guide lines |
+| Request trace, latency or cost breakdown | Waterfall on a shared time/cost axis highlighting the bottleneck |
+| Operational queue filtered by status | Interactive filter-tiles bound directly to the work list, not dead KPI tiles |
+
 Use precision appropriate to the decision. Compact numbers can help scanning,
 but retain units, currency and sign, and provide exact values where reconciliation,
 financial decisions or export require them. Rounding must not hide a material
-threshold crossing or make two different values appear equal.
+threshold crossing or make two different values appear equal. Display `—` (or an
+explicit unavailable label) when a value is unknown, missing or not yet
+computed—never render `0` as a stand-in for missing data.
 
 ## Give every data state a useful path
 

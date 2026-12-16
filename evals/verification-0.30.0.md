@@ -1,6 +1,6 @@
 # Frontend Craft 0.30.0 verification
 
-Scope: the [frame budget](../skills/frontend-craft/references/motion.md#build-inside-the-frame-budget) applied while an animation is written, the causes added to [dropped frames](../skills/frontend-craft/references/motion.md#diagnose-dropped-frames) and the measurement steps. `video-craft` is unchanged.
+Scope: the [frame budget](../skills/frontend-craft/references/motion.md#build-inside-the-frame-budget) applied while an animation is written, the causes added to [dropped frames](../skills/frontend-craft/references/motion-tuning.md#diagnose-dropped-frames) and the measurement steps. `video-craft` is unchanged.
 
 The release answers a maintainer report: animations built with this skill in a consuming app stuttered and needed a separate performance pass. The case named was a drawer that rendered several times while opening and closing. That app's code was not available for this verification, so both probes used synthetic pages; the second reproduces the reported pattern.
 

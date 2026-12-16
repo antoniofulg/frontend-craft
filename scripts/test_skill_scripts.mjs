@@ -11,6 +11,7 @@ import { dirname, join, relative } from "node:path";
 import { test } from "node:test";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPTS = join(ROOT, "skills", "frontend-craft", "scripts");
@@ -501,6 +502,28 @@ test("review dock: a real control advances or rewinds the story, otherwise leave
   assert.deepEqual(follow("?state=list", "detail"), { state: "detail", step: null });
 });
 
+test("review dock: locales and workbenchUrl bridge top-level canvas with workbench shell", () => {
+  const dualConfig = {
+    ...dockConfig,
+    locales: ["pt-BR", "en"],
+    workbenchUrl: "/__playground?vp=mobile",
+  };
+  assert.equal(dock.resolveState(dualConfig, "").locale, "pt-BR");
+  assert.equal(dock.resolveState(dualConfig, "?locale=en").locale, "en");
+  assert.equal(dock.resolveState(dualConfig, "?locale=fr").locale, "pt-BR");
+  assert.equal(dock.buildSearch(dualConfig, "?proto=checkout&state=empty", { locale: "en" }), "?proto=checkout&state=empty&locale=en");
+  assert.equal(dock.buildSearch(dualConfig, "?proto=checkout&state=empty&locale=en", { locale: "pt-BR" }), "?proto=checkout&state=empty");
+  assert.equal(
+    dock.resolveWorkbenchUrl(dualConfig, "?proto=checkout&state=error&theme=dark&locale=en", dock.resolveState(dualConfig, "?state=error&theme=dark&locale=en")),
+    "/__playground?vp=mobile&proto=checkout&state=error&theme=dark&locale=en",
+  );
+  const fnCfg = { ...dualConfig, workbenchUrl: (now) => `/__playground?target=${now.state.id}&lang=${now.locale}` };
+  assert.equal(
+    dock.resolveWorkbenchUrl(fnCfg, "?state=detail&locale=en", dock.resolveState(fnCfg, "?state=detail&locale=en")),
+    "/__playground?target=detail&lang=en",
+  );
+});
+
 test("review dock: a dropped box docks to the nearer side by its nearer edge", () => {
   const bubble = { w: 44, h: 44 };
   assert.deepEqual(dock.dockPosition({ ...bubble, x: 100, y: 78 }, 1000, 800), { side: "left", y: 0.125 });
@@ -514,7 +537,7 @@ test("review dock: a dropped box docks to the nearer side by its nearer edge", (
 
 test("review dock: loads without a DOM and defines no global outside a top-level window", () => {
   assert.equal(globalThis.ReviewDock, undefined);
-  assert.deepEqual(Object.keys(dock).sort(), ["buildSearch", "dockPosition", "followTarget", "resolveState"]);
+  assert.deepEqual(Object.keys(dock).sort(), ["buildSearch", "dockPosition", "followTarget", "resolveState", "resolveWorkbenchUrl"]);
 });
 
 test("gpu probe: computed styles that create layer candidates, and which are 3D", () => {
@@ -739,4 +762,880 @@ test("ui probe: loads without a DOM and defines no global", () => {
     "evaluateTextRange",
     "parseOutwardShadowHalo",
   ]);
+});
+
+test("ui probe: v1.0.2 continuity separates geometric continuity from paint-only fades and unrelated animations", () => {
+  const rect = (top, height, left = 0, width = 400) => ({
+    left, top, right: left + width, bottom: top + height, width, height,
+  });
+
+  // 1. Panel fades opacity (0 -> 0.5 -> 1) while height snaps 400px -> 260px in frame 0:
+  //    must FAIL as layout-snap, even when listed in animatedKeys / paintAnimatedKeys.
+  const fadeWithSnap = uiProbe.classifyLayoutTransition(
+    { panel: { selector: "div.step-panel", rect: rect(100, 400), opacity: 1, transform: "none" } },
+    [
+      { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 0, transform: "none" } },
+      { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 0.5, transform: "none" } },
+      { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 1, transform: "none" } },
+    ],
+    { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 1, transform: "none" } },
+    { animatedKeys: ["panel"], paintAnimatedKeys: ["panel"] },
+  );
+  assert.equal(fadeWithSnap.ok, false);
+  assert.equal(fadeWithSnap.snappedCount, 1);
+  assert.equal(fadeWithSnap.snapped[0].selector, "div.step-panel");
+  assert.equal(fadeWithSnap.snapped[0].changeKind, "layout-snap");
+  assert.equal(fadeWithSnap.snapped[0].reason, "paint-only-transition");
+  assert.equal(fadeWithSnap.snapped[0].deltaPx, 140);
+
+  const fadeVerdict = uiProbe.check({ motion: fadeWithSnap });
+  assert.equal(fadeVerdict.ok, false);
+  assert.match(fadeVerdict.defaultFindings[0], /layout-snap.*div\.step-panel.*140px/);
+
+  // 2. Small translateY reveal on the panel must NOT mask a snapped height on the same element.
+  const translateWithHeightSnap = uiProbe.classifyLayoutTransition(
+    { panel: { selector: "div.step-panel", rect: rect(100, 400), opacity: 1, transform: "none" } },
+    [
+      { panel: { selector: "div.step-panel", rect: rect(108, 260), opacity: 0, transform: "matrix(1, 0, 0, 1, 0, 8)" } },
+      { panel: { selector: "div.step-panel", rect: rect(104, 260), opacity: 0.5, transform: "matrix(1, 0, 0, 1, 0, 4)" } },
+      { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 1, transform: "none" } },
+    ],
+    { panel: { selector: "div.step-panel", rect: rect(100, 260), opacity: 1, transform: "none" } },
+  );
+  assert.equal(translateWithHeightSnap.ok, false);
+  assert.equal(translateWithHeightSnap.snappedCount, 1);
+  assert.equal(translateWithHeightSnap.snapped[0].changeKind, "layout-snap");
+
+  // 3. Unrelated hover/fade animation (animatedKeys) must NOT exempt displaced sibling controls
+  //    or newly appeared nodes from snap detection.
+  const siblingSnap = uiProbe.classifyLayoutTransition(
+    { btn: { selector: "button.cta", rect: rect(200, 44), opacity: 1, transform: "none" } },
+    [
+      { btn: { selector: "button.cta", rect: rect(248, 44), opacity: 1, transform: "none" } },
+      { btn: { selector: "button.cta", rect: rect(248, 44), opacity: 1, transform: "none" } },
+    ],
+    { btn: { selector: "button.cta", rect: rect(248, 44), opacity: 1, transform: "none" } },
+    { animatedKeys: ["btn"] },
+  );
+  assert.equal(siblingSnap.ok, false);
+  assert.equal(siblingSnap.snappedCount, 1);
+
+  // 4. Post-finish cleanup jump (height animates smoothly 400 -> 350 -> 300, then releasing height: auto
+  //    snaps to 260 in afterMap) must FAIL as cleanup-snap.
+  const cleanupJump = uiProbe.classifyLayoutTransition(
+    { shell: { selector: "div.dialog-shell", rect: rect(100, 400), opacity: 1, transform: "none" } },
+    [
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 400), opacity: 1, transform: "none" } },
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 350), opacity: 1, transform: "none" } },
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 300), opacity: 1, transform: "none" } },
+    ],
+    { shell: { selector: "div.dialog-shell", rect: rect(100, 260), opacity: 1, transform: "none" } },
+  );
+  assert.equal(cleanupJump.ok, false);
+  assert.equal(cleanupJump.snappedCount, 1);
+  assert.equal(cleanupJump.snapped[0].changeKind, "cleanup-snap");
+  assert.equal(cleanupJump.snapped[0].cleanupDeltaPx, 40);
+
+  const cleanupVerdict = uiProbe.check({ motion: cleanupJump });
+  assert.equal(cleanupVerdict.ok, false);
+  assert.match(cleanupVerdict.defaultFindings[0], /cleanup-snap.*div\.dialog-shell.*40px/);
+
+  // 5. Smooth height animation that settles cleanly on release passes.
+  const cleanRelease = uiProbe.classifyLayoutTransition(
+    { shell: { selector: "div.dialog-shell", rect: rect(100, 400), opacity: 1, transform: "none" } },
+    [
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 400), opacity: 1, transform: "none" } },
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 330), opacity: 1, transform: "none" } },
+      { shell: { selector: "div.dialog-shell", rect: rect(100, 260), opacity: 1, transform: "none" } },
+    ],
+    { shell: { selector: "div.dialog-shell", rect: rect(100, 260), opacity: 1, transform: "none" } },
+  );
+  assert.equal(cleanRelease.ok, true);
+  assert.equal(cleanRelease.animatedCount, 1);
+  assert.equal(cleanRelease.snappedCount, 0);
+
+  // 6. In-place content transition inside a stable-bounds container is distinguished from truly unchanged,
+  //    without masking geometric snaps on siblings.
+  const inPlaceAndSiblingSnap = uiProbe.classifyLayoutTransition(
+    {
+      shell: { selector: "div.fixed-shell", rect: rect(100, 400), opacity: 1, transform: "none" },
+      step: { selector: "section.step-body", rect: rect(120, 320), opacity: 1, transform: "none" },
+      footer: { selector: "footer.actions", rect: rect(460, 40), opacity: 1, transform: "none" },
+    },
+    [
+      {
+        shell: { selector: "div.fixed-shell", rect: rect(100, 400), opacity: 1, transform: "none" },
+        step: { selector: "section.step-body", rect: rect(126, 320), opacity: 0, transform: "matrix(1, 0, 0, 1, 0, 6)" },
+        footer: { selector: "footer.actions", rect: rect(420, 40), opacity: 1, transform: "none" },
+      },
+      {
+        shell: { selector: "div.fixed-shell", rect: rect(100, 400), opacity: 1, transform: "none" },
+        step: { selector: "section.step-body", rect: rect(123, 320), opacity: 0.5, transform: "matrix(1, 0, 0, 1, 0, 3)" },
+        footer: { selector: "footer.actions", rect: rect(420, 40), opacity: 1, transform: "none" },
+      },
+      {
+        shell: { selector: "div.fixed-shell", rect: rect(100, 400), opacity: 1, transform: "none" },
+        step: { selector: "section.step-body", rect: rect(120, 320), opacity: 1, transform: "none" },
+        footer: { selector: "footer.actions", rect: rect(420, 40), opacity: 1, transform: "none" },
+      },
+    ],
+    {
+      shell: { selector: "div.fixed-shell", rect: rect(100, 400), opacity: 1, transform: "none" },
+      step: { selector: "section.step-body", rect: rect(120, 320), opacity: 1, transform: "none" },
+      footer: { selector: "footer.actions", rect: rect(420, 40), opacity: 1, transform: "none" },
+    },
+  );
+  assert.equal(inPlaceAndSiblingSnap.ok, false);
+  assert.equal(inPlaceAndSiblingSnap.contentTransitionCount, 1);
+  assert.equal(inPlaceAndSiblingSnap.contentTransitions[0].selector, "section.step-body");
+  assert.equal(inPlaceAndSiblingSnap.contentTransitions[0].changeKind, "content-transition");
+  assert.equal(inPlaceAndSiblingSnap.unchangedCount, 1);
+  assert.equal(inPlaceAndSiblingSnap.snappedCount, 1);
+  assert.equal(inPlaceAndSiblingSnap.snapped[0].selector, "footer.actions");
+});
+
+test("ui probe: core evaluators ignore sr-only utilities, top-layer external overlays and programmatic focus anchors", () => {
+  // Visually-hidden .sr-only scroll container (clip: rect(0,0,0,0) and clip-path: inset(50%)) returns no issues.
+  assert.deepEqual(
+    uiProbe.evaluateScrollContainer({
+      selector: "caption.sr-only",
+      overflowX: "hidden",
+      overflowY: "hidden",
+      scrollWidth: 180,
+      clientWidth: 1,
+      scrollHeight: 20,
+      clientHeight: 1,
+      rect: { width: 1, height: 1 },
+      style: { position: "absolute", overflowX: "hidden", overflowY: "hidden", clip: "rect(0px, 0px, 0px, 0px)" },
+    }),
+    [],
+  );
+  assert.deepEqual(
+    uiProbe.evaluateScrollContainer({
+      selector: "h3.sr-only",
+      overflowX: "hidden",
+      overflowY: "hidden",
+      scrollWidth: 160,
+      clientWidth: 1,
+      scrollHeight: 20,
+      clientHeight: 1,
+      rect: { width: 1, height: 1 },
+      style: { position: "absolute", overflowX: "hidden", overflowY: "hidden", clipPath: "inset(50%)" },
+    }),
+    [],
+  );
+
+  // Visually-hidden .sr-only text node returns null from evaluateTextRange.
+  assert.equal(
+    uiProbe.evaluateTextRange({
+      selector: "span.sr-only",
+      text: "Screen reader label",
+      rangeRect: { left: 0, top: 0, right: 120, bottom: 18, width: 120, height: 18 },
+      maxLineHeight: 18,
+      boxRect: { left: 0, top: 0, right: 1, bottom: 1, width: 1, height: 1 },
+      lineHeight: 16,
+      clipsX: true,
+      clipsY: true,
+      style: { position: "absolute", overflowX: "hidden", overflowY: "hidden", clipPath: "inset(50%)" },
+    }),
+    null,
+  );
+
+  // Top-layer target ignores external sticky overlays marked outsideTopLayer.
+  const modalFocus = uiProbe.evaluateFocusClip({
+    selector: "button#dialog-close",
+    rect: { left: 320, top: 24, right: 364, bottom: 68, width: 44, height: 44 },
+    style: { outlineStyle: "solid", outlineWidth: "2px", outlineOffset: "2px", outlineColor: "#000" },
+    viewport: { width: 1440, height: 900 },
+    inTopLayer: true,
+    overlays: [
+      { selector: "header.site-header", position: "sticky", rect: { left: 0, top: 0, right: 1440, bottom: 72 }, outsideTopLayer: true },
+    ],
+  });
+  assert.equal(modalFocus.ok, true);
+  assert.equal(modalFocus.overlayClips.length, 0);
+
+  // Non-interactive programmatic focus anchor (e.g. h2[tabindex="-1"]) does not fail for missing ring.
+  const anchorFocus = uiProbe.evaluateFocusClip({
+    selector: "h2#modal-title",
+    rect: { left: 24, top: 24, right: 300, bottom: 56, width: 276, height: 32 },
+    style: { outlineStyle: "none", outlineWidth: "0px" },
+    viewport: { width: 1440, height: 900 },
+    programmaticAnchor: true,
+  });
+  assert.equal(anchorFocus.ok, true);
+  assert.equal(anchorFocus.programmaticAnchor, true);
+  assert.deepEqual(anchorFocus.failures, []);
+});
+
+// Lightweight DOM harness to test browser-runtime UiProbe methods (stepAnimations, scrollContainers,
+// textOverhang, focusRing, sweepFocus, audit) under Node without external dependencies.
+function createProbeHarness({ viewport = { width: 1440, height: 900 } } = {}) {
+  const probeSource = readFileSync(join(SCRIPTS, "ui-craft-probe.js"), "utf8");
+  const allElements = [];
+  let animations = [];
+  let activeElement = null;
+
+  class FakeElement {
+    constructor(tagName, opts = {}) {
+      this.nodeType = 1;
+      this.tagName = tagName.toUpperCase();
+      this.id = opts.id || "";
+      this.classList = opts.classes || [];
+      this.attrs = { ...(opts.attrs || {}) };
+      this.parentElement = null;
+      this.children = [];
+      this.textNodes = [];
+      this.disabled = Boolean(opts.disabled);
+      this.isContentEditable = Boolean(opts.isContentEditable);
+      this._rect = opts.rect || { left: 0, top: 0, width: 100, height: 30 };
+      this._style = {
+        display: "block",
+        visibility: "visible",
+        position: "static",
+        zIndex: "auto",
+        opacity: "1",
+        transform: "none",
+        overflowX: "visible",
+        overflowY: "visible",
+        overflowClipMargin: "0px",
+        contain: "none",
+        contentVisibility: "visible",
+        clip: "auto",
+        clipPath: "none",
+        outlineStyle: "solid",
+        outlineWidth: "2px",
+        outlineOffset: "2px",
+        outlineColor: "rgb(10, 100, 250)",
+        boxShadow: "none",
+        borderLeftWidth: "0px",
+        borderTopWidth: "0px",
+        borderRightWidth: "0px",
+        borderBottomWidth: "0px",
+        paddingBottom: "0px",
+        lineHeight: "20px",
+        textOverflow: "clip",
+        webkitLineClamp: "none",
+        pointerEvents: "auto",
+        ...(opts.style || {}),
+      };
+      this.scrollWidth = opts.scrollWidth ?? this._rect.width;
+      this.clientWidth = opts.clientWidth ?? this._rect.width;
+      this.scrollHeight = opts.scrollHeight ?? this._rect.height;
+      this.clientHeight = opts.clientHeight ?? this._rect.height;
+      this.offsetHeight = opts.offsetHeight ?? this.clientHeight;
+      this._matches = new Set(opts.matches || []);
+      this.refuseFocus = Boolean(opts.refuseFocus);
+      this.focused = false;
+      this.lastFocusOptions = null;
+      this.scrolledIntoView = false;
+    }
+
+    appendChild(child) {
+      child.parentElement = this;
+      this.children.push(child);
+      allElements.push(child);
+      return child;
+    }
+
+    addText(text, rangeRect) {
+      this.textNodes.push({ nodeType: 3, nodeValue: text, parentElement: this, _rangeRect: rangeRect });
+    }
+
+    getAttribute(name) {
+      return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null;
+    }
+
+    hasAttribute(name) {
+      return Object.prototype.hasOwnProperty.call(this.attrs, name);
+    }
+
+    matches(sel) {
+      if (this._matches.has(sel)) return true;
+      for (const part of sel.split(",").map((s) => s.trim())) {
+        if (part === "*") return true;
+        if (part === this.tagName.toLowerCase()) return true;
+        if (part === "a[href]" && this.tagName === "A" && this.hasAttribute("href")) return true;
+        if (part === "[tabindex]" && this.hasAttribute("tabindex")) return true;
+        if (part === "[inert]" && this.hasAttribute("inert")) return true;
+        if (part === "[hidden]" && this.hasAttribute("hidden")) return true;
+        if (part === "dialog:not([open])" && this.tagName === "DIALOG" && !this.hasAttribute("open") && !this._matches.has("dialog:modal")) return true;
+        if (part === "fieldset:disabled" && this.tagName === "FIELDSET" && (this.disabled || this.hasAttribute("disabled"))) return true;
+        if (part === '[contenteditable=""]' && this.getAttribute("contenteditable") === "") return true;
+        if (part === '[contenteditable="true"]' && this.getAttribute("contenteditable") === "true") return true;
+      }
+      return false;
+    }
+
+    closest(sel) {
+      let cur = this;
+      while (cur) {
+        if (cur.matches(sel)) return cur;
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+
+    contains(other) {
+      let cur = other;
+      while (cur) {
+        if (cur === this) return true;
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    getBoundingClientRect() {
+      const r = typeof this._rect === "function" ? this._rect() : this._rect;
+      return {
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height,
+        right: r.right ?? r.left + r.width,
+        bottom: r.bottom ?? r.top + r.height,
+      };
+    }
+
+    querySelectorAll(sel) {
+      const out = [];
+      const walk = (node) => {
+        for (const ch of node.children) {
+          if (ch.matches(sel)) out.push(ch);
+          walk(ch);
+        }
+      };
+      walk(this);
+      return out;
+    }
+
+    focus(opts) {
+      this.lastFocusOptions = opts ?? null;
+      if (this.refuseFocus) return;
+      this.focused = true;
+      activeElement = this;
+    }
+
+    scrollIntoView() {
+      this.scrolledIntoView = true;
+    }
+  }
+
+  const documentElement = new FakeElement("html", {
+    rect: { left: 0, top: 0, width: viewport.width, height: viewport.height },
+    scrollWidth: viewport.width,
+    clientWidth: viewport.width,
+  });
+  const body = new FakeElement("body", {
+    rect: { left: 0, top: 0, width: viewport.width, height: viewport.height },
+    scrollWidth: viewport.width,
+    clientWidth: viewport.width,
+  });
+  body.parentElement = documentElement;
+  documentElement.children.push(body);
+  activeElement = body;
+
+  const document = {
+    documentElement,
+    body,
+    visibilityState: "visible",
+    hasFocus: () => true,
+    get activeElement() { return activeElement; },
+    set activeElement(el) { activeElement = el; },
+    querySelector: (sel) => (sel === "body" ? body : allElements.find((el) => el.id && `#${el.id}` === sel) || null),
+    querySelectorAll: (sel) => documentElement.querySelectorAll(sel),
+    getAnimations: () => animations.slice(),
+    createTreeWalker(root) {
+      const nodes = [];
+      const walk = (el) => {
+        for (const t of el.textNodes) nodes.push(t);
+        for (const ch of el.children) walk(ch);
+      };
+      walk(root);
+      let idx = 0;
+      return { nextNode: () => (idx < nodes.length ? nodes[idx++] : null) };
+    },
+    createRange() {
+      let current = null;
+      return {
+        selectNodeContents(node) { current = node; },
+        getBoundingClientRect() {
+          const r = current._rangeRect;
+          return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.left + r.width, bottom: r.top + r.height };
+        },
+        getClientRects() { return [this.getBoundingClientRect()]; },
+      };
+    },
+  };
+
+  const windowObj = {
+    innerWidth: viewport.width,
+    innerHeight: viewport.height,
+    devicePixelRatio: 1,
+    scrollX: 0,
+    scrollY: 0,
+    matchMedia: () => ({ matches: false }),
+    scrollTo: () => {},
+    document,
+    NodeFilter: { SHOW_TEXT: 4 },
+    getComputedStyle: (el) => (typeof el._style === "function" ? el._style() : el._style),
+    setTimeout,
+  };
+  windowObj.window = windowObj;
+
+  const context = vm.createContext(windowObj);
+  vm.runInContext(probeSource, context);
+
+  return {
+    UiProbe: context.window.UiProbe,
+    document,
+    body,
+    FakeElement,
+    setAnimations: (list) => { animations = list; },
+  };
+}
+
+test("ui probe runtime: stepAnimations catches parent-fade child snap, height snap with opacity fade, and post-finish cleanup snap", async () => {
+  // Case A: Parent has active opacity/background-color animation while child button teleports 48px
+  //         and panel height snaps 400 -> 260 while fading opacity.
+  {
+    const { UiProbe, body, FakeElement, setAnimations } = createProbeHarness();
+    const panel = body.appendChild(new FakeElement("div", {
+      id: "panel",
+      rect: { left: 0, top: 100, width: 400, height: 400 },
+    }));
+    const childBtn = panel.appendChild(new FakeElement("button", {
+      id: "action-btn",
+      rect: { left: 20, top: 200, width: 120, height: 40 },
+    }));
+
+    let progress = 0;
+    const fakeFadeAnim = {
+      playState: "running",
+      transitionProperty: "opacity",
+      effect: {
+        target: panel,
+        getComputedTiming: () => ({ endTime: 200 }),
+        getKeyframes: () => [{ opacity: "0" }, { opacity: "1" }],
+      },
+      pause() { this.playState = "paused"; },
+      set currentTime(t) {
+        progress = t / 200;
+        panel._style.opacity = String(progress);
+      },
+      finish() {
+        progress = 1;
+        panel._style.opacity = "1";
+        this.playState = "finished";
+      },
+    };
+
+    const res = await UiProbe.stepAnimations(() => {
+      // Geometry snaps immediately in frame 0 while only opacity animates on parent panel.
+      panel._rect = { left: 0, top: 100, width: 400, height: 260 };
+      childBtn._rect = { left: 20, top: 248, width: 120, height: 40 };
+      panel._style.opacity = "0";
+      setAnimations([fakeFadeAnim]);
+    });
+
+    assert.equal(res.ok, false);
+    assert.equal(res.snappedCount, 2);
+    const panelSnap = res.snapped.find((s) => s.selector === "div#panel");
+    const childSnap = res.snapped.find((s) => s.selector === "button#action-btn");
+    assert.ok(panelSnap);
+    assert.equal(panelSnap.changeKind, "layout-snap");
+    assert.ok(childSnap);
+    assert.equal(childSnap.deltaPx, 48);
+  }
+
+  // Case B: Smooth height transition 400 -> 300 followed by a post-finish cleanup jump to 260.
+  {
+    const { UiProbe, body, FakeElement, setAnimations } = createProbeHarness();
+    const shell = body.appendChild(new FakeElement("div", {
+      id: "step-shell",
+      rect: { left: 0, top: 100, width: 400, height: 400 },
+    }));
+
+    const heightAnim = {
+      playState: "running",
+      transitionProperty: "height",
+      effect: {
+        target: shell,
+        getComputedTiming: () => ({ endTime: 200 }),
+        getKeyframes: () => [{ height: "400px" }, { height: "300px" }],
+      },
+      pause() { this.playState = "paused"; },
+      set currentTime(t) {
+        const frac = t / 200;
+        shell._rect = { left: 0, top: 100, width: 400, height: 400 - 100 * frac };
+      },
+      finish() {
+        this.playState = "finished";
+        // Simulate transitionend cleanup releasing explicit height to auto -> sudden 40px drop.
+        setTimeout(() => {
+          shell._rect = { left: 0, top: 100, width: 400, height: 260 };
+        }, 0);
+      },
+    };
+
+    const res = await UiProbe.stepAnimations(() => {
+      setAnimations([heightAnim]);
+    });
+
+    assert.equal(res.ok, false);
+    assert.equal(res.snappedCount, 1);
+    assert.equal(res.snapped[0].selector, "div#step-shell");
+    assert.equal(res.snapped[0].changeKind, "cleanup-snap");
+    assert.equal(res.snapped[0].cleanupDeltaPx, 40);
+  }
+
+  // Case C: In-place content transition inside a stable-bounds container is reported separately from unchanged.
+  {
+    const { UiProbe, body, FakeElement, setAnimations } = createProbeHarness();
+    const shell = body.appendChild(new FakeElement("div", {
+      id: "stable-shell",
+      rect: { left: 0, top: 100, width: 400, height: 320 },
+    }));
+    const content = shell.appendChild(new FakeElement("section", {
+      id: "step-content",
+      rect: { left: 16, top: 116, width: 368, height: 288 },
+    }));
+
+    const contentAnim = {
+      playState: "running",
+      transitionProperty: "opacity",
+      effect: {
+        target: content,
+        getComputedTiming: () => ({ endTime: 200 }),
+        getKeyframes: () => [{ opacity: "0" }, { opacity: "1" }],
+      },
+      pause() { this.playState = "paused"; },
+      set currentTime(t) {
+        content._style.opacity = String(t / 200);
+      },
+      finish() {
+        content._style.opacity = "1";
+        this.playState = "finished";
+      },
+    };
+
+    const res = await UiProbe.stepAnimations(() => {
+      content._style.opacity = "0";
+      setAnimations([contentAnim]);
+    });
+
+    assert.equal(res.ok, true);
+    assert.equal(res.contentTransitionCount, 1);
+    assert.equal(res.contentTransitions[0].selector, "section#step-content");
+    assert.equal(res.unchangedCount, 1);
+  }
+});
+
+test("ui probe runtime: ignores sr-only elements, respects top-layer dialog/popover and z-index, and skips programmatic focus anchors", () => {
+  const { UiProbe, document, body, FakeElement } = createProbeHarness();
+
+  // 1. Visually-hidden .sr-only elements (both clip: rect(0,0,0,0) and clip-path: inset(50%))
+  //    plus a nested span inside .sr-only must be ignored by scrollContainers, textOverhang and sweepFocus.
+  const srClip = body.appendChild(new FakeElement("caption", {
+    id: "sr-caption",
+    classes: ["sr-only"],
+    rect: { left: 0, top: 0, width: 1, height: 1 },
+    scrollWidth: 180,
+    clientWidth: 1,
+    scrollHeight: 20,
+    clientHeight: 1,
+    style: { position: "absolute", overflowX: "hidden", overflowY: "hidden", clip: "rect(0px, 0px, 0px, 0px)" },
+  }));
+  srClip.addText("Table summary", { left: 0, top: 0, width: 120, height: 18 });
+
+  const srInset = body.appendChild(new FakeElement("div", {
+    id: "sr-region",
+    classes: ["sr-only"],
+    rect: { left: 0, top: 0, width: 1, height: 1 },
+    scrollWidth: 140,
+    clientWidth: 1,
+    scrollHeight: 18,
+    clientHeight: 1,
+    style: { position: "absolute", overflowX: "hidden", overflowY: "hidden", clipPath: "inset(50%)" },
+  }));
+  const srNestedSpan = srInset.appendChild(new FakeElement("span", {
+    id: "sr-nested",
+    rect: { left: 0, top: 0, width: 1, height: 1 },
+    style: { overflowX: "hidden", overflowY: "hidden" },
+  }));
+  srNestedSpan.addText("Nested screen reader text", { left: 0, top: 0, width: 150, height: 18 });
+
+  const srRadio = body.appendChild(new FakeElement("input", {
+    id: "hidden-radio",
+    classes: ["sr-only"],
+    rect: { left: 0, top: 0, width: 1, height: 1 },
+    style: {
+      position: "absolute",
+      overflowX: "hidden",
+      overflowY: "hidden",
+      clipPath: "inset(50%)",
+      outlineStyle: "none",
+      outlineWidth: "0px",
+    },
+  }));
+  assert.ok(srRadio);
+
+  // Genuine visible clipped container and tight label should still be flagged when present.
+  assert.equal(UiProbe.scrollContainers().ok, true);
+  assert.equal(UiProbe.scrollContainers().issues.length, 0);
+  assert.equal(UiProbe.textOverhang().count, 0);
+
+  // 2. Top-layer <dialog>:modal and [popover]:popover-open ignore external sticky/fixed headers
+  //    and external overflow: hidden ancestors, while still flagging sticky headers INSIDE the top layer.
+  const pageHeader = body.appendChild(new FakeElement("header", {
+    id: "site-header",
+    rect: { left: 0, top: 0, width: 1440, height: 72 },
+    style: { position: "sticky", zIndex: "40" },
+  }));
+  assert.ok(pageHeader);
+
+  const skipLink = body.appendChild(new FakeElement("a", {
+    id: "skip-link",
+    attrs: { href: "#main" },
+    rect: { left: 16, top: 12, width: 140, height: 40 },
+    style: { position: "fixed", zIndex: "200" },
+  }));
+  assert.equal(UiProbe.focusRing(skipLink).ok, true);
+  assert.equal(UiProbe.focusRing(skipLink).overlayClips.length, 0);
+
+  const pageShell = body.appendChild(new FakeElement("div", {
+    id: "app-shell",
+    rect: { left: 0, top: 100, width: 500, height: 200 },
+    style: { overflowX: "hidden", overflowY: "hidden" },
+  }));
+  const modal = pageShell.appendChild(new FakeElement("dialog", {
+    id: "booking-dialog",
+    matches: ["dialog:modal"],
+    rect: { left: 200, top: 10, width: 600, height: 500 },
+    style: { position: "fixed" },
+  }));
+  const closeBtn = modal.appendChild(new FakeElement("button", {
+    id: "btn-close-modal",
+    rect: { left: 740, top: 20, width: 44, height: 44 },
+  }));
+  const modalFocus = UiProbe.focusRing(closeBtn);
+  assert.equal(modalFocus.ok, true, modalFocus.failures.join("; "));
+  assert.equal(modalFocus.overlayClips.length, 0);
+  assert.equal(modalFocus.ancestorClips.length, 0);
+
+  // A sticky bar INSIDE the modal covering the button IS still reported.
+  const innerSticky = modal.appendChild(new FakeElement("div", {
+    id: "modal-sticky-bar",
+    rect: { left: 200, top: 10, width: 600, height: 60 },
+    style: { position: "sticky" },
+  }));
+  assert.ok(innerSticky);
+  const modalInnerCover = UiProbe.focusRing(closeBtn);
+  assert.equal(modalInnerCover.ok, false);
+  assert.equal(modalInnerCover.overlayClips.length, 1);
+  assert.equal(modalInnerCover.overlayClips[0].overlay, "div#modal-sticky-bar");
+  // Move innerSticky out of the way for remaining checks.
+  innerSticky._rect = { left: 200, top: 450, width: 600, height: 40 };
+
+  // Open [popover]:popover-open also ignores external background sticky header.
+  const popover = body.appendChild(new FakeElement("div", {
+    id: "menu-popover",
+    attrs: { popover: "auto" },
+    matches: ["[popover]:popover-open"],
+    rect: { left: 100, top: 16, width: 240, height: 180 },
+    style: { position: "fixed" },
+  }));
+  const popBtn = popover.appendChild(new FakeElement("button", {
+    id: "pop-action",
+    rect: { left: 120, top: 24, width: 120, height: 36 },
+  }));
+  const popFocus = UiProbe.focusRing(popBtn);
+  assert.equal(popFocus.ok, true, popFocus.failures.join("; "));
+  assert.equal(popFocus.overlayClips.length, 0);
+
+  // 3. Non-interactive programmatic focus anchors (h2/section with tabindex="-1") are skipped in
+  //    sweepFocus and do not fail focusRing when programmatically focused.
+  const modalTitle = modal.appendChild(new FakeElement("h2", {
+    id: "booking-modal-title",
+    attrs: { tabindex: "-1" },
+    rect: { left: 224, top: 80, width: 300, height: 32 },
+    style: { outlineStyle: "none", outlineWidth: "0px" },
+  }));
+  const mainAnchor = body.appendChild(new FakeElement("section", {
+    id: "main-anchor",
+    attrs: { tabindex: "-1" },
+    rect: { left: 0, top: 120, width: 800, height: 400 },
+    style: { outlineStyle: "none", outlineWidth: "0px" },
+  }));
+  assert.ok(mainAnchor);
+
+  // Active programmatic heading anchor passes focusRing without ring; interactive button[tabindex="-1"] without ring still fails.
+  document.activeElement = modalTitle;
+  const headingFocus = UiProbe.focusRing();
+  assert.equal(headingFocus.ok, true);
+  assert.equal(headingFocus.programmaticAnchor, true);
+
+  const unstyledBtn = modal.appendChild(new FakeElement("button", {
+    id: "roving-btn",
+    attrs: { tabindex: "-1" },
+    rect: { left: 224, top: 140, width: 120, height: 40 },
+    style: { outlineStyle: "none", outlineWidth: "0px" },
+  }));
+  assert.equal(UiProbe.focusRing(unstyledBtn).ok, false);
+
+  // sweepFocus skips sr-only radio, h2[tabindex="-1"], section[tabindex="-1"], and button[tabindex="-1"],
+  // focusing only visible tabbable interactive controls (skipLink, closeBtn, popBtn).
+  document.activeElement = body;
+  const sweep = UiProbe.sweepFocus("body");
+  assert.equal(sweep.ok, true, JSON.stringify(sweep.results));
+  assert.equal(sweep.totalFocusable, 3);
+  assert.deepEqual(
+    Array.from(sweep.results, (r) => r.selector).sort(),
+    ["a#skip-link", "button#btn-close-modal", "button#pop-action"],
+  );
+  assert.equal(modalTitle.focused, false);
+  assert.equal(srRadio.focused, false);
+
+  // audit() supports both documented sweepFocus and legacy runSweepFocus options.
+  const auditDoc = UiProbe.audit({ root: "body", sweepFocus: true });
+  assert.equal(auditDoc.focus.checked, 3);
+  assert.equal(auditDoc.verdict.ok, true);
+  const auditLegacy = UiProbe.audit({ root: "body", runSweepFocus: true });
+  assert.equal(auditLegacy.focus.checked, 3);
+  assert.equal(auditLegacy.verdict.ok, true);
+
+  // Genuine visible overflow-x: hidden clip and tight text overhang are still caught.
+  const realClipped = body.appendChild(new FakeElement("div", {
+    id: "real-clipped",
+    rect: { left: 0, top: 300, width: 200, height: 16 },
+    scrollWidth: 260,
+    clientWidth: 200,
+    scrollHeight: 16,
+    clientHeight: 16,
+    style: { overflowX: "hidden", overflowY: "hidden", lineHeight: "16px" },
+  }));
+  realClipped.addText("até 07:59", { left: 0, top: 299.5, width: 80, height: 17 });
+  assert.equal(UiProbe.scrollContainers().ok, false);
+  assert.equal(UiProbe.scrollContainers().issues[0].selector, "div#real-clipped");
+  assert.equal(UiProbe.textOverhang().count, 1);
+  assert.equal(UiProbe.textOverhang().candidates[0].selector, "div#real-clipped");
+});
+
+test("ui probe runtime: sweepFocus skips closed dialogs, disabled fieldsets (except first legend) and focus-refusing inert elements", () => {
+  const { UiProbe, document, body, FakeElement } = createProbeHarness();
+  const noRing = { outlineStyle: "none", outlineWidth: "0px" };
+
+  // 1. Closed <dialog> descendant must be excluded before focus attempts.
+  const closedDialog = body.appendChild(new FakeElement("dialog", {
+    id: "closed-dialog",
+    rect: { left: 20, top: 20, width: 320, height: 200 },
+  }));
+  const closedDialogBtn = closedDialog.appendChild(new FakeElement("button", {
+    id: "closed-dialog-btn",
+    rect: { left: 40, top: 40, width: 100, height: 36 },
+    style: noRing,
+  }));
+
+  // Open <dialog open> descendant remains focusable and audited.
+  const openDialog = body.appendChild(new FakeElement("dialog", {
+    id: "open-dialog",
+    attrs: { open: "" },
+    rect: { left: 20, top: 240, width: 320, height: 120 },
+  }));
+  const openDialogBtn = openDialog.appendChild(new FakeElement("button", {
+    id: "open-dialog-btn",
+    rect: { left: 40, top: 260, width: 120, height: 36 },
+  }));
+
+  // 2. Disabled <fieldset>: controls inside first <legend> remain focusable per HTML spec,
+  //    while direct controls, second <legend> controls, and nested disabled controls are skipped.
+  const disabledFs = body.appendChild(new FakeElement("fieldset", {
+    id: "billing-fieldset",
+    disabled: true,
+    rect: { left: 20, top: 380, width: 400, height: 200 },
+  }));
+  const firstLegend = disabledFs.appendChild(new FakeElement("legend", {
+    id: "first-legend",
+    rect: { left: 24, top: 384, width: 200, height: 32 },
+  }));
+  const legendToggle = firstLegend.appendChild(new FakeElement("input", {
+    id: "legend-enable-toggle",
+    rect: { left: 28, top: 388, width: 24, height: 24 },
+  }));
+  const secondLegend = disabledFs.appendChild(new FakeElement("legend", {
+    id: "second-legend",
+    rect: { left: 24, top: 420, width: 200, height: 32 },
+  }));
+  const secondLegendBtn = secondLegend.appendChild(new FakeElement("button", {
+    id: "second-legend-btn",
+    rect: { left: 28, top: 424, width: 100, height: 28 },
+    style: noRing,
+  }));
+  const disabledInput = disabledFs.appendChild(new FakeElement("input", {
+    id: "disabled-card-input",
+    rect: { left: 28, top: 460, width: 240, height: 36 },
+    style: noRing,
+  }));
+  const innerFs = disabledFs.appendChild(new FakeElement("fieldset", {
+    id: "inner-enabled-fieldset",
+    rect: { left: 28, top: 510, width: 300, height: 60 },
+  }));
+  const innerLegend = innerFs.appendChild(new FakeElement("legend", {
+    id: "inner-legend",
+    rect: { left: 32, top: 514, width: 180, height: 28 },
+  }));
+  const innerLegendBtn = innerLegend.appendChild(new FakeElement("button", {
+    id: "inner-legend-btn",
+    rect: { left: 36, top: 516, width: 100, height: 24 },
+    style: noRing,
+  }));
+
+  // 3. Background control that refuses focus (e.g. inert behind an open top-layer modal)
+  //    must be skipped when document.activeElement !== el instead of falsely failing focusRing.
+  const inertBgBtn = body.appendChild(new FakeElement("button", {
+    id: "bg-inert-btn",
+    rect: { left: 460, top: 40, width: 120, height: 40 },
+    style: noRing,
+    refuseFocus: true,
+  }));
+
+  // 4. Ordinary visible focusable control gets audited normally.
+  const activeBtn = body.appendChild(new FakeElement("button", {
+    id: "visible-action",
+    rect: { left: 460, top: 100, width: 120, height: 40 },
+  }));
+
+  document.activeElement = body;
+  const sweep = UiProbe.sweepFocus("body");
+  assert.equal(sweep.ok, true, JSON.stringify(sweep.results));
+  assert.equal(sweep.totalFocusable, 4);
+  assert.equal(sweep.checked, 3);
+  assert.equal(sweep.skippedUnfocusable, 1);
+  assert.equal(sweep.failedCount, 0);
+  assert.deepEqual(
+    Array.from(sweep.results, (r) => r.selector).sort(),
+    ["button#open-dialog-btn", "button#visible-action", "input#legend-enable-toggle"],
+  );
+  assert.equal(activeBtn.lastFocusOptions?.preventScroll, true);
+  assert.equal(closedDialogBtn.focused, false);
+  assert.equal(secondLegendBtn.focused, false);
+  assert.equal(disabledInput.focused, false);
+  assert.equal(innerLegendBtn.focused, false);
+  assert.equal(inertBgBtn.focused, false);
+  assert.equal(openDialogBtn.focused, true);
+  assert.equal(legendToggle.focused, true);
+
+  // A genuinely focusable button with no focus indicator still fails the sweep.
+  const badFocusable = body.appendChild(new FakeElement("button", {
+    id: "missing-ring-btn",
+    rect: { left: 460, top: 160, width: 120, height: 40 },
+    style: noRing,
+  }));
+  const sweepWithFailure = UiProbe.sweepFocus("body");
+  assert.equal(sweepWithFailure.ok, false);
+  assert.equal(sweepWithFailure.checked, 4);
+  assert.equal(sweepWithFailure.skippedUnfocusable, 1);
+  assert.equal(sweepWithFailure.failedCount, 1);
+  assert.equal(sweepWithFailure.results[0].selector, "button#missing-ring-btn");
+  assert.equal(badFocusable.focused, true);
 });

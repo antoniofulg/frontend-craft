@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Frontend Craft
@@ -74,12 +74,12 @@ Reuse current evidence; follow links only when the next decision needs them.
 
 ### Interfaces
 
-- [New interfaces](references/reuse-consistency.md#design-a-new-interface), [variants](references/reuse-consistency.md#compare-variants-when-direction-is-open), [design-to-token mapping](references/reuse-consistency.md#implement-from-a-design-and-map-tokens), [prototypes](references/reuse-consistency.md#prototype-with-production-components) and [annotation review](references/reuse-consistency.md#review-states-top-level).
+- [New interfaces](references/reuse-consistency.md#design-a-new-interface), [variants](references/reuse-consistency.md#compare-variants-when-direction-is-open), [design-to-token mapping](references/reuse-consistency.md#implement-from-a-design-and-map-tokens), [prototypes](references/reuse-consistency.md#prototype-with-production-components), [in-project design playground](references/design-playground.md) and [annotation review](references/reuse-consistency.md#review-states-top-level).
 - [Frontend inventory](references/mapping.md) when requested; verify and maintain affected entries in an existing map per project policy. [Design systems](references/design-systems.md) for system review or evolution; [shared UI](references/shared-ui-patterns.md) for style ownership, migration and safe dead-code removal.
 - [components.md](references/components.md) covers component contracts, collections, decision support, [pending submissions, async recovery and undo](references/components.md#async-state-and-recovery). For API requirements use [backend handoff](references/backend-handoff.md).
-- [interaction-accessibility.md](references/interaction-accessibility.md) covers forms, keyboard, feedback, layers, mobile web, [navigation and drafts](references/interaction-accessibility.md#navigation-and-draft-resilience), localization and UI wording.
+- [interaction-accessibility.md](references/interaction-accessibility.md) covers controls, forms, keyboard, feedback, layers, [navigation and drafts](references/interaction-accessibility.md#navigation-and-draft-resilience) and onboarding/auth. Use [mobile web](references/mobile-web.md) for phone layouts and PWAs, and [UI copy and localization](references/ui-copy-and-localization.md) for content restraint, currency/date formatting and translations.
 - [Dashboards](references/dashboards.md), [charts and maps](references/charts.md), [AI and streaming UI](references/ai-interfaces.md), [loading states](references/performance.md#skeletons-and-loading-states).
-- [Typography, color and dark themes](references/visual-details.md), [imagery and provenance](references/imagery.md), [motion and gestures](references/motion.md), [effect names](references/motion-vocabulary.md), [GPU-heavy effects](references/gpu-effects.md).
+- [Typography, color and dark themes](references/visual-details.md), [imagery and provenance](references/imagery.md), [motion and gestures](references/motion.md), [motion tuning and choreography](references/motion-tuning.md), [effect names](references/motion-vocabulary.md), [GPU-heavy effects](references/gpu-effects.md).
 - [Web platform and browser support](references/web-platform.md), [security boundaries](references/security.md), [performance](references/performance.md), [technical SEO, AI discovery and public launch](references/technical-seo.md).
 - [Review](references/review.md) for critique, [screen repair](references/review.md#repair-a-generated-looking-screen), [redesign parity](references/review.md#prove-redesign-parity) or [stress data](references/review.md#stress-a-real-component). Use relevant journey guidance for landing page and onboarding reviews even without analytics.
 - For recurring user corrections, [offer to record them](references/learn-from-corrections.md#when-it-runs) once. Never persist rules without approval.
@@ -98,9 +98,10 @@ Route native iOS/Android and store QA to `mobile-craft`, video asset production
 to `video-craft`, and recurring editorial operations, clinical fact-checking and
 publishing to `content-ops` when available. Keep web documents inside WebViews,
 page integration and commercial strategy here. If a companion is absent, complete
-the supported part and identify what remains. When using Impeccable, reuse its
-adopted direction, context and inspection pass; leave its artifacts to it. Consult
-UI/UX Pro Max for specific gaps, not to generate a parallel design system.
+the supported part and identify what remains. When using Impeccable, reuse its adopted direction, context and inspection pass
+(including its `clarify` route when copy needs tightening); leave its artifacts to
+it. Consult UI/UX Pro Max only for specific gaps—never let it override the
+project's design system or generate a parallel one.
 
 ## Verify the outcome
 
@@ -112,11 +113,13 @@ the hierarchy survive actual content? Fix observed regressions at their owner an
 recheck. Don't infer propagation from an import or full coverage from a sample.
 
 For interactive work, make a [clean pass](references/build-verification.md#clean-verification-workflow)
-against the user's task. For scrollable or tight layouts, measure [whole focus
-rings at the edges](references/build-verification.md#scroll-geometry-and-edges)
-and full text bounds, not just element visibility. For flows, [visit every
-in-scope step](references/build-verification.md#every-step-of-a-multi-step-flow)
+against the user's task, using [`ui-craft-probe.js`](scripts/ui-craft-probe.js)
+to check motion stepping, [whole focus rings at the edges](references/build-verification.md#scroll-geometry-and-edges),
+horizontal scroll strips and tight-label text bounds instead of trusting the eye
+alone. For flows, [visit every in-scope step](references/build-verification.md#every-step-of-a-multi-step-flow)
 including branches and returns. Try to lose edits through toggles, undo and failure.
+For new screens or flows, [smoke the built bundle](references/build-verification.md#smoke-the-built-bundle)
+when a build exists.
 
 Use [build verification](references/build-verification.md) for the applicable risks:
 [compare binding designs](references/build-verification.md#compare-a-render-with-a-binding-design)

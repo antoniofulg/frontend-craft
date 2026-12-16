@@ -13,16 +13,19 @@
  *     states: [{ id, title, note? }],
  *     story: { title, steps: [{ state, via?, text?, evaluate? }] },   // optional
  *     themes: ['light', 'dark'],                                      // optional
+ *     locales: ['pt-BR', 'en'],                                       // optional
+ *     workbenchUrl: '/__playground',                                  // optional (string or fn)
  *     breakpoints: [{ name: 'Mobile', min: 0 }, ...],                 // optional
  *     labels: {...},                                                  // optional
  *     onChange(current) {}   // render in place; omit to reload the page
  *   })
  *
- * URL parameters: state, step (1-based, follows the story), theme. The first
- * theme is the default and sets <html data-theme>. `via` is the exact text of
- * the real control that leads to a step. A real control calls
- * ReviewDock.goTo(stateId) to follow the story. Keys outside text fields:
- * Left/Right move, Escape collapses, "." hides or shows the dock.
+ * URL parameters: state, step (1-based, follows the story), theme, locale. The
+ * first theme/locale is the default; theme sets <html data-theme> and locale
+ * sets <html lang>. `via` is the exact text of the real control that leads to a
+ * step. A real control calls ReviewDock.goTo(stateId) to follow the story. Keys
+ * outside text fields: Left/Right move, Escape collapses, "." hides or shows
+ * the dock.
  */
 (() => {
   const SIZE = 44;
@@ -40,13 +43,15 @@
     const index = Math.max(0, cfg.states.findIndex((s) => s.id === id));
     const themes = cfg.themes ?? [];
     const theme = themes.includes(params.get('theme')) ? params.get('theme') : themes[0] ?? null;
-    return { state: cfg.states[index], index, step, theme };
+    const locales = cfg.locales ?? [];
+    const locale = locales.includes(params.get('locale')) ? params.get('locale') : locales[0] ?? null;
+    return { state: cfg.states[index], index, step, theme, locale };
   }
 
-  // Other query parameters are kept; the default theme is left out of the URL.
+  // Other query parameters are kept; default theme/locale are left out of the URL.
   function buildSearch(cfg, search, change) {
     const now = resolveState(cfg, search);
-    const next = { state: now.state.id, step: now.step, theme: now.theme, ...change };
+    const next = { state: now.state.id, step: now.step, theme: now.theme, locale: now.locale, ...change };
     const params = new URLSearchParams(search);
     if (next.step !== null) {
       params.set('step', String(next.step + 1));
@@ -57,7 +62,21 @@
     }
     if (next.theme && next.theme !== cfg.themes?.[0]) params.set('theme', next.theme);
     else params.delete('theme');
+    if (next.locale && next.locale !== cfg.locales?.[0]) params.set('locale', next.locale);
+    else params.delete('locale');
     return `?${params}`;
+  }
+
+  // Resolve an optional workbench return URL while preserving the active search params.
+  function resolveWorkbenchUrl(cfg, search, now) {
+    if (!cfg.workbenchUrl) return null;
+    if (typeof cfg.workbenchUrl === 'function') return cfg.workbenchUrl(now, search);
+    const base = String(cfg.workbenchUrl);
+    const [path, existing] = base.split('?');
+    const merged = new URLSearchParams(existing || '');
+    for (const [k, v] of new URLSearchParams(search)) merged.set(k, v);
+    const q = merged.toString();
+    return q ? `${path}?${q}` : path;
   }
 
   // Following a real control advances or rewinds the story when the target is
@@ -79,7 +98,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { resolveState, buildSearch, followTarget, dockPosition };
+    module.exports = { resolveState, buildSearch, followTarget, dockPosition, resolveWorkbenchUrl };
   }
   if (typeof window === 'undefined' || window.self !== window.top || window.ReviewDock) return;
 
@@ -95,6 +114,8 @@
     evaluate: 'What to evaluate',
     via: 'via',
     theme: 'Theme',
+    locale: 'Locale',
+    workbench: 'Workbench',
     viewport: 'Viewport',
     resizeHint: 'Real window width. Resize the pane or emulate a device to change it.',
     copy: 'Copy link',
@@ -156,7 +177,9 @@
     .size { font-variant-numeric: tabular-nums; font-weight: 600; margin-bottom: 6px; }
     .hint { color: #a8a8a8; font-size: 12px; margin-top: 6px; }
     .foot { display: flex; gap: 6px; margin-top: 14px; }
-    .foot button { flex: 1; height: 32px; border-radius: 8px; background: #262626; }
+    .foot button, .foot a { flex: 1; height: 32px; border-radius: 8px; background: #262626;
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+    .foot a:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
     .toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); background: #161616;
       border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
     .toast[hidden] { display: none; }
@@ -209,6 +232,7 @@
   function apply() {
     const now = current();
     if (now.theme) document.documentElement.dataset.theme = now.theme;
+    if (now.locale) document.documentElement.lang = now.locale;
     cfg.onChange?.(now);
     render();
   }
@@ -260,6 +284,9 @@
         ${cfg.themes?.length > 1 ? `<h2>${esc(L.theme)}</h2><div class="chips">${cfg.themes
           .map((t) => `<button class="chip" data-act="theme" data-value="${esc(t)}" data-key="theme-${esc(t)}" aria-pressed="${t === now.theme}">${esc(t)}</button>`)
           .join('')}</div>` : ''}
+        ${cfg.locales?.length > 1 ? `<h2>${esc(L.locale)}</h2><div class="chips">${cfg.locales
+          .map((loc) => `<button class="chip" data-act="locale" data-value="${esc(loc)}" data-key="locale-${esc(loc)}" aria-pressed="${loc === now.locale}">${esc(loc)}</button>`)
+          .join('')}</div>` : ''}
         <h2>${esc(L.viewport)}</h2>
         <div class="size">${innerWidth} × ${innerHeight}${active ? ` · ${esc(active.name)}` : ''}</div>
         <div class="chips">${(cfg.breakpoints ?? [])
@@ -267,6 +294,7 @@
           .join('')}</div>
         <div class="hint">${esc(L.resizeHint)}</div>
         <div class="foot">
+          ${cfg.workbenchUrl ? `<a href="${esc(resolveWorkbenchUrl(cfg, location.search, now))}" data-key="workbench">${esc(L.workbench)}</a>` : ''}
           <button data-act="copy" data-key="copy">${esc(L.copy)}</button>
           <button data-act="hide" data-key="hide">${esc(L.hide)}</button>
         </div>
@@ -357,6 +385,7 @@
       if (act === 'step') go({ step: Number(value) });
       if (act === 'state') go({ state: value, step: null });
       if (act === 'theme') go({ theme: value });
+      if (act === 'locale') go({ locale: value });
       if (act === 'hide') setHidden(true);
       if (act === 'collapse') {
         setOpen(false);

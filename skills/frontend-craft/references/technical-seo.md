@@ -302,7 +302,7 @@ report gaps.
 | Consent | Non-essential cookies and analytics wait for consent where the applicable law requires it; a site without them has nothing to gate. A consent banner keeps the primary action and [focus](interaction-accessibility.md#controls-and-navigation) reachable |
 | Measurement | Analytics records the conversion events the [measurement contract](gtm-measurement.md#establish-the-measurement-contract) names, verified by firing them |
 | Forms and completion | Errors, success and the post-submit next step follow [completion](checkout.md#verify-completion-not-merely-clicks) |
-| Media and mobile | Alternative text per [imagery delivery](imagery.md#prepare-and-inspect-delivery); the narrow-viewport and [mobile web](interaction-accessibility.md#mobile-web) checks pass |
+| Media and mobile | Alternative text per [imagery delivery](imagery.md#prepare-and-inspect-delivery); the narrow-viewport and [mobile web](mobile-web.md#mobile-web) checks pass |
 
 A fixed CTA position, a sticky mobile CTA or a full-page loading screen is not a
 readiness item; judge those through [landing pages](landing-pages.md) and

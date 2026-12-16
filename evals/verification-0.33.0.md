@@ -23,7 +23,7 @@ Deliberately excluded to preserve Frontend Craft's contracts:
 - Defaulting to GSAP when no library is specified (conflicts with the
   [smallest-mechanism ladder](../skills/frontend-craft/references/motion.md#implement-the-smallest-mechanism)).
 - Proactive `will-change: transform` on animating elements (conflicts with the
-  diagnosed [layer hand-off](../skills/frontend-craft/references/motion.md#diagnose-dropped-frames)
+  diagnosed [layer hand-off](../skills/frontend-craft/references/motion-tuning.md#diagnose-dropped-frames)
   rule).
 - Scroll hijacking (`ScrollSmoother` / `scrollerProxy`) as a general pattern.
 - GSAP API syntax tables, `gsap.utils.*` catalogs, plugin option tables and

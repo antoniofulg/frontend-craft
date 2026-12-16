@@ -194,13 +194,24 @@
     },
     "motion.md": {
       "should_route": [
-        "Choreograph the staggered enter and exit transitions for our command palette and ensure everything stays within the 60fps frame budget.",
-        "Diagnose why our sticky header transition stutters during scroll and replace layout-thrashing properties.",
+        "Make our native dialog and inline warning notice enter, exit, and change steps smoothly without snapping layout or leaking backdrop animations under reduced motion.",
+        "Fix mid-flight click reversal on our accordion and ensure discrete tab swaps stay inside the 60fps frame budget.",
         "Strip excessive animations out of our settings pages while keeping purposeful focus and reduced-motion fallbacks."
       ],
       "should_not_route": [
         "Explain what a shared-element morph versus a FLIP transition is called in motion terminology.",
         "Audit our Next.js production JS bundle size and slow TTFB on the marketing homepage."
+      ]
+    },
+    "motion-tuning.md": {
+      "should_route": [
+        "Choreograph the staggered enter and exit transitions for our command palette and coordinate scroll-driven CSS timelines.",
+        "Diagnose why our sticky header transition stutters during scroll and replace layout-thrashing properties.",
+        "Wire GSAP ScrollTrigger and SplitText cleanly without breaking screen readers or leaking inline styles on unmount."
+      ],
+      "should_not_route": [
+        "Explain what a shared-element morph versus a FLIP transition is called in motion terminology.",
+        "Fix a simple native dialog closing abruptly without a fade-out transition."
       ]
     },
     "commercial-strategy.md": {
@@ -227,13 +238,46 @@
     },
     "interaction-accessibility.md": {
       "should_route": [
-        "Fix iOS Safari input auto-zoom, sticky hover states, and virtual-keyboard overlap on our mobile checkout form.",
+        "Preserve unsaved form drafts across tab switches and browser Back navigation while blocking duplicate submits.",
         "Audit keyboard navigation, focus restoration, and ARIA semantics on our composite combobox and nested submenus.",
-        "Strip decorative AI-slop status badges and tighten empty-state copy across our import screen without restyling it."
+        "Review our passkey sign-in, session expiry re-authentication, and form error announcements for screen readers."
       ],
       "should_not_route": [
         "Audit our JavaScript bundle chunks and Core Web Vitals LCP regression.",
         "Draft a cold outbound cadence and deliverability checklist for SDRs."
+      ]
+    },
+    "mobile-web.md": {
+      "should_route": [
+        "Fix iOS Safari input auto-zoom, sticky hover states, and virtual-keyboard overlap on our mobile checkout form.",
+        "Our installed PWA has no back button in standalone mode and clips bottom actions behind the iOS home indicator.",
+        "Stop horizontal tab strips from triggering scroll chaining and Android Back while a full-screen sheet is open."
+      ],
+      "should_not_route": [
+        "Audit our native SwiftUI App Store submission for PrivacyInfo.xcprivacy and Dynamic Type AX5.",
+        "Audit our JavaScript bundle chunks and Core Web Vitals LCP regression."
+      ]
+    },
+    "ui-copy-and-localization.md": {
+      "should_route": [
+        "Strip decorative AI-slop status badges and tighten empty-state copy across our import screen without restyling it.",
+        "Format multi-currency ranges, overnight opening hours (18:00-02:00), and pluralized counts consistently across PT-BR and EN.",
+        "Audit our translation catalogs for hardcoded JS error strings, missing locale keys, and broken Arabic letter-spacing."
+      ],
+      "should_not_route": [
+        "Rewrite our landing page hero headline and pricing copy to improve B2B conversion.",
+        "Fix keyboard focus trapping inside a modal dialog."
+      ]
+    },
+    "design-playground.md": {
+      "should_route": [
+        "Set up a reusable dev-only mini design tool inside our app so we can switch real component states, mobile/tablet/desktop viewports, themes and open fullscreen for browser annotations.",
+        "Different agents keep building separate prototype shells in this repo—standardize one canonical playground registry and point every agent to it.",
+        "Add the new checkout error and empty states to our existing project playground using the real production components without hitting live APIs."
+      ],
+      "should_not_route": [
+        "Audit our production bundle's Core Web Vitals LCP regression.",
+        "Write a cold outbound email sequence for enterprise buyers."
       ]
     },
     "performance.md": {

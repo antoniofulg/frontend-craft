@@ -37,6 +37,27 @@
   const CLIP_OVERFLOW = new Set(['hidden', 'clip', 'scroll', 'auto']);
   const SCROLL_OVERFLOW = new Set(['scroll', 'auto']);
   const CONTAIN_CLIP_RE = /\b(paint|strict|content)\b/;
+  const ZERO_CLIP_RE = /^rect\(\s*0(?:px)?[\s,]+0(?:px)?[\s,]+0(?:px)?[\s,]+0(?:px)?\s*\)$/i;
+  const FULL_CLIP_PATH_RE = /^inset\(\s*(?:(?:5[0-9]|[6-9][0-9]|100)(?:\.\d+)?%)(?:\s+(?:(?:5[0-9]|[6-9][0-9]|100)(?:\.\d+)?%)){0,3}\s*\)$|^polygon\(\s*0(?:px|%)?\s+0(?:px|%)?(?:\s*,\s*0(?:px|%)?\s+0(?:px|%)?)*\s*\)$|^circle\(\s*0(?:px|%)?(?:\s+at\s+[^)]+)?\s*\)$/i;
+  const GEOM_AXES = ['left', 'top', 'width', 'height'];
+  const KEYFRAME_META_KEYS = new Set(['offset', 'computedOffset', 'easing', 'composite']);
+  const PAINT_ONLY_PROPS = new Set([
+    'opacity', 'color', 'backgroundColor', 'borderColor',
+    'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
+    'outlineColor', 'fill', 'stroke', 'boxShadow', 'textShadow',
+    'filter', 'backdropFilter', 'clipPath', 'mask', 'maskImage',
+  ]);
+  const CONTENT_TRANSITION_PROPS = new Set([
+    'opacity', 'transform', 'translate', 'scale', 'rotate',
+    'clipPath', 'filter', 'backdropFilter', 'mask', 'maskImage',
+  ]);
+  const NATIVE_INTERACTIVE_TAGS = new Set(['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'SUMMARY']);
+  const INTERACTIVE_ROLES = new Set([
+    'button', 'link', 'checkbox', 'radio', 'switch', 'tab',
+    'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option',
+    'slider', 'spinbutton', 'textbox', 'searchbox', 'combobox',
+    'listbox', 'treeitem', 'gridcell',
+  ]);
   const FOCUSABLE_SELECTOR = [
     'a[href]', 'button', 'input', 'select', 'textarea', 'summary',
     '[tabindex]', '[contenteditable=""]', '[contenteditable="true"]',
@@ -54,6 +75,28 @@
     const m = String(color).match(/rgba?\([^,]+,[^,]+,[^,]+(?:,|\/)\s*([0-9.]+)\s*\)/i);
     return m ? parseFloat(m[1]) === 0 : false;
   };
+  const toCamel = (prop) => String(prop).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+
+  // Detect standard visually-hidden / screen-reader utility styling (.sr-only, clip: rect(0,0,0,0),
+  // clip-path: inset(50%), or 1px x 1px clipped out-of-flow boxes).
+  function isVisuallyHiddenStyle(style = {}, rect = null) {
+    if (!style || typeof style !== 'object') return false;
+    if (style.display === 'none' || style.visibility === 'hidden') return true;
+    const clip = String(style.clip || '').trim();
+    const clipPath = String(style.clipPath || '').trim();
+    const pos = style.position || 'static';
+    const hasStyleDims = style.width != null && style.height != null;
+    const tiny = rect
+      ? (rect.width <= 2 && rect.height <= 2)
+      : (hasStyleDims && px(style.width) <= 2 && px(style.height) <= 2);
+    if (ZERO_CLIP_RE.test(clip) && (pos === 'absolute' || pos === 'fixed' || tiny)) return true;
+    if (FULL_CLIP_PATH_RE.test(clipPath)) return true;
+    const ox = style.overflowX || style.overflow || 'visible';
+    const oy = style.overflowY || style.overflow || 'visible';
+    const clipsBoth = CLIP_OVERFLOW.has(ox) && CLIP_OVERFLOW.has(oy);
+    if (tiny && clipsBoth && (pos === 'absolute' || pos === 'fixed')) return true;
+    return false;
+  }
 
   // Parse non-inset CSS box-shadow strings to find maximum outward halo (blur + spread + |offset|).
   function parseOutwardShadowHalo(boxShadow) {
@@ -139,7 +182,35 @@
       clipAncestors = [],
       overlays = [],
       tolerance = DEFAULT_TOLERANCE,
+      inTopLayer = false,
+      programmaticAnchor = false,
     } = input;
+
+    if (programmaticAnchor) {
+      const borderBox = rect ? {
+        left: round(rect.left),
+        top: round(rect.top),
+        right: round(rect.right),
+        bottom: round(rect.bottom),
+        width: round(rect.width),
+        height: round(rect.height),
+      } : null;
+      return {
+        ok: true,
+        selector,
+        programmaticAnchor: true,
+        hasVisibleIndicator: false,
+        isInset: false,
+        borderBox,
+        paintedBox: borderBox,
+        haloPx: 0,
+        visibleRatio: borderBox && borderBox.width > 0 && borderBox.height > 0 ? 1 : 0,
+        viewportClip: null,
+        ancestorClips: [],
+        overlayClips: [],
+        failures: [],
+      };
+    }
 
     if (!rect || rect.width <= 0 || rect.height <= 0) {
       return {
@@ -226,6 +297,7 @@
 
     const overlayClips = [];
     for (const ov of overlays) {
+      if (inTopLayer && (ov.outsideTopLayer || ov.inSameTopLayer === false)) continue;
       const overlap = intersectionArea(paintedBox, ov.rect);
       if (overlap > tolerance) {
         overlayClips.push({
@@ -274,6 +346,9 @@
   }
 
   function evaluateScrollContainer(metrics = {}) {
+    if (metrics.visuallyHidden || isVisuallyHiddenStyle(metrics.style, metrics.rect)) {
+      return [];
+    }
     const {
       selector = '(unknown)',
       overflowX = 'visible',
@@ -326,6 +401,9 @@
   }
 
   function evaluateTextRange(input = {}) {
+    if (input.visuallyHidden || isVisuallyHiddenStyle(input.style, input.boxRect)) {
+      return null;
+    }
     const {
       selector = '(text)',
       text = '',
@@ -374,8 +452,15 @@
   // Classify layout movement across before -> steppedFrames -> after.
   function classifyLayoutTransition(beforeMap, steppedFrames, afterMap, options = {}) {
     const movePx = options.movePx ?? DEFAULT_MOVE_PX;
-    const animatedKeys = new Set(options.animatedKeys || []);
+    const legacyAnimatedKeys = new Set(options.animatedKeys || []);
+    const paintAnimatedKeys = new Set(options.paintAnimatedKeys || []);
+    const contentAnimatedKeys = new Set(options.contentAnimatedKeys || []);
+    const frames = Array.isArray(steppedFrames) ? steppedFrames : [];
+    const endFrame = options.preFinishFrame !== undefined
+      ? options.preFinishFrame
+      : (frames.length >= 2 ? frames[frames.length - 1] : null);
     const animated = [];
+    const contentTransitions = [];
     const snapped = [];
     const unchanged = [];
 
@@ -386,12 +471,6 @@
       Math.abs(a.width - b.width),
       Math.abs(a.height - b.height),
     );
-    const visualDelta = (a, b) => (
-      dist(a.rect, b.rect) >= movePx
-      || Math.abs((a.opacity ?? 1) - (b.opacity ?? 1)) >= 0.05
-      || (a.transform || 'none') !== (b.transform || 'none')
-    );
-
     const ownVisualDelta = (a, b) => (
       Math.abs(a.rect.width - b.rect.width) >= movePx
       || Math.abs(a.rect.height - b.rect.height) >= movePx
@@ -399,28 +478,132 @@
       || (a.transform || 'none') !== (b.transform || 'none')
     );
 
+    const hasAxisIntermediate = (beforeVal, afterVal, samples, axis) => {
+      const delta = Math.abs(afterVal - beforeVal);
+      if (delta < movePx) return true;
+      const lo = Math.min(beforeVal, afterVal);
+      const hi = Math.max(beforeVal, afterVal);
+      const tol = Math.min(movePx, delta * 0.25);
+      for (const sample of samples) {
+        const v = sample.rect[axis];
+        if (v >= lo + tol && v <= hi - tol) return true;
+      }
+      return false;
+    };
+
+    const hasGeometricContinuity = (before, samples, after) => {
+      if (!before || !after || samples.length === 0) return false;
+      let hadChangedAxis = false;
+      for (const axis of GEOM_AXES) {
+        if (Math.abs(after.rect[axis] - before.rect[axis]) >= movePx) {
+          hadChangedAxis = true;
+          if (!hasAxisIntermediate(before.rect[axis], after.rect[axis], samples, axis)) {
+            return false;
+          }
+        }
+      }
+      return hadChangedAxis;
+    };
+
+    const hasVisualTransition = (before, samples, after) => {
+      if (!before || !after || samples.length === 0) return false;
+      const opChanged = Math.abs((before.opacity ?? 1) - (after.opacity ?? 1)) >= 0.05;
+      const trChanged = (before.transform || 'none') !== (after.transform || 'none');
+      for (const sample of samples) {
+        const opDiffBefore = Math.abs((sample.opacity ?? 1) - (before.opacity ?? 1)) >= 0.05;
+        const opDiffAfter = Math.abs((sample.opacity ?? 1) - (after.opacity ?? 1)) >= 0.05;
+        if (opDiffBefore && opDiffAfter) return true;
+        const trDiffBefore = (sample.transform || 'none') !== (before.transform || 'none');
+        const trDiffAfter = (sample.transform || 'none') !== (after.transform || 'none');
+        if (trDiffBefore && trDiffAfter) return true;
+      }
+      if (!opChanged && !trChanged) {
+        for (const sample of samples) {
+          if (Math.abs((sample.opacity ?? 1) - (before.opacity ?? 1)) >= 0.05) return true;
+          if ((sample.transform || 'none') !== (before.transform || 'none')) return true;
+        }
+      }
+      return false;
+    };
+
     for (const key of allKeys) {
       const before = beforeMap[key] || null;
       const after = afterMap[key] || null;
-      const changeKind = !before ? 'appeared' : !after ? 'removed' : (dist(before.rect, after.rect) >= movePx ? 'moved-or-resized' : null);
-      if (!changeKind) {
-        unchanged.push(key);
+      const samples = frames.map((frame) => frame[key] || null).filter(Boolean);
+      const endSample = endFrame ? (endFrame[key] || null) : null;
+      const geomDeltaPx = before && after ? round(dist(before.rect, after.rect)) : null;
+
+      // Detect sudden post-finish / cleanup geometry jumps (e.g. releasing an explicit height to auto).
+      let cleanupDeltaPx = null;
+      if (after && endFrame) {
+        if (endSample) {
+          const d = round(dist(endSample.rect, after.rect));
+          if (d >= movePx) cleanupDeltaPx = d;
+        } else if (samples.length > 0) {
+          cleanupDeltaPx = round(Math.max(after.rect.width, after.rect.height));
+        }
+      }
+
+      if (cleanupDeltaPx != null) {
+        snapped.push({
+          key,
+          selector: after.selector,
+          changeKind: 'cleanup-snap',
+          deltaPx: geomDeltaPx,
+          cleanupDeltaPx,
+        });
         continue;
       }
 
-      const samples = (steppedFrames || []).map((frame) => frame[key] || null).filter(Boolean);
-      let sawIntermediate = animatedKeys.has(key);
-      if (!sawIntermediate && before && after && samples.length > 0) {
-        // Must pass through a genuinely intermediate state distinct from both before and after.
-        for (const sample of samples) {
-          if (visualDelta(sample, before) && visualDelta(sample, after)) {
-            sawIntermediate = true;
-            break;
-          }
+      const changeKind = !before ? 'appeared' : !after ? 'removed' : (dist(before.rect, after.rect) >= movePx ? 'moved-or-resized' : null);
+      if (!changeKind) {
+        // Stable-bounds element: distinguish in-place content transitions from truly unchanged elements.
+        const inPlaceTransition = hasVisualTransition(before, samples, after)
+          || contentAnimatedKeys.has(key);
+        if (inPlaceTransition) {
+          const entry = {
+            key,
+            selector: after.selector,
+            changeKind: 'content-transition',
+            deltaPx: 0,
+          };
+          animated.push(entry);
+          contentTransitions.push(entry);
+        } else {
+          unchanged.push(key);
         }
-      } else if (!sawIntermediate && (!before || !after) && samples.length >= 2) {
-        // For appeared/removed elements, their own size, opacity or transform must progress
-        // (merely shifting top/left because a sibling animated above them does not animate entry).
+        continue;
+      }
+
+      if (changeKind === 'moved-or-resized') {
+        if (hasGeometricContinuity(before, samples, after)) {
+          animated.push({
+            key,
+            selector: after.selector,
+            changeKind: 'moved-or-resized',
+            deltaPx: geomDeltaPx,
+          });
+        } else {
+          const sawNonGeometric = paintAnimatedKeys.has(key)
+            || contentAnimatedKeys.has(key)
+            || legacyAnimatedKeys.has(key)
+            || hasVisualTransition(before, samples, after);
+          const entry = {
+            key,
+            selector: after.selector,
+            changeKind: sawNonGeometric ? 'layout-snap' : 'moved-or-resized',
+            deltaPx: geomDeltaPx,
+          };
+          if (sawNonGeometric) entry.reason = 'paint-only-transition';
+          snapped.push(entry);
+        }
+        continue;
+      }
+
+      // For appeared/removed elements, their own size, opacity or transform must progress
+      // (unrelated animations on ancestors or siblings never exempt them).
+      let sawIntermediate = false;
+      if (samples.length >= 2) {
         const first = samples[0];
         for (let i = 1; i < samples.length; i += 1) {
           if (ownVisualDelta(first, samples[i])) {
@@ -434,7 +617,7 @@
         key,
         selector: (after || before).selector,
         changeKind,
-        deltaPx: before && after ? round(dist(before.rect, after.rect)) : null,
+        deltaPx: null,
       };
       if (sawIntermediate) animated.push(entry);
       else snapped.push(entry);
@@ -443,9 +626,11 @@
     return {
       ok: snapped.length === 0,
       animatedCount: animated.length,
+      contentTransitionCount: contentTransitions.length,
       snappedCount: snapped.length,
       unchangedCount: unchanged.length,
       animated,
+      contentTransitions,
       snapped,
     };
   }
@@ -479,7 +664,14 @@
     }
     if (report.motion && report.motion.snappedCount > 0) {
       for (const item of report.motion.snapped || []) {
-        defaultFindings.push(`unanimated ${item.changeKind} on ${item.selector}${item.deltaPx != null ? ` (${item.deltaPx}px)` : ''}`);
+        if (item.changeKind === 'cleanup-snap') {
+          const pxVal = item.cleanupDeltaPx ?? item.deltaPx;
+          defaultFindings.push(`post-finish cleanup-snap on ${item.selector}${pxVal != null ? ` (${pxVal}px)` : ''}`);
+        } else if (item.changeKind === 'layout-snap') {
+          defaultFindings.push(`layout-snap during paint-only transition on ${item.selector}${item.deltaPx != null ? ` (${item.deltaPx}px)` : ''}`);
+        } else {
+          defaultFindings.push(`unanimated ${item.changeKind} on ${item.selector}${item.deltaPx != null ? ` (${item.deltaPx}px)` : ''}`);
+        }
       }
     }
     if (report.hoverShift && report.hoverShift.shifted?.length) {
@@ -575,6 +767,87 @@
     });
   }
 
+  function isTopLayerElement(el) {
+    if (!el || el.nodeType !== 1 || typeof el.matches !== 'function') return false;
+    try {
+      if (el.matches('dialog:modal')) return true;
+    } catch (_) { /* unsupported pseudo-class */ }
+    try {
+      if (el.matches('[popover]:popover-open')) return true;
+    } catch (_) { /* unsupported pseudo-class */ }
+    return false;
+  }
+
+  function findTopLayerContainer(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (isTopLayerElement(cur)) return cur;
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function isVisuallyHidden(el, cache = null) {
+    if (!el || el.nodeType !== 1 || el === document.documentElement) return false;
+    if (cache && cache.has(el)) return cache.get(el);
+    const style = getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    const hidden = isVisuallyHiddenStyle(style, rect)
+      || (el.parentElement ? isVisuallyHidden(el.parentElement, cache) : false);
+    if (cache) cache.set(el, hidden);
+    return hidden;
+  }
+
+  function isInteractiveControl(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = String(el.tagName || '').toUpperCase();
+    if (NATIVE_INTERACTIVE_TAGS.has(tag)) return true;
+    if (tag === 'A' && typeof el.hasAttribute === 'function' && el.hasAttribute('href')) return true;
+    if ((tag === 'AUDIO' || tag === 'VIDEO') && typeof el.hasAttribute === 'function' && el.hasAttribute('controls')) return true;
+    if (el.isContentEditable) return true;
+    const ce = typeof el.getAttribute === 'function' ? el.getAttribute('contenteditable') : null;
+    if (ce === '' || ce === 'true') return true;
+    const role = typeof el.getAttribute === 'function' ? String(el.getAttribute('role') || '').trim().toLowerCase() : '';
+    return INTERACTIVE_ROLES.has(role);
+  }
+
+  function isProgrammaticFocusAnchor(el) {
+    if (!el || el.nodeType !== 1 || isInteractiveControl(el)) return false;
+    const raw = typeof el.getAttribute === 'function' ? el.getAttribute('tabindex') : null;
+    if (raw === null) return false;
+    const n = Number(raw);
+    return Number.isFinite(n) && n < 0;
+  }
+
+  function findCommonAncestor(a, b) {
+    const seen = new Set();
+    let cur = a;
+    while (cur) {
+      seen.add(cur);
+      cur = cur.parentElement;
+    }
+    cur = b;
+    while (cur) {
+      if (seen.has(cur)) return cur;
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function getStackingZIndex(el, stopAt) {
+    let z = null;
+    let cur = el;
+    while (cur && cur !== stopAt) {
+      const style = getComputedStyle(cur);
+      const parsed = parseInt(style.zIndex, 10);
+      if (Number.isFinite(parsed) && style.position !== 'static') {
+        z = parsed;
+      }
+      cur = cur.parentElement;
+    }
+    return z;
+  }
+
   function getClippingAncestors(el) {
     const ancestors = [];
     let cur = el.parentElement;
@@ -605,6 +878,8 @@
           clipsY,
         });
       }
+      // Top-layer containers escape ancestor overflow/contain clipping outside themselves.
+      if (isTopLayerElement(cur)) break;
       cur = cur.parentElement;
     }
     return ancestors;
@@ -613,14 +888,24 @@
   function getOverlappingFixedOverlays(target) {
     const overlays = [];
     const targetRect = target.getBoundingClientRect();
+    const targetTopLayer = findTopLayerContainer(target);
     for (const el of document.querySelectorAll('*')) {
       if (el === target || el.contains(target) || target.contains(el)) continue;
+      // Top-layer modals/popovers sit above page-level sticky/fixed bars outside them.
+      if (targetTopLayer && !targetTopLayer.contains(el)) continue;
       const style = getComputedStyle(el);
       if (style.position !== 'fixed' && style.position !== 'sticky') continue;
       if (style.visibility === 'hidden' || style.display === 'none' || parseFloat(style.opacity) === 0) continue;
       if (style.pointerEvents === 'none' && parseFloat(style.opacity) < 0.05) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) continue;
+      if (isVisuallyHiddenStyle(style, rect)) continue;
+      const common = findCommonAncestor(target, el);
+      const targetZ = getStackingZIndex(target, common);
+      const overlayZ = getStackingZIndex(el, common);
+      if (targetZ !== null && ((overlayZ !== null && targetZ > overlayZ) || (overlayZ === null && targetZ > 0))) {
+        continue;
+      }
       if (intersectionArea(targetRect, rect) > DEFAULT_TOLERANCE) {
         overlays.push({ selector: describe(el), position: style.position, rect });
       }
@@ -652,15 +937,51 @@
       viewport: { width: window.innerWidth, height: window.innerHeight },
       clipAncestors: getClippingAncestors(el),
       overlays: getOverlappingFixedOverlays(el),
+      inTopLayer: Boolean(findTopLayerContainer(el)),
+      programmaticAnchor: isProgrammaticFocusAnchor(el),
     });
   }
 
+  function isInsideDisabledFieldset(el) {
+    if (!el || typeof el.closest !== 'function') return false;
+    let cur = el.parentElement;
+    while (cur && cur.nodeType === 1) {
+      const fs = typeof cur.closest === 'function' ? cur.closest('fieldset:disabled') : null;
+      if (!fs) return false;
+      let firstLegend = null;
+      const children = fs.children || [];
+      for (let i = 0; i < children.length; i += 1) {
+        if (String(children[i].tagName || '').toUpperCase() === 'LEGEND') {
+          firstLegend = children[i];
+          break;
+        }
+      }
+      const inFirstLegend = Boolean(
+        firstLegend && (firstLegend === el || (typeof firstLegend.contains === 'function' && firstLegend.contains(el))),
+      );
+      if (!inFirstLegend) return true;
+      cur = fs.parentElement;
+    }
+    return false;
+  }
+
   function isVisibleFocusable(el) {
-    if (el.disabled || el.closest('[inert], [hidden]')) return false;
-    const tabIndex = el.getAttribute('tabindex');
-    if (tabIndex !== null && Number(tabIndex) < 0) return false;
+    if (el.disabled) return false;
+    if (typeof el.closest === 'function') {
+      if (el.closest('[inert], [hidden]')) return false;
+      const closedDialog = el.closest('dialog:not([open])');
+      if (closedDialog && !isTopLayerElement(closedDialog)) return false;
+      if (isInsideDisabledFieldset(el)) return false;
+    }
+    if (isProgrammaticFocusAnchor(el)) return false;
+    const tabIndex = typeof el.getAttribute === 'function' ? el.getAttribute('tabindex') : null;
+    if (tabIndex !== null) {
+      const n = Number(tabIndex);
+      if (!Number.isFinite(n) || n < 0) return false;
+    }
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden') return false;
+    if (isVisuallyHidden(el)) return false;
     const rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0;
   }
@@ -695,8 +1016,23 @@
     }
 
     const results = [];
+    let skippedUnfocusable = 0;
     for (const el of targets) {
-      el.focus({ preventScroll: false });
+      if (typeof el.scrollIntoView === 'function') {
+        try {
+          el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+        } catch (_) { /* ignore */ }
+      }
+      try {
+        el.focus({ preventScroll: true });
+      } catch (_) {
+        skippedUnfocusable += 1;
+        continue;
+      }
+      if (document.activeElement !== el) {
+        skippedUnfocusable += 1;
+        continue;
+      }
       results.push(focusRing(el));
     }
 
@@ -710,6 +1046,7 @@
       ok: failed.length === 0,
       totalFocusable: focusables.length,
       checked: results.length,
+      skippedUnfocusable,
       failedCount: failed.length,
       results: failed.length ? failed : results.slice(0, 10),
     };
@@ -721,10 +1058,12 @@
     const docOverflowPx = Math.max(0, round(document.documentElement.scrollWidth - window.innerWidth));
     const issues = [];
     const horizontalStrips = [];
+    const hiddenCache = new Map();
 
     for (const el of [document.documentElement, ...rootEl.querySelectorAll('*')]) {
       const style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
+      if (el !== document.documentElement && isVisuallyHidden(el, hiddenCache)) continue;
       const borderY = px(style.borderTopWidth) + px(style.borderBottomWidth);
       const isHorizontalStrip = SCROLL_OVERFLOW.has(style.overflowX) && el.scrollWidth > el.clientWidth + 1;
       if (isHorizontalStrip) {
@@ -766,6 +1105,7 @@
     const rootEl = resolveRoot(root);
     if (!rootEl) throw new Error('UiProbe.textOverhang: root not found');
     const candidates = [];
+    const hiddenCache = new Map();
     const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode()) && candidates.length < limit) {
@@ -774,6 +1114,7 @@
       if (!el) continue;
       const style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
+      if (isVisuallyHidden(el, hiddenCache)) continue;
       const clipsX = CLIP_OVERFLOW.has(style.overflowX);
       const clipsY = CLIP_OVERFLOW.has(style.overflowY);
       const lineHeight = px(style.lineHeight);
@@ -832,6 +1173,21 @@
 
   const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 16));
 
+  function getAnimatedProperties(anim) {
+    const props = new Set();
+    if (typeof anim?.transitionProperty === 'string' && anim.transitionProperty) {
+      props.add(toCamel(anim.transitionProperty));
+    }
+    const keyframes = typeof anim?.effect?.getKeyframes === 'function' ? anim.effect.getKeyframes() : [];
+    for (const kf of keyframes || []) {
+      if (!kf || typeof kf !== 'object') continue;
+      for (const k of Object.keys(kf)) {
+        if (!KEYFRAME_META_KEYS.has(k)) props.add(toCamel(k));
+      }
+    }
+    return [...props];
+  }
+
   async function stepAnimations(actionFn, { root = 'body', steps = [0, 0.25, 0.5, 0.75, 1] } = {}) {
     const env = environment();
     const before = captureRects(root);
@@ -842,15 +1198,24 @@
 
     const allAnims = document.getAnimations ? document.getAnimations() : [];
     const activeAnims = allAnims.filter((a) => !preAnims.has(a) || a.playState === 'running');
-    const animatedKeys = new Set();
+    const paintAnimatedKeys = new Set();
+    const contentAnimatedKeys = new Set();
 
     const steppedFrames = [];
+    let preFinishFrame = null;
     if (activeAnims.length > 0) {
       const timings = activeAnims.map((anim) => {
         const target = anim.effect?.target;
         if (target && target.nodeType === 1) {
-          animatedKeys.add(keyOf(target));
-          for (const child of target.querySelectorAll('*')) animatedKeys.add(keyOf(child));
+          // Record direct animation targets only; never exempt ancestors or descendants.
+          const props = getAnimatedProperties(anim);
+          const key = keyOf(target);
+          if (props.some((p) => CONTENT_TRANSITION_PROPS.has(p))) {
+            contentAnimatedKeys.add(key);
+          }
+          if (props.length > 0 && props.every((p) => PAINT_ONLY_PROPS.has(p))) {
+            paintAnimatedKeys.add(key);
+          }
         }
         const computed = anim.effect?.getComputedTiming?.() || {};
         const endTime = Number.isFinite(computed.endTime) && computed.endTime > 0 ? computed.endTime : 300;
@@ -865,6 +1230,15 @@
         steppedFrames.push(captureRects(root));
       }
 
+      if (steps.length > 0 && steps[steps.length - 1] === 1) {
+        preFinishFrame = steppedFrames[steppedFrames.length - 1];
+      } else {
+        for (const { anim, endTime } of timings) {
+          try { anim.currentTime = endTime; } catch (_) { /* ignore */ }
+        }
+        preFinishFrame = captureRects(root);
+      }
+
       for (const { anim, endTime } of timings) {
         try {
           anim.currentTime = endTime;
@@ -875,9 +1249,15 @@
       }
     }
 
+    // Allow transitionend / animationend / Animation.finished and cleanup callbacks to settle.
+    await nextFrame();
     await nextFrame();
     const after = captureRects(root);
-    const result = classifyLayoutTransition(before, steppedFrames, after, { animatedKeys: [...animatedKeys] });
+    const result = classifyLayoutTransition(before, steppedFrames, after, {
+      paintAnimatedKeys: [...paintAnimatedKeys],
+      contentAnimatedKeys: [...contentAnimatedKeys],
+      preFinishFrame,
+    });
     return {
       ...result,
       environment: env,
@@ -911,10 +1291,11 @@
     };
   }
 
-  function audit({ root = 'body', runSweepFocus = false } = {}) {
+  function audit({ root = 'body', sweepFocus: doSweepFocus = false, runSweepFocus = false } = {}) {
+    const shouldSweep = Boolean(runSweepFocus || doSweepFocus);
     const report = {
       environment: environment(),
-      focus: runSweepFocus ? sweepFocus(root) : focusRing(),
+      focus: shouldSweep ? sweepFocus(root) : focusRing(),
       scroll: scrollContainers(root),
       text: textOverhang(root),
     };

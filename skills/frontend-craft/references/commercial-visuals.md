@@ -26,11 +26,17 @@ adopted and make composition decisions from the project context when it isn't.
 
 ## Compose the promise, proof and action
 
-Make the opening understandable at its entry point. A returning buyer on a plan
-page may need terms and a way to compare before a recommendation; someone new to
-the category may first need to see what a result looks like. Neither needs all
-proof and every action packed into the first viewport. Common scanning patterns
-are hypotheses, not fixed coordinates for every language or device.
+Make the opening understandable at its entry point with a clear dominant
+message, concise context and a prioritized next action. Match explanation to
+audience familiarity: a recognized product may lead with its name, whereas an
+unfamiliar offer needs its value and actual outcome explained. Choose the
+composition for the subject and approved direction—not a centered Apple-style
+template, mandatory giant photo or fixed element/word count. A returning buyer
+on a plan page may need terms and a way to compare before a recommendation;
+someone new to the category may first need to see what a result looks like.
+Neither needs all proof and every action packed into the first viewport. Common
+scanning patterns are hypotheses, not fixed coordinates for every language or
+device.
 
 Position proof and reassurance where they explain a claim or answer an
 objection. Use hierarchy to make the next useful action findable; repeat it when
@@ -41,29 +47,43 @@ public-page contracts.
 Choose imagery for what it proves: a readable product view for a workflow, an
 annotated detail for an unfamiliar mechanism, or an attributable customer example
 for a result. Crop to the relevant detail without misrepresenting the product.
-Use real people when their identity or experience adds relevant trust; a face is
-not a substitute for proof, and a stock image cannot impersonate a customer.
-Label mockups and illustrative data where viewers could mistake them for evidence.
+**One object never carries the whole page:** alternate visual evidence classes
+across sections—context of use, material or detail close-up, structural
+diagram, real UI artifact, and typographic or data block—rather than repeating
+the same product cutout down the scroll. When interactive swatches, finishes or
+variants change, update the displayed media to match the chosen state. Use real
+people when their identity or experience adds relevant trust; a face is not a
+substitute for proof, and a stock image cannot impersonate a customer. Label
+mockups and illustrative data where viewers could mistake them for evidence.
 
 ## Structure surfaces, mass and grid rhythm
 
-- **Grouping:** use a separation that matches the content. Space may suffice
-  between label/value pairs; dense comparisons may need rules for tracking rows;
-  independently actionable units may need clear boundaries. Adding another
-  surface should clarify a relationship or affordance.
-- **Rhythm:** step back or scroll through representative viewports to see where
-  emphasis accumulates. A quiet, asymmetric region can intentionally pause
-  the reading flow; empty space is a problem when it strands information or
-  disconnects related sections. Vary section composition when the content job
-  changes, not to enforce an alternating pattern.
-- **Comparison geometry:** align like attributes and actions when alignment aids
-  comparison. Shared Grid tracks or subgrid can align tiers with unequal content
-  without brittle negative margins. Inspect incomplete grid rows: change a
-  layout if a lone tile looks accidentally featured, not merely because a row
-  is uneven.
-- **Labels above headings:** keep a label that identifies a series, stage or
-  category readers need. If it repeats the heading, let a stronger heading,
-  alignment or section boundary do the work.
+- **Surface ladder:** separate groups with the lightest rung that holds the
+  hierarchy—whitespace → hairline rule → tinted well (no border) → card (border
+  or shadow, rarely both). Reserve cards for independently interactive or
+  distinct units, and avoid nesting bordered boxes inside tinted wells unless an
+  approved contract requires it. Adding another surface should clarify a
+  relationship or affordance.
+- **Section mass and squint check:** a heading and short blurb alone is a head
+  block, not a balanced section; a narrow text column leaving half a wide
+  viewport empty signals unbalanced mass unless a quiet, asymmetric region is an
+  intentional pause that does not strand information. Generous vertical rhythm
+  requires real visual mass so gaps do not read as holes. Scroll one viewport at
+  a time and squint to confirm varying visual density—such as a dense grid,
+  table or index contrasting with a quiet statement or showcase—rather than
+  repeating the same section skeleton.
+- **Grid orphans and pricing alignment:** inspect incomplete multi-column logo
+  or feature grids and fix lone final-row orphans that look accidentally
+  featured by adjusting column count or splitting rows evenly. Align like
+  attributes and pricing-tier CTAs along the bottom baseline, and align taller
+  featured tiers with CSS Grid tracks or subgrid rather than fragile negative
+  margins.
+- **Positive alternatives to reflexive eyebrows:** keep a label above a heading
+  when it identifies a series, stage or category readers need. When cutting a
+  decorative eyebrow that repeats the heading, open the section with a real
+  structural choice—a flush heading with generous top air, a subject-first
+  heading, a bold inline lead-in, a hairline or surface-band shift, a real
+  ordered list (`<ol>`), a caption below instead of a label above, or marginalia.
 
 ## Express positioning visually
 
@@ -72,8 +92,15 @@ color and spacing using the approved direction. Compare category conventions:
 retain cues buyers need to recognize the offer and differentiate where it helps
 them understand the product's particular value. Distinctiveness earns its place
 through recognition, trust or comprehension; novelty alone is not a commercial
-result. A dense, direct sales page can fit an audience, as can a restrained one.
-Judge either against the buyer's decision and observed outcomes.
+result. **Commit to one signature element:** concentrate visual boldness in a
+single memorable element tied to the subject while keeping surrounding surfaces
+disciplined—competing flourishes cancel each other out. Run the **first-fold
+memory test**: if a visitor leaves after one screen, do they remember a concrete
+idea about the offer or only a vague mood? Before finishing a composition that
+already communicates clearly, remove at least one ornamental element rather than
+adding extra polish layers. A dense, direct sales page can fit an audience, as
+can a restrained one. Judge either against the buyer's decision and observed
+outcomes.
 
 Choose decoration and human imagery for relevance. A real customer's contextual
 photo can reinforce their testimony, but a face alone proves neither trust nor

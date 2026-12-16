@@ -157,7 +157,7 @@ cursor, typing reveal and shimmer follow
 the pending cue stays visible as text or a still indicator. Pending layout and
 loading placeholders follow
 [loading states](performance.md#skeletons-and-loading-states). Keep wording
-short and plain under [content restraint](interaction-accessibility.md#content-restraint);
+short and plain under [content restraint](ui-copy-and-localization.md#content-restraint);
 limits and quotas follow
 [limits and unavailable states](interaction-accessibility.md#limits-and-unavailable-states).
 

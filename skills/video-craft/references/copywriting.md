@@ -112,8 +112,8 @@ column is what prevents adjectives from drifting across writers:
 | Grounded | Pair each promise with concrete operational detail | Dry or timid when the evidence is strong | "Approvals stay inside your existing pull-request flow." |
 | Accessible | Use plain words when the meaning is identical | Flattening domain terms buyers actually use | "Tracks net revenue retention by cohort, not blended averages." |
 
-Keep the voice recognizable while modulating tone to the reader's state and
-stakes:
+Separate **Voice** (constant brand personality across every surface) from
+**Tone** (contextual adjustment to the reader's state, UI moment and stakes):
 
 - **Support:** calm, clear and step-first; own the issue without defensive
   caveats.
@@ -197,6 +197,24 @@ routine points brief, allow mixed register where natural and name limits
 explicitly. Hard override: voice never fabricates anecdotes, customer quotes or
 numbers; when lived proof is missing, stay plain or mark the gap with the
 [decline-with-unlock](#decline-claims-with-an-unlock-path) route.
+
+Apply four second-generation copy-slop guardrails across full drafts:
+
+- **Budget rhetorical devices by family:** group structural twins together — for
+  example, `"not X, Y"`, `"rather than"` and `"instead of"` draw from the same
+  negation-contrast budget — so banning one phrasing does not trigger
+  overcorrection into its sibling two sentences later.
+- **Watch the overcorrection matrix:** scrubbing obvious hype often introduces
+  secondary tells: self-declared virtue adjectives (*honest*, *calm*, *quiet*,
+  *thoughtful*) doing the job of evidence, generic synthetic cast names used as
+  faux customers, and fabricated metrics or personas invented for texture.
+- **Run the sector-portability / swap test:** check core claims, subheads and
+  proof blocks by asking *"could a generic competitor in this category run this
+  line verbatim?"* If it transfers unchanged, narrow to the actual mechanism,
+  tradeoff or audience boundary — or flag the missing differentiator.
+- **Drop to plain factual register in high-scrutiny blocks:** strip rhetorical
+  flourish in pricing tables, FAQs, billing disclosures and forms, where readers
+  scan for exact limits, eligibility and mechanics.
 
 When several signals cluster in one paragraph, rewrite it from the facts rather
 than patching each; synonym swaps produce new habits. Vary the fixes, since a

@@ -144,10 +144,13 @@ Write to the owner the project already reads, in this order:
 3. If no owner exists, propose a scoped destination consistent with project
    policy. Get approval for a new file as well as its contents.
 
-If future agents would otherwise miss a rule, propose a conditional pointer
-at the narrowest applicable scope. Name the task and relevant section rather
-than requiring every interface change to load a whole guide. Include any
-agent instruction change explicitly in the approval request.
+Keep cross-cutting rules—such as motion continuity, focus visibility and shared
+control behavior—in the shared UI contract so they apply to every state change
+of that class, not only the page or feature file where the preference was first
+recorded. For narrower rules that future agents would otherwise miss, propose a
+conditional pointer at the narrowest applicable scope: name the task and
+relevant section rather than requiring every interface change to load a whole
+guide. Include any agent instruction change explicitly in the approval request.
 
 Entry format, with the date and the user's words in a comment so a later
 conflict shows which rule is newer:

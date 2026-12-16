@@ -15,6 +15,10 @@ heuristics and optional companion advice. Reuse an adopted visual direction
 supplied requirements and relevant UI as evidence, without inventing companion
 files. Creating a system does not authorize a brand redesign or library
 replacement. Use compatible existing foundations before introducing new ones.
+When a governing design contract (such as `DESIGN.md`) already exists, read it
+in full before writing code and treat its token lists as **closed sets**—never
+eyeball intermediate spacing, font-size, radius or color values outside the
+declared scale.
 
 ## Review a design system
 
@@ -59,24 +63,32 @@ through consumers and verification.
    [mapping evidence rules](mapping.md#record-evidence-and-authority-separately).
    Resolve choices from the brief and project evidence; ask only when a material
    decision remains blocked or requires authority the request did not grant.
-2. **Establish the foundations the compositions need.** Reuse or extend the
-   project's source for visual roles, sizing and theme behavior; do not invent a
-   universal palette, type scale or motion scheme to fill a catalog. Account for
-   supported themes, density, responsive behavior and applicable
-   [accessibility contracts](interaction-accessibility.md).
+2. **Establish the foundations the compositions need.** Run recursive
+   pre-generation token discovery before proposing or emitting new tokens:
+   inspect existing CSS directories, follow local `@import` chains, and check
+   `:root` custom properties (`--*`), Tailwind v4 `@theme` blocks and theme
+   config files so you extend the live system instead of creating a parallel
+   one. Do not invent a universal palette, type scale or motion scheme to fill
+   a catalog. Account for supported themes, density, responsive behavior and
+   applicable [accessibility contracts](interaction-accessibility.md).
 3. **Give shared values meaning.** Where roles need independent control, map
    semantic surface, text, action, focus, status and layout roles to foundations.
    Consumers choose the role; supported themes change its mapping. Preserve status
    meaning and verify contrast in the actual foreground/background combinations;
-   color alone cannot communicate state. Follow the existing
+   color alone cannot communicate state. When exporting or syncing tokens between
+   design tools and code, prefer the **W3C DTCG** (`$value` / `$type`) format
+   over ad-hoc JSON schemas. Follow the existing
    [ownership contract](shared-ui-patterns.md#ownership-contract): a simple shared
    recipe may suffice, and a local one-off value does not require a new token tier.
 4. **Make components selectable.** Extend actual owners and supported variants
    through [component contracts](components.md). Document purpose, when to use an
-   alternative, default variant and applicable interaction/data states. A static
-   separator needs no loading state; a mutation control needs its reachable
-   pending/outcome behavior. Distinguish visual feedback from authoritative domain
-   state so success or approval text cannot outlive the underlying state.
+   alternative, default variant and applicable interaction/data states. Define
+   **deterministic state precedence** (`disabled > loading > active > focus >
+   hover > default`) in component specs and CSS so overlapping states never
+   fight in the cascade. A static separator needs no loading state; a mutation
+   control needs its reachable pending/outcome behavior. Distinguish visual
+   feedback from authoritative domain state so success or approval text cannot
+   outlive the underlying state.
 5. **Extract useful domain blocks.** Name the job of a recurring composition and
    preserve its data/actions, state owners and accessibility. Keep local
    composition local when only a surface treatment is shared. Use
@@ -125,6 +137,23 @@ catalog preview to mask an exploding variant matrix—converge or split the API.
 Keep durable project instructions small: a pointer stating when to consult this
 inventory, with the detailed rules beside their owners. Ordinary feature work
 uses those contracts instead of rerunning system creation.
+
+When maintaining a design contract (`DESIGN.md` or equivalent), keep it
+proportional and bound to live code:
+
+- **Create only when warranted:** author a contract for a new surface, a
+  multi-component system or an explicit request—not for a single-element tweak.
+- **Derive from live code and expose `Discrepancies`:** when documenting an
+  existing app, extract values from real token and component files, and record
+  contradictions under an explicit `Discrepancies` section instead of silently
+  normalizing them in prose.
+- **Sync code and contract together:** when a missing semantic role is needed,
+  add it to both the code tokens and the contract in the same change; if code
+  and contract diverge without an approved change, flag the mismatch rather
+  than inventing a third value.
+- **Record scoped brand exceptions:** list intentional brand rules (rule, scope,
+  rationale—such as an official brand purple or signature gradient) so future
+  anti-slop audits do not false-positive deliberate identity decisions.
 
 ## Completion and evidence
 

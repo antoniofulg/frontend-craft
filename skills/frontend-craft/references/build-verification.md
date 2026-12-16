@@ -15,14 +15,16 @@ change as well as at rest. Use the existing browser workflow and the smallest
 set of environments that can expose the risk. If access is missing, say what
 could not be observed; source or a still capture does not prove behavior.
 
-Independent scrutiny is useful when confirmation bias could hide a material
-gap: a consequential multi-step interaction, unfamiliar visual direction, or
-binding design with subtle differences. Use a separate reviewer if available
-and useful, or a clean pass against observable criteria without relying on the
-builder's diagnosis. For behavioral scrutiny, give the route, inputs, expected
-outcomes and contracts; for visual scrutiny, give the brief/design and captures,
-not implementation notes. State whether the pass was independent. Neither
-delegation nor a separate polish loop is a prerequisite.
+Independent scrutiny pays off most where confirmation bias can hide a material
+gap: new multi-step flows, interactive screens with live previews or editable
+state and undo, major redesigns, new visual directions, and high-risk visual or
+binding-design deliveries. When the host supports it, prefer a separate
+reviewer or fresh pass against observable criteria without relying on the
+builder's summary; for behavioral scrutiny give the route, inputs, expected
+outcomes and contracts, and for visual scrutiny give the brief/design and
+captures without implementation notes. Keep narrow fixes lightweight with a
+builder self-check—delegation and separate polish loops are not mandatory
+ceremony. Always state whether the pass was independent.
 
 Keep current evidence distinct from before-state captures. When edits invalidate a
 capture, clear superseded working captures or isolate the new set; retain labeled
@@ -30,13 +32,20 @@ baselines where useful. Inspect the fresh captures at native resolution (HTML
 galleries at 100%, zooming for fine detail). Thumbnails do not prove a visual
 pass. Support source/cleanup claims with source evidence, layout claims with
 rendered evidence, and runtime claims with exercised behavior. Report material
-unexercised states or environments as `not checked`, never as passed.
+unexercised states or environments as `not checked`, never as passed. **Never
+detect headless or automation mode (`navigator.webdriver`, headless user agents
+or test flags) or alter test and verification harnesses to pass checks**—fix the
+underlying code or report the defect, and report partial, timed-out or skipped
+measurements honestly.
 
-Use a focused live probe when timing or geometry is not reliably visible. The
-bundled zero-dependency [`ui-craft-probe.js`](../scripts/ui-craft-probe.js) can
-be injected via Playwright `addInitScript`/`evaluate`, Puppeteer or DevTools in
-an authorized verification session; an equivalent project tool works too.
-Never import it into application code.
+**Run a deterministic probe before trusting the eye** whenever browser access
+is available for dynamic transitions, focus-ring edges, horizontal strips, or
+tight-label text overhang—especially in headless or unfocused tabs throttled to
+~3 fps. Inject the bundled zero-dependency
+[`ui-craft-probe.js`](../scripts/ui-craft-probe.js) via Playwright
+`addInitScript`/`evaluate`, Puppeteer or DevTools in an authorized verification
+session, or use an equivalent project tool. Never import it into application
+code.
 
 - `UiProbe.environment()` records `prefers-reduced-motion`, root lite/calm
   flags and `document.visibilityState` for throttling.
@@ -63,11 +72,11 @@ pre-existing gaps separately; a read-only review records findings, not fixes.
 | --- | --- |
 | Controls and keyboard | Use the existing design-system control where it fits, or accessible native controls consistent with the project. Visible labels and touch/keyboard access do not depend on hotspots or hover. Keycaps work throughout their scope, single-key shortcuts do not fire while typing, and Escape dismisses one layer at a time. See [controls](interaction-accessibility.md#controls-and-navigation) and [shortcuts](interaction-accessibility.md#keyboard-shortcuts). |
 | Domain state and shared editing | Preserve real cardinality, limits, groupings, valid defaults and inactive drafts; server and UI agree. Equivalent edit scopes share the editor and show off-preset or unlimited values where allowed; narrower actions must not silently overwrite unedited state. See [domain model](components.md#model-the-real-domain), [shared editors](reuse-consistency.md#one-editor-on-every-surface) and [recovery](#verify-a-recovery-path). |
-| Localized values, flow copy or previews | Compare derived values with siblings for [format, precision, plurals and units](interaction-accessibility.md#locale-sensitive-values-and-messages), including overnight and 24-hour cases. [Flow copy](#copy-follows-the-flow-state) reflects state; [live previews](components.md#summaries-and-live-previews) use the real render path, preserving density, grouping, scroll strips and edge fades. |
+| Localized values, flow copy or previews | Compare derived values with siblings for [format, precision, plurals and units](ui-copy-and-localization.md#locale-sensitive-values-and-messages), including overnight and 24-hour cases. [Flow copy](#copy-follows-the-flow-state) reflects state; [live previews](components.md#summaries-and-live-previews) use the real render path, preserving density, grouping, scroll strips and edge fades. |
 | Responsive layout or focus | Check reached states for missing or obscured content, usable text and actual focus/contrast; test [scroll edges](#scroll-geometry-and-edges), [narrow labels](#labels-survive-a-narrow-container), and [affected flow steps](#every-step-of-a-multi-step-flow). Use the [sweep](#sweep-a-page-across-viewports) for broad responsive work. |
-| Reveals, resizes or moves | Stabilize layout first, then ease discrete changes including dismissal and dependent updates. [Exercise both directions](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Check [frame budget](motion.md#build-inside-the-frame-budget), interruption and reduced motion. |
+| Reveals, resizes or moves | Stabilize layout first, then ease discrete changes including dismissal and dependent updates. [Exercise both directions](#exercise-the-build-in-motion), including [scroll-driven states](#scroll-driven-state-changes) where used. Check [frame budget](motion.md#build-inside-the-frame-budget), interruption, reduced motion and [reduced-effects modes](motion.md#honor-a-reduced-effects-mode). |
 | Redesign, design fidelity or shared changes | Apply [redesign parity](review.md#prove-redesign-parity) to redesigns, [binding comparison](#compare-a-render-with-a-binding-design) to fidelity tasks, and [sibling checks](#parity-across-modes-and-surfaces) to shared changes. |
-| Runtime integration or new browser features | Use the project's [support policy and fallbacks](web-platform.md#browser-support-policy), preserve [GPU constraints](gpu-effects.md) where those effects change, and [smoke the built bundle](#smoke-the-built-bundle) when deployment or production-build behavior is relevant. |
+| New screens, flows, runtime or browser features | Use the project's [support policy and fallbacks](web-platform.md#browser-support-policy), preserve [GPU constraints](gpu-effects.md) where those effects change, and [smoke an available built bundle](#smoke-the-built-bundle) for delivery of a new screen or flow, release QA, or bundle/host changes (report missing access; don't deploy to obtain it). |
 
 ## Exercise the build in motion
 
@@ -87,24 +96,28 @@ that it does not, inspect and record:
   background agent tabs throttle rAF and CSS animations to ~3 fps. When
   reviewing in the owner's browser profile, check that profile's flags too.
 
-**Probe timing or geometry when playback is unreliable.** In a throttled tab,
-use `UiProbe.stepAnimations()` (or pause `document.getAnimations()` and step
-`animation.currentTime` while sampling `getBoundingClientRect()`) to distinguish
-intermediate geometry from a snap. Inspect pixels or computed styles for
-paint-only changes. For a JavaScript driver not exposed by `getAnimations()`,
-use its timeline controls or record the actual input in a visible browser.
-`PerformanceObserver({ type: 'layout-shift' })` is only a secondary signal:
-CLS excludes `hadRecentInput` shifts, and the Layout Instability API misses
-`transform` jitter, newly inserted elements that do not shove siblings,
-cross-origin iframes and in-place text width changes.
+**Measure deterministically before trusting playback.** Do not rely on
+naked-eye playback in a throttled or background tab. Use
+`UiProbe.stepAnimations()` (or pause `document.getAnimations()` and step
+`animation.currentTime` while sampling `getBoundingClientRect()`) as the
+default check for intermediate geometry vs a snap. Inspect pixels or computed
+styles for paint-only changes. For a JavaScript driver not exposed by
+`getAnimations()`, use its timeline controls or record the actual input in a
+visible browser. `PerformanceObserver({ type: 'layout-shift' })` is only a
+secondary signal: CLS excludes `hadRecentInput` shifts, and the Layout
+Instability API misses `transform` jitter, newly inserted elements that do not
+shove siblings, cross-origin iframes and in-place text width changes.
 
 Exercise each changed behavior at its relevant boundaries:
 
 - For a disclosure, overlay, preview or other animated state, open and close
-  it; reverse or repeat the input partway through (sample early and late, e.g.
-  ~30% and ~70%). If supported, press Escape mid-open or click behind a closing
-  overlay. Check for swallowed input, stale completion callbacks, and exiting
-  layers catching clicks or retaining focus. See
+  it twice and reverse or repeat input partway through (sample early and late,
+  e.g. ~30% and ~70%; toggle 5× rapidly, press Escape mid-open, click behind a
+  closing overlay). Flag non-interruptible `@keyframes` restarts,
+  `isAnimating` click locks, `AnimatePresence mode="wait"` blocking input
+  (prefer `"popLayout"` or `"sync"`), exiting layers catching clicks or
+  retaining focus (set `pointer-events: none` on close start), and stale
+  `animationend` or timeout completion callbacks. See
   [interruption and alternatives](motion.md#handle-interruption-and-alternatives).
   For [native dialogs and popovers](motion.md#keep-layers-visible-through-dismissal),
   keep dismissal immediate and let CSS finish painting the exit. Don't hold
@@ -118,15 +131,14 @@ Exercise each changed behavior at its relevant boundaries:
   click), verify focus follows the task: back to the trigger on a plain close,
   into the new panel if it opens one, with the entire control and ring visible
   after scrolling settles.
-- For actions that scroll a target into view, verify the whole target clears
-  fixed/sticky chrome after settling. Use `scroll-margin-top` at the target or
+- For actions that scroll a target into view, measure the settled target
+  against every overlaid fixed or sticky bar, not just the viewport, so the
+  whole target clears it. Use `scroll-margin-top` at the target or
   `scroll-padding-top` at the container, not both for the same bar (they add);
   use `scroll-padding-block-end` for a sticky footer. Script-focused headings
-  and sections (`tabindex="-1"`) move the reading position; they are not
-  controls that need a control's focus ring.
-  Measure the settled target against the overlaid bars, not just the viewport.
-  A heading focused only to move the reading position should not put a ring
-  around an entire card; preserve visible focus for actual controls.
+  and sections (`tabindex="-1"`) move the reading position and should not put a
+  control's focus ring around an entire card; preserve visible focus for actual
+  controls.
 
 Check [continuity](motion.md#reveal-conditional-content-smoothly) across the
 whole changed interaction. With normal motion, inspect an intermediate frame
@@ -274,13 +286,18 @@ finding.
 
 Two surfaces that edit the same thing (an assistant and a form, a wizard and a
 settings page) and two arrangements of one surface (one column and two) are
-siblings. A change to a shared contract reaches its affected siblings through
-the shared owner where one exists. Check equivalent states across affected
-variants and hosts. Respect intentional differences in role, density or edit
-scope; do not restyle unrelated controls to match a new one.
+siblings. A polish, transition or contract change applied to one reaches its
+affected siblings through the shared owner where one exists; inspect both
+arrangements and themes. For peer controls of the same interactive vocabulary
+on the same screen, compare an existing control with the updated one in relief,
+hover, contrast and transition: bring a mismatched peer in line through its
+owner when in scope, or report it as a gap when its owner is outside scope.
+Respect intentional differences in role, density or edit scope, and do not
+restyle unrelated controls.
 
-Check: distinguish consumers traced in source from those rendered and note
-material gaps or out-of-scope inconsistencies.
+Check: list the sibling surfaces and arrangements, distinguish consumers traced
+in source from those rendered in each theme, and note peer gaps or out-of-scope
+inconsistencies.
 
 ## Sweep a page across viewports
 
@@ -295,10 +312,13 @@ navigation-pattern changes as redesign decisions.
 
 1. **Pick widths from the page's own breakpoints, plus the edges:** the smallest
    supported phone, either side of breakpoints and `@container` thresholds that
-   change the layout in scope, and a wide screen. Sample touch, theme, locale
-   and other modes where they change rendering or input; cover their likely
-   trouble spots rather than testing all combinations. Add widths if the
-   rendered behavior suggests a gap between samples.
+   change the layout in scope, and a wide screen. Alternate light and dark
+   themes across those widths instead of doubling the run, and emulate touch on
+   narrow widths. When another axis changes rendering or input (locale, signed
+   in vs out, reduced-effects), run the full width set on the base combination
+   and test each extra axis at the narrowest and widest widths rather than the
+   full product. Add widths if the rendered behavior suggests a gap between
+   samples.
 2. **Visit as a visitor would.** Load, wait for the app's interactive signal,
    then scroll the whole page in steps **less than one viewport height** (about
    60% of viewport height) with a short pause so reveals, lazy sections and
@@ -312,6 +332,13 @@ navigation-pattern changes as redesign decisions.
      on visible images and flag failed font or stylesheet requests (HTTP `>= 400`
      or request failure); reject and retake captures rendered with broken media
      or fallback fonts.
+   - **Structural hygiene and honest live cues:** flag large unintended empty
+     regions (collapsed media, broken grid tracks or blank vertical bands) and
+     verify no-JS (`no-script`) readability where static content is expected to
+     render without client execution. Never display live `"Open now"` (or
+     equivalent real-time status) badges derived from assumed or hardcoded
+     hours, and keep map links or pins faithful to the actual address
+     granularity (never implying street-level precision from a city or region).
    - **Overflow, silent clipping, occlusion and stuck-hidden text:** horizontal
      scroll (document `scrollWidth` minus viewport width); `overflow-x: hidden`
      roots silently clipping content (`scrollWidth > clientWidth`); boxes past a
@@ -334,7 +361,11 @@ navigation-pattern changes as redesign decisions.
      substantial copy is not silently hidden; check how tables expose off-screen
      columns; use `Range.getClientRects()` (or rendered line count) at
      intermediate widths to catch wrapping that breaks primary controls. Assess
-     touch target size against the adopted accessibility and design contracts.
+     touch target size against the adopted accessibility and design contracts;
+     without a stated target floor, flag touch targets under `40 px` (aiming
+     for `44 px` on primary actions) on narrow viewports, and at `320 px` check
+     touch proximity and collision so adjacent controls cannot trigger accidental
+     taps.
    - **Rendered typography and spacing:** investigate readability and scanning
      issues, not deviations from a universal scale. Useful leads include long
      lines (`> ~88ch`), sustained narrow text slivers (`< 8 × fontSize`),
@@ -344,18 +375,22 @@ navigation-pattern changes as redesign decisions.
      below 11 px, multiline line-height below 1.3, or spacing tighter than
      `max(8px, 0.5em)` in a box or 8 px at a phone edge. Judge in the actual
      text face, density, language and viewport.
-   - **Focus, control and pixel-behind contrast:** Tab focusable controls (skip
-     non-focusables; on WebKit/iPhone, press `Tab` once before focusing via
-     script so `:focus-visible` activates) to verify a visible style delta,
-     unclipped outward ring (`UiProbe.focusRing()`), `>= 3:1` focus-ring
+   - **Focus, motion toggles, control and pixel-behind contrast:** Tab focusable
+     controls (skip non-focusables; on WebKit/iPhone, press `Tab` once before
+     focusing via script so `:focus-visible` activates) and confirm
+     `document.activeElement === el` after programmatic focus so controls inside
+     inert trees, closed `<dialog>` elements or disabled fieldsets are skipped
+     rather than misreported as missing focus rings. Verify a visible style
+     delta, unclipped outward ring (`UiProbe.focusRing()`), `>= 3:1` focus-ring
      contrast against adjacent pixels (excluding focus outlines from alignment
      false positives), and `>= 3:1` border/fill contrast on form controls
-     (`<input>`, `<textarea>`, `<select>`). Wherever text sits over a photo or
-     gradient, verify contrast against actual rendered pixels rather than CSS
-     token math alone.
+     (`<input>`, `<textarea>`, `<select>`). Where ambient or continuous motion
+     exposes a manual pause/stop toggle, activate it and confirm the animation
+     actually pauses. Wherever text sits over a photo or gradient, verify
+     contrast against actual rendered pixels rather than CSS token math alone.
    On narrow widths with text fields, also list fixed or sticky bottom actions:
    emulation never opens a software keyboard, so check them in code against the
-   keyboard row of [mobile web](interaction-accessibility.md#mobile-web).
+   keyboard row of [mobile web](mobile-web.md#mobile-web).
 4. **Capture material states and findings** at native resolution, including
    multiple scroll positions when needed; do not resize a render from another
    viewport. Inspect the captures, using independent scrutiny if it adds useful
@@ -374,9 +409,9 @@ navigation-pattern changes as redesign decisions.
    Replace superseded captures for affected widths and states; keep labeled
    before-state evidence separate.
 8. **Keep it scoped.** Recheck affected viewports after fixes and investigate
-   unresolved material findings. Reuse the browser when practical and close
-   sessions you opened for the sweep in `finally`. Read-only unless fixes are
-   authorized.
+   unresolved material findings. Run one browser at a time, stepping through
+   viewports in sequence, and close sessions you opened for the sweep in
+   `finally`. Read-only unless fixes are authorized.
 9. **Report four lists:** fixed, recorded for later, dismissed with the reason,
    and not checked (other browser engines, real devices, the open keyboard).
    Name the engine that ran.
@@ -429,18 +464,31 @@ current and label the source revision or working state, viewport and state.
 Convert export pixels to CSS viewport size by the design scale: a 2880 × 1800
 frame at 2× needs a 1440 × 900 viewport. Never resize a wider (or narrower)
 render to fake that viewport; wrapping and container thresholds would differ.
+Text gives a resize away: compare a label both images contain, and if the
+picture's reads smaller, mark it a resized render and retake it before judging.
 Verify actual viewport, loaded fonts/assets and that all relevant parts of the
 state are visible. For a tall design, use enough captures to show the state.
 Compare like with like; an item drawn only in another state is not missing.
 Verify changed behavior and other in-scope states with the appropriate
 browser checks, not with the fidelity pictures alone.
 
-**Compare against an inventory of what the design draws.** Walk the design
-before inspecting the build: note regions and their layout, controls, labels,
-chips, status marks, rules, badges and legend entries. Record `same`,
-`differs` (with what the build shows), or `not checked` for unobservable items.
-Apply authorized differences explicitly, and distinguish actual rendering
-defects from differences backed by content owners.
+**Compare against a blind inventory of what the design draws.** Before reading
+author notes or inspecting the build, list the salient regions, controls,
+labels, chips, status marks, rules, badges, legend entries and surface
+treatments directly from the reference render. Record `same`, `differs` (with
+what the build shows), or `not checked` for unobservable items. Apply authorized
+differences explicitly, and distinguish actual rendering defects from
+differences backed by content owners.
+
+Run three explicit material checks against the reference render:
+
+- **Type:** compare actual glyph character, width, weight and stroke contrast,
+  not just a similar family name.
+- **Material:** catch flat CSS fills or generic vectors standing in for tactile
+  texture, photography or physical surfaces, as well as fake CSS embossing or
+  metallic imitations.
+- **Ground:** compare rendered canvas value and color temperature so subtle
+  ground shifts (such as drifting toward warm cream or cool slate) are flagged.
 
 | Kind | What to compare |
 | --- | --- |
@@ -454,12 +502,12 @@ Minor variations are notes only when they do not violate an agreed requirement
 or change meaning, hierarchy or legibility. A material unresolved difference
 precludes a match; missing evidence precludes a complete verdict.
 
-**Separate judging from explaining.** Independent scrutiny is useful for a
-large, ambiguous or consequential comparison. Give the reviewer the design,
-fresh captures and authorized differences, not code, diff or builder notes.
-Judge the supplied evidence before diagnosing in source. Without a separate
-reviewer, make the same comparison before rereading the implementation and
-say the judgement was not independent.
+**Separate judging from explaining.** For a binding-design comparison, prefer a
+fresh reviewer when the host supports it. Give the reviewer the design, fresh
+captures and authorized differences, not code, diff or builder notes. Judge the
+supplied evidence before diagnosing in source. Without a separate reviewer, make
+the same comparison before rereading the implementation and say the judgement
+was not independent.
 
 When correction is authorized, fix at the owner, recapture affected states and
 recheck the differences and any affected neighbors for regression. A verdict
@@ -516,9 +564,10 @@ failures rather than selecting only successfully recovered users; apply
 
 For delivery of a new screen or flow and for release QA, smoke the affected
 routes in an available built bundle, not just the dev server. Report missing
-access; don't deploy to obtain it. Use an accessible hosted build or the project's existing local
-production preview. A development server does not exercise production chunks,
-configuration or asset hosting. Sample narrow and wide where layout can differ:
+access; don't deploy to obtain it. Use an accessible hosted build or the
+project's existing local production preview. A development server does not
+exercise production chunks, configuration or asset hosting. Sample narrow and
+wide where layout can differ:
 
 - The console shows no errors, and no chunk, font, image or stylesheet request
   fails (HTTP `>= 400` or a request failure).

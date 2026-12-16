@@ -47,6 +47,19 @@ invalid records and forces users to work around the interface.
   and billing model. Group by the domain's own entity rather than a nearby
   proxy (for example, a court or resource type, not a loosely related sport or
   category).
+- **Prefer dedicated input primitives over columns of generic text inputs.**
+  Choose controls that mirror the domain shape—steppers for bounded counts,
+  segmented controls for short exclusive modes, sliders paired with exact inputs
+  for continuous ranges, and dedicated date or duration pickers—instead of
+  stacking uniform text boxes. Keep related configuration on one scannable
+  screen with sensible defaults and quiet disclosure for advanced fields,
+  reserving multi-step wizards for genuinely dependent stages.
+- **Hold secondary and settings screens to equal craft parity.** Do not spend
+  all visual and interaction care on the primary workspace while leaving
+  settings, permissions and admin views raw. Structure settings lists along
+  consistent column keylines with clear label-to-control alignment and scannable
+  grouping—fixing recurring density, alignment or table defects across the
+  whole class of surfaces rather than patching only one screen.
 
 Check: for each choice, name the real object's cardinality, quotas and
 dependencies, and confirm the control, draft preservation, active-branch
@@ -282,7 +295,7 @@ change a choice and remove what only reports that data exists.
 - **Match the control to the value.** Use visible options for short known sets, a
   range with exact-value inputs for continuous values, and a stepper for small
   adjustments from a sensible default. Keep every option reachable by keyboard and
-  touch, and use [locale-aware values](interaction-accessibility.md#locale-sensitive-values-and-messages).
+  touch, and use [locale-aware values](ui-copy-and-localization.md#locale-sensitive-values-and-messages).
 - **Show the distribution when it changes the choice.** A histogram on a price range
   helps when values cluster or trade off against the range; a short option list with
   counts usually says enough. Follow [truthful encoding](charts.md), state what the

@@ -7,15 +7,15 @@ maintainer-controlled.
 
 ## Included coverage
 
-- [Coordinate several moving elements](../skills/frontend-craft/references/motion.md#coordinate-several-moving-elements),
+- [Coordinate several moving elements](../skills/frontend-craft/references/motion-tuning.md#coordinate-several-moving-elements),
   linked from the group-entrance opportunity seam.
-- [Diagnose dropped frames](../skills/frontend-craft/references/motion.md#diagnose-dropped-frames),
+- [Diagnose dropped frames](../skills/frontend-craft/references/motion-tuning.md#diagnose-dropped-frames),
   linked from the implementation section.
 - [Remove or reduce motion](../skills/frontend-craft/references/motion.md#remove-or-reduce-motion)
   under the motion audit.
 - Two-phase gesture rules in
   [gestures and continuity](../skills/frontend-craft/references/motion.md#gestures-and-continuity).
-- [Mobile web](../skills/frontend-craft/references/interaction-accessibility.md#mobile-web).
+- [Mobile web](../skills/frontend-craft/references/mobile-web.md#mobile-web).
 - [Public launch readiness](../skills/frontend-craft/references/technical-seo.md#check-public-launch-readiness)
   and a placeholder-residue row in the generated-interface defaults.
 - Five routing rows, an updated description and eight behavioral scenarios.

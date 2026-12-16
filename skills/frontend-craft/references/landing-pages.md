@@ -20,12 +20,18 @@ available proof. Use the page family, brand tokens and approved design direction
 (including Impeccable's when adopted). Reuse compatible public-site components;
 an operational shell or its density is not necessarily the precedent.
 
-Order content around what a visitor must learn to decide. A visitor booking a
-return appointment may mainly need times and access details. A team evaluating an
-unfamiliar service may need an actual result, limits and a clear explanation of
-what booking commits them to. Even for the same offer, do not force each visitor
-through every awareness stage or each section into the same shape. Close on the
-requested job, not an unrelated capture form.
+Order content around what a visitor must learn to decide. Resist defaulting
+every public page to generic SaaS anatomy (split hero, three feature cards, stat
+strip, three steps, newsletter band). Let the visitor's actual job (`book`,
+`buy`, `visit`, `subscribe`, `try`, `attend`, `hire`, `listen`) decide where the
+primary action sits and which category-native proof sections belong—such as a
+menu, timetable, archive, lineup, worked example, spec sheet or changelog. A
+visitor booking a return appointment may mainly need times and access details; a
+team evaluating an unfamiliar service may need an actual result, limits and a
+clear explanation of what booking commits them to. Even for the same offer, do
+not force each visitor through every awareness stage or each section into the
+same shape. Close on the requested job, not a default newsletter capture form
+(reserve email capture for recurring jobs or an explicit request).
 
 Distinguish what the product can demonstrate now (such as a real spec, workflow
 or price) from material that needs permission or verification (customer quotes,
@@ -63,15 +69,25 @@ still image of the effect, and phones get a light or static form. Build it
 with [GPU-heavy effects](gpu-effects.md); a public page that crashes phones
 loses the visitors it was built for.
 
+**Business-nature visual boundary.** Separate technical aesthetics (dark
+canvases, WebGL/shaders, telemetry styling, architectural UI diagrams) from
+local physical and human-service businesses (workshops, restaurants, clinics,
+studios, craftspeople). A maker with an open door is a place: lead with honest
+photography, flat color, clear typography and practical visit details rather
+than dressing a physical service in developer-tool tropes unless an approved
+brand contract calls for it.
+
 ### Ground real brands in fetched truth, never memory
 
 Use approved project tokens, an adopted `DESIGN.md` or authorized brand assets
-before external extraction. If fidelity to a named brand matters and local
-materials are insufficient, check its official homepage and same-origin styles
-for declared color and type (`<meta name="theme-color">`, `font-family`, etc.).
-A site declaration can be a useful reference, not proof of a complete brand
-system. Use the official or supplied mark rather than guessing an SVG or
-hotlinking an unrelated site.
+before external extraction. When building for a named real brand without local
+tokens, never guess brand colors, font stacks or logo SVGs from training memory.
+When fidelity to that brand matters and local materials are insufficient, extract
+declared color and type from its official homepage and same-origin styles
+(`<meta name="theme-color">`, declared colors, `font-family`, etc.); a site
+declaration is a useful reference, not proof of a complete brand system. Use the
+official or supplied mark rather than redrawing an SVG from memory or hotlinking
+an unrelated site.
 
 Apply fetch safety before any external lookup: allow `https://` only; block
 non-web schemes (`file:`, `data:`, `javascript:`, `ftp:`), raw IP literals,
@@ -195,9 +211,12 @@ analytics or forms change.
 Sketch the argument in visitor questions. A section earns its place by answering
 one, supplying proof or helping the visitor take a step. An integration concern
 may need a concrete workflow before a purchase CTA; a familiar low-friction
-product may not. Keep established navigation and vocabulary. A headings-only
-scan can expose repeated promises and missing answers, but a familiar label
-can be best for a visitor scanning for price, hours or terms.
+product may not. Keep established navigation and vocabulary. Test key claims and
+subheads with three questions: is the line picturable, falsifiable, and specific
+to this business? Prefer content-stating headings over generic category labels
+(*Features*, *Our story*, *Why us*) and run a headings-only scan to expose
+repeated promises or missing answers—while keeping familiar utility labels when
+visitors scan directly for price, hours or terms.
 
 When asked to explore messaging, offer a small set of headline/CTA alternatives
 (see the [headline menu](copywriting.md#generate-headline-alternatives))
@@ -216,8 +235,15 @@ copy. Do not automatically run a messaging workshop or produce alternatives.
 For a proposed addition, name what it clarifies, proves or lets the visitor do.
 Keep real, attributable proof and distinguish paths for genuinely different
 readiness levels. Do not invent testimonials, customer logos, metrics, scarcity,
-guarantees or certifications. Request only information needed at the current
-step and keep both recovery and the post-submit outcome understandable.
+guarantees, prices or certifications. On greenfield builds without live data,
+high-fidelity illustrative demonstration content is allowed so the interface
+shows how it works—provided it stays clearly distinct from factual commercial
+claims and is labeled as sample data in the handoff notes, `data-sample`
+markup/comments or a discreet footer line (with unknown business facts held
+honestly inside their owning section) rather than slapping a `"SAMPLE PAGE"`
+banner or dashed placeholder chips across the first fold. Request only
+information needed at the current step and keep both recovery and the
+post-submit outcome understandable.
 
 Check affected reading order, hierarchy, contrast and keyboard flow in the
 implemented page. Preserve the offer at narrow sizes; an overlay or sticky
@@ -227,25 +253,32 @@ recovery, and [motion](motion.md) when movement is part of the decision.
 
 ## Question generated marketing defaults
 
-Template convergence is a problem when interchangeable composition makes the
-offer, evidence or next step harder to understand. Use
-[subject grounding](#ground-the-visual-concept-in-the-subject) to find what would
-make the page useful and recognizable. For example:
+Generated public pages converge on the same decorative clichés, making the
+offer, evidence or next step harder to distinguish. Avoid these defaults when
+direction is open and flag them in reviews—unless the project's approved brand,
+brief or design contract calls for them (record that reason). Avoiding clichés
+does not by itself make a page specific; use
+[subject grounding](#ground-the-visual-concept-in-the-subject) for that.
 
-- A split hero with three tiles is apt when the visual demonstrates the offer
-  and the tiles explain three real differences. When the visual is stock art and
-  the tiles paraphrase the headline, the outline adds length without answering
-  a new question.
-- A strong gradient or editorial display face can be part of an approved brand.
-  Simpler styling is useful when emphasis competes with key evidence, or type
-  becomes hard to read at supported sizes—not because a trend is banned.
-- A product-like frame, large number or trust badge can look more authoritative
-  than the evidence allows. Use a truthful [demonstration](imagery.md) or
-  attributable proof, and follow the [repair procedure](review.md#repair-a-generated-looking-screen)
-  before removing existing material.
+| Default cliché | Prefer unless approved brand/contract calls for it |
+| --- | --- |
+| Purple/indigo gradients, colored glows or gradient-text headlines | The approved brand's own color in flat fills; emphasis from weight, size or one accent word |
+| Glassmorphism on cards and nav; blurred blobs or orbs behind the hero | Opaque surfaces separated by value; real imagery, product UI or plain space |
+| **2nd-wave editorial *rendition prior*:** cream canvas + high-contrast serif + terracotta accents (especially drifting onto craft, literary or food topics) | Ground color, materials and type derived from the actual subject's physical range rather than warm-paper reflexes |
+| Saturated neon or single acid-red accent on pure/near-black | Polarity from the usage scene; off-black canvas, clear surface steps and calibrated accent chroma |
+| **2nd-wave broadsheet & template chrome:** hairlines + `border-radius: 0` + tiny mono labels or decorative frame chrome regardless of subject | Grid, radius and metadata density earned by the content rather than borrowed newspaper or app-chrome skins |
+| Centered hero, two equal buttons and three equal icon cards; identical section skeletons | A composition chosen from the content; section density and width that vary with each section's job |
+| Fashionable bento grids, nested cards, or thick 4 px left callout bars on cards/quotes | Tiles only for genuinely distinct content; group with space first; full hairlines or surface contrast instead of decorative edge stripes |
+| Hero stickers, "New" pills, version badges, scroll cues, avatar stacks, reflexive eyebrows, `//` kickers or decorative `01/02/03` | One job for the first viewport; announcements as plain links; structural rules and numbers only where real sequence or hierarchy exists |
+| **Micro-tells:** 1 isolated italic/colored word in headlines, `A · B · C` middle-dot strings, `WORD — fragment` labels, monospace as technical costume | Plain editorial hierarchy; structured lists/columns for metadata; monospace reserved for code, measurements or tabular data |
+| Unsourced stat strips, invented logos/testimonials or fake UI built from styled boxes | Real, attributable [proof](#make-each-element-earn-its-place) or a truthful [demonstration](imagery.md); on existing pages, [repair](review.md#repair-a-generated-looking-screen) instead of dropping quietly |
+| Emoji or Unicode characters (`▣`, `◊`, `◆`) as bullets/icons, or an icon tile above every feature heading | Real list markers, proper icon assets, typography or screenshots; icons only where they speed recognition |
+| "Unlock / Supercharge / Seamless / Elevate"; "Get started" + reflexive `→` on buttons/links | What the product does and for whom; CTA naming the action and destination; arrows only where they [carry meaning](review.md#check-generated-interface-defaults) |
+| One radius and shadow on everything; hairline border with wide shadow; crushed display tracking | Radius by role, elevation for floating layers, and type tuned per [display typography](visual-details.md#display-typography-and-optical-alignment) |
 
-Judge a reading surface by access to its content, not by the presence of a hero.
-Report the visible consequence or violated contract, not a count of ornaments.
+Judge a reading surface (such as docs or help) by immediate access to its
+content rather than a full-height hero. Report the visible consequence or
+violated contract, not a count of ornaments.
 
 ## Demonstrate value through a useful interaction
 

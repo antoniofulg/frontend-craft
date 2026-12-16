@@ -59,7 +59,7 @@ Peak/end hypotheses concern retrospective evaluation, not permission to neglect
 the experience as it happens or a universal rule about which moments matter.
 For presentation and proof, use [commercial visuals](commercial-visuals.md) and
 [landing pages](landing-pages.md); use
-[content restraint](interaction-accessibility.md#content-restraint) for
+[content restraint](ui-copy-and-localization.md#content-restraint) for
 operational explanation. [Activation](activation.md) owns first value and
 onboarding effort; [checkout](checkout.md) owns commitment and confirmation.
 [Motion](motion.md) owns acknowledgement, celebration and reduced-motion

@@ -189,7 +189,7 @@ benchmark suite on every small fix.
 Measure the real collection before adding virtualization or another dependency;
 reuse suitable pagination or an installed owner where it meets the task.
 Windowing can remove offscreen rows from the DOM, and a row that mounts again
-replays any [entrance animation](motion.md#coordinate-several-moving-elements)
+replays any [entrance animation](motion-tuning.md#coordinate-several-moving-elements)
 on it. Check keyboard focus/editing
 during recycling, variable heights and zoom, and whether required find-in-page,
 printing and assistive-technology access remain useful. Supply an appropriate

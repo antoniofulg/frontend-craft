@@ -6,6 +6,73 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
 `video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.0.3 — 2026-12-16
+
+Audit hardening, probe alignment, oversized-reference splits and dual-mode
+in-project design playground for [`frontend-craft`](skills/frontend-craft/SKILL.md).
+
+- **Align [`scripts/ui-craft-probe.js`](skills/frontend-craft/scripts/ui-craft-probe.js)
+  with 1.0.2 continuity and eliminate 3 false positives:** remove blanket
+  ancestor/descendant animation exemptions, separate per-axis geometric
+  continuity from paint-only fades (`layout-snap`), detect post-`finish()`
+  cleanup jumps (`cleanup-snap`), classify stable-bounds content swaps cleanly
+  (`content-transition`), and stop false positives on `.sr-only` utilities,
+  external overlays behind top-layer `<dialog>:modal` / `[popover]:popover-open`,
+  and non-interactive `tabindex="-1"` anchors. Restore direct link to
+  `scripts/ui-craft-probe.js` in [`SKILL.md`](skills/frontend-craft/SKILL.md).
+- **Restore visual craft, anti-AI-slop and QA guardrails from 0.42.0 while
+  respecting approved project contracts:** restore concise anti-AI-slop cliché
+  checks, category-native non-SaaS proof, copy falsifiability and no-memory
+  brand rules in [`landing-pages.md`](skills/frontend-craft/references/landing-pages.md);
+  surface ladder, mass/squint check, CTA baseline alignment and eyebrow
+  alternatives in [`commercial-visuals.md`](skills/frontend-craft/references/commercial-visuals.md);
+  dark-theme lightness elevation in [`visual-details.md`](skills/frontend-craft/references/visual-details.md);
+  photo-less grid fallbacks and repeated-icon veto in [`imagery.md`](skills/frontend-craft/references/imagery.md);
+  the 7 technical anti-patterns and `Seen before / Clean / Carried` tracking in
+  [`review.md`](skills/frontend-craft/references/review.md); concrete Tailwind v4
+  `@theme` collisions in [`shared-ui-patterns.md`](skills/frontend-craft/references/shared-ui-patterns.md);
+  cross-cutting contract placement in [`learn-from-corrections.md`](skills/frontend-craft/references/learn-from-corrections.md);
+  and a diagnostic circuit breaker in [`verification-testing.md`](skills/frontend-craft/references/verification-testing.md).
+- **Resolve internal contradictions and add bake-off traps:** reconcile
+  [`motion.md`](skills/frontend-craft/references/motion.md),
+  [`build-verification.md`](skills/frontend-craft/references/build-verification.md),
+  [`web-platform.md`](skills/frontend-craft/references/web-platform.md) and
+  [`evals/scenarios.md`](evals/scenarios.md) with the restored default continuity
+  and built-bundle smoke rules; document the `0fr -> 1fr` inner `min-height: 0`
+  collapse trap and the `dialog::backdrop` `prefers-reduced-motion` leak.
+- **Keep every reference under the 46 KB reader budget (0 audit warnings):**
+  split dropped-frame diagnosis, multi-element choreography and optional
+  `transitions-dev`/GSAP companions into
+  [`references/motion-tuning.md`](skills/frontend-craft/references/motion-tuning.md),
+  and split phone/PWA fixes and UI copy/localization into
+  [`references/mobile-web.md`](skills/frontend-craft/references/mobile-web.md) and
+  [`references/ui-copy-and-localization.md`](skills/frontend-craft/references/ui-copy-and-localization.md).
+- **Dual-mode in-project design playground:** add
+  [`references/design-playground.md`](skills/frontend-craft/references/design-playground.md)
+  standardizing one canonical dev-only playground per repo over real production
+  components and deterministic offline `<PlaygroundProviders>`—bridging a
+  sidebar/viewport **Workbench** shell (`/__playground`) and an unframed
+  **Fullscreen Top-Level Canvas** (`/__playground/canvas`) where
+  [`scripts/review-dock.js`](skills/frontend-craft/scripts/review-dock.js)
+  auto-activates (now supporting optional `locales` and `workbenchUrl` return
+  links).
+- **Upstream anti-convergence, art-direction and craft synthesis:** integrate
+  independently expressed principles for surface-mode expression budgets
+  (`Persuade`/`Operate`/`Read`/`Experience`) and dense app-shell boundaries,
+  anti-convergence pre-code framing with anti-hybridization break conditions,
+  2026 visual and copy anti-slop checks, non-redesign intensity calibration and
+  unanchored critique/verdict passes, micro-optical CSS/OKLCH color precision,
+  operational information-shape encoding and proportional `DESIGN.md`/token
+  ergonomics (see
+  [`SOURCES.md`](skills/frontend-craft/SOURCES.md#103-upstream-anti-slop-art-direction-and-focus-probe-refresh)).
+- **Harden `sweepFocus` focus reception in [`scripts/ui-craft-probe.js`](skills/frontend-craft/scripts/ui-craft-probe.js):**
+  skip descendants of closed `<dialog>` (`dialog:not([open])`) and disabled
+  `<fieldset>` (preserving controls inside the first `<legend>` child per HTML
+  spec) and verify `document.activeElement === el` immediately after
+  `el.focus({ preventScroll: true })` so inert or focus-refusing elements are
+  counted in `skippedUnfocusable` instead of producing false focus-ring
+  failures.
+
 ## frontend-craft 1.0.2 — 2026-12-15
 
 - Check changes inside open panels and controls displaced by notices. A fade

@@ -1,6 +1,6 @@
 # Frontend Craft 0.27.6 verification
 
-Scope: keyboard, input and Back rows of [mobile web](../skills/frontend-craft/references/interaction-accessibility.md#mobile-web) and its principles for native apps. `video-craft` is unchanged.
+Scope: keyboard, input and Back rows of [mobile web](../skills/frontend-craft/references/mobile-web.md#mobile-web) and its principles for native apps. `video-craft` is unchanged.
 
 ## Login probe
 

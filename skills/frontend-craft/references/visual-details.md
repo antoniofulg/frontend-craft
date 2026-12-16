@@ -29,7 +29,13 @@ inherit tabular figures. See [numeric variants](https://developer.mozilla.org/en
 
 ## Display typography and optical alignment
 
-Apply refinements within the approved type system. Confirm the actual loaded
+Apply refinements within the approved type system. When choosing typefaces on
+open direction, use a process rather than a font blacklist: pick the structural
+class the concept requires (grotesk, humanist sans, roman serif, slab,
+condensed, mono), shortlist three candidates while avoiding saturated defaults
+picked by reflex, and test each on the real headline and body copy in the
+product's actual language—checking diacritics, kerning, word spacing at display
+scale, shipped weights and tabular figures. Confirm the actual loaded
 family, weights and language glyphs before tuning spacing; a fallback render may
 have different metrics. Set `font-synthesis: none` and load the actual weights
 and italics used (or a variable font, loading only needed axes/weights) so the
@@ -42,6 +48,11 @@ roles to the font's intended use. Use size, weight and spacing to clarify
 hierarchy without introducing near-identical sizes or making every line equally
 emphatic. A display face that works in a hero may be unsuitable for instructions
 or long reading.
+
+For CJK content, treat typography as script-sensitive rather than grouping
+Chinese under a bare `zh` tag: declare the specific script/region `lang`
+(`zh-Hans` vs. `zh-Hant`, `ja`, `ko`) and order font stacks for that script so
+Han unification does not render wrong regional glyph variants.
 
 Inspect tracking and line spacing at each relevant size rather than applying one
 display adjustment everywhere. Check accented letters, ascenders, descenders and
@@ -61,12 +72,22 @@ touching glyphs are a defect)—body tracking at the default and wide tracking f
 short labels only; light display weights need a face loaded for that purpose.
 Keep unit and shortcut pairs together with non-breaking spaces (`10&nbsp;MB`,
 `⌘&nbsp;K`). Avoid all-caps body text, and never justify body text without
-`hyphens: auto`.
+`hyphens: auto`. Use a single paragraph rhythm: separate paragraphs with
+vertical space **or** a first-line indent, never both. Maintain a strict
+proximity ladder (`internal control spacing < sibling gap < group gap <= container padding`)
+so enclosing padding is never tighter than the gaps inside it.
 
 Judge alignment optically as well as by boxes: round letters, diagonal edges and
-punctuation can appear inset even when their bounds align. Keep one icon set
-and stroke weight rendered at native pixel-grid multiples (`16`, `20`, `24`,
-`32`), aligned optically to the first line of multi-line text. Any small
+punctuation can appear inset even when their bounds align. In small buttons and
+chips where default line boxes push text slightly low, apply
+`text-box: trim-both cap alphabetic` to an inner `display: block` `<span>`—never
+directly to an `inline-flex` container, where anonymous flex items ignore
+line-box trim. For the metric-matched `@font-face` fallback of a trimmed label,
+calibrate `size-adjust` from the webfont-to-fallback cap-height ratio (since
+ascent/descent overrides target space the trim removes), and inspect mixed-case
+labels visually so cap centering does not drop x-height optically low. Keep one
+icon set and stroke weight rendered at native pixel-grid multiples (`16`, `20`,
+`24`, `32`), aligned optically to the first line of multi-line text. Any small
 correction belongs to the affected display role and must remain sound with other
 strings, fonts and viewport sizes. Avoid global offsets or clipping that hide a
 symptom. Distinguish a deliberate expressive treatment from a visible legibility
@@ -89,7 +110,7 @@ wider surface needs a stronger blur to stay readable; never stack two light
 translucent layers; and keep text and controls on the surface above the
 contrast threshold against the worst content that can scroll behind it. Prefer
 a scroll-edge fade or tint over a hard divider at a translucent bar's edge.
-Translucency is costly to animate (see [dropped frames](motion.md#diagnose-dropped-frames)),
+Translucency is costly to animate (see [dropped frames](motion-tuning.md#diagnose-dropped-frames)),
 and a blurred bar over scrolling content fails the surface row of the
 [frame budget](motion.md#build-inside-the-frame-budget): keep the bar small and
 fixed, measure the scroll on a phone and use a solid surface where it stutters.
@@ -114,7 +135,12 @@ Place this in the existing token owner and theme, not individual components.
 Verify contrast and meaning for both values. `@supports` checks parsing, not
 display capability or visual equivalence. A custom property containing unsupported
 color syntax can fail when consumed; a previous variable assignment is not a
-reliable fallback without the support gate. See [MDN color()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color)
+reliable fallback without the support gate. When building tonal ramps in OKLCH
+or sRGB, taper chroma smoothly near white and near black rather than holding
+constant chroma at the extremes, and derive dark/light steps with perceptual
+lightness or proportional interpolation toward white/black—fixed linear RGB
+offsets collapse deeper steps (`700–900`) of dark brand colors into identical
+`#000`. See [MDN color()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color)
 and [feature queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports).
 
 ## Gradient interpolation
@@ -155,13 +181,20 @@ focus, disabled), following [change a shared style](shared-ui-patterns.md#change
 Components keep reading semantic roles; a component that needs a primitive or a
 raw value to look right in dark is a missing token.
 
-- **Check layer separation.** Inspect a raised surface on its actual backdrop.
-  A shadow alone may disappear. Try a lighter surface or a contrasting edge
-  when the project's existing elevation treatment fails. Verify borders against
-  both adjacent surfaces.
-- **Check reading comfort.** If pure white on black causes halation, compare a
-  near-black surface and off-white text without compromising required contrast
-  or overriding a high-contrast preference. Use explicit secondary text tokens.
+- **Elevation is lightness.** In dark themes, cast shadows have little to fall
+  on and read as smudges when used as the sole depth cue. Unless the project's
+  approved elevation contract specifies otherwise, step each higher surface layer
+  (`page`, `subtle`, `raised`, `overlay`) slightly lighter and add a faint
+  hairline where needed; keep any shadow soft and only to anchor a floating
+  element. Avoid cards darker than the base canvas (they read as sunken holes),
+  and verify hairline/border contrast against both raised surfaces and the base
+  canvas.
+- **Check reading comfort.** Pure `#000` with `#fff` text can cause halation and
+  leaves no darker step below the page; prefer a near-black surface and
+  off-white text token without compromising required contrast or overriding a
+  high-contrast preference. Keep secondary text on an explicit token rather than
+  `opacity`; over tinted or colored surfaces, derive secondary text from the
+  surface hue or foreground ink rather than washed-out neutral gray.
 - **Retune accents.** A saturated accent that suits white can vibrate on dark.
   Keep the hue so the brand survives; raise lightness and lower chroma a little,
   then retest status colors (error, success, warning, info) at text and icon
@@ -170,8 +203,11 @@ raw value to look right in dark is a missing token.
   text with unpredictable contrast along its length, white borders that compete
   with content, and a disabled state made by halving opacity. Give disabled and
   placeholder text explicit tokens that stay legible.
-- **Make focus visible.** A focus ring tuned for light can vanish on dark. Give
-  it its own role per theme and tab through every control in both.
+- **Make focus and native surfaces match.** A focus ring tuned for light can
+  vanish on dark; give it its own role per theme and tab through every control
+  in both. Harmonize native browser surfaces (`::selection`, `caret-color`,
+  `text-underline-offset` and scrollbars) with the theme tokens and verify their
+  contrast in both schemes.
 - **Handle assets.** Never apply CSS `invert()` or `brightness()` hacks to
   raster photographs—plate light photos inside a raised surface well instead, or
   use a softer crop or directional scrim. Stroked or `currentColor` icons
@@ -180,9 +216,10 @@ raw value to look right in dark is a missing token.
   remain visible on every surface level, including raised cards. Chart series
   keep their meaning and labels per [charts](charts.md).
 - **Inspect type weight in both directions.** Light-on-dark text can bloom via
-  halation on heavier strokes or look overly faint on thin ones; inspect
-  variable-font weight in both directions and adjust weight or line height for
-  the theme only after seeing it in the shipped face.
+  halation on heavier strokes or look overly faint on thin ones; when the
+  shipped face needs dark-mode compensation, adjust **three axes together**—a
+  slight line-height lift, subtle positive tracking and weight—rather than
+  changing weight alone, and only after inspecting the actual rendered face.
 - **Optional surface texture/grain.** When subtle grain is part of an approved
   design, render it with pure CSS or an inline SVG `data:` URI marked
   `pointer-events: none` and `aria-hidden="true"`, never animate it, verify text

@@ -120,7 +120,7 @@ Call out the domain rules server and UI must enforce consistently:
 - **Dates, instants and time zones:** distinguish calendar dates (birth date,
   invoice date), exact instants (audit timestamps), and scheduled local wall
   times with named time zones; see
-  [locale-sensitive values and messages](interaction-accessibility.md#locale-sensitive-values-and-messages).
+  [locale-sensitive values and messages](ui-copy-and-localization.md#locale-sensitive-values-and-messages).
 - **Enumerations and validation:** closed versus extensible value sets (and how
   unknown future values should render), cross-field constraints, uniqueness
   rules, and character or numeric bounds.

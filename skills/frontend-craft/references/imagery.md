@@ -25,8 +25,15 @@ illustrative generated image or a purpose-built diagram. Select by relevance,
 accuracy and available rights rather than a universal ordering of these sources.
 An honest static explanation is preferable to unrelated stock or a fake product
 image. Do not invent claims or product details to fill the layout. When images
-are missing, make the content work without them rather than designing around
-empty frames. Reserve space where the real asset is essential and identify it.
+are missing, avoid wireframe-grid placeholder walls of empty image frames:
+switch a photo-less team, venue or feature grid to typography and lists,
+reserving only the essential high-value visual slots and identifying what asset
+is needed. For each reserved slot that awaits final media, hold its final aspect
+ratio with a coherent, declared stand-in asset rather than an empty box or a
+fake play button with no playable video, and prefer a declared photographic
+stand-in before generating or commissioning unrequested 3D renders. Never repeat
+N identical icons as a counting device to represent a number—set the figure
+instead.
 
 ## Source relevant material
 
@@ -167,15 +174,30 @@ blank washes. Keep text in HTML when it must adapt, translate or remain
 selectable. Inspect text-led social, Open Graph and ad images at actual mobile
 feed width before shipping; never resolve text overflow by shrinking required
 legal, pricing or methodological qualifiers—shorten the headline, recrop or
-adjust the layout instead. Provide contextual alternative text for informative
+adjust the layout instead. On Open Graph images, covers and variable-crop
+banners, keep the focal subject, mark and primary message inside a central safe
+zone (~70–80% of the frame) so platform crops or overlaid UI chrome never clip
+essential content. Provide contextual alternative text for informative
 media and the appropriate empty alternative for decorative images.
+
+**Logos and co-branding.** Pick the logo variant that fits the container and
+surface—horizontal lockup in headers and footers, compact mark/symbol in
+favicons and tight spaces, inverted or monochrome variants on dark or saturated
+grounds. Preserve proportional clear space and minimum legible size, balance
+partner or customer logo rows by equal optical weight rather than identical
+bounding boxes, and never distort, rotate or add unapproved drop shadows or
+gradients to a brand mark.
 
 Use the project's existing image optimization and responsive delivery. Supply
 appropriate dimensions and reserve layout space; match resolution and format to
-the displayed role. Give important opening media suitable loading priority and
-defer offscreen media where appropriate. Verify decoding/loading, missing-media
-behavior, layout shifts and real crops in the supported environments. Use
-[performance](performance.md) when media affects loading or responsiveness.
+the displayed role. Check actual intrinsic pixel dimensions against the rendered
+slot size (and DPR) so hero photography, banners, Open Graph images and raster
+logos do not upscale blurry—`naturalWidth > 0` alone proves the file loaded, not
+that its resolution fits the slot. Give important opening media suitable loading
+priority and defer offscreen media where appropriate. Verify decoding/loading,
+missing-media behavior, layout shifts and real crops in the supported
+environments. Use [performance](performance.md) when media affects loading or
+responsiveness.
 
 Add footage when movement explains a process, place or result better than a
 still. Inspect the clip, its audio, looping seam, file size and poster frame.

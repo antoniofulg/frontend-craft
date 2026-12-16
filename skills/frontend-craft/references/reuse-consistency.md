@@ -137,6 +137,44 @@ usefulness, fit or implementation cost, not to generate options for their own
 sake. Escalate conflicts that change an approved requirement or need authority
 the task did not grant.
 
+**Choose the surface expression mode per surface, not per whole product.**
+A brand's documentation stays a reading surface even when its marketing home is
+expressive, and an internal tool's public page still persuades:
+
+- **`Operate`** (apps, consoles, dashboards, editors): bound visual identity to
+  at most four axes—typography, palette, density and one signature element or
+  motion—while keeping familiar navigation, structure and controls intact. Use a
+  fixed `rem` type scale with a tight ratio (about `1.125–1.2`) rather than
+  fluid `clamp()` jumps that distort narrow panels.
+- **`Read`** (docs, guides, articles, specs): let identity shape the framing
+  (header, sidebar, canvas, section openings, tables and code blocks) while
+  keeping the reading column calm, neutral and free of competing decoration.
+- **`Persuade` / `Experience`** (landing pages, showcases, interactive stories):
+  let a committed visual world organize the page while keeping it an operable
+  interface, never a painted poster; in `Persuade`, make the category's real job
+  (search, booking, purchase, trial) directly operable rather than hiding it
+  behind a generic link.
+
+**Two-step pre-code anti-convergence gate (open direction only).** When no
+approved design contract or inherited family settles visual direction, run two
+brief passes before writing markup or CSS:
+
+1. **Write a concrete mini-contract.** State: (a) a one-line physical scene
+   (who uses it, where and under what lighting—this drives light vs. dark
+   polarity and density, never a category stereotype); (b) 4–6 named color roles
+   and an explicit color posture (*restrained* with accent under ~5%, *committed*
+   at 30–60% surface coverage, *full palette*, or *drenched* where the ground
+   itself carries the color); (c) the leading structural device (*typographic*,
+   *product-image*, or *architectural*); (d) **one** visible signature
+   differentiator that will render in pixels, not merely in prose; and (e) 2–3
+   explicit **"breaks if..."** boundaries (concrete tells that invalidate the
+   direction and prevent lukewarm hybridization). If any line reads as vague
+   vibe adjectives, the decision is not made yet.
+2. **Run the neighboring-prompt and double-ditch check.** Name both the
+   category's default visual rut *and* its predictable opposite or literal-name
+   cliché. Rewrite any axis in the mini-contract that would still look identical
+   for a competitor or neighboring brief before opening the editor.
+
 ## Implement from a design and map tokens
 
 When implementing a supplied source (design frame, spec, screenshot or live
@@ -190,11 +228,16 @@ were considered before adding new ones.
 
 Compare variants when requested or when competing approaches could materially
 change the outcome. Name the axis and the decision it affects: layout, density,
-flow, emphasis or feedback, for example. A difference in color or copy matters
-when it tests the actual question (such as contrast or offer clarity), not when
-it merely recolors the same answer. Use realistic content and enough fidelity to
-test the trade-off; a comparison of interactions needs working controls and
-relevant states, not just stills. Call out draft-only behavior.
+flow, emphasis or feedback, for example. When calibrating open visual direction,
+set three orthogonal calibration axes—**compositional variance** (symmetric
+grid to asymmetric editorial), **motion intensity** (minimal feedback to staged
+choreography) and **spatial density** (airy editorial to compact operational)—each
+at `low`, `medium` or `high`, alongside the leading structural device and color
+posture above. A difference in color or copy matters when it tests the actual
+question (such as contrast or offer clarity), not when it merely recolors the
+same answer. Use realistic content and enough fidelity to test the trade-off; a
+comparison of interactions needs working controls and relevant states, not just
+stills. Call out draft-only behavior.
 
 Inspect each at full size in its real or representative context; thumbnails
 can orient a reviewer but cannot prove density or interaction. Make comparison
@@ -214,8 +257,11 @@ Use the project's existing preview tooling and production views when the
 prototype claims to represent implementation. If there is no preview tool, use
 the temporary harness rules in
 [stress a real component](review.md#stress-a-real-component), which also govern
-read-only reviews and servers. This skill ships a [review dock](#review-states-top-level),
-not a gallery or server.
+read-only reviews and servers, or set up one canonical dev-only
+[in-project design playground](design-playground.md) (Workbench shell +
+top-level floating dock over a single typed registry) when the project wants a
+reusable mini design tool. This skill ships a [review dock](#review-states-top-level),
+not a standalone hosted server.
 
 **Pick a kind.** A *component prototype* renders library and production
 components, not duplicate view markup. An *exploratory draft* can use local
@@ -285,8 +331,11 @@ For element-level browser annotation, provide a stable, unframed URL per
 reviewed state. Many annotators cannot target elements inside an iframe.
 Keep the relevant prototype, state, theme, input density and story step in the
 URL so reports can point to what was observed. If the project uses an iframe
-gallery for size comparison, link each frame to its top-level equivalent with
-the same state and story step. Do not build a gallery just to review a state.
+gallery or [Workbench shell](design-playground.md#keep-both-modes-over-one-registry-dual-mode-architecture)
+for viewport comparison, link each frame to its top-level equivalent with
+the same state, theme, locale and story step—`review-dock.js` stays inactive
+inside the iframe and activates automatically top-level (with an optional
+`workbenchUrl` return link). Do not build a gallery just to review a single state.
 
 Use the project's existing review controls if they leave the real layout and
 elements inspectable. When repeated state or story navigation needs an overlay,

@@ -14,7 +14,7 @@ device emulation do not model it: they slow the CPU, not the GPU's memory.
 
 The motion rules still apply: [frame budget](motion.md#build-inside-the-frame-budget),
 [pausing loops nobody sees](motion.md#handle-interruption-and-alternatives) and
-[dropped frames](motion.md#diagnose-dropped-frames). This reference adds the
+[dropped frames](motion-tuning.md#diagnose-dropped-frames). This reference adds the
 memory, lifecycle and fallback rules those do not cover.
 
 ## Starting defaults
@@ -92,6 +92,13 @@ memory. Elsewhere, release the probe context at once
 
 Fail closed. When a signal is missing or a check throws, pick the lighter
 form. A page embedded or served from an unexpected host gets the static form.
+
+When an effect can use **WebGPU**, never treat `'gpu' in navigator` alone as
+capability—blocked, software-restricted and headless GPUs still expose the
+property while refusing a real adapter. Gate WebGPU behind both
+`'gpu' in navigator` and a guarded `await navigator.gpu.requestAdapter()`
+returning a non-null adapter; on `null` or rejection, step cleanly down to the
+WebGL2 path or the static/CSS fallback without throwing or blanking the canvas.
 
 ## Budget the effect
 
@@ -235,8 +242,13 @@ risk left. The probe referred to below is
 - Layer check: with a phone viewport and user agent and the light form forced,
   `await GpuProbe.layers()` stays within the layer budget; compare it with the
   full form to see what the light form removed.
-- A [frame sample](motion.md#diagnose-dropped-frames) on a throttled CPU for
+- A [frame sample](motion-tuning.md#diagnose-dropped-frames) on a throttled CPU for
   the runtime step-down.
+- Fallback and shader checks: for WebGPU effects, exercise the forced WebGL2 or
+  static fallback (for example, stubbing `navigator.gpu.requestAdapter()` to
+  return `null`) to confirm parity without uncaught errors; when custom GLSL or
+  WGSL shaders change, run the project's shader compiler or linter check where
+  available.
 
 Wire the leak and layer checks into the end-to-end suite when the project has
 one, so a regression fails CI.

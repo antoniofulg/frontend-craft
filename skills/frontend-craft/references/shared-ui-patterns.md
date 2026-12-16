@@ -259,15 +259,18 @@ installed version's rules for scoped styles and class generation.
 
 Guard against Tailwind v4 and shadcn/ui token footguns:
 
-- **Check `@theme` spacing-name collisions.** Named spacing tokens change
-  generated utilities as well as theme values; a name such as `--spacing-xl`
-  can affect sizing utilities such as `max-w-xl`. Check the installed compiler's
-  output and existing callers before adding names that overlap the built-in
-  utility vocabulary.
-- **Keep local styling out of global theme overrides.** Redeclaring existing
-  `@theme` names such as `--text-*` or `--ease-*` can change other screens'
-  utilities. For a page-local change use its scoped styling or variables
-  rather than replacing a shared utility definition.
+- **Never define `--spacing-<name>` inside `@theme`:** named spacing tokens
+  collide with Tailwind v4's `w-`, `max-w-`, `p-` and `gap-` scale calculations
+  (for example, `--spacing-xl` overrides `max-w-xl`). Check the installed
+  compiler's output and existing callers before adding any name that overlaps
+  the built-in utility vocabulary.
+- **Scope colliding `@theme` overrides on single-page additions:** redeclaring
+  built-in `@theme` names—especially `--text-xs` through `--text-3xl`
+  (`--text-xs`, `--text-sm`, `--text-base`, `--text-lg`, `--text-xl`,
+  `--text-2xl`, `--text-3xl`) and `--ease-*` (`--ease-in`, `--ease-out`,
+  `--ease-in-out`)—globally mutates utilities on existing pages in an
+  established app. For a page-local change, scope custom variables to a page
+  root rather than replacing a shared `@theme` definition.
 - **Preserve cascade layers and `@import` order:** wrap global base element
   rules in `@layer base` (or `layer(base)` on imports) so they do not outrank
   Tailwind v4 utilities, and place `@import` statements above any CSS rule

@@ -65,7 +65,7 @@ or widening diff thresholds.
   random values in tests that assert formatted dates, relative times or
   scheduled ranges so suites do not drift across month boundaries, daylight
   saving changes or CI regions; see
-  [locale-sensitive values](interaction-accessibility.md#locale-sensitive-values-and-messages).
+  [locale-sensitive values](ui-copy-and-localization.md#locale-sensitive-values-and-messages).
 - **Treat retries as evidence collection, not flake resolution.** Re-running a
   failing case can capture traces, console errors, failed requests, DOM
   snapshots or screenshots, but a green retry does not close the issue. Inspect
@@ -108,12 +108,15 @@ outward instead of editing files reactively.
 - **Keep validation repairs scoped.** Never mix unrelated dependency upgrades,
   lockfile rewrites, config changes or broad formatting sweeps into a bug fix or
   repair; unrelated churn hides the real change and complicates rollback.
-- **Change approach when a hypothesis fails.** Collect a trace, inspect inputs
-  or compare with a known-good case rather than repeating unsupported patches.
-  Continue while evidence points to an actionable path within scope. When a
-  missing dependency, permission or product decision prevents progress, report
-  the failing command, relevant output, what was ruled out and what would
-  unblock verification.
+- **Change approach when a hypothesis fails, and stop blind patching.** If a
+  fix fails to change the symptom or narrow the failure, do not attempt another
+  edit until new diagnostic evidence—a trace, inspected inputs, isolated repro
+  or known-good comparison—supports a revised root-cause hypothesis. After two
+  consecutive hypotheses on the same root cause fail without new evidence, stop
+  patching and report the failing command, relevant output, what was ruled out
+  and what dependency, permission or decision would unblock verification.
+  Continue only while concrete evidence points to an actionable path within
+  scope.
 
 Report the checks actually run and any relevant gaps. A repair preserves type
 and assertion strength and leaves unrelated files untouched.

@@ -155,6 +155,12 @@ Match account structure and creative operations to how each channel delivers:
   `Concept × Angle × Awareness`. Ensure each test variant is meaningfully
   distinct (roughly ~60% visual or structural change) so minor copy or color
   tweaks do not collapse into one concept competing in the same auction.
+- **Visual-creative safe zones and low text coverage:** keep the core message,
+  brand mark and focal subject inside the **central 70–80% safe zone** so
+  variable platform aspect ratios, crops and UI overlays (handles, captions, CTA
+  chrome) do not clip them. Maintain **low text area coverage** on paid visual
+  creatives—dense on-image copy degrades mobile-feed legibility and risks
+  ad-network delivery throttling.
 - **Budget-to-ad-count ceiling and 80/20 protection:** avoid starving delivery
   across too many concurrent ads; use `(daily budget × 14) / (2 × target CPL)`
   as an operational ceiling on active variants that can accumulate signal over

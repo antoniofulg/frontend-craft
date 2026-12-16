@@ -40,7 +40,7 @@ A billing row inside a dense work list needs enough context for a trust decision
 acquisition-style emphasis can bury the actions people repeat all day. Keep the
 established kit for ordinary work. Before recommending removal, identify what
 the element helps someone understand, decide, do or recover from; a subtle cue
-may be doing useful work. See [content restraint](interaction-accessibility.md#content-restraint).
+may be doing useful work. See [content restraint](ui-copy-and-localization.md#content-restraint).
 
 Read the removed and added sides of a diff. A lost focus cue or disabled state
 may be a regression even when the final screenshot looks clean. Check for a
@@ -67,10 +67,10 @@ pricing teardown, and a whole-journey review does not end at label legibility.
 | Controls, forms, layout, typography, color, feedback or blocked/limit states | [interaction and accessibility](interaction-accessibility.md) |
 | Keyboard shortcuts, keycap hints and multi-step keyboard flow | [keyboard shortcuts](interaction-accessibility.md#keyboard-shortcuts) |
 | Control choice, cardinality, defaults and dependent options against the real domain | [model the real domain](components.md#model-the-real-domain) |
-| Redundant copy, duplicated feedback or unnecessary controls | [content restraint](interaction-accessibility.md#content-restraint) |
+| Redundant copy, duplicated feedback or unnecessary controls | [content restraint](ui-copy-and-localization.md#content-restraint) |
 | History, drafts and restored-page freshness | [navigation resilience](interaction-accessibility.md#navigation-and-draft-resilience) |
 | Client security boundaries, XSS/open-redirect sinks, browser storage, CSP/CSRF, uploads, third-party scripts or dependency triage | [security](security.md) |
-| Localized amounts/messages and calendar/time-zone values | [locale-sensitive values](interaction-accessibility.md#locale-sensitive-values-and-messages) |
+| Localized amounts/messages and calendar/time-zone values | [locale-sensitive values](ui-copy-and-localization.md#locale-sensitive-values-and-messages) |
 | Matching a design supplied with the request, state by state | [binding design comparison](build-verification.md#compare-a-render-with-a-binding-design) |
 | Live-browser motion, focus clipping, scroll edges, recovery and built-bundle checks | [build verification](build-verification.md) |
 | Motion, timing, interruption and reduced motion | [motion](motion.md) |
@@ -241,7 +241,7 @@ Choose the questions relevant to the surface:
   polish does not establish trustworthiness or product quality.
 - **Content restraint:** how much interpretation is needed to understand the
   result, relationships and next action? Does each message or control add needed
-  meaning? Apply [content restraint](interaction-accessibility.md#content-restraint)
+  meaning? Apply [content restraint](ui-copy-and-localization.md#content-restraint)
   and preserve context, accessible feedback and recovery; fewer elements alone
   do not prove lower cognitive effort.
   For claimed fluency/usability benefits, identify the audience and distinguish
@@ -311,13 +311,20 @@ the whole argument.
 
 ### Fresh-context visual review
 
-An independent look can help when familiarity obscures the first impression,
-but does not require another agent or a separate pass. Start with the render
-before builder notes or source: what is this about, what stands out, and does that
-match the user's task? Then compare with the brief. Recapture blank, partial,
-unhydrated or failed-asset views before judging. Name one effective choice to
-preserve during a substantial repair. This checks composition, not interaction
-or [fidelity to a binding design](build-verification.md#compare-a-render-with-a-binding-design).
+An independent look helps when familiarity obscures first impressions, without
+requiring another agent or pass. **Unanchor judgment first:** inspect the render
+and record specificity, hierarchy, cognitive load (`<= 4` simultaneous decision
+points per choice region) and **craft before boldness** (aligned nav/column
+edges, untruncated primary values, uncluttered first fold, contrast intact over
+textures—weak craft sinks bold direction) *before* reading builder notes, source
+or automated linter output; reconcile automated alerts afterward and note false
+positives. Track three composition checks—**Seen before** (template convergence),
+**Clean** (elements without a job or empty scroll screens) and **Carried**
+(visual concept surviving past the hero)—then compare with the brief. Recapture
+blank, partial, unhydrated or failed-asset views first. Name one effective
+choice to preserve during substantial repair so fixes do not dilute what works.
+This checks composition, not interaction or
+[fidelity to a binding design](build-verification.md#compare-a-render-with-a-binding-design).
 
 ## Repair a generated-looking screen
 
@@ -388,6 +395,27 @@ design checker, token generator, editor hook or finding-count target.
 A screen without material defects need not be redesigned. Keep sound choices
 and stop once the requested corrections are evidenced; report any unavailable
 rendering or unresolved decision without claiming a visual or behavioral pass.
+
+### Calibrate intensity without redesigning
+
+For targeted requests to boost, calm or simplify without reopening layout or
+brand direction:
+
+- **Amplify:** keep sovereign scope (untouched regions stay put; stay inside
+  existing palette, type and primitives unless authorized). Flat sections
+  usually underuse the system's range—display scale, structural motifs or
+  density contrast. Make **one decisive gesture** and quiet the rest; boosting
+  everything flattens it again. Run the **skeleton test**: drop copy mentally
+  and confirm geometry and hierarchy still convey the section's role and weight.
+- **Calm:** name the exact noise source (saturation, extreme contrast, competing
+  heavy weights, uniform scale or busy motion) and dial it down without
+  sterilizing character—calm is neither monochrome nor uniformly small.
+- **Distill:** clear obstacles to the main task (duplicate actions, redundant
+  variants, nested boxes substituting for proximity) without hiding function,
+  cues or access.
+- **2nd-pass subtractive polish:** when refining a working screen, add no new
+  badges, cards, icons or ornaments—only tighten alignment, rhythm and contrast,
+  or remove superfluous chrome.
 
 ## Prove redesign parity
 
@@ -460,8 +488,17 @@ the actual consequence in the affected state. For example:
 | Signal | What to check |
 | --- | --- |
 | Hover enlarges a tile or reveals its best state | Does it cover a neighbor, hide a necessary control from touch/keyboard, or ignore reduced motion? Keep useful content reachable; the right visual feedback depends on the context. |
+| `transition: all` on interactive or layout elements | Animates unintended layout or paint properties; list the specific animated properties and follow [motion](motion.md). |
 | Accents, edge stripes, badges, translucency or colored values everywhere | Can readers still distinguish real status, emphasis and layer? Keep an established cue that carries meaning; repair a measured contrast or compositing problem, not a style in isolation. |
+| Emphasis token used for hover fills, borders or chrome | Dilutes real emphasis into noise; verify the token's role and use the neutral hover/border role from [shared owners](shared-ui-patterns.md#ownership-contract). |
+| Monospace font used for currency or ordinary numbers | Clashes with the type system and reads like a terminal unless code/ID alignment is intended; use tabular figures (`tabular-nums`) in the body font and reserve monospace for IDs and code. |
+| Four or more opacity tiers of one color in a block | Hierarchy by ad-hoc alpha steps is untokenized color that drifts across themes; replace with two or three explicit semantic text/surface tokens. |
+| Pointer-cursor mismatch: non-interactive elements with `cursor: pointer`, or clickable controls missing it | Static elements promise an action that does not exist, or a CSS reset strips affordance from real controls; restrict `cursor: pointer` to interactive roles at the shared owner. |
+| Redundant dividers between blocks that spacing already separates | Visual noise doing spacing's job; rely on whitespace and alignment, reserving lines for tables and dense lists. |
 | Arrows or hand-drawn symbols repeated on actions | Are they needed for direction, disclosure or destination? Keep meaningful marks, silence decorative duplicates for assistive technology and prefer existing icons where they fit. |
+| Single highlighted/italic headline word, `A · B · C` dot chains, `WORD — fragment` labels or `//` kickers | Common 2026 template tells—always diagnostic, overridden by an approved brand contract; otherwise replace with plain labels or real structural hierarchy. |
+| Reflexive `→` on controls, Unicode-as-icon (`▣`, `◊`) or isolated side accent bars on rounded boxes | Ornamental defaults that blur affordance and icon consistency unless contracted by the brand; keep arrows for real direction/disclosure, use the icon set and drop non-semantic edge bars. |
+| Showcase in a fake frame, with `"hover me"` captions or stacked variations | Chrome and instructions obscure the piece; show one clear specimen with a quiet selector when variants are needed. |
 | Title, intro and label repeat; two entry points look identical | Is there a real difference in scope or destination? Make it visible or use one entry point; do not discard needed context. |
 | A pending row collapses, an overlay clips its label or every item looks active | Exercise the real state and repair the sizing, clipping or selection owner. Check [loading states](performance.md#skeletons-and-loading-states) or [shared owners](shared-ui-patterns.md#ownership-contract) as relevant. |
 | Default favicon/title, `href="#"`, placeholder domains or invented contact details on a public page | Verify launch content and destinations. Use the owner's real material and the [launch readiness](technical-seo.md#check-public-launch-readiness) check where applicable. |
@@ -502,6 +539,12 @@ Classify every finding into one of three tiers and rank by impact within them:
   and minor spacing refinements. Report these clearly without inflating blocking
   severity.
 
+When sequencing batch polish fixes, triage in five layers: (1) access, task or
+data-loss blockers, (2) missing states, (3) flow, hierarchy and system drift,
+(4) visual or motion inconsistencies, (5) code and asset cleanup. Tag each
+drift cause—`missing token`, `one-off bypass`, `conceptual mismatch` or
+`local defect`—so repairs land at the owning layer.
+
 Distinguish contract violations from optional improvements and personal taste.
 For a change review, classify introduced, regression and pre-existing issues;
 keep unrelated pre-existing work out of the change verdict.
@@ -532,7 +575,11 @@ only when asked.
 
 Review alone does not authorize fixes. When fixes are requested, repair the
 owning cause, recheck failing states and relevant consumers, and update affected
-map entries. Avoid another audit of unchanged surfaces without a causal reason.
+map entries. Close with a **Verdict Pass** against fresh evidence, rating each
+addressed item `resolved`, `partial` or `unresolved` (author notes do not count;
+mechanical pixel tweaks that leave the underlying quality defect intact are at
+most `partial`), check the batch for regressions, and state explicitly that
+sign-off covers only the fixed items—not a fresh audit of untouched surfaces.
 
 ## Commercial findings
 
