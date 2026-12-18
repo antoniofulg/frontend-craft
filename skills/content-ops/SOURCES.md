@@ -170,7 +170,7 @@ ledger feeding back into future briefs.
 ## Companion and distribution
 
 Sibling skill `gtm-craft` owns commercial strategy, offers, positioning and
-acquisition; [Frontend Craft](https://github.com/antoniofulg/frontend-craft)
+acquisition; [Frontend Craft](https://github.com/antoniofulg/product-craft)
 owns web UI, landing pages and technical SEO; `video-craft` owns video
 production, editing, captions, audio and render QA (and never publishes).
 Content Ops works standalone or alongside these companions.

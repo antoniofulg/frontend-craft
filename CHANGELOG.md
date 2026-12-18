@@ -1,6 +1,7 @@
 # Changelog
 
-This repository ships five skills. Entries from 0.25.0 are headed by the skill
+**Product Craft** (`antoniofulg/product-craft`, formerly `antoniofulg/frontend-craft`)
+ships five skills. Entries from 0.25.0 are headed by the skill
 name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z`,
 `gtm-craft` uses `gtm-craft-vX.Y.Z`, `mobile-craft` uses `mobile-craft-vX.Y.Z`,

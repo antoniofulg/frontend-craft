@@ -295,7 +295,7 @@ attachment, and `defect -> corrective phrase` catalog with a 2-retry ceiling).
 
 ## Companion and distribution
 
-[Frontend Craft](https://github.com/antoniofulg/frontend-craft) owns the web
+[Frontend Craft](https://github.com/antoniofulg/product-craft) owns the web
 page side (`<video>` markup, loading and controls), and sibling skill
 `gtm-craft` owns commercial strategy, creative testing matrices and ICP rules;
 Video Craft works standalone or alongside them.

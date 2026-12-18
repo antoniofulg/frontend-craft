@@ -1,7 +1,8 @@
-# Frontend Craft, GTM Craft, Mobile Craft, Video Craft and Content Ops
+# Product Craft
 
-This repository ships five independent agent skills. They install separately
-and cooperate when present together.
+**Product Craft** (`antoniofulg/product-craft`, formerly `antoniofulg/frontend-craft`)
+ships five independent agent skills covering the full digital product lifecycle.
+They install separately and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
@@ -57,21 +58,21 @@ From your consuming project's directory, install through the
 [skills CLI](https://github.com/vercel-labs/skills). Install one or more skills:
 
 ```bash
-npx skills add antoniofulg/frontend-craft
+npx skills add antoniofulg/product-craft
 ```
 
 Choose the skills and agents interactively, or name them. For Codex and Claude Code:
 
 ```bash
-npx skills add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code
-npx skills add antoniofulg/frontend-craft --skill gtm-craft --agent codex claude-code
-npx skills add antoniofulg/frontend-craft --skill mobile-craft --agent codex claude-code
-npx skills add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code
-npx skills add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill frontend-craft --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill gtm-craft --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill mobile-craft --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill video-craft --agent codex claude-code
+npx skills add antoniofulg/product-craft --skill content-ops --agent codex claude-code
 ```
 
-For a local development checkout, replace `antoniofulg/frontend-craft` with its
-directory, such as `~/Projects/frontend-craft`. Each skill uses the standard
+For a local development checkout, replace `antoniofulg/product-craft` with its
+directory, such as `~/Projects/product-craft`. Each skill uses the standard
 `skills/<name>/SKILL.md` layout and installs as an independent folder. No npm
 publication or custom installer is required.
 Impeccable, UI/UX Pro Max, transitions-dev and `greensock/gsap-skills` are
@@ -84,11 +85,11 @@ To update only one skill in each consuming project for Codex and Claude Code,
 run its explicit install command again, for example:
 
 ```bash
-npx skills@latest add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code --yes
-npx skills@latest add antoniofulg/frontend-craft --skill gtm-craft --agent codex claude-code --yes
-npx skills@latest add antoniofulg/frontend-craft --skill mobile-craft --agent codex claude-code --yes
-npx skills@latest add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code --yes
-npx skills@latest add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill frontend-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill gtm-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill mobile-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill video-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/product-craft --skill content-ops --agent codex claude-code --yes
 ```
 
 Retain `--copy` if that project uses independent copies instead of symlinks.
