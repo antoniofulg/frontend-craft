@@ -72,11 +72,40 @@ behavior, interviews or a suitable experiment to investigate its cause.
 
 For “sell more” or a broad product audit, use [growth and sales](growth-sales.md)
 to locate the constraint and choose business actions before prescribing a UI change.
-For a particular journey, choose the relevant branch: landing pages (`frontend-craft`'s `landing-pages.md`),
+For a particular journey, choose the relevant branch:
+[landing-page congruence](#strategic-landing-page-congruence-and-conversion-rubric),
 [activation](activation.md), [monetization](monetization.md) or
-[retention](retention.md). Load [experimentation](experimentation.md) when choosing
+[retention](retention.md) (handing page layout, visual hierarchy and HTML/CSS
+implementation to `frontend-craft`). Load [experimentation](experimentation.md) when choosing
 metrics or a validation method. Interface observations alone establish neither
 commercial uplift nor the cause of churn.
+
+## Strategic landing-page congruence and conversion rubric
+
+Use this rubric when auditing ad-to-landing congruence, visitor-decision
+clarity or conversion friction without requiring `frontend-craft`:
+
+- **Pre-click to post-click congruence:** compare the ad, outbound message or
+  referral promise against the landing page's opening message, visible proof
+  and next commitment step. Confirm the destination loads cleanly inside real
+  mobile and in-app browsers (Instagram, LinkedIn, Facebook WebViews).
+- **Buyer-stage comprehension:** distinguish brand familiarity, category
+  knowledge and workflow experience. Verify whether a first-time visitor can
+  state what the offer does, who it serves, why it matters and what clicking
+  the primary CTA commits them to—separate cold traffic from followers,
+  referrals and returning visitors before inferring a page regression.
+- **Qualification over raw lead count:** qualify buyers through specific use
+  cases, honest fit/limits, visible pricing where appropriate and necessary
+  qualifying questions. Judge changes by qualified opportunities, closed deals
+  and retained value—not raw clicks or unverified leads.
+- **Decision-point reassurance and verifiable proof:** place terms, effort,
+  refund/trial conditions and attributable proof (named customers/roles,
+  verifiable scope, real product output) beside the primary commitment. Omit
+  unsupported proof rather than inventing ratings, testimonials or fake
+  scarcity ([claim inventory](copywriting.md#commercial-brief-and-claim-inventory)).
+- **Handoff boundary:** once the commercial diagnosis identifies layout, visual
+  hierarchy, form ergonomics or HTML/CSS defects, hand page implementation to
+  `frontend-craft` (`landing-pages.md`, `commercial-visuals.md`, `checkout.md`).
 
 ## Resolve commercial and implementation choices
 
@@ -128,6 +157,32 @@ For feature prioritization, adoption or differentiation, use
 channels or referrals, use [positioning and distribution](positioning-distribution.md).
 These branches are optional; a page review need not load the entire toolkit.
 
+## Commercial findings format
+
+Structure every commercial audit, funnel diagnosis or conversion review as one
+prioritized report. Each actionable finding contains five elements:
+
+- **Location and evidence:** the segment, offer, channel, sales stage, screen
+  or funnel step, observed problem and source; label source-only, inferred or
+  uninspected behavior explicitly.
+- **Commercial consequence:** how the barrier could affect qualified demand,
+  activation, purchase or retained revenue; distinguish inference from measured
+  loss.
+- **Concrete change:** a specific offer, channel, sales, pricing or journey
+  correction and why it addresses this audience's barrier, respecting actual
+  claims, terms and approval boundaries.
+- **Priority and effort:** affected volume when known, consequence, evidence
+  strength and effort; explain ordering without invented lift percentages or
+  unsupported numeric scores.
+- **Validation:** a downstream success metric and suitable observation,
+  research or experiment (plus functional checks when UI or tracking changes).
+
+Surface conversion blockers and misleading promises first; separate observed
+defects from hypotheses to test. Missing analytics limits certainty but does
+not block a useful review. When a combined UI and commercial audit runs
+alongside `frontend-craft`, merge all findings into one prioritized report with
+`frontend-craft`'s `review.md` rather than issuing two competing verdicts.
+
 ## Deliver the decision
 
 For a plan, state the outcome, barrier, proposed change, supporting evidence and
@@ -135,7 +190,7 @@ validation. A strategy plan can deliver a segment choice, differentiated offer,
 channel experiment, sales play, pricing scenario or roadmap decision. Use
 [growth and sales](growth-sales.md#deliver-actions-that-can-be-used) for strategic
 deliverables; no component inventory or rendered check is required for them.
-For a review, use the commercial finding format in
-review (`frontend-craft`'s `review.md`); do not produce a second report. For an
+For a review, use the [commercial findings format](#commercial-findings-format)
+above; do not produce a second report. For an
 implementation, report the shipped change and functional checks separately from
 commercial measurement that remains pending.

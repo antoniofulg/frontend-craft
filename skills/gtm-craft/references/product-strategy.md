@@ -138,6 +138,6 @@ rather than rejecting or trusting an entire tool category by default.
 
 For each recommendation, state the affected audience/task, observed barrier,
 proposed change, evidence and validation. Identify assumptions about strategic
-fit or economics. Reuse the review format (`frontend-craft`'s `review.md`);
+fit or economics. Reuse the [commercial findings](commercial-strategy.md#commercial-findings-format) format;
 a feature inventory or new strategy document is needed only when the task
 requires it.

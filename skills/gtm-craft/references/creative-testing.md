@@ -66,6 +66,10 @@ When launching a creative concept, produce **3 distinct hooks on 1 shared body**
   fabricate first-person customer testimonials, invented usage claims ("I
   tested this for 30 days"), fake founder/buyer personas or synthetic customer
   reviews.
+- **Optional captioned vs clean export split (6 files for 3 hooks):** when
+  testing burned-in captions against platform-native captions, request both
+  captioned and clean (no burned-in captions) exports per hook when handing off
+  to `video-craft`.
 
 ### Modular `H × B × C` matrix (12 variants from 7 recordings)
 
@@ -133,10 +137,11 @@ day triggers algorithmic similarity penalties and burns finite B2B markets):
 
 Even with direct links, many viewers close a social feed after watching a
 compelling clip and search the product name in Google, an AI answer engine or
-an app store. Before scaling creative distribution, confirm that branded search
-results, public landing pages and store listings match the exact promise and
-spelling used in the video (coordinate technical crawlability and structured
-data with `frontend-craft` and store metadata with `mobile-craft`).
+an app store. Before scaling creative distribution, apply
+[search and AI discovery](search-and-ai-discovery.md#post-video-branded-search-capture-seo-aeo-aso)
+to align branded search (`SEO + AEO + ASO`) with the video's exact promise and
+spelling (hand technical HTML/structured data to `frontend-craft` and store
+metadata to `mobile-craft`).
 
 ## Anti-patterns to refuse
 

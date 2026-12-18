@@ -61,10 +61,9 @@ extraction or hide terms buyers need to decide.
   as plain text and verify that every plan's name, price, billing cadence, limits
   and key terms remain unambiguous without CSS or visual icons.
 
-Use verify useful initial HTML (`frontend-craft`'s `technical-seo.md`),
-publish truthful metadata (`frontend-craft`'s `technical-seo.md`) and
-AI discovery (`frontend-craft`'s `technical-seo.md`) for the
-underlying rendering, structured-data and crawler checks.
+Use [search and AI discovery](search-and-ai-discovery.md) for AI-answer
+accuracy and discovery strategy, and hand initial HTML, JSON-LD and crawler
+verification to `frontend-craft`'s `technical-seo.md`.
 
 ## Trials and checkout
 
@@ -140,7 +139,8 @@ sent under the user's notification settings. A per-day or per-week equivalent
 may make an annual price easier to compare with familiar spending; keep the
 amount charged and the billing period beside it, as with monthly equivalents.
 Place attributable proof near the decision under the
-landing-page proof rules (`frontend-craft`'s `landing-pages.md`).
+[conversion proof rules](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric)
+and [claim inventory](copywriting.md#commercial-brief-and-claim-inventory).
 
 Published paywall results are usually single-company case studies without a
 disclosed control, sample or retention window. Use them as patterns to test

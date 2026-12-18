@@ -47,8 +47,8 @@ with a reason instead of silently skipping it.
 | Source theme | Strategic question | Local guidance |
 | --- | --- | --- |
 | Revenue-centric design | Which outcome and product-stage constraint should guide investment? | [Commercial strategy](commercial-strategy.md) |
-| Conversion and landing pages | Does the argument match buyer awareness, offer and proof across acquisition and sales? | Landing pages (`frontend-craft`'s `landing-pages.md`), plus offer work below |
-| Checkout and forms | Can a qualified buyer complete the commitment with understood effort, risk and terms? | Checkout (`frontend-craft`'s `checkout.md`) |
+| Conversion and landing pages | Does the argument match buyer awareness, offer and proof across acquisition and sales? | [Commercial strategy](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric) and [competitor evidence discipline](positioning-distribution.md#competitor-page-intent-and-evidence-discipline), plus offer work below (hand page layout/HTML to `frontend-craft`'s `landing-pages.md`) |
+| Checkout and forms | Can a qualified buyer complete the commitment with understood effort, risk and terms? | [Monetization](monetization.md#trials-and-checkout) for offer, payment-method and trial terms (hand form UI and payment recovery to `frontend-craft`'s `checkout.md`) |
 | Onboarding and activation | How will the customer obtain the first useful result, with or without assisted implementation? | [Activation](activation.md) |
 | Pricing and monetization | Which package, price and trial fit customer value and sustainable economics? | [Monetization](monetization.md), [pricing economics](pricing-economics.md) |
 | Churn and retention | Why does value stop, and what sustains renewal or repeat purchase? | [Retention](retention.md) |
@@ -443,8 +443,8 @@ an offer draft or a narrow interface repair need not load them.
 Return the diagnosed constraint and prioritized actions tied to the commercial
 objective. Each action states the segment, evidence, proposed move, expected
 mechanism, effort/cost or owner where known, success measure and next decision.
-Use one coherent report; a sales or strategy review can use the
-commercial findings (`frontend-craft`'s `review.md`) format without a UI location.
+Use one coherent report; a sales or strategy review uses the
+[commercial findings](commercial-strategy.md#commercial-findings-format) format without requiring a UI location.
 
 Include the concrete artifact the task needs: segment choice, offer draft,
 positioning statement, interview or demo outline, objection responses, proposal,

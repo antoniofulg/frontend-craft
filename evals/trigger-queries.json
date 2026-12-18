@@ -242,11 +242,22 @@
         "Fix a simple native dialog closing abruptly without a fade-out transition."
       ]
     },
+    "gtm-craft/activation.md": {
+      "should_route": [
+        "Should our operational B2B SaaS copy a 27-screen consumer quiz and blind hard paywall, or use short pain-branched onboarding to reach the real Aha Moment first?",
+        "Our onboarding completion time got faster while fewer total signups reach first value — diagnose the non-completer problem and coordinate lifecycle emails with live onboarding state.",
+        "Map the steps and abandonment barriers from signup to our team's first completed workflow and propose a reversible sample-data empty state."
+      ],
+      "should_not_route": [
+        "Fix the ARIA aria-describedby wiring on our password field error message.",
+        "Audit our Google Ads search-term report for wasted non-brand spend."
+      ]
+    },
     "gtm-craft/commercial-strategy.md": {
       "should_route": [
         "Diagnose why trial signups are rising while paid conversion and expansion revenue are flat, and recommend where to intervene first.",
         "Audit our whole B2B SaaS product commercially to find the primary growth constraint before touching any UI.",
-        "Evaluate whether our next quarter should focus on activation, pricing packaging, or outbound acquisition."
+        "Review whether our ad promise, landing-page opening message, and verifiable proof match cold traffic intent and report prioritized commercial findings."
       ],
       "should_not_route": [
         "Fix focus trapping inside our nested dropdown menu on keyboard Escape.",
@@ -264,6 +275,17 @@
         "Configure SPF, DKIM and DMARC records for our cold-email sending domain."
       ]
     },
+    "gtm-craft/growth-sales.md": {
+      "should_route": [
+        "Model cannibalization plus combined commission and coupon margin for a gamified tiered affiliate program with separated leaderboards, and calculate our true cost per usable UGC asset.",
+        "Build a buyer ROI business case from the prospect's numbers, review these call notes for deal red flags, and code our last 20 closed deals by primary win-loss reason.",
+        "Run a full twelve-theme commercial business audit across our offer, sales pipeline, pricing and distribution before proposing next quarter's priorities."
+      ],
+      "should_not_route": [
+        "Refactor our React billing table to support server-side sorting and keyboard navigation.",
+        "Debug why our iOS Simulator dynamic type AX5 layout clips a tab bar label."
+      ]
+    },
     "gtm-craft/gtm-measurement.md": {
       "should_route": [
         "Wire our Web/PWA Stripe subscription webhooks to Meta CAPI for StartTrial, Subscribe and renewals with event_id deduplication and net vs gross revenue checks.",
@@ -273,6 +295,28 @@
       "should_not_route": [
         "Implement an accessible dark-mode toggle without flash of light theme in Next.js.",
         "Draft a 5-slide LinkedIn carousel from our latest product changelog."
+      ]
+    },
+    "gtm-craft/monetization.md": {
+      "should_route": [
+        "Compare a reverse trial, no-card 14-day trial and hard paywall for our B2B operational SaaS versus a consumer impulse mobile app, and model full-funnel paid conversion.",
+        "Plan a staged price increase for existing subscribers using new-customer validation, time-bound grandfathering and staggered cohort migration waves.",
+        "Audit our pricing offer structure on both human comprehension and AI-agent discoverability before launching a new team tier."
+      ],
+      "should_not_route": [
+        "Align pricing-card CTA buttons along the same CSS Grid baseline across tablet viewports.",
+        "Write a cold outbound LinkedIn outreach sequence for enterprise CFOs."
+      ]
+    },
+    "gtm-craft/search-and-ai-discovery.md": {
+      "should_route": [
+        "Audit how ChatGPT, Claude and Perplexity describe our pricing and limits across repeated prompt runs, log inaccurate claims in a claim ledger and prioritize source-first fixes.",
+        "Evaluate our programmatic integration landing pages against the data-source defensibility ladder and triage Search Console positions 8-20 versus low-CTR top-5 pages.",
+        "Prepare our post-video branded search capture across SEO, AEO and ASO before scaling vertical creative distribution."
+      ],
+      "should_not_route": [
+        "Escape JSON-LD script tags safely and verify HTTP 404/noindex cache headers on our Next.js server routes.",
+        "Run a Playwright browser audit for clipped focus rings and mobile viewport overflow."
       ]
     },
     "ai-interfaces.md": {

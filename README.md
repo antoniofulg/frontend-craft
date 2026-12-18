@@ -495,7 +495,8 @@ usable sales material without any component work, browser check or redesign.
 | Choose contextual behavioral mechanisms (shared) | [Behavioral design](skills/gtm-craft/references/behavioral-design.md) |
 | Turn relevant dashboard data into decisions (`frontend-craft`) | [Dashboards](skills/frontend-craft/references/dashboards.md) |
 | Prioritize features, adoption and differentiation | [Product strategy](skills/gtm-craft/references/product-strategy.md) |
-| Assess audience, sales motion, channels and referrals | [Positioning and distribution](skills/gtm-craft/references/positioning-distribution.md) |
+| Assess audience, sales motion, channels, competitor evidence and referrals | [Positioning and distribution](skills/gtm-craft/references/positioning-distribution.md) |
+| Plan programmatic SEO defensibility, AI visibility/claim ledgers and Search Console triage | [Search and AI discovery](skills/gtm-craft/references/search-and-ai-discovery.md) |
 | Evaluate commercial evidence and experiments | [Experimentation](skills/gtm-craft/references/experimentation.md) |
 | Measure revenue, Web/PWA vs Mobile tracking and billing-to-CAPI attribution | [GTM measurement](skills/gtm-craft/references/gtm-measurement.md) |
 | Design CRM enrichment, routing, agents and reliable integrations | [GTM automation](skills/gtm-craft/references/gtm-automation.md) |

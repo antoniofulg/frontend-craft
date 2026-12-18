@@ -58,7 +58,12 @@ current context; follow links only when the next decision requires them.
   adoption, simplification and AI-era differentiation.
 - [Positioning and distribution](references/positioning-distribution.md) for
   ICP wedges, market sizing, buying motion (self-serve vs sales-assisted),
-  channel selection, product-embedded virality, referrals and review compliance.
+  channel selection, competitor evidence discipline, product-embedded virality,
+  referrals and review compliance.
+- [Search and AI discovery](references/search-and-ai-discovery.md) for
+  programmatic SEO defensibility, AI visibility ladder and answer-accuracy
+  claim ledgers, Search Console ranking triage and post-video branded search
+  (`SEO + AEO + ASO`).
 - [Offer brief](references/offer-brief.md) for ICP, buying trigger, objections
   and sourced proof; [marketing copy](references/copywriting.md) for wording
   and claim inventories; [attention triggers](references/attention-triggers.md)

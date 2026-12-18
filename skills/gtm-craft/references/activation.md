@@ -3,10 +3,12 @@
 Read when creating, changing or reviewing first-run onboarding, empty states or
 the journey from signup to useful product use, including visual and commercial
 reviews without analytics or reported drop-off. Use [commercial strategy](commercial-strategy.md)
-for unresolved audience or outcome questions. In a review (`frontend-craft`'s `review.md`), first-value
-philosophy and guidance/pattern choice are part of onboarding review, not merely
-control checks or funnel measurement. Use the relevant project product, design
-and onboarding guidance already recovered before proposing a different approach.
+for unresolved audience or outcome questions. Use
+[commercial findings](commercial-strategy.md#commercial-findings-format) when reporting
+an onboarding audit; first-value philosophy and guidance/pattern choice are
+part of onboarding review, not merely control checks or funnel measurement. Use
+the relevant project product, design and onboarding guidance already recovered
+before proposing a different approach.
 Load interaction and accessibility (`frontend-craft`'s `interaction-accessibility.md`)
 when implementing or inspecting controls and recovery. For empty-state composition,
 visible progress or first-result feedback, read

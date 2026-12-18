@@ -139,8 +139,8 @@ regression; investigate page, channel and offer together. Recover customer
 vocabulary and objections from sales conversations, interviews, support and
 reviews before copying a successful competitor's composition. In early products,
 a concrete buying objection and willingness to commit are stronger commercial
-evidence than compliments; route market validation to the positioning reference
-when that work is in scope.
+evidence than compliments; route market validation to `gtm-craft`'s positioning
+and distribution reference when that work is in scope.
 
 Qualify through specific use cases, honest fit/limits, visible pricing where
 appropriate, and a necessary qualification question. Compare qualified outcomes,

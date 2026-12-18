@@ -5,8 +5,10 @@ reviews, diagnosing spend/conversion shifts or aligning ad traffic with landing
 pages. Use [GTM measurement](gtm-measurement.md) for conversion tracking,
 click-ID diagnostics, attribution and incrementality; [experimentation](experimentation.md)
 for controlled landing-page and holdout tests; [creative testing](creative-testing.md)
-for hook matrices, pre-validation and retention curves; landing pages (`frontend-craft`'s `landing-pages.md`)
-for post-click UX; [pricing economics](pricing-economics.md) for payback and
+for hook matrices, pre-validation and retention curves;
+[commercial strategy](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric)
+for ad-to-landing congruence (hand page layout/HTML edits to `frontend-craft`'s
+`landing-pages.md`); [pricing economics](pricing-economics.md) for payback and
 contribution limits.
 
 ## Separate audit health from evidence coverage
@@ -267,8 +269,10 @@ first confirmed failure**:
    0–3s ICP qualification before touching downstream pages
    ([creative testing](creative-testing.md)).
 3. **Landing-page congruence (`Clicks -> LP views -> Starts`):** Strong clicks
-   with weak signup/trial starts? Check in-app browser load speed and whether
-   the landing-page headline, visual and proof continue the exact ad promise.
+   with weak signup/trial starts? Audit ad-to-landing promise alignment, proof
+   and in-app browser load speed using
+   [commercial strategy](commercial-strategy.md#strategic-landing-page-congruence-and-conversion-rubric)
+   (hand page layout/UI repairs to `frontend-craft`'s `landing-pages.md`).
 4. **Onboarding & ICP fit (`Starts -> Activation / Trial`):** Cheap signups
    but low activation or low qualified-trial rate? Inspect whether broad
    delivery is pulling non-ICP curiosity clicks or whether onboarding fails to

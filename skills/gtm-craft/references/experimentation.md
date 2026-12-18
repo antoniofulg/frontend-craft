@@ -104,7 +104,7 @@ examples, not evidence that this product needs gamification.
 State: for this audience and barrier, changing this element should affect this
 outcome because of this mechanism. Name the evidence supporting the barrier,
 what would weaken the hypothesis, and material downside metrics. Use the
-review finding format (`frontend-craft`'s `review.md`) when reviewing; avoid
+[commercial findings](commercial-strategy.md#commercial-findings-format) format when reviewing; avoid
 an extra experiment ledger for a single recommendation.
 
 Rank opportunities by affected volume, consequence, evidence strength and effort.

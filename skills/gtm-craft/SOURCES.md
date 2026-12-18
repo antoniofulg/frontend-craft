@@ -129,7 +129,8 @@ in [paid ads](references/paid-ads.md),
 [pricing economics](references/pricing-economics.md),
 [retention](references/retention.md),
 [activation](references/activation.md),
-[positioning and distribution](references/positioning-distribution.md) and
+[positioning and distribution](references/positioning-distribution.md),
+[search and AI discovery](references/search-and-ai-discovery.md) and
 [growth and sales](references/growth-sales.md).
 
 ## Portable GTM operational patterns (0.1.0)

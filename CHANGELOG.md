@@ -17,7 +17,11 @@ out of `frontend-craft` and upgraded with portable GTM operational patterns.
   `positioning-distribution.md`, `pricing-economics.md`, `monetization.md`,
   `activation.md`, `retention.md`, `paid-ads.md`, `outbound.md`,
   `growth-sales.md`, `gtm-measurement.md`, `gtm-automation.md`,
-  `experimentation.md`) into `skills/gtm-craft/references/` with preserved
+  `experimentation.md`) into `skills/gtm-craft/references/` alongside new
+  `creative-testing.md` and `search-and-ai-discovery.md` (owning programmatic
+  SEO defensibility, AI visibility ladder/claim ledgers, Search Console triage
+  and post-video branded search), local commercial-findings and strategic
+  ad-to-LP congruence/competitor-evidence ownership, preserved
   Revenue-Centric Design, MIT and Apache-2.0 notices (`LICENSE`, `licenses/`,
   `SOURCES.md`), and shared `offer-brief.md`, `copywriting.md`,
   `attention-triggers.md` and `behavioral-design.md` via `shared/manifest.json`.

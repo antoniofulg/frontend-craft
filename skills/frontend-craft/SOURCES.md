@@ -36,10 +36,9 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [Tech Leads Club agent skills](https://github.com/tech-leads-club/agent-skills) (`tlc-spec-lean` and `tlc-spec-driven`, CC BY 4.0) | `e74dc8a` | [0.20.0 binding-design comparison](#binding-design-comparison) |
 | [Compozy](https://github.com/compozy/compozy) (MIT) | `b153f4a` | [0.21.0 prototype doctrine](#prototype-doctrine) |
 | [Pedro Nauck's skills](https://github.com/pedronauck/skills) (`skills/mine/ui-craft` and `skills/mine/proto-spec-ui`, MIT) | Initial: `682e738`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `06478bc1` | [0.22.0 AI interfaces and dark theme](#ai-interfaces-and-dark-theme); [0.23.0 helper scripts](#bundled-helper-scripts); [1.0.3 operational information-shape encoding, realistic volume and secondary-screen parity](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh) |
-| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT; 0.25.0 also `skills/product-marketing`; 0.26.0 also `skills/cold-email`, `skills/prospecting` and `skills/sales-enablement`; 0.34.0 full-repo review) | Initial: `1f83744`; [0.28.0 review](#upstream-refresh): `2bf95ed`; [0.34.0 review](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor): `68882ca` (`68882ca594fc09dccb6385118df4b06ded66a26e`, inspected 2026-12-03) | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss); [0.34.0 AI search, paid ads, tracking, pricing, retention and competitive rigor](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor) |
-| [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills) (`sales-icp-definition`, `deal-value-calc`, MIT; 0.26.0 also `sales-outreach-personalization`, `deal-red-flags` and `sales-account-tiering`) | `b2ed362` | [0.25.0 shared offer brief](#shared-offer-brief); [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
+| [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, `skills/product-marketing`, MIT; 0.34.0 full-repo review; `cold-email`, `prospecting`, `sales-enablement`, paid-ads and standalone GTM modules moved to `gtm-craft` in 1.1.0) | Initial: `1f83744`; [0.28.0 review](#upstream-refresh): `2bf95ed`; [0.34.0 review](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor): `68882ca` (`68882ca594fc09dccb6385118df4b06ded66a26e`, inspected 2026-12-03) | [0.24.0 shared marketing-copy guidance](#shared-marketing-copy-guidance); [0.25.0 shared offer brief](#shared-offer-brief); [0.34.0 technical SEO, landing-page, checkout and shared-copy rigor](#ai-search-paid-ads-tracking-pricing-retention-and-competitive-rigor); [1.1.0 split to GTM Craft](#110-split-to-gtm-craft) |
+| [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills) (`sales-icp-definition`, `deal-value-calc`, MIT; outbound/deal-risk modules moved to `gtm-craft` in 1.1.0) | `b2ed362` | [0.25.0 shared offer brief](#shared-offer-brief); [1.1.0 split to GTM Craft](#110-split-to-gtm-craft) |
 | [Anthropic knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (`sales/skills/create-an-asset`, Apache-2.0) | `877a617` | [0.25.0 shared offer brief](#shared-offer-brief) |
-| [social-media-skills](https://github.com/social-media-skills/skills) (`social-selling-and-dm`, MIT) | `f28cef2` | [0.26.0 outbound, business case and win-loss](#outbound-business-case-and-win-loss) |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | Initial: `v2.15.0`; [0.28.0 review](#upstream-refresh): `11ca2b3`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `22014851` | Targeted interaction, chart and accessibility reference categories; [1.0.3 focus-reception hardening, operational app-shell boundary, creative dials, token ergonomics and RTL/CJK/brand governance](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh) |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT) | Initial: `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b`; v2.0.0 review: `2b44c81bbe36ac8a8a6bdd1c9ff593f28b8728f4`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `952435f6` (v2.5.1) | Context-sensitive public-page composition; subject-specific identity, media workflow and rendered critique; [1.0.3 anti-slop and art-direction calibration](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh) |
 | [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT) | [0.29.0](#layered-controls-and-interaction-details): `434b7f9` | Tooltips as a last resort and text selection during a drag |
@@ -1664,3 +1663,21 @@ house styles, universal font blacklists, contrarian-for-shock pairings), static
 CSV lookup engines and bundled `.ttf` fonts, random direction dealers or hidden
 machine logs, slide/print/logo/game-engine subsystems, LLM self-scoring
 rubrics, and upstream CLI/daemon wrappers.
+
+## 1.1.0 split to GTM Craft
+
+In `1.1.0` (2026-12-18), standalone commercial, acquisition, sales, outbound,
+pricing, activation, retention, experimentation, organic/AI-search strategy and
+GTM RevOps guidance moved into sibling skill `gtm-craft` (`skills/gtm-craft/`),
+including the `social-media-skills` (`social-selling-and-dm`, MIT, `f28cef2`)
+notice (`gtm-craft/licenses/social-media-skills.txt`) and the outbound,
+paid-ads, deal-risk and RevOps modules from `marketingskills` and `sales-skills`.
+
+`frontend-craft` retains pure web-interface engineering plus single-owned
+public-page UI references (`landing-pages.md`, `commercial-visuals.md`,
+`checkout.md`, `technical-seo.md`) and shared `shared/` copies
+(`offer-brief.md`, `copywriting.md`, `attention-triggers.md`,
+`behavioral-design.md`), keeping `licenses/revenue-centric-design.txt`,
+`licenses/coreyhaines-marketingskills.txt`, `licenses/mbfinotti-sales-skills.txt`
+and `licenses/anthropic-knowledge-work-plugins.txt` intact for those retained
+files. Historical pre-1.1.0 attribution sections above remain for provenance.

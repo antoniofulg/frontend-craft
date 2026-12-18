@@ -32,7 +32,7 @@ messages.
 - Link destination: one primary link to a landing page, ideally built with
   frontend-craft for this audience. The page should repeat the video's promise,
   show proof, and offer one action. Use a tagged URL per channel so visits can be
-  attributed; measurement design is frontend-craft's. A generic list of links is a
+  attributed; measurement design is `gtm-craft`'s. A generic list of links is a
   weaker first impression than one page that continues the conversation. Check the
   link works on a phone before it goes in a bio.
 - Be consistent in name, face, tone and visual style so people recognize the
