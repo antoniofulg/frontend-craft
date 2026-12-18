@@ -111,12 +111,20 @@ Examples use Codex syntax; other hosts may expose a slash command, a skill picke
 or natural-language invocation.
 
 ```text
-$frontend-craft Help me sell more. Diagnose the constraint from our product, audience, offer, sales and retention evidence; give me concrete next actions.
-$frontend-craft Audit the full product strategy across all twelve Revenue-Centric Design themes, including acquisition, economics and AI-era differentiation.
-$frontend-craft Shape an offer for this segment and draft its positioning, proof and next buying commitment.
-$frontend-craft Review our demo-to-proposal pipeline. Draft objection responses and a buyer-specific demo outline.
-$frontend-craft Compare our acquisition channels and propose a bounded test with cost assumptions and a continue/stop rule.
-$frontend-craft Assess our pricing, free-user costs and contribution; propose sustainable packages and a validation plan.
+$gtm-craft Help me sell more. Diagnose the constraint from our product, audience, offer, sales and retention evidence; give me concrete next actions.
+$gtm-craft Audit the full product strategy across all twelve Revenue-Centric Design themes, including acquisition, economics and AI-era differentiation.
+$gtm-craft Shape an offer for this segment and draft its positioning, proof and next buying commitment.
+$gtm-craft Review our demo-to-proposal pipeline. Draft objection responses and a buyer-specific demo outline.
+$gtm-craft Compare our acquisition channels and propose a bounded test with cost assumptions and a continue/stop rule.
+$gtm-craft Assess our pricing, free-user costs and contribution; propose sustainable packages and a validation plan.
+$gtm-craft Review onboarding from signup to the first useful result.
+$gtm-craft Assess this pricing page, trial and upgrade path against paid conversion and retained revenue.
+$gtm-craft Review cancellation reasons and propose changes that support continued value.
+$gtm-craft Assess feature adoption and identify what to simplify for our target customers.
+$gtm-craft Compare self-serve and demo-led entry paths using our audience and acquisition economics.
+```
+
+```text
 $frontend-craft Map the dashboard's page families and assignment workflows.
 $frontend-craft Build the projects list using the existing dashboard patterns.
 $frontend-craft Review our design system for agent usability. Prioritize gaps in semantic roles, component selection, states, documentation and adoption; keep the review read-only.
@@ -136,12 +144,7 @@ $frontend-craft Review this landing page for conversion. Prioritize concrete imp
 $frontend-craft Create a landing-page concept from our product's actual output and assets. Compare suitable compositions within the approved brand.
 $frontend-craft Select and prepare imagery for this page. Verify representation, source terms, credits and mobile crops.
 $frontend-craft Assess whether an interactive demonstration would explain this offer better than a static example.
-$frontend-craft Review onboarding from signup to the first useful result.
-$frontend-craft Assess this pricing page, trial and upgrade path against paid conversion and retained revenue.
-$frontend-craft Review cancellation reasons and propose changes that support continued value.
 $frontend-craft Make this dashboard help account managers decide what to do next.
-$frontend-craft Assess feature adoption and identify what to simplify for our target customers.
-$frontend-craft Compare self-serve and demo-led entry paths using our audience and acquisition economics.
 $frontend-craft Choose a chart for this dataset and provide accessible value lookup.
 ```
 
@@ -186,10 +189,11 @@ system instead of generating another one.
 
 ## Pair with Impeccable
 
-Frontend Craft defines the commercial objective and proposed journey changes for
-growth work. Impeccable supplies visual direction and maintains its own product,
-design and surface context. Frontend Craft then finds implementation precedents,
-preserves domain behavior, and checks consistency and interaction quality.
+GTM Craft defines the commercial objective, offer strategy and proposed journey
+changes for growth work. Impeccable supplies visual direction and maintains its
+own product, design and surface context. Frontend Craft finds implementation
+precedents, builds or reviews the web interface, preserves domain behavior, and
+checks consistency and interaction quality.
 
 For an explicit joint request:
 
@@ -201,14 +205,14 @@ family and existing implementations of its user actions before editing.
 For recurring work, add this instruction to the consuming project's existing
 agent guidance when appropriate:
 
-> For frontend creation, changes, and reviews, use frontend-craft to identify
+> For frontend creation, changes, and reviews, use `frontend-craft` to identify
 > and verify applicable page-family and domain-component precedents. For commercial
-> strategy, sales and growth work, use frontend-craft to diagnose the business
-> constraint and propose concrete offer, acquisition, sales, pricing or product
-> actions. Interface implementation is conditional on the chosen intervention.
-> When using
-> Impeccable, keep its design direction and context files authoritative for the
-> approved visual scope, and apply frontend-craft's reuse and consistency checks.
+> strategy, sales, outbound, paid ads, pricing and growth work, use `gtm-craft`
+> to diagnose the business constraint and propose concrete offer, acquisition,
+> sales, pricing or product actions. Interface implementation is conditional on
+> the chosen intervention. When using Impeccable, keep its design direction and
+> context files authoritative for the approved visual scope, and apply
+> `frontend-craft`'s reuse and consistency checks.
 
 Installation alone does not guarantee automatic co-invocation. The skill does not
 edit agent instructions or Impeccable's files as an installation side effect.
@@ -544,31 +548,36 @@ $video-craft Write ten hook options for a prospecting video to B2B finance teams
 $video-craft Fix the misspelled product name in these captions and re-burn them inside the safe band.
 ```
 
-Video Craft produces the files and never publishes. When Frontend Craft is also
-installed, it decides whether a page needs video and owns the markup, loading
-and controls; when Content Ops is installed, it consumes Video Craft's exports
-and delivery manifests for verification, approval binding and scheduling. The
-shared [offer brief](skills/video-craft/references/offer-brief.md) and
+Video Craft produces the files and never publishes. When `gtm-craft` is
+installed, it supplies commercial strategy, creative testing matrices and ICP
+qualification rules; when `frontend-craft` is installed, it decides whether a
+page needs video and owns the markup, loading and controls; when `content-ops`
+is installed, it consumes Video Craft's exports and delivery manifests for
+verification, approval binding and scheduling. The shared
+[offer brief](skills/video-craft/references/offer-brief.md) and
 [copywriting guide](skills/video-craft/references/copywriting.md) are the common
-contract for audience, offer and claims, and the shared
+contract for audience, offer and claims across all four cooperating skills
+(`gtm-craft`, `frontend-craft`, `video-craft` and `content-ops`), and the shared
 [attention triggers](skills/video-craft/references/attention-triggers.md) guide
-is the common menu of angles; none of the three skills requires the others to
-work.
+is the common menu of angles; none of the five repository skills requires the
+others to work.
 
 ## Content Ops
 
 Plan, verify, stage and distribute recurring content across multi-slide
 carousels, social feeds, newsletters and opt-in WhatsApp or SMS channels without
-trading away accuracy, consent or editorial control. The three skills cooperate
-with clear ownership boundaries: `frontend-craft` owns product/offer strategy,
-positioning and web pages; `video-craft` owns video production, captions, audio
-and render QA (and never publishes); `content-ops` owns editorial cadence,
-carousels and static visual assets, context-isolated adversarial Maker-Checker
-and refute-first YMYL scientific/clinical fact-checking, durable recurring
-loops, graduated autonomy (`L0→L1→L2`) with a permanent Hard Human Gate for
-YMYL/pricing/legal/crisis/bulk/deletion actions, and crash-safe official-API
-publishing backed by cryptographic `approval_hash` binding, idempotency keys and
-a fail-closed global `KILL_SWITCH`.
+trading away accuracy, consent or editorial control. The cooperating skills keep
+clear ownership boundaries (alongside `mobile-craft` for native iOS/Android
+apps): `gtm-craft` owns product/offer strategy, positioning, paid acquisition
+and GTM measurement; `frontend-craft` owns web pages, design systems,
+landing/checkout UI and technical SEO; `video-craft` owns video production,
+captions, audio and render QA (and never publishes); `content-ops` owns
+editorial cadence, carousels and static visual assets, context-isolated
+adversarial Maker-Checker and refute-first YMYL scientific/clinical
+fact-checking, durable recurring loops, graduated autonomy (`L0→L1→L2`) with a
+permanent Hard Human Gate for YMYL/pricing/legal/crisis/bulk/deletion actions,
+and crash-safe official-API publishing backed by cryptographic `approval_hash`
+binding, idempotency keys and a fail-closed global `KILL_SWITCH`.
 
 The [skill entrypoint](skills/content-ops/SKILL.md) routes across five focused
 references — [autonomy and governance](skills/content-ops/references/autonomy-and-governance.md),

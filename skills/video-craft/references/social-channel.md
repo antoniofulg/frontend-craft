@@ -102,7 +102,7 @@ People search inside platforms. The documented basics:
 - Alt text on image posts and covers helps accessibility.
 - Discovery through AI assistants is a separate, fast-changing topic with no
   official guidance for these platforms. Do not promise it; a clear presence on the
-  user's own site helps more (frontend-craft handles site-side discoverability).
+  user's own site helps more (`gtm-craft` handles AI discovery strategy; `frontend-craft` handles site-side crawlability).
 
 ## Cadence
 

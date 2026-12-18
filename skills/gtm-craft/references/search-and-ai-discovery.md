@@ -142,7 +142,7 @@ for title rewrite triggers (desktop truncation beyond ~580–600 px, boilerplate
 stuffing, sharp `<title>` vs `<h1>` mismatch, or generic labels like `Home` or
 `Pricing`).
 
-## Post-video branded search capture (`SEO + AEO + ASO`)
+## Post-video branded search capture
 
 Even when ads or organic clips include direct links, a large share of viewers
 leave the social feed and search the brand or category name in Google, an AI

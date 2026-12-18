@@ -138,7 +138,7 @@ day triggers algorithmic similarity penalties and burns finite B2B markets):
 Even with direct links, many viewers close a social feed after watching a
 compelling clip and search the product name in Google, an AI answer engine or
 an app store. Before scaling creative distribution, apply
-[search and AI discovery](search-and-ai-discovery.md#post-video-branded-search-capture-seo-aeo-aso)
+[search and AI discovery](search-and-ai-discovery.md#post-video-branded-search-capture)
 to align branded search (`SEO + AEO + ASO`) with the video's exact promise and
 spelling (hand technical HTML/structured data to `frontend-craft` and store
 metadata to `mobile-craft`).
@@ -152,4 +152,4 @@ metadata to `mobile-craft`).
 - **Impersonated UGC testimonials:** hiring creators or synthetic avatars to
   pose as real paying customers when they are not.
 - **Automated cold DM spam:** mass unsolicited DMs risk account restrictions;
-  use consent-first reply flows only (see [outbound](outbound.md#social-selling-and-dms)).
+  use consent-first reply flows only (see [outbound](outbound.md#sell-socially-only-on-consent)).

@@ -12,7 +12,7 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 Initial standalone release of [`gtm-craft`](skills/gtm-craft/SKILL.md), split
 out of `frontend-craft` and upgraded with portable GTM operational patterns.
 
-- **Independent GTM & commercial skill package:** moved 13 pure GTM/commercial
+- **Independent GTM & commercial skill package (19 references total):** moved 13 pure GTM/commercial
   references (`product-strategy.md`, `commercial-strategy.md`,
   `positioning-distribution.md`, `pricing-economics.md`, `monetization.md`,
   `activation.md`, `retention.md`, `paid-ads.md`, `outbound.md`,
