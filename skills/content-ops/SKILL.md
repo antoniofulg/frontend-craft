@@ -1,6 +1,6 @@
 ---
 name: content-ops
-description: Run supervised or bounded autonomous content operations across editorial calendars, multi-slide carousels, social posts, threads, newsletters, and opt-in WhatsApp or SMS broadcasts. Decide whether a niche or channel is safe to automate, govern graduated autonomy (L0/L1/L2) with permanent human gates, and run context-isolated Maker-Checker adversarial review with refute-first YMYL scientific or clinical fact-checking, DOI/PMID citation and retraction verification, evidence-level claim ceilings, and credentialed sign-off. Operate recurring content loops, social listening, staged review packets, provenance ledgers, cryptographic approval hashes, crash-safe idempotent publishing via official APIs, global kill switches, cross-channel crisis freeze, and T+24h/T+7d performance loops.
+description: Run supervised or bounded autonomous editorial operations for social posts, carousels, newsletters and opt-in WhatsApp or SMS. Use for content calendars, social listening, Maker-Checker review, YMYL clinical claim and citation checks, consent, approval ledgers, official-API publishing and crisis freezes.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio

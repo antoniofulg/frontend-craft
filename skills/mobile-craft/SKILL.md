@@ -1,6 +1,6 @@
 ---
 name: mobile-craft
-description: Craft, audit and ship native iOS and Android apps regardless of framework or UI library. Match Apple HIG and Material 3 idioms including navigation stacks, sheets, detents, swipe-back, Predictive Back, Dynamic Island, safe areas, edge-to-edge WindowInsets, thumb reach, touch targets, gestures, haptics, IME keyboard avoidance and native-versus-WebView boundaries. Build VoiceOver and TalkBack semantics, Dynamic Type and font scaling, 60/120Hz virtualized lists, cold-start speed, memory and thermal budgets, offline queues, OS process-death recovery, runtime permissions, Universal and App Links, and Keychain/Keystore secrets. Run iOS Simulator (simctl) and Android Emulator (adb, UIAutomator, Maestro) captures, accessibility-tree geometry checks, and App Store or Google Play release preflight (PrivacyInfo, Data Safety, IAP disclosures, targetSdk).
+description: Design, build and audit native iOS and Android apps, including React Native and Expo. Use for HIG and Material conventions, gestures, safe areas, keyboard avoidance, VoiceOver and TalkBack, lifecycle recovery, device performance, simulator and emulator QA, and App Store or Google Play preflight. Use frontend-craft for web pages, PWAs and WebView content.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
@@ -16,15 +16,14 @@ Jetpack Compose, Android Views, React Native, Expo or custom native/JS UI
 libraries) and apply durable platform craft, visual idioms, lifecycle
 resilience, accessibility, store compliance and simulator/emulator verification.
 Framework and third-party UI library API manuals are outside this skill's scope;
-use current official documentation (Context7 first) or a dedicated stack
+use current official documentation or a dedicated stack
 companion skill for library-specific syntax.
 
 ## Resolve the request
 
-Read applicable project instructions, design contracts and the repository's
-native platform files (`Info.plist`, `AndroidManifest.xml`, `build.gradle*`,
-`app.json`/`app.config.*`, design tokens) before changing screens or proposing
-architecture.
+Follow project instructions and the affected platform's design and component
+contracts. Inspect native configuration when the decision depends on it, such
+as permissions, deep links or build settings.
 
 | Request | Read | Deliver |
 | --- | --- | --- |
@@ -36,8 +35,7 @@ architecture.
 | Run clean simulator/emulator QA, capture light/dark/large-text matrices, audit accessibility-tree geometry or write Maestro/XCUITest/Compose UI checks | [verification and QA](references/verification-and-qa.md), using [`mobile_device_qa.py`](scripts/mobile_device_qa.py) | Fresh captures, deterministic hierarchy audit findings, single-page `review.html` matrix and explicit `not checked` real-device limits |
 | Prepare an App Store or Google Play submission, audit store rejection risks or check privacy/permission/billing/OTA rules | [store release readiness](references/store-release-readiness.md), using [`mobile_preflight.py`](scripts/mobile_preflight.py) | App-type-scoped dual-store preflight report separating deterministic failures, manual review items and unverified console settings |
 
-Select references cumulatively: load only the references that match the active
-task. A keyboard-avoidance fix reads [interaction and gestures](references/interaction-and-gestures.md)
+Use the sections needed for the affected behavior. A keyboard-avoidance fix uses [interaction and gestures](references/interaction-and-gestures.md)
 and verifies in [verification and QA](references/verification-and-qa.md); it does
 not need store preflight. Reviews stay read-only unless fixes are requested.
 
@@ -51,10 +49,9 @@ not need store preflight. Reviews stay read-only unless fixes are requested.
    iOS and Android (brand tokens, domain model, copy semantics, core task flow)
    and what diverges by OS (navigation chrome, back gestures, sheets/detents,
    pickers, haptics, safe areas and edge-to-edge bars).
-3. **Instrument testability from Screen #1.** Apply a consistent `testID` /
-   `accessibilityIdentifier` / `testTag` convention and dev-only fixture deep
-   links (empty, populated, loading, error, long text) so simulator/emulator QA
-   reaches every state without manual click-through.
+3. **Make changed states reachable.** Reuse the project's identifiers and
+   fixtures for device QA. Add dev-only entry points only where needed to
+   reproduce otherwise inaccessible states; keep them out of release builds.
 4. **Plan for hostile conditions early.** Design every screen to survive
    Dynamic Type AX5 / Android `fontScale` 200%, open IME keyboards, offline
    flakiness and OS process death rather than patching them right before launch.

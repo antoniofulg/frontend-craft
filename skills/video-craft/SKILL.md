@@ -1,6 +1,6 @@
 ---
 name: video-craft
-description: Plan, edit and prepare video that sells. Use for social videos (Reels, TikTok, Shorts), 16:9 YouTube packaging and archival documentaries, landing-page hero loops, live Playwright and DOM-snapshot product demos, recordable 16:9 web presentations, raw footage and screen-capture editing, HDR-to-SDR tone-mapping, semantic B-roll, active-speaker reframing, .otio/FCPXML export, transcripts, captions and script-vs-audio checks, storyboards, word-anchored A/B hooks and dubbing, opt-in AI/I2V directing, style catalogs, frame-by-frame reference comparison, HyperFrames motion graphics, sound design, beat-sync and audio cleanup. Works locally with FFmpeg, Whisper and HyperFrames, asks before installing or spending credits, keeps approval gates before each render, and never publishes for the user.
+description: Plan, edit and verify video assets, from social clips, YouTube and documentaries to product demos, hero loops and recordable web presentations. Use for prospecting video scripts, hooks, storyboards, footage, screen capture, captions, audio, motion graphics, AI video, packaging and export with FFmpeg, Whisper or HyperFrames. Requires approval before rendering; never publishes.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
