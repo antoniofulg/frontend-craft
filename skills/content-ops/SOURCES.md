@@ -157,11 +157,22 @@ templates:
 - **Single-LLM self-grading theater**: rejected workflows where the same model
   context drafts copy and self-certifies factual accuracy or policy compliance.
 
+## Defensive content-operations additions (0.3.0)
+
+Independently authored operational guidance under CC BY 4.0: explicit 4-role
+pipeline separation (Orchestrator/Brief, Hook/Script Writer, Scene/Asset
+Producer, Context-Isolated Reviewer returning `timestamp_or_slide | defect |
+owner: fix`), atomic schedule swaps (`schedule v2 -> cancel v1` only after
+confirmed API success), isolated tool-less/MCP-less reply drafting for
+untrusted external comments/DMs, and the structured live `T+24h/T+7d` learning
+ledger feeding back into future briefs.
+
 ## Companion and distribution
 
-[Frontend Craft](https://github.com/antoniofulg/frontend-craft) owns product
-and offer strategy, landing pages, pricing, CRO and web UI; Video Craft owns
-video production, editing, captions, audio and render QA (and never publishes).
-Content Ops works standalone or alongside both companions.
+Sibling skill `gtm-craft` owns commercial strategy, offers, positioning and
+acquisition; [Frontend Craft](https://github.com/antoniofulg/frontend-craft)
+owns web UI, landing pages and technical SEO; `video-craft` owns video
+production, editing, captions, audio and render QA (and never publishes).
+Content Ops works standalone or alongside these companions.
 [Skills CLI](https://github.com/vercel-labs/skills) supplies discovery and
 installation; there is no custom installer.

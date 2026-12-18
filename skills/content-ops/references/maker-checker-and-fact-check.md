@@ -11,7 +11,16 @@ and an immutable provenance ledger.
 ## Context-isolated adversarial Maker-Checker
 
 Separate content creation (**Maker**) from verification (**Checker**) at the
-context boundary.
+context boundary. For multi-stage editorial or video-brief pipelines, apply
+**4-role separation** so planning, scripting, asset assembly and final review
+never collapse into one self-approving pass:
+
+| Role | Responsibility | Boundary |
+| --- | --- | --- |
+| **1. Orchestrator / Brief** | Picks topic and angle from [offer brief](offer-brief.md), listening signals and the live `T+24h/T+7d` learning ledger ([loops and state](loops-and-state.md)) | Defines scope, verified claims and target channel; does not self-approve final output |
+| **2. Hook / Script Writer** | Drafts hook variants, narrative body, captions and CTAs bound to approved claims | Never invents proof, unshipped features or unverified stats |
+| **3. Scene / Asset Producer** | Produces carousel/static assets ([carousels and visual assets](carousels-and-visual-assets.md)) or hands a verified video brief to `video-craft` | Builds strictly to the approved script and visual contract |
+| **4. Context-Isolated Reviewer / Checker** | Audits the finished draft/asset in a fresh context against claims, compliance and visual/audio QA | **Flags only, never edits.** Returns structured `timestamp_or_slide \| defect \| owner: fix` rows; escalates to human after 2 failed rounds |
 
 ### Strict context isolation contract
 
@@ -35,7 +44,9 @@ The Checker is a **gatekeeper, not a co-author**.
 - The Checker **never rewrites the draft**. Rewriting inside the Checker blurs
   accountability, introduces unverified wording and hides recurring Maker
   failure modes.
-- The Checker returns a single structured verdict object:
+- The Checker returns a single structured verdict object (plus human-scannable
+  return rows formatted as `timestamp_or_slide | defect | owner: fix` so every
+  defect routes straight back to the accountable stage):
   - `verdict`: `PASS` | `REVISE_CLAIM` | `BLOCK_HUMAN_REQUIRED`
   - `blocking_defects`: array of `{claim_id, exact_span, defect_type, evidence_or_counter_source, required_action}`
   - `advisory_defects`: non-blocking clarity, pacing or polish notes

@@ -85,6 +85,39 @@ Plan every generative beat in a shot table before rendering any clip:
   to the next approved target still—so geometry and lighting carry across the
   join without teleporting.
 
+## Multi-scene consistency: `FIXED:` block, Face Rule and 2-retry ceiling
+
+When directing multi-shot generative sequences (3+ sequential clips), prevent
+visual drift and runaway credit burn with three mechanical locks:
+
+1. **Verbatim `FIXED:` block:** keep a single immutable `FIXED:` prompt block
+   defining environment lighting, lens/framing, wardrobe (plain, logo-free) and
+   surface palette, and copy it **verbatim** into every shot prompt in the
+   sequence. Paraphrasing or substituting synonyms shifts model latent space
+   and breaks visual continuity.
+2. **The Face Rule (separate identity from scene attachment):** when a
+   presenter or character recurs across shots, keep a clean **frontal**
+   character reference image strictly separate from the previous shot's
+   scene/object continuity attachment. Never anchor a new shot on a downward-
+   looking, motion-blurred or side-profile frame; explicitly state in the prompt
+   which attachment defines the face and which defines the setting/prop, and
+   inspect a multi-shot `faces.jpg` contact strip every 3 shots to catch
+   character aging or feature drift. Keep product screens, packaging text and
+   UI labels **out** of generative AI—composite real captures cleanly on top.
+3. **Surgical `defect -> corrective phrase` catalog with a strict 2-retry
+   ceiling:** diagnose failed shots by exact timestamp and observed defect
+   before regenerating, and stop after **at most 2 retries per shot** (on the
+   3rd failure, fall back to animated real stills, Playwright UI capture or an
+   alternate deterministic path rather than burning generation credits):
+
+| Observed defect | Surgical corrective instruction |
+| --- | --- |
+| Identity or face aging/drift | Re-attach clean frontal character reference; separate face reference from scene reference; shorten shot to `<= 4s` |
+| Extra limbs, warped hands or unnatural grip | Remove hand/touch verbs; describe object state change directly and simplify motion to one slow camera push |
+| Garbled on-screen text or distorted product label | Remove text from the generative prompt; generate a clean blank surface and composite real UI/label in post |
+| Background flicker or palette shift | Re-paste exact `FIXED:` block verbatim; lock camera verb to static or slow push; pin `first_frame` |
+| End-of-clip "realification" or geometry warp | Trim ahead of drift timestamp or split into two shorter anchored beats |
+
 ## I2V failure modes and QC gates
 
 - **Maker-hands intrusion and the negative-prompt attention trap:** I2V models

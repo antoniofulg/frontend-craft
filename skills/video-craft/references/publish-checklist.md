@@ -44,6 +44,11 @@ visual review:
 - **Duration drift:** confirm rendered duration matches the planned storyboard
   runtime within `< 0.6 s`, and stays `<= 60 s` whenever music is not owned or
   cleared.
+- **Post-mix Whisper audit on the final MP4:** run local Whisper over the
+  **final rendered and normalized MP4** (not only the pre-mix voice WAV) to
+  confirm `loudnorm`, ducking and cut seams did not clip syllables, mangle
+  terms or leave unshipped product claims in the audio track—then run the
+  mandatory human ear-check below for brand pronunciation and musicality.
 - **VTT/caption secret and leak scan:** run a regex pass over `.vtt`, `.srt`
   and transcript files for database URLs (`postgres://`, `mongodb://`,
   `redis://`), `localhost`, `127.0.0.1`, API tokens/secrets and 6-digit OTP
@@ -78,9 +83,12 @@ Render targeted stills from the encoded output and inspect them directly:
 Inspect the Tier 2 artifacts against a 6-point rubric before showing the render
 to the user:
 
-1. **Frame-0 thumbnail and hook clarity:** frame 0 and the first sentence carry
-   the hook—not a logo slate or dead title—and the muted cut still makes sense
-   ([hooks-and-scripts](hooks-and-scripts.md)).
+1. **Frame-0 thumbnail and hook clarity (no fade-from-black):** frame 0 opens
+   directly on live contrast/motion with no fade up from black and no dead logo
+   slate, carrying the hook cleanly even muted
+   ([hooks-and-scripts](hooks-and-scripts.md)). Verify runtime-rendered stills
+   at `0s`, mid-CTA, overlay/watermark and endcard—static checks like
+   `hyperframes check` do not catch blank or frozen runtime JS scenes.
 2. **Safe-zone collisions:** no headline, caption, face or key UI hidden under
    platform top bars, bottom caption blocks or right-hand action rails.
 3. **Text truncation, overflow and legibility:** zero clipped words, tiny labels

@@ -12,7 +12,7 @@ and the commercial guidance derived from it. Do not apply that material to
 betting, casino, gambling or other excluded real-money games-of-chance projects,
 including the loot-box mechanics named in those terms. Decline that application
 and explain the source restriction. Attribution and adaptation details are in
-[sources](../SOURCES.md#commercial-guidance-in-040).
+[sources](../SOURCES.md).
 
 ## Establish the outcome
 
@@ -72,7 +72,7 @@ behavior, interviews or a suitable experiment to investigate its cause.
 
 For “sell more” or a broad product audit, use [growth and sales](growth-sales.md)
 to locate the constraint and choose business actions before prescribing a UI change.
-For a particular journey, choose the relevant branch: [landing pages](landing-pages.md),
+For a particular journey, choose the relevant branch: landing pages (`frontend-craft`'s `landing-pages.md`),
 [activation](activation.md), [monetization](monetization.md) or
 [retention](retention.md). Load [experimentation](experimentation.md) when choosing
 metrics or a validation method. Interface observations alone establish neither
@@ -136,6 +136,6 @@ channel experiment, sales play, pricing scenario or roadmap decision. Use
 [growth and sales](growth-sales.md#deliver-actions-that-can-be-used) for strategic
 deliverables; no component inventory or rendered check is required for them.
 For a review, use the commercial finding format in
-[review](review.md#commercial-findings); do not produce a second report. For an
+review (`frontend-craft`'s `review.md`); do not produce a second report. For an
 implementation, report the shipped change and functional checks separately from
 commercial measurement that remains pending.

@@ -204,4 +204,18 @@ Each built-in loop implements the 9-part contract above and hands drafts to [mak
 - **Self-check / Checker handoff:** Confirm telemetry timestamps match T+24h/T+7d windows, flag low-sample results honestly and verify no unapproved memory writes occurred.
 - **State & idempotency:** `cursor` = last checked publish timestamp; `handled[]` = `ledger_id:t24h`, `ledger_id:t7d`; `cooldowns` = 30 days between concept-level retros.
 - **Stop / bail-out condition:** Manual disable; halt on 2 consecutive analytics fetch errors and tag the weekly digest `"stale data"`; skip items whose attribution/analytics export is incomplete rather than logging zeros.
-- **Output:** Recorded T+24h/T+7d telemetry snapshots, updated icebox mutation proposal and `learning-proposed:` log entries.
+- **Output:** Recorded T+24h/T+7d telemetry snapshots, updated icebox mutation proposal, `learning-proposed:` log entries and a new row in the **Live `T+24h / T+7d` Learning Ledger** below.
+
+### Live `T+24h / T+7d` learning ledger
+
+Maintain a single structured table (stored alongside the channel brief or loop
+state, with zero raw PII) that the Orchestrator / Brief role reads before
+planning the next batch:
+
+| Date | Creative / Hook (`H1/H2/H3`) | 3s retention / completion | Comments / DMs / qualified clicks | Diagnosis | New rule (candidate -> promoted) |
+| --- | --- | --- | --- | --- | --- |
+| `YYYY-MM-DD` | `<slug + hook family>` | `<T+24h/T+7d % or N/A>` | `<substantive replies / qualified leads>` | `<0–3s hook drop / 3–9s pacing / CTA mismatch / winner>` | `<scoped candidate rule; promote only after >= 2 runs + human approval>` |
+
+Rules logged here remain **candidates** until they clear the
+[session-end learning promotion gate](#session-end-learning-promotion-gate)
+(`>= 2` runs/campaigns + scoped boundary + explicit human approval).

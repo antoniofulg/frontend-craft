@@ -1,0 +1,52 @@
+Copyright 2026 Antonio Fulgêncio
+
+Original GTM Craft operational guidance (paid acquisition, GTM measurement, GTM
+automation, creative testing, partnerships/UGC economics and templates) is
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+License: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Retain attribution and indicate modifications when sharing adapted material.
+See SOURCES.md in this directory for attribution and adaptation notes.
+
+Commercial guidance split from Frontend Craft (commercial strategy, growth and
+sales, product strategy, positioning and distribution, pricing economics,
+monetization, activation, retention, experimentation and behavioral design)
+adapts Revenue-Centric Design, based on Richard's (@richardrx) work. Those
+additions are subject to the full source-available terms in:
+licenses/revenue-centric-design.txt
+
+Those terms require attribution, preservation of the full license, and exclude
+betting, casino, gambling and the real-money gaming/loot-box applications named
+there. The commercial additions are not offered under CC BY 4.0 alone. See
+SOURCES.md for the files and integration passages covered.
+
+The marketing-copy guidance (headline menu, situation diagnosis, unlock paths
+for declined claims and review signals), paid-acquisition, tracking, pricing,
+retention and competitive rigor additions adapt ideas from Corey Haines'
+MIT-licensed marketingskills repository. Retain the upstream MIT copyright and
+permission notice in:
+licenses/coreyhaines-marketingskills.txt
+
+The shared offer brief adapts ideas from Corey Haines' MIT-licensed
+product-marketing skill, mbfinotti's MIT-licensed sales-skills (ICP definition
+and deal value) and Anthropic's Apache-2.0 knowledge-work-plugins
+create-an-asset skill. Retain the upstream notices in:
+licenses/coreyhaines-marketingskills.txt
+licenses/mbfinotti-sales-skills.txt
+licenses/anthropic-knowledge-work-plugins.txt
+The Apache-2.0 material was changed: rewritten in this skill's own words and
+reduced to the rules named in SOURCES.md.
+
+The outbound, business-case and win-loss guidance adapts ideas from Corey
+Haines' MIT-licensed marketingskills (cold-email, prospecting and
+sales-enablement skills), mbfinotti's MIT-licensed sales-skills (outreach
+personalization, deal red flags, deal value and account tiering) and the
+MIT-licensed social-media-skills social-selling-and-dm skill. Retain the
+upstream notices in:
+licenses/coreyhaines-marketingskills.txt
+licenses/mbfinotti-sales-skills.txt
+licenses/social-media-skills.txt
+See SOURCES.md for the source revisions and adaptation boundaries.

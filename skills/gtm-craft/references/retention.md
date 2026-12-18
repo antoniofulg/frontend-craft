@@ -114,7 +114,7 @@ can be tested when economically justified; check whether it restores useful use
 or only postpones the same cancellation.
 
 Confirm the outcome and effective date. Inspect keyboard navigation, pending
-state, retries and confirmation with [interaction and accessibility](interaction-accessibility.md).
+state, retries and confirmation with interaction and accessibility (`frontend-craft`'s `interaction-accessibility.md`).
 Loss framing must describe a real consequence; do not invent deletion, urgency
 or charges to discourage departure.
 

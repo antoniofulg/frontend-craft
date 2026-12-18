@@ -54,6 +54,15 @@ Here `equalizer` adds a light +2 dB presence lift around 3 kHz and
 Check: no hiss pumping between phrases, no artifacts on sibilants, and every
 cut sounds clean.
 
+### Reusable `$0` soundtrack library
+
+Avoid burning paid audio-generation credits on every individual video. Maintain
+a local, pre-cleared or locally generated **reusable soundtrack library** (for
+example `audio/soundtracks/<mood>/`) organized by narrative mood and energy
+(such as `focus`, `tension`, `reveal`, `calm`), normalized and verified once at
+48 kHz stereo so every episode draws from `$0` cleared beds with consistent
+brand feel.
+
 ## Duck music under voice
 
 Choose music the user is allowed to use and keep it supporting, not leading.
@@ -261,10 +270,17 @@ every gate below:
 2. **Voice casting by ear:** before generating a full script, synthesize 2–3
    candidate voices on a single representative sentence and let the user pick
    by ear.
-3. **Pronunciation verification by ear:** maintain a per-project pronunciation
-   dictionary for brands, acronyms and proper nouns, and listen to every
-   critical name directly. **STT normalizes brand names and never proves spoken
-   pronunciation** (see
+3. **Pre-TTS pronunciation guard + post-mix Whisper audit:** before spending
+   any TTS credits, run the script through a per-project pronunciation guard
+   contract (starting from
+   [`templates/pronunciation-guard.template.json`](../templates/pronunciation-guard.template.json))
+   to block uppercase acronyms that TTS spells awkwardly, long numerals
+   (`\d{3,}`), em-dashes (`—`), leaked speaker prefixes (`Brand:`) and known
+   mangled terms. Maintain a per-project pronunciation dictionary, run a
+   **post-mix Whisper transcription audit on the final rendered MP4** (to catch
+   syllables clipped by `loudnorm` or cut seams), and still listen to every
+   critical brand name by human ear—**STT normalizes brand names and never
+   proves spoken pronunciation** (see
    [Verify spoken audio against the script](captions.md#verify-spoken-audio-against-the-script)).
 4. **Score sectioned music takes objectively:** when generating multi-act music
    candidates, measure per-act RMS energy steps with FFmpeg `astats`

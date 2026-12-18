@@ -450,9 +450,9 @@ Keep field geometry stable and readable across states:
 
 ## Onboarding and authentication
 
-When the task concerns reaching first value or onboarding conversion, also read
-[activation](activation.md). A focused authentication or accessibility repair
-does not require a commercial diagnosis.
+When the task concerns reaching first value or onboarding conversion, also
+consult `gtm-craft`'s activation reference. A focused authentication or
+accessibility repair does not require a commercial diagnosis.
 
 Check the complete process, including back navigation, recovery and repeated
 authentication. Use the project's conformance target. These WCAG 2.2 criteria

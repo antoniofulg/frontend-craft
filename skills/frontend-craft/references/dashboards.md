@@ -1,14 +1,15 @@
 # Dashboards that guide decisions
 
 Read when creating or reviewing an operational dashboard, report, KPI overview
-or analytics home. Apply objective, audience and source terms from
-[commercial strategy](commercial-strategy.md). Read [charts](charts.md) when
-choosing or changing data encodings; this reference owns the decisions the
-screen supports, while charts owns faithful representation.
+or analytics home. Apply objective, audience and source terms from the
+[offer brief](offer-brief.md) (or `gtm-craft`'s commercial strategy reference).
+Read [charts](charts.md) when choosing or changing data encodings; this
+reference owns the decisions the screen supports, while charts owns faithful
+representation.
 
 For commercial pipeline, revenue, attribution or data-health definitions, use
-[GTM measurement](gtm-measurement.md); for revenue-operation queues and workflow
-monitors, also use [internal revenue tools](gtm-automation.md#apply-the-pattern-to-the-actual-motion).
+`gtm-craft`'s GTM measurement reference; for revenue-operation queues and
+workflow monitors, also consult `gtm-craft`'s GTM automation reference.
 Keep the role and interaction guidance here as the interface owner.
 
 ## Choose the role and recurring task
@@ -51,7 +52,7 @@ Where a problem is actionable, place a relevant next step nearby: inspect overdu
 invoices, review failing deliveries or resolve a setup problem. Show enough
 reason and consequence for the user to judge the action. A recommendation based
 on uncertain data should expose that uncertainty. If a needed capability is
-paid, apply [monetization](monetization.md) for a contextual upgrade rather than
+paid, coordinate with `gtm-craft`'s monetization guidance for a contextual upgrade rather than
 turning every warning into an offer.
 
 Group by business context, such as sales or support, rather than by chart type.
@@ -85,7 +86,7 @@ computed—never render `0` as a stand-in for missing data.
 Distinguish no activity, no results under a filter, loading, unavailable data and
 an error. Explain how to obtain a useful result or recover, with one relevant
 next action. Label sample data so it cannot be mistaken for account performance;
-use [activation](activation.md) for first-value setup.
+use `gtm-craft`'s activation guidance for first-value setup.
 
 Acknowledge achieved goals accurately and show the next useful action. Use humane
 recovery language when a task fails; celebrations and humor must fit the user's
@@ -97,7 +98,7 @@ Ask a representative user what changed, why it matters and what they would do
 next. Compare time and accuracy for the intended task, successful follow-through,
 and recurring value. A return visit or a new card alone does not demonstrate
 retention improvement; evaluate commercial effects with
-[experimentation](experimentation.md) when that evidence is available.
+`gtm-craft`'s experimentation guidance when that evidence is available.
 
 Check realistic extremes, sparse data, permission differences, mobile order,
 filters, drilldowns and action destinations. Use

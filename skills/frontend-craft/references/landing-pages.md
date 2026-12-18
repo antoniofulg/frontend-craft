@@ -5,9 +5,10 @@ redesign. Start with the supplied brief, content and existing page. A narrow
 repair needs only the affected contracts; fix a localized copy or layout problem
 without auditing the funnel or reopening visual direction.
 
-Route the unresolved question: [commercial strategy](commercial-strategy.md) for
-audience, offer or objective; [commercial visuals](commercial-visuals.md) for
-composition and proof placement; [marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy)
+Route the unresolved question: the [offer brief](offer-brief.md) (or
+`gtm-craft`'s commercial strategy reference) for audience, offer or objective;
+[commercial visuals](commercial-visuals.md) for composition and proof placement;
+[marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy)
 for wording and claim maintenance; [technical SEO and discovery](technical-seo.md)
 for initial HTML, indexing and discovery. Use
 [commercial findings](review.md#commercial-findings) to report a conversion
@@ -117,9 +118,9 @@ comparison paths, policy links and necessary navigation.
 Evaluate the full requested path through the mobile form, checkout or booking
 confirmation where accessible. A button click is an intermediate metric when
 the objective is a qualified opportunity or purchase. Route plan/trial decisions
-to [monetization](monetization.md), purchase/form completion to
+to `gtm-craft`'s monetization reference, purchase/form completion to
 [checkout](checkout.md), and post-signup value to
-[activation](activation.md) only when they fall within the review scope.
+`gtm-craft`'s activation reference only when they fall within the review scope.
 
 ## Diagnose comprehension, qualification and trust
 
@@ -332,7 +333,7 @@ automatically require a new hub or footer.
 Public competitor comparisons carry legal, reputational and accuracy risks; apply
 strict evidence hygiene alongside the
 [claim inventory](copywriting.md#commercial-brief-and-claim-inventory) and
-[competitive asset audit](positioning-distribution.md#audit-competitive-assets-and-mine-review-weak-spots):
+`gtm-craft`'s competitive asset audit (`positioning-distribution.md`):
 
 - **Never guess an unnamed competitor.** If the rival cannot be identified from
   supplied or authorized sources, ask which one is intended before making a
@@ -371,7 +372,7 @@ insufficient traffic as a reason to skip a useful qualitative review.
 
 Treat loading and interaction performance as possible commercial bottlenecks.
 When slowness is observed or measured, use [performance](performance.md) to
-identify technical causes and [experimentation](experimentation.md) to evaluate
+identify technical causes and `gtm-craft`'s experimentation guidance to evaluate
 the business outcome under comparable traffic. A lab grade or another company's
 reported lift is not evidence of this page's revenue impact.
 
@@ -382,7 +383,7 @@ changing commercial terms or installing analytics infrastructure.
 
 For a conversion audit, prioritize by the commercial objective using the
 [commercial finding format](review.md#commercial-findings), with task-blocking
-defects surfaced first. Use [experimentation](experimentation.md) when selecting
+defects surfaced first. Use `gtm-craft`'s experimentation guidance when selecting
 metrics or evaluating results. With a screenshot only, identify visible issues
 and propose checks for destinations and form behavior; do not invent a completed
 journey inspection or measured revenue impact.

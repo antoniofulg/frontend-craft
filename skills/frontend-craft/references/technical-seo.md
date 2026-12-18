@@ -300,7 +300,7 @@ report gaps.
 | Contact and trust | Contact details are real, supplied by the owner and reachable |
 | Legal pages | Privacy and terms pages exist and are linked wherever the site collects personal data or sells; their text comes from the owner or counsel, never generated as final |
 | Consent | Non-essential cookies and analytics wait for consent where the applicable law requires it; a site without them has nothing to gate. A consent banner keeps the primary action and [focus](interaction-accessibility.md#controls-and-navigation) reachable |
-| Measurement | Analytics records the conversion events the [measurement contract](gtm-measurement.md#establish-the-measurement-contract) names, verified by firing them |
+| Measurement | Analytics records the conversion events the project's measurement contract (`gtm-craft`'s `gtm-measurement.md`) names, verified by firing them |
 | Forms and completion | Errors, success and the post-submit next step follow [completion](checkout.md#verify-completion-not-merely-clicks) |
 | Media and mobile | Alternative text per [imagery delivery](imagery.md#prepare-and-inspect-delivery); the narrow-viewport and [mobile web](mobile-web.md#mobile-web) checks pass |
 
@@ -335,5 +335,5 @@ does not guarantee rankings. See [page experience](https://developers.google.com
 Measure useful search traffic and downstream product outcomes: relevant
 impressions/clicks, qualified signups, completed setup or purchases as applicable.
 Crawler visits and assistant requests are diagnostic signals, not conversions.
-Use [experimentation](experimentation.md) for outcome claims; do not attribute
+Use `gtm-craft`'s experimentation guidance for outcome claims; do not attribute
 commercial improvement to SEO changes without supporting measurement.

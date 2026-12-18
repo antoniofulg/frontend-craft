@@ -7,7 +7,7 @@ its source terms. Review the approved offer and actual entitlements before
 changing presentation; distinguish interface changes from proposed price,
 billing or access-policy changes.
 For pricing-card composition, recommendation emphasis or price typography, read
-[commercial visuals](commercial-visuals.md#make-pricing-visually-comparable).
+commercial visuals (`frontend-craft`'s `commercial-visuals.md`).
 
 For price setting, increases, willingness-to-pay research or the economics of
 free access, read [pricing economics](pricing-economics.md).
@@ -61,9 +61,9 @@ extraction or hide terms buyers need to decide.
   as plain text and verify that every plan's name, price, billing cadence, limits
   and key terms remain unambiguous without CSS or visual icons.
 
-Use [verify useful initial HTML](technical-seo.md#verify-useful-initial-html),
-[publish truthful metadata](technical-seo.md#publish-truthful-metadata) and
-[AI discovery](technical-seo.md#treat-ai-discovery-as-public-discovery) for the
+Use verify useful initial HTML (`frontend-craft`'s `technical-seo.md`),
+publish truthful metadata (`frontend-craft`'s `technical-seo.md`) and
+AI discovery (`frontend-craft`'s `technical-seo.md`) for the
 underlying rendering, structured-data and crawler checks.
 
 ## Trials and checkout
@@ -98,10 +98,25 @@ and how to cancel or change plans. Preserve approved terms and payment behavior.
 For checkout or lead forms, inspect required fields, total cost, available
 payment methods, validation, recovery and confirmation. Remove unnecessary
 effort while retaining information needed to deliver or qualify the offer.
-Use [interaction and accessibility](interaction-accessibility.md) for controls;
+Use interaction and accessibility (`frontend-craft`'s `interaction-accessibility.md`) for controls;
 this reference does not supply payment-integration instructions.
 
 ## Design subscription paywalls as part of the flow
+
+Separate **B2C impulse** from **B2B operational** paywall timing before
+choosing hard paywall vs trial:
+
+- **B2C impulse mobile apps:** a hard paywall or short card-required trial
+  (e.g., 3 days) placed right after a strong personalized preview can produce
+  cleaner buyer signals for paid-media bidding—provided pricing, renewal dates
+  and cancellation paths are transparent and refunds/complaints stay monitored.
+- **B2B operational SaaS:** buyers migrating real schedules, records or team
+  workflows rarely convert behind a blind pre-use hard paywall. Let the buyer
+  experience a **real Aha Moment** in short pain-branched onboarding first
+  ([activation](activation.md#match-onboarding-depth-to-b2c-impulse-vs-b2b-operational-buying)),
+  then offer a clear trial (commonly 7–14 days matched to real setup cadence)
+  or assisted pilot without fake loading screens, hidden renewal traps or
+  manipulative dark patterns.
 
 Review the paywall with the screens before and after it: entry, goal or intent
 questions, any personalized result, the payment request, confirmation and the
@@ -125,7 +140,7 @@ sent under the user's notification settings. A per-day or per-week equivalent
 may make an annual price easier to compare with familiar spending; keep the
 amount charged and the billing period beside it, as with monthly equivalents.
 Place attributable proof near the decision under the
-[landing-page proof rules](landing-pages.md#make-each-element-earn-its-place).
+landing-page proof rules (`frontend-craft`'s `landing-pages.md`).
 
 Published paywall results are usually single-company case studies without a
 disclosed control, sample or retention window. Use them as patterns to test

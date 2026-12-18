@@ -4,7 +4,8 @@ Read for auditing paid search or paid social accounts, running weekly operating
 reviews, diagnosing spend/conversion shifts or aligning ad traffic with landing
 pages. Use [GTM measurement](gtm-measurement.md) for conversion tracking,
 click-ID diagnostics, attribution and incrementality; [experimentation](experimentation.md)
-for controlled landing-page and holdout tests; [landing pages](landing-pages.md)
+for controlled landing-page and holdout tests; [creative testing](creative-testing.md)
+for hook matrices, pre-validation and retention curves; landing pages (`frontend-craft`'s `landing-pages.md`)
 for post-click UX; [pricing economics](pricing-economics.md) for payback and
 contribution limits.
 
@@ -183,3 +184,96 @@ Match account structure and creative operations to how each channel delivers:
   form submission under real ad clicks. Mirroring ad headlines and promises on
   the landing page produces strong test candidates, not proof of lift; confirm
   impact with a randomized landing-page test ([experimentation](experimentation.md#choose-validation-appropriate-to-the-evidence)).
+
+## Ad-platform MCP safety and mandatory read-back verification
+
+When operating an ad account through an official MCP server or API (such as
+Meta Ads MCP), treat every write as fallible until read back from live state:
+
+- **Draft-first spend gate:** create every new campaign, ad set and ad in
+  `PAUSED` / `DRAFT` state by default. Never activate live spend, raise budget
+  ceilings or publish ads without explicit human approval (or a written,
+  capped rule explicitly pre-approved by the account owner). Never accept or
+  store OAuth tokens or secrets in chat; if a user pastes one, instruct them to
+  revoke it immediately.
+- **Next-day `00:00` scheduling:** schedule newly approved campaigns to start
+  at `00:00` the following day in the ad account's canonical timezone rather
+  than launching mid-day, which compresses daily pacing and skews initial CPM.
+- **Mandatory post-write read-back table:** real MCP writes fail silently (for
+  example, reporting `StartTrial` optimization while saving `Installs`,
+  omitting the app/pixel/Instagram account, failing to attach the intended
+  media, dropping existing-customer exclusions, or leaving literal markdown
+  asterisks `*` inside ad copy). Immediately after **any** create or edit
+  write, read the object back from the platform and present a verification
+  table before asking for activation:
+
+| Field verified on read-back | Intended value | Live platform value | Status (`MATCH` / `MISMATCH`) |
+| --- | --- | --- | --- |
+| Campaign status & start time | `PAUSED` / `DRAFT`, next day `00:00` | *(read back)* | |
+| Objective & optimization event | e.g., `Sales` -> `StartTrial` or `Purchase` | *(read back)* | |
+| Pixel / dataset / app ID & IG/page identity | Explicit verified IDs | *(read back)* | |
+| Targeting, geo, language & exclusions | Broad / ICP geo; existing users excluded | *(read back)* | |
+| Creative asset & primary copy | Correct media attached; zero stray markdown `*` | *(read back)* | |
+| Daily budget & billing cap | Within approved guardrail | *(read back)* | |
+
+Any `MISMATCH` blocks activation until corrected and re-verified on a fresh
+read-back.
+
+## Clean 2-CBO structure, diagnostic columns and net SaaS max CPT
+
+- **Keep 2-CBO (80% Scaling / 20% Testing) and reject destructive scaling
+  myths:** consolidate delivery so ad sets can reach learning volume (~50
+  optimization events/week where feasible). Explicitly reject:
+  - **`1-1-1` fragmentation** (one campaign per creative), which starves
+    learning and inflates auction costs in B2B or modest-budget accounts.
+  - **`+50%/day` budget jumps**, which reset delivery learning and trigger CPA
+    spikes; keep routine increases to `<= 20%` every 3–5 days.
+  - **Premature intraday pausing** (such as automatic late-night cuts on a
+    single day's spend), which ignores 72-hour attribution lag, day-of-week
+    effects and minimum sample thresholds (`>= 3×` target CPL/CPT).
+- **Funnel-ordered diagnostic column preset:** configure platform reporting in
+  strict funnel order so creative and post-click bottlenecks separate cleanly:
+  `Delivery · Budget · Spend · CPM · Hook Rate (3s plays / impressions) · Hold Rate (ThruPlays or 15s / 3s plays) · Link CTR · Unique Link Clicks · Link CPC · Landing-Page Views · Optimization Event (e.g., StartTrial / Lead / Purchase) · Cost per Optimization Event`.
+  Define the exact Hold Rate numerator explicitly before comparing periods.
+- **Net SaaS max CPT math (front-end breakeven before spending):** when a
+  free trial creates a conversion delay (>7 days) that starves purchase
+  optimization, optimize on `StartTrial` (or a qualified activation proxy) and
+  bound acquisition cost using **net** first-period contribution, never gross
+  headline price:
+
+```text
+net_first_payment = gross_first_charge * (1 - coupon_or_discount_rate) - gateway_or_store_fees - direct_taxes
+net_trial_to_paid = settled_first_bill_payers / eligible_trials    # net of trial cancellations & failed charges
+max_net_CPT       = net_first_payment * net_trial_to_paid          # front-end breakeven ceiling
+target_CPT        = max_net_CPT * (1 - target_front_margin)        # operating target with cushion
+```
+
+Require front-end profitability (`CPT <= target_CPT`) unless reliable cohort
+retention and cash reserves explicitly support a modeled payback horizon (see
+[pricing economics](pricing-economics.md#evaluate-free-access-as-an-acquisition-investment)).
+
+## Sequential funnel diagnostic tree
+
+Never rewrite product features or redesign a landing page before isolating
+where the funnel breaks. Walk this tree in strict order and **stop at the
+first confirmed failure**:
+
+1. **Tracking (`INVESTIGATE`):** Are server-side/CAPI events (`StartTrial`,
+   `Subscribe`, `Purchase`), `event_id` deduplication, currency and timezone
+   verified against billing/CRM? If not, stop and fix measurement first
+   ([GTM measurement](gtm-measurement.md)).
+2. **Creative (`Hook / Hold / CTR`):** Is Hook Rate weak (e.g., `< 40%` on
+   vertical feeds) or Hold Rate dropping in `3–9s`? Fix the hook, pacing or
+   0–3s ICP qualification before touching downstream pages
+   ([creative testing](creative-testing.md)).
+3. **Landing-page congruence (`Clicks -> LP views -> Starts`):** Strong clicks
+   with weak signup/trial starts? Check in-app browser load speed and whether
+   the landing-page headline, visual and proof continue the exact ad promise.
+4. **Onboarding & ICP fit (`Starts -> Activation / Trial`):** Cheap signups
+   but low activation or low qualified-trial rate? Inspect whether broad
+   delivery is pulling non-ICP curiosity clicks or whether onboarding fails to
+   reach the first useful result ([activation](activation.md)).
+5. **Offer, billing & product (`Trials -> Settled Paid`):** High trial volume
+   with poor trial-to-paid conversion or rapid refunds? Audit payment
+   failures, pricing/terms surprise and whether the product delivers on the ad
+   promise ([monetization](monetization.md), [retention](retention.md)).

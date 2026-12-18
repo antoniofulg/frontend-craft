@@ -55,7 +55,14 @@ REQUIRED_LICENSES = {
         "anthropic-knowledge-work-plugins.txt", "compozy.txt", "coreyhaines-marketingskills.txt",
         "emilkowalski-skills.txt", "enmera-ai-design-check.txt", "google-modern-web-guidance.txt",
         "mbfinotti-sales-skills.txt", "pedronauck-skills.txt",
-        "revenue-centric-design.txt", "social-media-skills.txt",
+        "revenue-centric-design.txt",
+    ],
+    "gtm-craft": [
+        "anthropic-knowledge-work-plugins.txt",
+        "coreyhaines-marketingskills.txt",
+        "mbfinotti-sales-skills.txt",
+        "revenue-centric-design.txt",
+        "social-media-skills.txt",
     ],
     "video-craft": [
         "anthropic-knowledge-work-plugins.txt", "coreyhaines-marketingskills.txt",
@@ -264,31 +271,43 @@ def check_trigger_queries(skills):
         if not isinstance(routes, dict) or not routes:
             errors.append(f"{rel}: internal_routes must be a non-empty object")
         else:
-            refs_dir = (SKILLS / "frontend-craft" / "references").resolve()
-            for filename, spec in sorted(routes.items()):
-                if not isinstance(filename, str) or not filename.endswith(".md") or Path(filename).name != filename:
-                    errors.append(f"{rel}: internal_routes key must be a markdown filename: {filename!r}")
+            skill_names = {skill.name for skill in skills}
+            for route_key, spec in sorted(routes.items()):
+                if not isinstance(route_key, str) or not route_key.endswith(".md"):
+                    errors.append(f"{rel}: internal_routes key must be a markdown filename: {route_key!r}")
                     continue
+                if "/" in route_key:
+                    parts = route_key.split("/")
+                    if len(parts) != 2 or parts[0] not in skill_names or Path(parts[1]).name != parts[1]:
+                        errors.append(f"{rel}: internal_routes key must be '<skill>/<file.md>' or '<file.md>': {route_key!r}")
+                        continue
+                    route_skill, filename = parts
+                else:
+                    if Path(route_key).name != route_key:
+                        errors.append(f"{rel}: internal_routes key must be a markdown filename: {route_key!r}")
+                        continue
+                    route_skill, filename = "frontend-craft", route_key
+                refs_dir = (SKILLS / route_skill / "references").resolve()
                 target = (refs_dir / filename).resolve()
                 if not target.is_relative_to(refs_dir) or not target.is_file():
                     errors.append(
                         f"{rel}: internal_routes reference not found: "
-                        f"skills/frontend-craft/references/{filename}"
+                        f"skills/{route_skill}/references/{filename}"
                     )
                 if not isinstance(spec, dict):
-                    errors.append(f"{rel}: internal_routes.{filename} must be an object")
+                    errors.append(f"{rel}: internal_routes.{route_key} must be an object")
                     continue
                 pos_errors, pos_seen, pos_count = check_query_list(
-                    spec, "should_route", f"{rel}:internal_routes.{filename}"
+                    spec, "should_route", f"{rel}:internal_routes.{route_key}"
                 )
                 neg_errors, neg_seen, neg_count = check_query_list(
-                    spec, "should_not_route", f"{rel}:internal_routes.{filename}"
+                    spec, "should_not_route", f"{rel}:internal_routes.{route_key}"
                 )
                 errors.extend(pos_errors)
                 errors.extend(neg_errors)
                 if pos_seen & neg_seen:
                     errors.append(
-                        f"{rel}:internal_routes.{filename}: query appears in both should_route and should_not_route"
+                        f"{rel}:internal_routes.{route_key}: query appears in both should_route and should_not_route"
                     )
                 route_stats["routes"] += 1
                 route_stats["should_route"] += pos_count
@@ -570,7 +589,7 @@ def format_audit(audit):
     route_stats = audit.get("internal_routes") or {}
     if route_stats.get("routes"):
         lines.append(
-            f"\nInternal route evals (frontend-craft): {route_stats['routes']} references "
+            f"\nInternal route evals (frontend-craft + gtm-craft): {route_stats['routes']} references "
             f"({route_stats['should_route']} should_route / {route_stats['should_not_route']} should_not_route)"
         )
 

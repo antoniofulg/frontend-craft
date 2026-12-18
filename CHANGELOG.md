@@ -1,10 +1,120 @@
 # Changelog
 
-This repository ships four skills. Entries from 0.25.0 are headed by the skill
+This repository ships five skills. Entries from 0.25.0 are headed by the skill
 name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `frontend-craft`. Tags are per skill: `frontend-craft` uses `vX.Y.Z`,
-`mobile-craft` uses `mobile-craft-vX.Y.Z`, `video-craft` uses
-`video-craft-vX.Y.Z`, and `content-ops` uses `content-ops-vX.Y.Z`.
+`gtm-craft` uses `gtm-craft-vX.Y.Z`, `mobile-craft` uses `mobile-craft-vX.Y.Z`,
+`video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
+`content-ops-vX.Y.Z`.
+
+## gtm-craft 0.1.0 — 2026-12-18
+
+Initial standalone release of [`gtm-craft`](skills/gtm-craft/SKILL.md), split
+out of `frontend-craft` and upgraded with portable GTM operational patterns.
+
+- **Independent GTM & commercial skill package:** moved 13 pure GTM/commercial
+  references (`product-strategy.md`, `commercial-strategy.md`,
+  `positioning-distribution.md`, `pricing-economics.md`, `monetization.md`,
+  `activation.md`, `retention.md`, `paid-ads.md`, `outbound.md`,
+  `growth-sales.md`, `gtm-measurement.md`, `gtm-automation.md`,
+  `experimentation.md`) into `skills/gtm-craft/references/` with preserved
+  Revenue-Centric Design, MIT and Apache-2.0 notices (`LICENSE`, `licenses/`,
+  `SOURCES.md`), and shared `offer-brief.md`, `copywriting.md`,
+  `attention-triggers.md` and `behavioral-design.md` via `shared/manifest.json`.
+- **Single-intake & `Undefined -> Ask` contract:** added
+  [`templates/GTM-GUIDELINE.template.md`](skills/gtm-craft/templates/GTM-GUIDELINE.template.md)
+  and strict anti-hallucination intake rules in `SKILL.md`.
+- **Paid ads MCP safety & funnel triage (`paid-ads.md`):** mandatory post-write
+  MCP read-back verification table, draft-first spend gate, next-day `00:00`
+  scheduling, 2-CBO (80/20) consolidation (explicitly rejecting `1-1-1`,
+  `+50%/day` jumps and premature intraday pausing), Hook/Hold Rate diagnostic
+  columns, net SaaS max CPT math and 5-step sequential funnel diagnostic tree.
+- **Modular creative testing (`creative-testing.md`):** post-MVP 80/20
+  distribution focus, low-cost angle validation (`0-credit` static 4:5 and
+  Trial Reels -> Paid Ads), 3-Hook Kit (3 distinct psychological families,
+  identical `<=4s` duration, no fake testimonials), `H × B × C` 3-round matrix
+  (12 variants from 7 recordings), retention-curve diagnosis, Hidden Urgency &
+  Skit-to-Demo formats, explicit `0–3s` B2B ICP qualification, Frame 0 no-fade,
+  mid-video soft CTAs (`35–45%`), binary closing questions and original
+  vertical scripting.
+- **Web/PWA vs Native Mobile measurement (`gtm-measurement.md`):** explicit
+  exclusion of ATT/SKAN/MMP on Web/PWA stacks, billing webhooks -> Server-Side
+  CAPI (`StartTrial`, `Subscribe`, renewals), browser+server `event_id`
+  deduplication, net vs gross revenue reconciliation and currency + timezone
+  alignment.
+- **B2C impulse vs B2B operational activation & paywalls (`activation.md`,
+  `monetization.md`):** separated consumer impulse quizzes/hard paywalls from
+  operational B2B short pain-branched onboarding reaching the real Aha Moment
+  before payment (explicitly refusing fake loading screens and dark patterns).
+- **Affiliates & UGC economics (`growth-sales.md`):** gamified affiliate tiers
+  with separated per-tier leaderboards, pre-launch cannibalization +
+  `(commission + discount)` margin simulation, and cost-per-usable-asset UGC
+  accounting.
+
+## frontend-craft 1.1.0 — 2026-12-18
+
+Focused [`frontend-craft`](skills/frontend-craft/SKILL.md) strictly on web
+interface craft, landing/checkout UI and technical SEO after splitting
+standalone GTM/commercial references into `gtm-craft`.
+
+- Narrowed `SKILL.md` description and routing to web UI, mobile web/PWAs,
+  design systems, interactions, accessibility, motion, landing-page/checkout UI,
+  performance, frontend security, testing and technical SEO, adding a direct
+  boundary pointer to `gtm-craft`.
+- Promoted `behavioral-design.md` into `shared/` (shared by `frontend-craft`
+  and `gtm-craft`) while keeping single ownership of `landing-pages.md`,
+  `commercial-visuals.md`, `checkout.md` and `technical-seo.md` inside
+  `frontend-craft`.
+- Updated internal cross-references, `SOURCES.md`, `LICENSE`, `validate_package.py`
+  and `evals/trigger-queries.json` for clean cross-skill routing.
+
+## video-craft 0.6.0 — 2026-12-18
+
+Defensive production engineering and quantitative rhythm matching for
+[`video-craft`](skills/video-craft/SKILL.md).
+
+- Formalized the quantitative `mimic` rhythm-reverse-engineering workflow
+  (`changes_per_10s`, 6-frame transition strips, numeric tolerances and stacked
+  8-frame comparison without copying copyrighted assets) in `style-guide.md`.
+- Added [`templates/pronunciation-guard.template.json`](skills/video-craft/templates/pronunciation-guard.template.json)
+  pre-TTS blocker contract and post-mix final-MP4 Whisper auditing in `audio.md`
+  and `publish-checklist.md`.
+- Added 1-at-a-time global render queue, reusable `$0` soundtrack library,
+  Frame 0 no-fade-from-black, mandatory visual inspection after static
+  `hyperframes check`, and multi-scene AI consistency (`FIXED:` verbatim block,
+  Face Rule separating frontal identity from scene attachment, and
+  `defect -> corrective phrase` catalog with a 2-retry ceiling) in `motion.md`,
+  `audio.md` and `ai-video.md`.
+
+## content-ops 0.3.0 — 2026-12-18
+
+Hardened multi-role content operations and prompt-injection isolation for
+[`content-ops`](skills/content-ops/SKILL.md).
+
+- Added explicit 4-role pipeline separation (Orchestrator/Brief, Hook/Script
+  Writer, Scene/Asset Producer, Context-Isolated Reviewer returning
+  `timestamp_or_slide | defect | owner: fix`) in `maker-checker-and-fact-check.md`.
+- Added atomic schedule swap (`schedule v2 -> cancel v1` only after confirmed
+  API success) and isolated tool-less/MCP-less reply drafting for untrusted
+  external comments/DMs in `autonomy-and-governance.md`.
+- Added the structured live `T+24h/T+7d` learning ledger feeding back into
+  future briefs in `loops-and-state.md`.
+
+## mobile-craft 0.2.0 — 2026-12-18
+
+Added the Brazil store operations appendix to
+[`mobile-craft`](skills/mobile-craft/SKILL.md).
+
+- Added Brazil Apple & Google Play operations guidance to
+  `references/store-release-readiness.md` covering Apple BRL/FX payout
+  onboarding (irreversible CNPJ Tax Forms and designated FX bank approval such
+  as StoneX Bank), the 45–60 day Apple payout cashflow cycle, Small Business
+  Program lead time, D-U-N-S organization accounts bypassing Google Play's
+  12-tester/14-day closed test gate, Brazil's `2026-09-30` Android developer
+  verification deadline, and Apple Expedited Review / appeal criteria.
+- Updated ecosystem boundary references to distinguish `gtm-craft` (commercial
+  strategy and paywall economics) from `frontend-craft` (web/PWA and WebView
+  documents).
 
 ## frontend-craft 1.0.3 — 2026-12-16
 
@@ -557,7 +667,7 @@ Commercial operations, paid acquisition auditing, AI-era SEO/discovery,
 conversion tracking, pricing/churn rigor and repo security validation release
 for [`frontend-craft`](skills/frontend-craft/SKILL.md).
 
-- New reference [paid ads](skills/frontend-craft/references/paid-ads.md):
+- New reference [paid ads](skills/gtm-craft/references/paid-ads.md):
   separating audit health from evidence coverage (`>=80%` graded / `60–79%`
   provisional / `<60%` decline to score), hard stops and reversible-change
   protocol (no cross-window summing, no invented negatives, no mechanical CPA
@@ -569,16 +679,16 @@ for [`frontend-craft`](skills/frontend-craft/SKILL.md).
   source-mix classification, answer accuracy audit and claim ledger, agent
   readiness (*Find, Read and Act*), multi-engine indexing and docs audits,
   ranking/title-rewrite triage, and three-pass launch and migration cutover.
-- [GTM measurement](skills/frontend-craft/references/gtm-measurement.md),
-  [GTM automation](skills/frontend-craft/references/gtm-automation.md) and
-  [experimentation](skills/frontend-craft/references/experimentation.md):
+- [GTM measurement](skills/gtm-craft/references/gtm-measurement.md),
+  [GTM automation](skills/gtm-craft/references/gtm-automation.md) and
+  [experimentation](skills/gtm-craft/references/experimentation.md):
   conversion tracking audit, click-ID chain and discrepancy triage, measurement
   paradigms and first-party identity stitching; RevOps collision, recycling and
   pipeline hygiene; triggered-exposure denominators, power/duration math,
   closed-window pending cohorts and ASA-grounded p-value / no-extension rules.
-- [Positioning and distribution](skills/frontend-craft/references/positioning-distribution.md),
+- [Positioning and distribution](skills/gtm-craft/references/positioning-distribution.md),
   [landing pages](skills/frontend-craft/references/landing-pages.md),
-  [growth and sales](skills/frontend-craft/references/growth-sales.md) and
+  [growth and sales](skills/gtm-craft/references/growth-sales.md) and
   [imagery](skills/frontend-craft/references/imagery.md): strategic portfolio
   gates, competitive asset audits and review mining, slow AI-era repositioning,
   product-embedded virality/affiliate economics, engineering-as-marketing gates
@@ -586,11 +696,11 @@ for [`frontend-craft`](skills/frontend-craft/SKILL.md).
   claim evidence discipline; guarantee taxonomy and customer-research bias
   guardrails; and concise raster prompt / style-reference batching and mobile
   feed legibility checks.
-- [Monetization](skills/frontend-craft/references/monetization.md),
-  [pricing economics](skills/frontend-craft/references/pricing-economics.md),
-  [activation](skills/frontend-craft/references/activation.md),
+- [Monetization](skills/gtm-craft/references/monetization.md),
+  [pricing economics](skills/gtm-craft/references/pricing-economics.md),
+  [activation](skills/gtm-craft/references/activation.md),
   [checkout](skills/frontend-craft/references/checkout.md) and
-  [retention](skills/frontend-craft/references/retention.md): two-axis pricing
+  [retention](skills/gtm-craft/references/retention.md): two-axis pricing
   page audits and staged price-increase rollouts; payback edge cases and
   structured pricing research methods; onboarding-coordinated lifecycle emails;
   phone/SMS/WhatsApp opt-in contract; and cancel-flow structure, involuntary
@@ -923,7 +1033,7 @@ A refresh against the upstream sources recorded in
   layout and paint (`filter`, `clip-path` and `background-color` are measured
   first), and the sentence that let the velocity's sign alone decide between
   commit and return is removed; the projected rest position decides.
-- [Outbound](skills/frontend-craft/references/outbound.md): Austria and Italy
+- [Outbound](skills/gtm-craft/references/outbound.md): Austria and Italy
   join Germany as consent-required for cold business email, from a secondary
   source; subprocessor and DPA pages, team-shape gaps and podcast appearances
   join the signals, each with its own rules.
@@ -1035,7 +1145,7 @@ A refresh against the upstream sources recorded in
 
 ## frontend-craft 0.26.0 — 2026-11-11
 
-- New reference, [outbound](skills/frontend-craft/references/outbound.md), closing
+- New reference, [outbound](skills/gtm-craft/references/outbound.md), closing
   the gap before "reached prospects". It covers building a prospect list from the
   ICP (account fit, persona and buying trigger kept separate, sourced and dated
   signals with freshness windows, tiering by effort, small samples treated as a
@@ -1049,13 +1159,13 @@ A refresh against the upstream sources recorded in
   selling, measures by segment and play linked to GTM measurement, and when an
   outreach video belongs, handed to `video-craft` in plain text. Vendor
   benchmarks are labeled as vendor data and there are no tool tables.
-- [Growth and sales](skills/frontend-craft/references/growth-sales.md) gains three
-  sections: a [buyer business case](skills/frontend-craft/references/growth-sales.md#build-a-buyer-business-case)
+- [Growth and sales](skills/gtm-craft/references/growth-sales.md) gains three
+  sections: a [buyer business case](skills/gtm-craft/references/growth-sales.md#build-a-buyer-business-case)
   sized to the deal, with every number labeled with the offer brief's labels
   (buyer-supplied, named benchmark, seller-assumed); a
-  [deal-risk review](skills/frontend-craft/references/growth-sales.md#review-a-deal-for-risk)
+  [deal-risk review](skills/gtm-craft/references/growth-sales.md#review-a-deal-for-risk)
   with flags graded by severity and confidence and an honest "unknown"; and a
-  [win-loss method](skills/frontend-craft/references/growth-sales.md#learn-from-won-lost-and-no-decision-outcomes)
+  [win-loss method](skills/gtm-craft/references/growth-sales.md#learn-from-won-lost-and-no-decision-outcomes)
   with a six-code scheme, interview questions and a finding-to-action map.
   Pricing economics, positioning and distribution and GTM automation link to them.
 - Routing: three new rows (prospecting and outbound, business case, deal risk and

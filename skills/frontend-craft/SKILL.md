@@ -1,20 +1,20 @@
 ---
 name: frontend-craft
-description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI copy, interactions, accessibility, animation, modernizing legacy UI with native web APIs, frontend security, performance, testing, SEO and backend handoffs. Also use for standalone product and growth decisions, positioning, sales, outbound, paid ads, GTM measurement and automation, marketing copy, landing pages, pricing, conversion, activation and retention.
+description: Design, build, debug or review web interfaces, including mobile web and PWAs. Use for new screens, visual exploration, design systems, Figma fidelity, UI microcopy, interactions, accessibility, animation, modernizing legacy UI with native web APIs, landing-page and checkout layouts, frontend security, performance, testing, technical SEO and backend handoffs.
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.0.3"
+  version: "1.1.0"
 ---
 
 # Frontend Craft
 
 Start with the decision or action the user wants to make possible. Use the
 project's instructions, stack, design contracts and verification tools. A review
-or plan is read-only unless changes are requested. A business question needs no
-repository. Ask only when a missing decision changes the outcome materially and
-cannot be resolved from available evidence. This skill grants no authority to
-publish, spend, contact prospects, change live accounts or release software.
+or plan is read-only unless changes are requested. Ask only when a missing
+decision changes the outcome materially and cannot be resolved from available
+evidence. This skill grants no authority to publish, spend, contact prospects,
+change live accounts or release software.
 
 ## Match the scope
 
@@ -37,12 +37,10 @@ publish, spend, contact prospects, change live accounts or release software.
   unless explicitly superseded. Apply a new direction only within its scope.
   Project requirements outweigh example layouts, stylistic defaults and companion
   recommendations. Resolve conflicting precedents by intent and authority.
-- **Commercial work:** identify the audience, alternative, decision barrier and
-  valuable outcome. Check the promise against proof, terms and the actual next
-  step. Address the constraint, even if it calls for a different offer, channel
-  or sales process rather than UI. Label assumptions and unknowns; never invent
-  proof or hide costs or exits. Deliver the requested change or sales material
-  with a way to test the hypothesis against downstream value and customer harm.
+- **Public & commercial pages:** identify the audience, offer, proof and actual
+  next step before choosing layout or visual hierarchy. Label assumptions and
+  unknowns; never invent proof or hide costs or exits. Hand standalone growth,
+  pricing, paid-ads, outbound and funnel-measurement strategy to `gtm-craft`.
 
 Before building an interactive surface, use the applicable rows of the
 [build checklist](references/build-verification.md#check-a-build-before-delivery).
@@ -84,24 +82,32 @@ Reuse current evidence; follow links only when the next decision needs them.
 - [Review](references/review.md) for critique, [screen repair](references/review.md#repair-a-generated-looking-screen), [redesign parity](references/review.md#prove-redesign-parity) or [stress data](references/review.md#stress-a-real-component). Use relevant journey guidance for landing page and onboarding reviews even without analytics.
 - For recurring user corrections, [offer to record them](references/learn-from-corrections.md#when-it-runs) once. Never persist rules without approval.
 
-### Product and commercial decisions
+### Public pages, copy and behavioral UI
 
-- [Commercial strategy](references/commercial-strategy.md) for diagnosis; [growth and sales](references/growth-sales.md) for offers, demos, proposals, buyer ROI, deal risk and win/loss. Use its coverage table for a full business audit only.
-- [Product strategy](references/product-strategy.md) for scope, differentiation and adoption; [positioning and distribution](references/positioning-distribution.md) for markets and channels; [behavioral design](references/behavioral-design.md) for decision mechanisms and safeguards.
-- [Offer brief](references/offer-brief.md) for ICP, trigger and proof; [marketing copy](references/copywriting.md) for wording and claims; [attention](references/attention-triggers.md) for angles. [Outbound](references/outbound.md) for prospect research and outreach drafts only; [paid ads](references/paid-ads.md) for acquisition audits.
-- [Landing and comparison pages](references/landing-pages.md), [commercial visuals](references/commercial-visuals.md), [onboarding and activation](references/activation.md), [pricing research and economics](references/pricing-economics.md), [monetization and paywalls](references/monetization.md), [checkout and lead forms](references/checkout.md), [retention, cancellation and dunning](references/retention.md).
-- [Experimentation](references/experimentation.md) for validation; [GTM measurement](references/gtm-measurement.md) for pipeline, attribution and incrementality; [GTM automation](references/gtm-automation.md) for CRM enrichment, routing and recovery.
+- [Landing and comparison pages](references/landing-pages.md) for public-page
+  anatomy, brand truth, competitor evidence and public redesign parity;
+  [commercial visuals](references/commercial-visuals.md) for hierarchy, proof
+  placement, surface rhythm and pricing-card alignment;
+  [checkout and lead forms](references/checkout.md) for form completion, opt-in
+  UI contracts and payment-outcome recovery.
+- [Offer brief](references/offer-brief.md) for ICP, trigger and proof;
+  [marketing copy](references/copywriting.md) for page wording and claims;
+  [attention triggers](references/attention-triggers.md) for off-feed framing;
+  [behavioral design](references/behavioral-design.md) for smart defaults,
+  cognitive load, halo/peak-end limits and service recovery.
 
 ### Boundaries
 
-Route native iOS/Android and store QA to `mobile-craft`, video asset production
-to `video-craft`, and recurring editorial operations, clinical fact-checking and
-publishing to `content-ops` when available. Keep web documents inside WebViews,
-page integration and commercial strategy here. If a companion is absent, complete
-the supported part and identify what remains. When using Impeccable, reuse its adopted direction, context and inspection pass
-(including its `clarify` route when copy needs tightening); leave its artifacts to
-it. Consult UI/UX Pro Max only for specific gaps—never let it override the
-project's design system or generate a parallel one.
+Use `gtm-craft` for GTM strategy, paid ads, outbound, pricing, funnel
+measurement and commercial growth. Route native iOS/Android and store QA to
+`mobile-craft`, video asset production to `video-craft`, and recurring editorial
+operations, clinical fact-checking and publishing to `content-ops` when
+available. Keep web documents inside WebViews, landing/checkout UI and technical
+SEO here. If a companion is absent, complete the supported part and identify
+what remains. When using Impeccable, reuse its adopted direction, context and
+inspection pass (including its `clarify` route when copy needs tightening);
+leave its artifacts to it. Consult UI/UX Pro Max only for specific gaps—never
+let it override the project's design system or generate a parallel one.
 
 ## Verify the outcome
 

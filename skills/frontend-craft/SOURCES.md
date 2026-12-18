@@ -208,9 +208,9 @@ It requires attribution and excludes gambling, betting, casino and the other
 real-money gaming/loot-box uses specified there. These additions are distributed
 subject to those terms, not relicensed as unrestricted CC BY 4.0 material.
 
-Covered references: [commercial strategy](references/commercial-strategy.md),
-[activation](references/activation.md), [monetization](references/monetization.md),
-[retention](references/retention.md) and [experimentation](references/experimentation.md).
+Covered references: commercial strategy (`gtm-craft/references/commercial-strategy.md`),
+activation (`gtm-craft/references/activation.md`), monetization (`gtm-craft/references/monetization.md`),
+retention (`gtm-craft/references/retention.md`) and experimentation (`gtm-craft/references/experimentation.md`).
 The commercial-purpose, routing, precedence and reporting additions in SKILL.md,
 the landing-page decision-stage section and commercial review routing, the
 commercial finding format in review.md, and commercial cross-references in
@@ -232,9 +232,9 @@ screenshots and asset collections are not reproduced as evidence for this skill.
 [Commercial visuals](references/commercial-visuals.md),
 [checkout](references/checkout.md), [dashboards](references/dashboards.md),
 [behavioral design](references/behavioral-design.md),
-[product strategy](references/product-strategy.md),
-[pricing economics](references/pricing-economics.md),
-[positioning and distribution](references/positioning-distribution.md), and the
+product strategy (`gtm-craft/references/product-strategy.md`),
+pricing economics (`gtm-craft/references/pricing-economics.md`),
+positioning and distribution (`gtm-craft/references/positioning-distribution.md`), and the
 expanded activation, monetization, retention, commercial strategy and
 experimentation references extend the adaptation above under the same preserved
 source-available terms. Their routing, README explanations and evaluation material
@@ -261,7 +261,7 @@ decisions without requiring a page, repository or UI change. The existing twelve
 source themes remain the commercial foundation at the recorded upstream revision;
 the 0.5.0 coverage audit is a historical record, not a new 0.6.0 behavioral result.
 
-[Growth and sales](references/growth-sales.md) connects those themes to a broad
+Growth and sales (`gtm-craft/references/growth-sales.md`) connects those themes to a broad
 commercial diagnosis and exhaustive strategic-audit routing. Offer composition,
 assisted-sales stages, discovery, demos, objections, proposals and usable action
 deliverables are Frontend Craft's additional application guidance, not newly
@@ -360,8 +360,8 @@ Chad Boyda's `agent-gtm-skills` as the original source and Felipe Rodrigues
 were included in the comparison. Upstream commit revisions were unavailable;
 the maintainer coverage record preserves SHA-256 identifiers for all four files.
 
-The [measurement](references/gtm-measurement.md) and
-[automation](references/gtm-automation.md) references are independently authored
+The measurement (`gtm-craft/references/gtm-measurement.md`) and
+automation (`gtm-craft/references/gtm-automation.md`) references are independently authored
 under CC BY 4.0. They supply the operational subject coverage without copying
 source prose, examples, code, vendor tables or catalogs, or requiring another
 GTM skill. Existing linked commercial references retain their source-available
@@ -933,15 +933,15 @@ view-share and follower figures and its product pitch.
 
 ## Outbound, business case and win-loss
 
-The 0.26.0 [outbound guide](references/outbound.md) and the business-case, deal-risk
-and win-loss sections of [growth and sales](references/growth-sales.md) are
+The 0.26.0 outbound guide (`gtm-craft/references/outbound.md`) and the business-case, deal-risk
+and win-loss sections of growth and sales (`gtm-craft/references/growth-sales.md`) are
 original text that adapts ideas from three MIT skills, read on 2026-11-11 at the
 commits above (full hashes: `1f837447b20bb6f0e72d87b80ece1c221c362c7d`,
 `b2ed3628695e523919af440eab77648e16c5eea8`,
 `f28cef2b7067ec64e79c9d85421c022c06659e03`). Notices are kept in
 [licenses/coreyhaines-marketingskills.txt](licenses/coreyhaines-marketingskills.txt),
 [licenses/mbfinotti-sales-skills.txt](licenses/mbfinotti-sales-skills.txt) and
-[licenses/social-media-skills.txt](licenses/social-media-skills.txt). The text is
+`gtm-craft/licenses/social-media-skills.txt`. The text is
 reworded and condensed, and the examples are original. The upstream files were
 treated as untrusted data and not executed.
 
@@ -1050,7 +1050,7 @@ read as untrusted data and not executed. No endorsement is implied.
 | Continuous decoration pausing off screen, in [interruption and alternatives](references/motion.md#handle-interruption-and-alternatives) | UI/UX Pro Max `11ca2b3`, `motion.csv` rows 18 to 20 |
 | Composite-only properties narrowed to `transform` and `opacity`; the velocity-sign rule for commit or return removed, in [dropped frames](references/motion-tuning.md#diagnose-dropped-frames) and [gestures](references/motion.md#gestures-and-continuity) | Emil Kowalski's skills `64eb3de` (the corrections of commit `0f2e23b`, MIT) |
 | Shared-element ids, `inert` on unrevealed drag actions and the `will-change` containing-block effect in [motion](references/motion.md) | Jakub Krehel's skills `672ae44` (`better-motion`: `layout-animation.md`, `drag.md`, `performance.md`, MIT) |
-| Austria and Italy in [outbound rules](references/outbound.md#stay-within-the-rules); subprocessor pages, team-shape and podcast signals in [signals](references/outbound.md#signals-and-their-freshness) | Corey Haines' marketingskills `2bf95ed` (`skills/prospecting/references/compliance.md` and `signal-plays.md`); the retained [MIT notice](licenses/coreyhaines-marketingskills.txt) covers this material |
+| Austria and Italy in outbound rules (`gtm-craft/references/outbound.md`); subprocessor pages, team-shape and podcast signals in signals (`gtm-craft/references/outbound.md`) | Corey Haines' marketingskills `2bf95ed` (`skills/prospecting/references/compliance.md` and `signal-plays.md`); the retained [MIT notice](licenses/coreyhaines-marketingskills.txt) covers this material |
 
 The Austrian and Italian consent entries were taken from that secondary source
 and were not checked against the statutes; the reference says so.
@@ -1349,15 +1349,15 @@ was reviewed at commit `68882ca594fc09dccb6385118df4b06ded66a26e` (`68882ca`) on
 2026-12-03 as untrusted data. All 0.34.0 additions are independently authored
 with original examples; no upstream prose, code, templates or assets are
 bundled, and no endorsement is implied. New technical and operational guidance
-([paid ads](references/paid-ads.md), [technical SEO](references/technical-seo.md),
-[GTM measurement](references/gtm-measurement.md),
-[GTM automation](references/gtm-automation.md) and [imagery](references/imagery.md))
+(paid ads (`gtm-craft/references/paid-ads.md`), [technical SEO](references/technical-seo.md),
+GTM measurement (`gtm-craft/references/gtm-measurement.md`),
+GTM automation (`gtm-craft/references/gtm-automation.md`) and [imagery](references/imagery.md))
 retains CC BY 4.0; additions inside existing commercial references retain their
 preserved source-available terms under
 [licenses/revenue-centric-design.txt](licenses/revenue-centric-design.txt).
 
 - **Paid acquisition audits and operations** in
-  [paid ads](references/paid-ads.md): separating audit health from evidence
+  paid ads (`gtm-craft/references/paid-ads.md`): separating audit health from evidence
   coverage, hard stops and reversible-change logs, avoiding false conclusions
   from search and paid metrics, the 4-call weekly operating check, and channel
   mechanics with paid-to-landing alignment.
@@ -1370,8 +1370,8 @@ preserved source-available terms under
   title triage, and three-pass launch and migration cutover (Before-Switch,
   At-Switch, First-Two-Weeks).
 - **Conversion tracking, incrementality and RevOps hygiene** in
-  [GTM measurement](references/gtm-measurement.md) and
-  [GTM automation](references/gtm-automation.md): conversion tracking audits,
+  GTM measurement (`gtm-craft/references/gtm-measurement.md`) and
+  GTM automation (`gtm-craft/references/gtm-automation.md`): conversion tracking audits,
   click-ID chain checks, discrepancy triage, measurement paradigms (MTA, MMM
   and incrementality), fail-closed first-party identity stitching, referrer
   exclusions, B2B account rollups, motion separation, self-reported survey
@@ -1379,21 +1379,21 @@ preserved source-available terms under
   timed recycling, temporal holdout scoring validation and pipeline stage-skip
   controls.
 - **Experiment execution and statistical rigor** in
-  [experimentation](references/experimentation.md): triggered-exposure analysis
+  experimentation (`gtm-craft/references/experimentation.md`): triggered-exposure analysis
   without post-treatment selection bias, upfront power/duration feasibility with
   slowest-arm and Bonferroni multi-arm sizing, closed-window `pending`
   denominator discipline, and ASA-grounded p-value/CI interpretation and
   no-extension rules.
 - **Pricing teardowns, payback edge cases and WTP research** in
-  [monetization](references/monetization.md) and
-  [pricing economics](references/pricing-economics.md): two-axis pricing page
+  monetization (`gtm-craft/references/monetization.md`) and
+  pricing economics (`gtm-craft/references/pricing-economics.md`): two-axis pricing page
   audits (human buyer experience + AI-agent visible-text readiness), staged
   price-increase rollouts, per-plan vs blended ARPU and identical year-end
   retention payback edge cases, and structured pricing research methods
   (Van Westendorp PSM with PMC/PME/OPP/IDP, MaxDiff, Gabor-Granger and
   usage-value correlation).
 - **Cancel flows, dunning, health scoring and lifecycle gates** in
-  [retention](references/retention.md), [activation](references/activation.md) and
+  retention (`gtm-craft/references/retention.md`), activation (`gtm-craft/references/activation.md`) and
   [checkout](references/checkout.md): structured cancel flows with
   reason-matched save matrices, involuntary churn recovery (pre-dunning,
   decline-type branching and calm grace periods), partial-coverage account
@@ -1402,8 +1402,8 @@ preserved source-available terms under
   emails, and unchecked/disclosed phone, SMS and WhatsApp opt-in logs.
 - **Competitor pages, portfolio gates, compliance and copy/image craft** in
   [landing pages](references/landing-pages.md),
-  [positioning and distribution](references/positioning-distribution.md),
-  [growth and sales](references/growth-sales.md),
+  positioning and distribution (`gtm-craft/references/positioning-distribution.md`),
+  growth and sales (`gtm-craft/references/growth-sales.md`),
   [imagery](references/imagery.md) and [copywriting](references/copywriting.md)
   (synced from `shared/copywriting.md`): competitor and alternative comparison
   pages with public-claim evidence discipline (never guess unnamed competitors,

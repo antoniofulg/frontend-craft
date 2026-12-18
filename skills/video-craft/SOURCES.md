@@ -280,9 +280,24 @@ as tools the user may choose to install; none is bundled, and Remotion's agent
 skills are linked rather than copied because their repository carries no license
 file.
 
+## Defensive production engineering and `mimic` additions (0.6.0)
+
+Independently authored operational guidance under CC BY 4.0: quantitative
+`mimic` rhythm-reverse-engineering workflow (`changes_per_10s`, 6-frame
+transition strips, automated rhythm tolerances and stacked comparison without
+copying copyrighted expression), generic pre-TTS pronunciation guard template
+([`templates/pronunciation-guard.template.json`](templates/pronunciation-guard.template.json))
+paired with post-mix final-MP4 Whisper checks, 1-at-a-time global render queue,
+reusable `$0` soundtrack libraries, Frame 0 no-fade-from-black and runtime still
+verification after static `hyperframes check`, and multi-scene AI consistency
+(`FIXED:` verbatim block, Face Rule separating frontal identity from scene
+attachment, and `defect -> corrective phrase` catalog with a 2-retry ceiling).
+
 ## Companion and distribution
 
-[Frontend Craft](https://github.com/antoniofulg/frontend-craft) is an optional
-companion that decides whether a page needs video and owns the page side; Video
-Craft works without it. [Skills CLI](https://github.com/vercel-labs/skills)
-supplies discovery and installation; there is no custom installer.
+[Frontend Craft](https://github.com/antoniofulg/frontend-craft) owns the web
+page side (`<video>` markup, loading and controls), and sibling skill
+`gtm-craft` owns commercial strategy, creative testing matrices and ICP rules;
+Video Craft works standalone or alongside them.
+[Skills CLI](https://github.com/vercel-labs/skills) supplies discovery and
+installation; there is no custom installer.

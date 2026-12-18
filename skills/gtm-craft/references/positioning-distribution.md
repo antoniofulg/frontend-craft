@@ -83,7 +83,7 @@ alone proves that distribution or design is the sole cause.
 Segment by entry source and awareness: someone responding to a concrete problem
 may need a different explanation and next step from a branded search visitor.
 Keep the ad/referral promise, page and delivered experience consistent. Use
-[landing pages](landing-pages.md) or [activation](activation.md) for a diagnosed
+landing pages (`frontend-craft`'s `landing-pages.md`) or [activation](activation.md) for a diagnosed
 journey barrier; building more features may postpone the missing sales evidence.
 
 ## Work backward from a revenue target
@@ -140,7 +140,7 @@ internal battle docs**. Grade each claim with one of four statuses:
 When evaluating more than three competitors, default to a quick positioning and
 pricing scan first before investing in deep teardowns. For public-page claim
 rules, follow
-[competitor evidence discipline](landing-pages.md#evidence-discipline-for-public-competitor-claims).
+competitor evidence discipline (`frontend-craft`'s `landing-pages.md`).
 
 When mining third-party reviews for unmet buyer needs:
 
@@ -166,7 +166,7 @@ records. Before executing a rebrand, major repositioning or merger:
    directories, partner listings and official company profiles — before
    rewriting owned web pages.
 3. Update owned pages with consistent category and entity language alongside
-   [AI discovery checks](technical-seo.md#treat-ai-discovery-as-public-discovery).
+   AI discovery checks (`frontend-craft`'s `technical-seo.md`).
 4. Keep legacy-segment landing and bridge pages live until the new association
    registers across repeated prompt checks and inbound demand shifts; removing
    legacy pages early strands existing demand before the new positioning sticks.
@@ -183,7 +183,10 @@ measurement window and the condition for continuing or stopping each test.
 
 Fix material landing/activation failures alongside distribution work before
 scaling spend. Compare channel cohorts through paid or retained value; cheap
-clicks alone do not identify a good channel.
+clicks alone do not identify a good channel. Once core product value is stable,
+apply [creative testing](creative-testing.md) to structure post-MVP 80/20
+distribution, validate angles cheaply before paid spend and run modular hook
+experiments.
 
 For referrals, first establish a useful experience people have reason to share.
 Offer the invitation after an actual result or at a naturally collaborative
@@ -277,7 +280,7 @@ design acquisition or lifecycle flows that violate them:
 Return the audience, diagnosed bottleneck, proposed positioning, offer, channel,
 sales motion, journey or experiment,
 evidence and validation, with material economic assumptions visible. Use the
-existing [commercial review format](review.md#commercial-findings) where applicable.
+existing commercial review format (`frontend-craft`'s `review.md`) where applicable.
 A strategy review proposes channels and offers; it does not itself authorize
 ad spend, outreach, price changes or changes to customer commitments.
 For concrete offer drafts, objection responses, demos or sales-process changes,

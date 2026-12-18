@@ -1,31 +1,39 @@
-# Frontend Craft, Mobile Craft, Video Craft and Content Ops
+# Frontend Craft, GTM Craft, Mobile Craft, Video Craft and Content Ops
 
-This repository ships four independent agent skills. They install separately
+This repository ships five independent agent skills. They install separately
 and cooperate when present together.
 
 | Skill | Version | Purpose | Release tag |
 | --- | --- | --- | --- |
-| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.0.2** | Web interface design, implementation and review; product strategy, sales, growth and SEO | `vX.Y.Z` (for example `v1.0.2`) |
-| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.1.1** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.1.1`) |
-| [`video-craft`](skills/video-craft/SKILL.md) | **0.5.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, HDR→SDR editing, visual style catalog, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.4.0`) |
-| [`content-ops`](skills/content-ops/SKILL.md) | **0.2.0** | Supervised-to-autonomous content operations: carousels, social/newsletter/WhatsApp distribution, recurring loops, context-isolated Maker-Checker & YMYL scientific/clinical fact-checking, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and crash-safe publishing ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.1.0`) |
+| [`frontend-craft`](skills/frontend-craft/SKILL.md) | **1.1.0** | Web interface design, implementation and review: design systems, components, accessibility, motion, landing/checkout UI, performance, frontend security, testing and technical SEO | `vX.Y.Z` (for example `v1.1.0`) |
+| [`gtm-craft`](skills/gtm-craft/SKILL.md) | **0.1.0** | Go-to-market strategy, positioning, offers, sales, outbound, paid acquisition & MCP safety, modular creative testing, pricing, onboarding activation, retention, partnerships/UGC, experimentation and GTM measurement/automation | `gtm-craft-vX.Y.Z` (for example `gtm-craft-v0.1.0`) |
+| [`mobile-craft`](skills/mobile-craft/SKILL.md) | **0.2.0** | Stack-neutral native iOS and Android craft: Apple HIG vs Material 3 parity, gestures/haptics, IME avoidance, VoiceOver/TalkBack, Dynamic Type/`fontScale`, offline & process-death resilience, simulator/emulator QA and dual-store release preflight (including Brazil store ops) | `mobile-craft-vX.Y.Z` (for example `mobile-craft-v0.2.0`) |
+| [`video-craft`](skills/video-craft/SKILL.md) | **0.6.0** | Social videos, 16:9 YouTube & archival documentaries, landing loops, scripted Playwright & DOM-snapshot demos, opt-in AI/I2V directing, quantitative `mimic` rhythm matching, pre-TTS pronunciation guards, HDR→SDR editing, frame-by-frame analysis and captions | `video-craft-vX.Y.Z` (for example `video-craft-v0.6.0`) |
+| [`content-ops`](skills/content-ops/SKILL.md) | **0.3.0** | Supervised-to-autonomous content operations: 4-role pipelines with context-isolated Maker-Checker & YMYL fact-checking, carousels, social/newsletter/WhatsApp distribution, atomic schedule swaps, tool-less reply isolation, graduated autonomy (`L0→L1→L2`), cryptographic approval binding and live `T+24h/T+7d` learning ledgers | `content-ops-vX.Y.Z` (for example `content-ops-v0.3.0`) |
 
 See the [release notes](CHANGELOG.md); each entry is headed by the skill name and
 its version. Tags are per skill: `frontend-craft` keeps the plain `vX.Y.Z` tags it
-has always used, `mobile-craft` uses the `mobile-craft-` prefix, `video-craft`
-uses the `video-craft-` prefix, and `content-ops` uses the `content-ops-` prefix.
+has always used, `gtm-craft` uses the `gtm-craft-` prefix, `mobile-craft` uses
+the `mobile-craft-` prefix, `video-craft` uses the `video-craft-` prefix, and
+`content-ops` uses the `content-ops-` prefix.
 
-## Frontend Craft
+## Frontend Craft and GTM Craft
 
-Improve product strategy, sales and profitable growth, and build or review the
-interfaces that support them. Frontend Craft helps choose audiences, shape offers,
-validate demand, prioritize features, acquire customers, improve the sales process,
-price sustainably, activate users and retain or expand accounts.
+**Frontend Craft** owns web interface design, implementation and review—including
+mobile web, PWAs, design systems, accessibility, motion, landing-page and
+checkout UI, frontend security, performance, testing and technical SEO.
 
-Strategy can stand alone with a product description, customer evidence and business
-metrics; no UI change or repository is required. When the chosen intervention
-involves an interface, the skill reuses the product's components and verifies the
-implementation alongside Impeccable or an existing project design system.
+**GTM Craft** owns standalone product and commercial strategy—positioning,
+offers, sales, outbound, paid acquisition (with draft-first MCP safety and
+mandatory post-write read-back tables), modular creative testing (`3-Hook Kit`
+and `H × B × C` matrices), pricing and monetization, B2C vs B2B activation,
+retention, affiliate/UGC partnership economics, experimentation, Web/PWA vs
+Native Mobile tracking (billing webhooks to Server-Side CAPI) and GTM
+automation. Strategy can stand alone with a product description, customer
+evidence and business metrics; no UI change or repository is required. Projects
+can copy [`GTM-GUIDELINE.template.md`](skills/gtm-craft/templates/GTM-GUIDELINE.template.md)
+so GTM agents follow a single-intake, `Undefined -> Ask` anti-hallucination
+contract.
 
 For interface work, it addresses two recurring failures: replacing a domain
 interaction with a generic control, and inventing a new header, subtitle, or
@@ -56,6 +64,8 @@ Choose the skills and agents interactively, or name them. For Codex and Claude C
 
 ```bash
 npx skills add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code
+npx skills add antoniofulg/frontend-craft --skill gtm-craft --agent codex claude-code
+npx skills add antoniofulg/frontend-craft --skill mobile-craft --agent codex claude-code
 npx skills add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code
 npx skills add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code
 ```
@@ -75,6 +85,8 @@ run its explicit install command again, for example:
 
 ```bash
 npx skills@latest add antoniofulg/frontend-craft --skill frontend-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/frontend-craft --skill gtm-craft --agent codex claude-code --yes
+npx skills@latest add antoniofulg/frontend-craft --skill mobile-craft --agent codex claude-code --yes
 npx skills@latest add antoniofulg/frontend-craft --skill video-craft --agent codex claude-code --yes
 npx skills@latest add antoniofulg/frontend-craft --skill content-ops --agent codex claude-code --yes
 ```
@@ -249,42 +261,42 @@ The same guide's [opportunity discovery](skills/frontend-craft/references/motion
 finds unanimated interactions that could benefit from motion and records where
 static behavior is preferable. It produces scoped proposals, not automatic edits.
 
-GTM operations are bundled, without requiring separate GTM skills. The
-[measurement guide](skills/frontend-craft/references/gtm-measurement.md) covers
-revenue/pipeline definitions, data reconciliation, attribution, qualification,
-AI/usage economics and commercial reviews. The
-[automation guide](skills/frontend-craft/references/gtm-automation.md) covers
+GTM operations now live in sibling skill [`gtm-craft`](skills/gtm-craft/SKILL.md).
+Its [measurement guide](skills/gtm-craft/references/gtm-measurement.md) covers
+revenue/pipeline definitions, Web/PWA vs Native Mobile boundaries, billing
+webhooks to Server-Side CAPI, data reconciliation, attribution, qualification,
+AI/usage economics and commercial reviews. Its
+[automation guide](skills/gtm-craft/references/gtm-automation.md) covers
 platform selection, enrichment, routing, agents, reliable integrations, monitoring,
-costs and internal tools. Read them for those tasks; ordinary frontend work keeps
-its existing focused routes. Platform/API details are verified against current
+costs and internal tools. Platform/API details are verified against current
 official documentation when needed, rather than frozen into vendor tables.
 
-Reaching buyers is covered by the [outbound guide](skills/frontend-craft/references/outbound.md):
+Reaching buyers is covered by `gtm-craft`'s [outbound guide](skills/gtm-craft/references/outbound.md):
 a prospect list built from the ICP with account fit, persona and buying trigger kept
 separate, signals and tiers, a first-customer method that starts from public demand
 signals, a five-part reason to reach out whose claims are all verifiable, cold email
 plays, cadence, stop rules and reply handling, LinkedIn outreach with its automation
 risk, deliverability, a compliance checklist (not legal advice), consent-first social
 selling, measures by segment and play, and when an outreach video belongs, which it
-hands to `video-craft`. [Growth and sales](skills/frontend-craft/references/growth-sales.md)
-adds a [buyer business case](skills/frontend-craft/references/growth-sales.md#build-a-buyer-business-case)
-with every number labeled, a [deal-risk review](skills/frontend-craft/references/growth-sales.md#review-a-deal-for-risk)
-graded by severity and confidence, and a [win-loss method](skills/frontend-craft/references/growth-sales.md#learn-from-won-lost-and-no-decision-outcomes).
-Outbound work drafts messages; it never sends them.
+hands to `video-craft`. [Growth and sales](skills/gtm-craft/references/growth-sales.md)
+adds a [buyer business case](skills/gtm-craft/references/growth-sales.md#build-a-buyer-business-case)
+with every number labeled, a [deal-risk review](skills/gtm-craft/references/growth-sales.md#review-a-deal-for-risk)
+graded by severity and confidence, a [win-loss method](skills/gtm-craft/references/growth-sales.md#learn-from-won-lost-and-no-decision-outcomes),
+and affiliate/UGC partnership economics. Outbound work drafts messages; it never sends them.
 
 ```text
-$frontend-craft Build a prospect list from our ICP for mid-size logistics firms. Show account fit, persona and trigger separately, tier it, and cite a source and date for each contact.
-$frontend-craft We have no customers yet. Find people showing the pain in public, with evidence for each, and draft a seven-day manual outreach plan.
-$frontend-craft Plan a cold email play for this segment with cadence, stop rules and reply handling, and list the deliverability and compliance items to check first.
-$frontend-craft Build a business case for this deal from the numbers the buyer gave us. Label every figure and lead with the conservative scenario.
-$frontend-craft Review these call notes for deal risk. Quote the evidence for each flag and ask one question per gap.
-$frontend-craft Code our last 20 closed deals by reason, plan the loss interviews and turn the findings into offer and positioning changes.
+$gtm-craft Build a prospect list from our ICP for mid-size logistics firms. Show account fit, persona and trigger separately, tier it, and cite a source and date for each contact.
+$gtm-craft We have no customers yet. Find people showing the pain in public, with evidence for each, and draft a seven-day manual outreach plan.
+$gtm-craft Plan a cold email play for this segment with cadence, stop rules and reply handling, and list the deliverability and compliance items to check first.
+$gtm-craft Build a business case for this deal from the numbers the buyer gave us. Label every figure and lead with the conservative scenario.
+$gtm-craft Review these call notes for deal risk. Quote the evidence for each flag and ask one question per gap.
+$gtm-craft Code our last 20 closed deals by reason, plan the loss interviews and turn the findings into offer and positioning changes.
 ```
 
 ```text
-$frontend-craft Reconcile our CRM and billing scorecard. Define pipeline, payback and attribution rules, then identify decisions we can support with this data.
-$frontend-craft Design our lead enrichment and sales handoff workflow. Include qualification, ownership, failure recovery, costs and a safe verification plan.
-$frontend-craft Implement the approved CRM workflow using our existing stack. Verify duplicate events, uncertain sends, opt-outs and owner changes before rollout.
+$gtm-craft Reconcile our CRM and billing scorecard. Define pipeline, payback and attribution rules, then identify decisions we can support with this data.
+$gtm-craft Design our lead enrichment and sales handoff workflow. Include qualification, ownership, failure recovery, costs and a safe verification plan.
+$gtm-craft Implement the approved CRM workflow using our existing stack. Verify duplicate events, uncertain sends, opt-outs and owner changes before rollout.
 ```
 
 Corrections you make during a session can become rules the next session follows.
@@ -297,17 +309,23 @@ $frontend-craft Turn the corrections I made this session into rules for next tim
 $frontend-craft Prune our DESIGN.md: merge duplicates and tighten vague rules.
 ```
 
-The [skill entrypoint](skills/frontend-craft/SKILL.md) routes to focused references:
-mapping; design systems; reuse and consistency; shared UI patterns; components; interaction and accessibility; motion;
-commercial strategy; growth and sales; outbound and prospecting; [paid acquisition audits (`paid-ads.md`)](skills/frontend-craft/references/paid-ads.md); commercial visuals; landing pages; imagery;
-GTM measurement and automation;
-checkout; activation; monetization; retention; behavioral design; dashboards; product strategy;
-positioning and distribution; learning from corrections; experimentation; performance and loading states; technical SEO, AI search and discovery; visual details
-(including dark themes); AI and agent interfaces; charts; and reviews. Typical work reads
-the core and the relevant references, not a catalog of every rule. The core remains
-stack-neutral; React recipes and the shared UI patterns guide's Tailwind v4 guidance
-apply only to matching projects. Consult current documentation for framework and
-Tailwind APIs needed by the implementation.
+The [`frontend-craft` entrypoint](skills/frontend-craft/SKILL.md) routes to
+focused web-interface references: mapping; design systems; reuse and
+consistency; shared UI patterns; components; interaction and accessibility;
+mobile web; UI copy and localization; motion and motion tuning/vocabulary;
+GPU effects; design playground; landing pages; commercial visuals; checkout;
+imagery; dashboards; behavioral design; learning from corrections; performance
+and loading states; technical SEO, AI search and discovery; visual details
+(including dark themes); AI and agent interfaces; charts; verification testing;
+build verification; and reviews. Commercial strategy, sales, outbound,
+[paid acquisition audits (`paid-ads.md`)](skills/gtm-craft/references/paid-ads.md),
+[creative testing (`creative-testing.md`)](skills/gtm-craft/references/creative-testing.md),
+activation, monetization, retention, pricing economics, experimentation, and
+GTM measurement/automation route through [`gtm-craft`](skills/gtm-craft/SKILL.md).
+Typical work reads the core and the relevant references, not a catalog of every
+rule. The core remains stack-neutral; React recipes and the shared UI patterns
+guide's Tailwind v4 guidance apply only to matching projects. Consult current
+documentation for framework and Tailwind APIs needed by the implementation.
 
 The [user behavior and decision-making section](skills/frontend-craft/references/behavioral-design.md#user-behavior-and-decision-making)
 covers smart defaults, goal gradient, reciprocity, the IKEA effect, loss aversion,
@@ -450,33 +468,37 @@ anchoring and gain/loss framing as contextual options. They do not prescribe a
 fixed landing-page formula or plan count. Narrow interface repairs and mapping
 tasks retain their original scope without a mandatory commercial workshop.
 
-## Commercial coverage and selective loading
+## GTM Craft and commercial coverage
 
-Strategy and sales are first-class uses in 0.6.0. The
-[growth and sales guide](skills/frontend-craft/references/growth-sales.md) connects
+Standalone strategy, sales, paid acquisition, creative testing and GTM RevOps
+now install independently via [`gtm-craft`](skills/gtm-craft/SKILL.md). The
+[growth and sales guide](skills/gtm-craft/references/growth-sales.md) connects
 all twelve source themes to business decisions and supplies offer, discovery,
-demo, objection, proposal and sales-pipeline guidance. A full strategic audit
-assesses every theme; a focused request loads only the relevant specialties.
-The result can be a commercial decision and usable sales material without any
-component work, browser check or redesign.
-
-The expanded guidance connects twelve source themes to focused task references:
+demo, objection, proposal, sales-pipeline and affiliate/UGC partnership
+guidance. A full strategic audit assesses every theme; a focused request loads
+only the relevant specialties. The result can be a commercial decision and
+usable sales material without any component work, browser check or redesign.
 
 | Task | Reference |
 | --- | --- |
-| Establish product context, commercial objective and stage | [Commercial strategy](skills/frontend-craft/references/commercial-strategy.md) |
-| Diagnose stalled growth, shape offers and improve sales | [Growth and sales](skills/frontend-craft/references/growth-sales.md) |
-| Review persuasion, proof and the visitor's decision | [Landing pages](skills/frontend-craft/references/landing-pages.md) |
-| Compose hierarchy, images, pricing emphasis and success feedback | [Commercial visuals](skills/frontend-craft/references/commercial-visuals.md) |
-| Improve completion, perceived effort, trust and qualification | [Checkout and forms](skills/frontend-craft/references/checkout.md) |
-| Choose onboarding patterns and reach first value | [Activation](skills/frontend-craft/references/activation.md) |
-| Compare offers, trials, price economics and expansion | [Monetization](skills/frontend-craft/references/monetization.md) |
-| Diagnose departures and support repeated useful use | [Retention](skills/frontend-craft/references/retention.md) |
-| Choose contextual behavioral mechanisms | [Behavioral design](skills/frontend-craft/references/behavioral-design.md) |
-| Turn relevant dashboard data into decisions | [Dashboards](skills/frontend-craft/references/dashboards.md) |
-| Prioritize features, adoption and differentiation | [Product strategy](skills/frontend-craft/references/product-strategy.md) |
-| Assess audience, sales motion, channels and referrals | [Positioning and distribution](skills/frontend-craft/references/positioning-distribution.md) |
-| Evaluate commercial evidence and experiments | [Experimentation](skills/frontend-craft/references/experimentation.md) |
+| Establish product context, commercial objective and stage | [Commercial strategy](skills/gtm-craft/references/commercial-strategy.md) |
+| Diagnose stalled growth, shape offers, improve sales and model affiliates/UGC | [Growth and sales](skills/gtm-craft/references/growth-sales.md) |
+| Audit paid ads, MCP read-back safety, net SaaS CPT and sequential funnel triage | [Paid ads](skills/gtm-craft/references/paid-ads.md) |
+| Plan 3-Hook Kits, `H × B × C` matrices, Trial Reels pre-tests and retention curves | [Creative testing](skills/gtm-craft/references/creative-testing.md) |
+| Review persuasion, proof and public-page anatomy (`frontend-craft`) | [Landing pages](skills/frontend-craft/references/landing-pages.md) |
+| Compose hierarchy, images, pricing emphasis and success feedback (`frontend-craft`) | [Commercial visuals](skills/frontend-craft/references/commercial-visuals.md) |
+| Improve completion, perceived effort, trust and payment recovery (`frontend-craft`) | [Checkout and forms](skills/frontend-craft/references/checkout.md) |
+| Choose B2C vs B2B onboarding patterns and reach first value | [Activation](skills/gtm-craft/references/activation.md) |
+| Compare offers, trials, paywall timing and expansion | [Monetization](skills/gtm-craft/references/monetization.md) |
+| Research willingness to pay, margins and free-access economics | [Pricing economics](skills/gtm-craft/references/pricing-economics.md) |
+| Diagnose departures, cancel flows and dunning | [Retention](skills/gtm-craft/references/retention.md) |
+| Choose contextual behavioral mechanisms (shared) | [Behavioral design](skills/gtm-craft/references/behavioral-design.md) |
+| Turn relevant dashboard data into decisions (`frontend-craft`) | [Dashboards](skills/frontend-craft/references/dashboards.md) |
+| Prioritize features, adoption and differentiation | [Product strategy](skills/gtm-craft/references/product-strategy.md) |
+| Assess audience, sales motion, channels and referrals | [Positioning and distribution](skills/gtm-craft/references/positioning-distribution.md) |
+| Evaluate commercial evidence and experiments | [Experimentation](skills/gtm-craft/references/experimentation.md) |
+| Measure revenue, Web/PWA vs Mobile tracking and billing-to-CAPI attribution | [GTM measurement](skills/gtm-craft/references/gtm-measurement.md) |
+| Design CRM enrichment, routing, agents and reliable integrations | [GTM automation](skills/gtm-craft/references/gtm-automation.md) |
 
 The entrypoint routes by task; links do not require recursive loading of the
 whole catalog. Product context is recovered from applicable project instructions,
@@ -595,7 +617,7 @@ cd "$install_probe"
 npx skills add "$skill_source" --skill frontend-craft --agent codex claude-code --copy --yes
 ```
 
-Repeat with `--skill mobile-craft`, `--skill video-craft` and `--skill content-ops` to probe the other
+Repeat with `--skill gtm-craft`, `--skill mobile-craft`, `--skill video-craft` and `--skill content-ops` to probe the other
 skills. Inspect the installed skill and references, then remove only that
 temporary directory.
 
@@ -619,10 +641,13 @@ Never edit a generated copy. The validator fails with
 generated header, rejects a shared file that links to anything except another
 shared file or an external URL so every copy stays valid in any skill, and runs
 the hidden-content security scan (`check_hidden_content`) across skill text. To
-add a consumer, add the skill to the manifest and re-run the sync. All three
-skills (`frontend-craft`, `video-craft` and `content-ops`) consume
-[`copywriting.md`](skills/frontend-craft/references/copywriting.md) and
-[`offer-brief.md`](skills/frontend-craft/references/offer-brief.md). Behavioral evaluation tasks and their distinct failure criteria live in
+add a consumer, add the skill to the manifest and re-run the sync. Four skills
+(`frontend-craft`, `gtm-craft`, `video-craft` and `content-ops`) consume
+[`copywriting.md`](skills/frontend-craft/references/copywriting.md),
+[`offer-brief.md`](skills/frontend-craft/references/offer-brief.md) and
+[`attention-triggers.md`](skills/frontend-craft/references/attention-triggers.md);
+`frontend-craft` and `gtm-craft` also share
+[`behavioral-design.md`](skills/frontend-craft/references/behavioral-design.md). Behavioral evaluation tasks and their distinct failure criteria live in
 [evals/scenarios.md](evals/scenarios.md). Static checks and successful installation
 do not prove better agent decisions; report behavioral evidence separately.
 Before relaxing a rule learned from a production failure, use the
@@ -888,7 +913,7 @@ internal contradiction fixes, and the merged handoff and upstream updates.
 
 ## Mobile Craft
 
-[`mobile-craft`](skills/mobile-craft/SKILL.md) (`0.1.1`) is a stack-neutral
+[`mobile-craft`](skills/mobile-craft/SKILL.md) (`0.2.0`) is a stack-neutral
 companion to `frontend-craft` focused on native iOS and Android apps regardless
 of framework or UI library (deferring framework/library API manuals to official
 docs or a stack companion skill). Its seven references cover
@@ -947,14 +972,14 @@ marketingskills copywriting skill, with the
 retained and the [adaptation boundary](skills/frontend-craft/SOURCES.md#shared-marketing-copy-guidance)
 recorded. No upstream code or tool is bundled.
 
-The outbound, business-case and win-loss guidance adapts MIT-licensed material from
+The outbound, business-case and win-loss guidance in `gtm-craft` adapts MIT-licensed material from
 Corey Haines' marketingskills (cold-email, prospecting and sales-enablement),
 mbfinotti's sales-skills and the social-media-skills `social-selling-and-dm` skill,
-with the [upstream notices](skills/frontend-craft/licenses/social-media-skills.txt)
+with the [upstream notices](skills/gtm-craft/licenses/social-media-skills.txt)
 retained (see also the
-[Corey Haines](skills/frontend-craft/licenses/coreyhaines-marketingskills.txt) and
-[mbfinotti](skills/frontend-craft/licenses/mbfinotti-sales-skills.txt) notices) and the
-[adaptation boundary](skills/frontend-craft/SOURCES.md#outbound-business-case-and-win-loss)
+[Corey Haines](skills/gtm-craft/licenses/coreyhaines-marketingskills.txt) and
+[mbfinotti](skills/gtm-craft/licenses/mbfinotti-sales-skills.txt) notices) and the
+[adaptation boundary](skills/gtm-craft/SOURCES.md#outbound-business-case-and-win-loss)
 recorded. No upstream code, tool or data is bundled.
 
 The learn-from-corrections guidance adapts Emil Kowalski's MIT-licensed

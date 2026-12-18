@@ -194,8 +194,13 @@ HyperFrames, keep the WebGL layer strictly deterministic:
 - **Chrome asset cache across renders:** headless Chrome can reuse cached JS and
   CSS between consecutive renders; append a bumping version query string
   (`?v=N`) to edited local script and stylesheet URLs so changes always render.
-- **Serialized render lock:** HyperFrames serializes renders per user via a
-  render lock; do not launch parallel render workers expecting a speedup.
+- **1-at-a-time global render queue (host-stability lock):** serialize renders
+  and heavy local Whisper jobs behind a single global lockfile (1 render at a
+  time) instead of launching parallel render workers—parallel headless browser
+  renders exhaust RAM/GPU, trigger dropped frames and stall the host machine.
+- **Frame 0 no fade-from-black:** frame 0 must open directly on live motion,
+  high contrast and readable focal text inside the safe zone—never fade up from
+  black or lead with a dead logo slate.
 - **Headless GPU and timeout flags under load:** for heavy compositions, pass
   GPU rendering flags and generous timeouts with single-worker rendering
   (`-w 1`) so Chrome does not silently fall back to slow software rendering.
@@ -206,12 +211,14 @@ HyperFrames, keep the WebGL layer strictly deterministic:
   into a local 48 kHz mono `.wav` via FFmpeg before compositing instead of
   running live WebAudio filter graphs inside headless Chrome, which frequently
   triggers render timeouts.
-- **Pre-render visual snapshot gate:** static `hyperframes check` catches
-  contract errors but misses blank or frozen runtime scenes. Inspect stills at
-  key beats with `npx hyperframes snapshot --at <key-timestamps>` (or Remotion's
-  `--frame` still export) before committing to a full MP4 render. If
-  `npx hyperframes check` lingers after finishing, run it with `CI=1` (confirm
-  both flags against your installed CLI version).
+- **Mandatory visual inspection after static template checks:** `hyperframes
+  check` validates static composition contracts only—it **does not catch
+  runtime JavaScript errors**, blank canvases, broken async assets or frozen
+  timelines. Always inspect rendered stills at key beats (`0s` Frame 0, mid-video
+  CTA, watermark/overlay beat and endcard) via `npx hyperframes snapshot --at
+  <key-timestamps>` (or equivalent frame exports) before committing to a full
+  MP4 render. If `npx hyperframes check` lingers after finishing, run it with
+  `CI=1` (confirm both flags against your installed CLI version).
 - **Hide inactive scenes with `display: none`, never `visibility: hidden`:**
   child nodes carrying `visibility: visible` leak straight through a
   `visibility: hidden` parent and ghost over active scenes.

@@ -41,3 +41,15 @@ around stack-neutral iOS + Android parity.
   `dpearson2699/swift-ios-skills` (non-compete `PolyForm Perimeter 1.0.0`), and
   `dickwu/apple-design-skill` / `justinwetch/HIGAgentSkills` (redistribute
   verbatim Apple HIG text).
+
+## Regional store operations additions (0.2.0)
+
+Independently authored operational guidance under CC BY 4.0 in
+[store release readiness](references/store-release-readiness.md): Brazil Apple
+and Google Play store operations appendix covering Apple BRL/FX payout bank
+onboarding (including CNPJ tax-form permanence and designated FX bank approval
+such as StoneX Bank), the 45–60 day Apple payout cashflow cycle, Small Business
+Program lead time, organization accounts with D-U-N-S bypassing Google Play's
+12-tester/14-day closed test requirement, Brazil's 2026-09-30 Android developer
+verification deadline, and Apple Expedited Review / appeal criteria. Dates and
+regional policies are flagged for re-verification prior to submission.

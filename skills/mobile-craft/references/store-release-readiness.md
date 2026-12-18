@@ -61,7 +61,7 @@ review. Require explicit user confirmation for the exact store and track.
 
 | Capability | iOS + Android requirements to verify |
 | --- | --- |
-| **Subscriptions & In-App Purchases** | Use StoreKit (iOS) / Play Billing (Android) for digital goods unlocked in-app (Apple 3.1.1 / Play Payments); show clear price, billing period, auto-renewal terms and cancellation path before purchase; expose a working **Restore Purchases** control on iOS; verify subscription state server-side and handle grace/billing-retry states. (Pricing/paywall economics stay in `frontend-craft`.) |
+| **Subscriptions & In-App Purchases** | Use StoreKit (iOS) / Play Billing (Android) for digital goods unlocked in-app (Apple 3.1.1 / Play Payments); show clear price, billing period, auto-renewal terms and cancellation path before purchase; expose a working **Restore Purchases** control on iOS; verify subscription state server-side and handle grace/billing-retry states. (Pricing/paywall economics stay in `gtm-craft`.) |
 | **Third-party social login** | If the app offers any third-party social login (Google, Facebook, etc.) on iOS, offer **Sign in with Apple** with equivalent prominence (Guideline 4.8). Never run social OAuth inside an embedded WebView. |
 | **Tracking / Ads** | Request App Tracking Transparency (`NSUserTrackingUsageDescription` + ATT prompt) before accessing IDFA or cross-app tracking on iOS; honor Android Advertising ID deletion/opt-out and declare ad SDKs in Data Safety. |
 | **User-Generated Content (UGC) / Social** | Provide content filtering/moderation, in-app reporting of offensive content, ability to block abusive users (hiding their content immediately), and published community guidelines/terms. |
@@ -79,6 +79,48 @@ review. Require explicit user confirmation for the exact store and track.
   not change the app's declared purpose, add unreviewed native capabilities, or
   bypass StoreKit/Play Billing review. Never ship broken native-binary-dependent
   JS bundles without strict runtime-version compatibility pinning.
+
+## Appendix: Brazil store operations (Apple & Google Play)
+
+*Regional operational notes dated **2026-12**; always re-verify current Apple,
+Google Play and FX-bank onboarding rules before submission (not legal or tax
+advice).*
+
+- **Apple BRL/FX payout onboarding (avoid held payouts):** receiving App Store
+  proceeds in Brazil requires four completed steps in order: (1) active *Paid
+  Apps Agreement*, (2) Tax Forms (`W-8BEN` / `W-8BEN-E`) submitted with the
+  exact Brazilian **CNPJ** (fields lock after submission—verify legal entity
+  details before sending), (3) a direct BRL bank account under the exact same
+  legal holder without an unapproved intermediary, and (4) completed FX
+  onboarding and **explicit confirmation of approval with Apple's designated
+  BRL FX payout bank (such as StoneX Bank)**—without FX approval, Apple holds
+  payouts indefinitely. Enroll in the **App Store Small Business Program (15%)**
+  immediately after signing the Paid Apps Agreement (approval commonly takes
+  20–30+ days and activates after fiscal month close).
+- **Apple 45–60 day payout cashflow cycle:** plan working capital around
+  Apple's fiscal calendar (close of Apple's fiscal month plus up to ~45 days
+  before bank settlement, often **45–60 calendar days** from sale to cash in
+  bank). Contrast with Google Play, which typically settles around the 15th of
+  the following month.
+- **Organization account (D-U-N-S) vs Personal/MEI on Google Play & Apple:**
+  enrolling as a **company/organization with a verified D-U-N-S number**
+  bypasses Google Play's **12-tester / 14-continuous-day closed-testing gate**
+  (which resets to day 0 if opted-in testers drop below 12) and keeps personal
+  legal names and residential addresses off public store listings. Allow ~5–7
+  business days for D-U-N-S verification and confirm matching corporate domain
+  website and email.
+- **Brazil Android developer verification deadline (`2026-09-30`):** account for
+  Google's mandatory Android developer identity verification requirement in
+  Brazil effective **2026-09-30** for apps installed on certified Android
+  devices (including distribution outside Google Play).
+- **Apple Expedited Review and rejection escalations:** request **Expedited
+  Review** *only* for a critical production bug (include exact reproduction
+  steps) or a time-sensitive, externally dated event—never for routine launches
+  (use manual release after early standard review instead). If rejected,
+  separate real guideline issues from reviewer misunderstandings (reply with a
+  short screen recording and clear steps, and ensure demo accounts need no SMS
+  OTP); escalate unresolved disputes via **App Review Board Appeal** (one per
+  submission) or a scheduled **App Review Appointment**.
 
 Check: run `python3 scripts/mobile_preflight.py store-check <project-dir>` and
 `hygiene-scan <project-dir>`, resolve every deterministic `FAIL`, confirm every

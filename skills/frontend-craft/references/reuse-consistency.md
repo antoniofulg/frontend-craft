@@ -385,7 +385,8 @@ navigates steps or states with arrow keys.
 ## Exceptions and evolution
 
 For conversion, activation, monetization or retention work, apply the objective
-and precedence in [commercial strategy](commercial-strategy.md). A diagnosed
+and precedence from the [offer brief](offer-brief.md) or `gtm-craft`'s
+commercial strategy reference. A diagnosed
 decision barrier can justify changing composition or flow within the authorized
 scope. Explain the commercial hypothesis and validation; preserve compatible
 owners rather than reproducing a weak pattern merely for visual consistency.

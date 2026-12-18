@@ -2,7 +2,8 @@
 
 Use the relevant section when composition affects a landing-page, pricing or
 activation decision. Work from the known audience, offer, objective and approved
-direction; use [commercial strategy](commercial-strategy.md) if those choices
+direction; use the [offer brief](offer-brief.md) (or `gtm-craft`'s commercial
+strategy reference) if those choices
 are in scope and unresolved. This guidance adapts Richard's (@richardrx) ideas
 curated in Revenue-Centric Design; see
 [sources](../SOURCES.md#commercial-expansion-in-050) and the
@@ -155,7 +156,7 @@ A distinctive price treatment can be an experiment for a genuine promotion,
 including the upstream suggestion of less-fluent typography. Treat it as a
 testable option, not a default: maintain readable numbers, currency, period and
 terms, and compare comprehension as well as purchases. Apply
-[monetization](monetization.md) for offer and complete-funnel decisions.
+`gtm-craft`'s monetization reference for offer and complete-funnel decisions.
 
 ## Show the path and acknowledge useful progress
 
@@ -170,7 +171,7 @@ automatically the page footer: communicate accurately what happens next and leav
 a useful end state. A real result view or concise summary can acknowledge
 achievement without movement. Use celebration only when it suits the moment and
 does not delay the task; an animated chart must still reflect actual values.
-Use [activation](activation.md) if the first useful result is in question,
+Use `gtm-craft`'s activation reference if the first useful result is in question,
 [checkout](checkout.md) for purchase completion, or [motion](motion.md) when
 adding movement. A memorable ending is a hypothesis about the user's experience,
 not behavior established by a screenshot; see
@@ -194,5 +195,5 @@ For a commercial finding, link the observed attention or comprehension problem
 to a concrete change and a testable mechanism. For example, moving setup effort
 beside the booking action could clarify what the commitment is; only interaction
 evidence verifies the path, and only appropriate research or
-[commercial validation](experimentation.md) supports a user or revenue claim.
+commercial validation (`gtm-craft`'s experimentation reference) supports a user or revenue claim.
 Report this in the same [commercial findings](review.md#commercial-findings) pass.

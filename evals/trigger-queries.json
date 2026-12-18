@@ -4,8 +4,6 @@
       "Fix only the clipped German renewal label in the pricing page footer without changing the offer.",
       "Explore two ways to browse an archive with missing images and recommend a web layout without implementing it.",
       "Inside our iOS WebView the HTML checkout page clips the pay button. Fix the document CSS, not the native shell.",
-      "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
-      "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
       "Audit our React design system for agent usability — check where tokens, variants, and component docs disagree with the actual implementation.",
       "Consolidate the four duplicated modal and button styles across our billing and settings routes into our shared UI primitives without breaking dark mode.",
       "Our checkout drawer feels broken on iOS Safari — the virtual keyboard covers the pay button, 100vh jumps on scroll, and Back does not close the sheet.",
@@ -14,15 +12,17 @@
       "Review how our SPA stores auth tokens in localStorage, renders user-supplied markdown, and configures CSP headers before our security audit.",
       "Write a backend handoff spec for our new saved-filters and bulk-export UI so the API team knows the exact endpoints, pagination cursors, error codes, and auth constraints we need.",
       "Map these approved Figma color, spacing, and typography tokens onto our existing CSS custom properties and verify the rendered page matches the mockup.",
-      "Rework our pricing page packaging and hero headline so annual plan value is clear and buyers can compare tiers without talking to sales.",
+      "Rework our pricing page visual hierarchy, card alignment, and responsive hero layout so buyers can compare approved tiers cleanly on desktop and mobile.",
       "This admin table looks like generic AI output and overflows on narrow viewports with long customer names — de-template it and stress-test edge-case states.",
       "Should we ship an llms.txt and restructure our public docs for AI search citation and agent readability, or fix our SSR metadata and crawlable links first?",
-      "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
-      "Should we run a Van Westendorp pricing study and build a competitor comparison page before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?",
       "Modernize our frontend: replace hand-rolled modal, tooltip and scroll-lock scripts with native web APIs where browsers support them."
     ],
     "should_not_trigger": [
       "Fix the SwiftUI WebView shell's native swipe-back gesture without changing the web page.",
+      "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
+      "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
+      "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
+      "Should we run a Van Westendorp pricing study before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?",
       "Edit this 15-minute Loom screen recording with FFmpeg, cut dead air, reframe to 9:16 for Instagram Reels, and burn in Whisper captions.",
       "Create a 12-second looping hero background video from our raw product clips with frame-0 poster extraction and MP4 and WebM compression.",
       "Clean up room echo in this voiceover track, duck the background music, and master loudness to -14 LUFS.",
@@ -36,6 +36,34 @@
       "Run a context-isolated Maker-Checker clinical fact-check on our nutrition drafts with DOI/PMID retraction checks and CEBM evidence ceilings before scheduling them.",
       "Audit our native iOS and Android manifests, PrivacyInfo.xcprivacy, Android 16KB page-size libraries and Predictive Back before App Store and Google Play submission.",
       "Run an iOS Simulator and Android Emulator accessibility-tree audit at Dynamic Type AX5 and font_scale 2.0 and test process-death restoration with adb shell am kill."
+    ]
+  },
+  "gtm-craft": {
+    "should_trigger": [
+      "Our self-serve signups stalled last quarter while enterprise deals keep slipping to no decision — help diagnose the commercial bottleneck and prioritize what to fix first.",
+      "Build a tiered prospect list and personalized cold email and LinkedIn outreach sequence for Series B fintech VP Engineering buyers using recent hiring signals.",
+      "Audit our Google and Meta paid acquisition accounts where platform conversions disagree with CRM refunds, and tell us what is verifiable before pausing campaigns.",
+      "Should we run a Van Westendorp pricing study before raising annual rates, or tighten our cancel-flow save matrix and failed-payment dunning first?",
+      "Draft a Meta Ads campaign via MCP for our SaaS free trial, calculate our net max CPT after Stripe fees and coupons, and verify the live settings with a read-back table before asking to activate.",
+      "Design a 3-Hook Kit and modular H x B x C creative testing matrix validated in static 4:5 and Trial Reels before putting Meta Ads budget behind our B2B product.",
+      "Wire our Stripe subscription webhooks to Meta Conversions API for StartTrial, Subscribe and renewals with browser+server event_id deduplication and currency/timezone checks.",
+      "Should our operational B2B SaaS copy a 27-screen consumer quiz and hard paywall, or use short pain-branched onboarding to reach the real Aha Moment first?",
+      "Model cannibalization plus combined commission and coupon margin for a tiered affiliate program with separated leaderboards, and calculate our true cost per usable UGC asset.",
+      "Reconcile our CRM pipeline and billing scorecard, define payback and attribution rules, and design a lead-enrichment and sales handoff workflow with idempotent retries.",
+      "Build a buyer ROI business case from the customer's numbers, review these call notes for deal red flags, and code our last 20 closed deals for win-loss patterns.",
+      "Evaluate our post-MVP 80/20 distribution channels, compare self-serve versus sales-assisted motion, and size a controlled landing-page experiment with power and closed-window denominators."
+    ],
+    "should_not_trigger": [
+      "Fix the clipped German renewal label in the pricing page footer CSS and check focus rings across breakpoints.",
+      "Consolidate four duplicated React modal and button primitives across our billing routes without breaking dark mode.",
+      "Our checkout drawer breaks on iOS Safari because 100vh jumps on scroll and the virtual keyboard hides the submit button.",
+      "Audit our Next.js SSR initial HTML, canonical tags, XML sitemap and Core Web Vitals LCP regression.",
+      "Audit our native iOS PrivacyInfo.xcprivacy, StoreKit restore button and Android 16KB page-size libraries before store review.",
+      "Cut dead air from this 12-minute founder video in FFmpeg, run Whisper captions and master loudness to -14 LUFS.",
+      "Build a 7-slide LinkedIn carousel with Maker-Checker clinical fact-checking, cryptographic approval_hash binding and a global KILL_SWITCH.",
+      "Write a zero-downtime PostgreSQL migration to partition our 80M-row billing events table by month.",
+      "Debug a Kubernetes ingress TLS handshake timeout in our staging EKS cluster.",
+      "Review our SPA's Content-Security-Policy header and localStorage JWT exposure."
     ]
   },
   "video-craft": {
@@ -214,7 +242,7 @@
         "Fix a simple native dialog closing abruptly without a fade-out transition."
       ]
     },
-    "commercial-strategy.md": {
+    "gtm-craft/commercial-strategy.md": {
       "should_route": [
         "Diagnose why trial signups are rising while paid conversion and expansion revenue are flat, and recommend where to intervene first.",
         "Audit our whole B2B SaaS product commercially to find the primary growth constraint before touching any UI.",
@@ -223,6 +251,28 @@
       "should_not_route": [
         "Fix focus trapping inside our nested dropdown menu on keyboard Escape.",
         "Write a technical SEO checklist for our new marketing blog routes."
+      ]
+    },
+    "gtm-craft/creative-testing.md": {
+      "should_route": [
+        "Design a 3-Hook Kit and modular H x B x C creative testing matrix validated in static 4:5 and Trial Reels before spending on paid social.",
+        "Our vertical video ad loses 65% of viewers by second 3 and drops another 40% between seconds 3 and 9 — diagnose what module to swap first.",
+        "Rewrite our B2B paid-social opening hook so non-buyers scroll past in the first 3 seconds without faking a customer testimonial."
+      ],
+      "should_not_route": [
+        "Normalize this interview audio to -14 LUFS and remove room hiss with FFmpeg.",
+        "Configure SPF, DKIM and DMARC records for our cold-email sending domain."
+      ]
+    },
+    "gtm-craft/gtm-measurement.md": {
+      "should_route": [
+        "Wire our Web/PWA Stripe subscription webhooks to Meta CAPI for StartTrial, Subscribe and renewals with event_id deduplication and net vs gross revenue checks.",
+        "Our CRM pipeline totals disagree with settled Stripe revenue because of currency and timezone mismatches and duplicate contact joins — reconcile them.",
+        "Verify our click-ID survival chain across redirects and check whether our low-volume ad account can trust platform data-driven attribution."
+      ],
+      "should_not_route": [
+        "Implement an accessible dark-mode toggle without flash of light theme in Next.js.",
+        "Draft a 5-slide LinkedIn carousel from our latest product changelog."
       ]
     },
     "ai-interfaces.md": {
@@ -302,11 +352,11 @@
         "Audit our API endpoints for SQL injection and PostgreSQL query plan regressions."
       ]
     },
-    "paid-ads.md": {
+    "gtm-craft/paid-ads.md": {
       "should_route": [
         "Audit our Google Search and Meta ad accounts using Pass/Fail/Unknown/N/A scoring and separate evidence coverage from account health before grading performance.",
         "Should we pause our non-brand search campaign after 25 clicks with zero conversions, or check Rule-of-3 sample bounds, withheld search terms, and click-date attribution lag first?",
-        "Investigate why ad-platform reported conversions look inflated compared to settled CRM purchases and draft a reversible budget change plan without deleting historical campaigns."
+        "Create a draft Meta Ads campaign via MCP for our SaaS trial, calculate our net max CPT after fees and coupons, and verify the saved optimization event and copy with a read-back table."
       ],
       "should_not_route": [
         "Write an organic LinkedIn carousel series and schedule weekly newsletter broadcasts via official APIs.",

@@ -3,14 +3,14 @@
 Read when creating, changing or reviewing first-run onboarding, empty states or
 the journey from signup to useful product use, including visual and commercial
 reviews without analytics or reported drop-off. Use [commercial strategy](commercial-strategy.md)
-for unresolved audience or outcome questions. In a [review](review.md#apply-only-relevant-lenses), first-value
+for unresolved audience or outcome questions. In a review (`frontend-craft`'s `review.md`), first-value
 philosophy and guidance/pattern choice are part of onboarding review, not merely
 control checks or funnel measurement. Use the relevant project product, design
 and onboarding guidance already recovered before proposing a different approach.
-Load [interaction and accessibility](interaction-accessibility.md#onboarding-and-authentication)
+Load interaction and accessibility (`frontend-craft`'s `interaction-accessibility.md`)
 when implementing or inspecting controls and recovery. For empty-state composition,
 visible progress or first-result feedback, read
-[commercial visuals](commercial-visuals.md#show-the-path-and-acknowledge-useful-progress).
+commercial visuals (`frontend-craft`'s `commercial-visuals.md`).
 A narrow copy, motion or control repair stays within its affected contracts;
 it does not require a whole-funnel activation audit.
 
@@ -61,7 +61,7 @@ screen or largest percentage drop is not automatically the largest opportunity.
   satisfy a real requirement. Retain required security and compliance steps.
 - Show progress from work actually completed. Acknowledge a meaningful result
   with feedback proportional to the effort; follow existing
-  [motion guidance](motion.md) and reduced-motion preferences.
+  motion guidance (`frontend-craft`'s `motion.md`) and reduced-motion preferences.
 
 Qualification can justify effort when it improves fit or delivery. Explain the
 tradeoff and measure qualified outcomes; neither minimum field count nor a
@@ -70,6 +70,17 @@ to [monetization](monetization.md#trials-and-checkout) and a paywall inside
 onboarding to [subscription paywalls](monetization.md#design-subscription-paywalls-as-part-of-the-flow).
 
 ## Select a pattern for the audience and task
+
+### Match onboarding depth to B2C impulse vs B2B operational buying
+
+Never copy a consumer mobile onboarding template onto operational B2B software
+(or vice versa). Separate the two motions first:
+
+| Buying motion | Appropriate onboarding architecture | Guardrails & anti-patterns to refuse |
+| --- | --- | --- |
+| **B2C impulse / consumer mobile** (cold feed or app-store traffic with no prior landing page) | Longer intent-building sequence (10+ steps) that clarifies the user's goal, delivers a personalized preview/Aha Moment before signup or paywall, and filters casual curiosity | Measure conversion over **all flow starts** (`paid / starts`), never only completers. Never insert **fake loading screens** ("analyzing your profile..." timers doing zero real work) or invented scarcity |
+| **B2B operational SaaS** (considered decision, real workflow migration, multi-person use) | **Short, pain-branched onboarding** (branching early on the buyer's primary operational bottleneck) that reaches a **real, working Aha Moment before asking for payment** (for example, importing real records or running one real end-to-end workflow) | Never gate an operational B2B product behind a blind pre-use **hard paywall** or a 20+ screen emotional quiz; buyers must verify that real setup and core workflows work before committing. Never manufacture fake progress or fake loading delays |
+| **Web post-LP (already educated visitor)** | Short setup-focused activation directly into the product's first real task | Do not repeat the landing page's sales quiz; continue the exact promise from the ad/LP into real configuration |
 
 Use familiarity with the task and flow complexity as separate axes. Unfamiliar
 users need explanation; familiar users need speed; complex or high-consequence

@@ -147,6 +147,40 @@ Separate conversion instrumentation by business model before auditing tags:
   browser pixels with server-side events using a shared `event_id` for
   deduplication, and document refund and cancellation adjustments explicitly.
 
+### Separate Web/PWA from Native Mobile tracking stacks
+
+Identify the product's actual delivery surface before prescribing SDKs or
+attribution vendors:
+
+| Surface | Required tracking stack | Do NOT recommend |
+| --- | --- | --- |
+| **Web / PWA (browser + Stripe or web billing)** | First-party web analytics + browser pixel (under permitted consent) + **backend/billing webhooks -> Server-Side CAPI** with shared `event_id` deduplication and enhanced/hashed customer parameters (SHA-256) | iOS ATT prompts, SKAdNetwork (SKAN 4), AdAttributionKit, Play Install Referrer or paid mobile MMPs (AppsFlyer, Adjust, Singular, etc.) |
+| **Native iOS & Android apps (App Store / Google Play)** | Single paid ad network: native platform SDK + subscription backend CAPI (disable duplicate client auto-purchase logging). Two or more paid networks, deferred deep links or cross-channel mobile cohorts: evaluate an MMP. | Treating desktop web cookies as store-install attribution |
+
+### Billing webhooks to Server-Side CAPI (subscription SaaS)
+
+For subscription products on Web/PWA or hybrid stacks, client-side thank-you
+pixels miss renewals, card declines, trials that convert offline and browser
+blockers. Wire authoritative billing webhooks (such as Stripe or equivalent
+subscription processor events) directly to server-side Conversions API (CAPI):
+
+1. **Emit the full lifecycle server-side:** send `StartTrial`, `Subscribe` /
+   `Purchase` and **recurring renewal events** from settled billing webhooks so
+   ad bidding optimizes toward retained payers rather than first-month-only or
+   cancelled trials.
+2. **Enforce browser + server `event_id` deduplication:** generate one
+   deterministic transaction or submission `event_id` shared by both the
+   browser pixel event and the matching server-side CAPI payload so platforms
+   deduplicate rather than double-counting 2× conversions.
+3. **Reconcile net vs gross revenue:** align every dashboard and CAPI value on
+   the same revenue basis—account explicitly for coupons, promotional
+   discounts, refunds and gateway/store fees so gross ad-platform totals are
+   never compared blindly against net settled payouts.
+4. **Lock currency and timezone alignment:** verify that the ad platform,
+   billing processor and product analytics report in the exact same ISO
+   currency and canonical timezone (document FX conversion dates when
+   multi-currency) before judging daily CPA, ROAS or payback.
+
 **Tag firing is not a conversion arriving.** A client tag executing in DevTools
 only proves the browser tried to send a beacon; ad blockers, consent denial,
 network drops, schema rejections, server-side failures and platform attribution
@@ -264,7 +298,7 @@ Preserve identity hygiene across domains, referrers and account rollups:
 
 ## Reviews, dashboards and decisions
 
-Use [dashboards](dashboards.md) for role-based hierarchy, truthful states and
+Use dashboards (`frontend-craft`'s `dashboards.md`) for role-based hierarchy, truthful states and
 accessible drilldowns. A board/founder view may emphasize revenue, retention,
 capital efficiency and runway; an executive view can show segment/channel and
 pipeline movement; an operator view needs queues, exceptions, handoffs and repairs.

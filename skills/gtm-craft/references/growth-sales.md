@@ -6,7 +6,7 @@ win-loss review. Reaching prospects in the first place is covered by
 [outbound and prospecting](outbound.md). Use the brief and source terms in
 [commercial strategy](commercial-strategy.md). This guide connects the twelve
 Revenue-Centric Design themes to business decisions, with additional sales
-application by Frontend Craft; see [sources](../SOURCES.md#standalone-strategy-and-sales-in-060).
+application by Frontend Craft; see [sources](../SOURCES.md).
 It works with a product description, interviews, sales records or business metrics;
 a website or codebase is optional.
 
@@ -47,12 +47,12 @@ with a reason instead of silently skipping it.
 | Source theme | Strategic question | Local guidance |
 | --- | --- | --- |
 | Revenue-centric design | Which outcome and product-stage constraint should guide investment? | [Commercial strategy](commercial-strategy.md) |
-| Conversion and landing pages | Does the argument match buyer awareness, offer and proof across acquisition and sales? | [Landing pages](landing-pages.md#match-the-argument-to-the-decision), plus offer work below |
-| Checkout and forms | Can a qualified buyer complete the commitment with understood effort, risk and terms? | [Checkout](checkout.md) |
+| Conversion and landing pages | Does the argument match buyer awareness, offer and proof across acquisition and sales? | Landing pages (`frontend-craft`'s `landing-pages.md`), plus offer work below |
+| Checkout and forms | Can a qualified buyer complete the commitment with understood effort, risk and terms? | Checkout (`frontend-craft`'s `checkout.md`) |
 | Onboarding and activation | How will the customer obtain the first useful result, with or without assisted implementation? | [Activation](activation.md) |
 | Pricing and monetization | Which package, price and trial fit customer value and sustainable economics? | [Monetization](monetization.md), [pricing economics](pricing-economics.md) |
 | Churn and retention | Why does value stop, and what sustains renewal or repeat purchase? | [Retention](retention.md) |
-| Dashboards and data visualization | What evidence helps the relevant role make the next business decision? | [Dashboards](dashboards.md) |
+| Dashboards and data visualization | What evidence helps the relevant role make the next business decision? | Dashboards (`frontend-craft`'s `dashboards.md`) |
 | Behavioral science | Which default, framing or commitment mechanism addresses the actual barrier? | [Behavioral design](behavioral-design.md) |
 | Product strategy and features | What should be built, improved, deferred or retired to strengthen the offer? | [Product strategy](product-strategy.md) |
 | Positioning, ICP and GTM | Who buys, what can be reached, and which motion, channel or referral approach fits? | [Positioning and distribution](positioning-distribution.md) |
@@ -119,7 +119,7 @@ cross-sells, volume or multi-year commitments, or genuine bounded windows. Use
 only **real scarcity or urgency** — verifiable capacity limits, cohort start
 dates, founding-member caps, physical inventory, seasonal deadlines, expiring
 value bonuses or scheduled price increases (never manufactured countdowns; see
-[make each element earn its place](landing-pages.md#make-each-element-earn-its-place)).
+make each element earn its place (`frontend-craft`'s `landing-pages.md`)).
 
 ## Improve the assisted buying process
 
@@ -370,6 +370,66 @@ provenance and replace proxy inputs as first-party data arrives:
   [retention](retention.md) and
   [evidence of demand](positioning-distribution.md#establish-audience-and-evidence-of-demand)).
 
+## Structure affiliates, partnerships and UGC economics
+
+Treat affiliate programs, creator partnerships and UGC production as margin-
+bounded acquisition channels, never vanity reach exercises. Coordinate with
+[positioning and distribution](positioning-distribution.md#evaluate-product-embedded-virality-and-affiliate-economics)
+for embedded virality and FTC disclosure rules.
+
+### Pre-launch affiliate cannibalization and margin check
+
+Do not launch an affiliate or referral-coupon program on day one (operating
+partners well requires dedicated enablement and attribution oversight). Before
+approving any commission rate, run a **cannibalization and combined-margin
+simulation**:
+
+1. **Sum total margin given away:** calculate `commission % + coupon discount %`
+   (for example, 30% commission + 10% buyer discount = 40% gross margin
+   committed) plus payment/store fees and taxes.
+2. **Model incremental vs cannibalized orders:** separate genuinely new buyers
+   the partner brought from existing buyers who would have purchased directly
+   and merely hunted for a coupon code at checkout. If cannibalized direct
+   sales exceed the incremental contribution gained, the program is net
+   negative even when partner dashboards report high order volume.
+3. **Check audience overlap before paying creator fees:** paying a higher
+   acquisition cost for an influencer or partner is justified only when they
+   reach buyers **outside** your current addressable channel reach (or when the
+   budget is explicitly allocated to brand awareness after profitable core
+   acquisition exists).
+
+### Gamified affiliate tiers with separated leaderboards
+
+When an affiliate program has enough active partners to justify structured
+incentives, use **performance tiers** (for example, 3–4 monthly sales bands
+where partners can move up or down each cycle) paired with:
+
+- **Separated leaderboards per tier:** never rank brand-new partners against
+  top power-law veterans on a single global board, which demotivates early
+  promoters and kills activation. Give each tier its own attainable leaderboard
+  and milestone rewards.
+- **Activity + outcome tracking:** pair seasonal campaign briefs with clear
+  attribution windows, FTC material-connection disclosures and a contractual
+  commission cap or buyout clause on recurring payouts.
+
+### UGC marketplace accounting: cost per usable asset
+
+When sourcing creators through UGC marketplaces or direct briefs, track **cost
+per usable asset**—never nominal fee per creator contracted:
+
+```text
+cost_per_usable_asset = (platform_subscription + total_creator_fees + product_or_shipping_costs)
+                        / count_of_assets_passing_QA_and_cleared_for_spend
+```
+
+For example, paying for five creator videos at 180 each (900 total) when only
+three pass brand, truthfulness and hook QA yields a true cost of **300 per
+usable asset**, not 180. Separate usage rights explicitly in every brief:
+**paid-ad usage rights** (running the file from the brand's ad account) versus
+**organic posting on the creator's own profile** (whitelisting/partnership
+terms). Enforce strict truthfulness: creators may demonstrate real workflows,
+never fabricate first-person customer outcomes they have not experienced.
+
 ## Deliver actions that can be used
 
 For qualification, owner assignment, response expectations and stalled handoffs,
@@ -384,7 +444,7 @@ Return the diagnosed constraint and prioritized actions tied to the commercial
 objective. Each action states the segment, evidence, proposed move, expected
 mechanism, effort/cost or owner where known, success measure and next decision.
 Use one coherent report; a sales or strategy review can use the
-[commercial findings](review.md#commercial-findings) format without a UI location.
+commercial findings (`frontend-craft`'s `review.md`) format without a UI location.
 
 Include the concrete artifact the task needs: segment choice, offer draft,
 positioning statement, interview or demo outline, objection responses, proposal,

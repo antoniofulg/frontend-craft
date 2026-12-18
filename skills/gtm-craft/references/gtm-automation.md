@@ -168,7 +168,7 @@ actions can conflict. A processed-event flag alone cannot ensure exactly-once
 external delivery: a send can succeed before local acknowledgment is stored.
 Use provider idempotency keys where supported; after an unknown outcome,
 reconcile provider state before retrying or hold for an operator if reconciliation
-is unavailable. Apply the existing [retry contract](components.md#async-state-and-recovery)
+is unavailable. Apply the existing retry contract (`frontend-craft`'s `components.md`)
 to product mutations rather than creating a second one.
 
 Bound retries with backoff/jitter, timeouts and supported rate-limit guidance.
@@ -277,7 +277,7 @@ delivery and opt-out behavior after savings; no fixed savings percentage is prom
 | Outbound research and follow-up | Authorized audience, sourced research, supported draft, agreed review/send policy, response classification and stopped sequences; evaluate held meetings and downstream outcomes. [Outbound](outbound.md) owns the list, message, cadence and compliance rules. |
 | Trial and activation | Verified signup/trial state, actual entitlements, permitted onboarding step and progress toward [first value](activation.md); preserve opt-outs and current account context. |
 | Expansion and retention | Meaningful usage, capacity or support signals, verified account context and appropriate owner action. Use [monetization](monetization.md) and [retention](retention.md); higher usage is not automatically expansion readiness. |
-| Content and competitive signals | Permitted content/discovery or competitor-change evidence, relevance review, source-linked brief and appropriate next action. Use [technical SEO](technical-seo.md) and [positioning](positioning-distribution.md); observed interest is not purchase intent. |
+| Content and competitive signals | Permitted content/discovery or competitor-change evidence, relevance review, source-linked brief and appropriate next action. Use technical SEO (`frontend-craft`'s `technical-seo.md`) and [positioning](positioning-distribution.md); observed interest is not purchase intent. |
 | Partners and referrals | Partner/source identity, duplicate/existing-account checks, credit/ownership rules and accepted co-selling handoff; declared attribution prevents competing claims. |
 | Pricing, metering and billing | Authorized entitlement/meter changes, reconciled usage, idempotent effects and operator recovery; use [pricing economics](pricing-economics.md) and existing billing owners. |
 
@@ -286,9 +286,9 @@ editors, enrichment monitors, pipeline calculators or competitive trackers,
 compare extending the existing CRM/report against building a new surface. Base the
 choice on unmet workflow needs, permissions, ownership, data freshness and total
 maintenance cost. A particular web stack, dashboard builder, chat SDK or CLI is
-not prescribed. Use [reuse](reuse-consistency.md), [components](components.md),
-[dashboards](dashboards.md), [charts](charts.md) and
-[interaction](interaction-accessibility.md) for the affected interface; preserve
+not prescribed. Use reuse (`frontend-craft`'s `reuse-consistency.md`), components (`frontend-craft`'s `components.md`),
+dashboards (`frontend-craft`'s `dashboards.md`), charts (`frontend-craft`'s `charts.md`) and
+interaction (`frontend-craft`'s `interaction-accessibility.md`) for the affected interface; preserve
 safe bulk actions and audit/recovery paths. Tool/API implementation uses current
 official docs and the project's installed stack.
 

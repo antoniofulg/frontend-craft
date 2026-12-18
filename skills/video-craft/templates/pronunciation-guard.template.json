@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "description": "Pre-TTS pronunciation guard template. Run before any paid or local TTS synthesis call to block tokens that TTS voices routinely mispronounce, spell out awkwardly, or swallow. Copy into your video workspace and tailor per voice and domain.",
+  "block_rules": [
+    {
+      "id": "no-long-numerals",
+      "pattern": "\\b\\d{3,}\\b",
+      "reason": "TTS engines frequently misread multi-digit numerals, decimals, or currency numbers. Write spoken numbers out in full words for the target language."
+    },
+    {
+      "id": "no-em-dash",
+      "pattern": "\u2014",
+      "reason": "Em-dashes often create unnatural pauses or swallowed adjacent syllables in neural TTS. Replace with a period or comma."
+    },
+    {
+      "id": "no-all-caps-acronyms",
+      "pattern": "\\b(?:APP|API|CRM|CSV|PDF|PWA|ROI|SaaS|SQL|URL)\\b",
+      "reason": "Uppercase acronyms are often spelled letter-by-letter awkwardly or misstressed. Rewrite as natural spoken phrasing or map via a verified pronunciation dictionary."
+    },
+    {
+      "id": "no-speaker-prefix-leak",
+      "pattern": "^[A-Za-z0-9_-]{2,24}:\\s",
+      "reason": "Speaker labels or brand prefixes followed by a colon leak into spoken narration. Strip speaker prefixes before TTS synthesis."
+    },
+    {
+      "id": "no-camel-case-compounds",
+      "pattern": "\\b[a-z]+[A-Z][a-zA-Z]+\\b",
+      "reason": "Unspaced CamelCase tokens break syllable boundaries in TTS. Separate words or register an explicit phonetic alias."
+    }
+  ],
+  "brand_and_domain_overrides": [
+    {
+      "term": "ExampleBrand",
+      "action": "use_pronunciation_dictionary_or_phonetic_spelling",
+      "spoken_replacement": "Example Brand",
+      "notes": "Verify pronunciation by human ear; STT normalizes brand spellings and cannot prove spoken accuracy."
+    }
+  ],
+  "post_mix_audit": {
+    "transcribe_final_mp4": true,
+    "check_clipped_syllables": true,
+    "require_human_ear_check_for_brands": true
+  }
+}

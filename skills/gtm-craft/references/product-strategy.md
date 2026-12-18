@@ -99,7 +99,7 @@ Make the value-driving action prominent in the relevant context, accounting for
 role, frequency and urgency. Existing habits impose a learning cost: explain
 why switching helps and preserve familiar successful interactions where possible.
 Use [activation](activation.md) for the first useful result and
-[commercial visuals](commercial-visuals.md) for attention and presentation.
+commercial visuals (`frontend-craft`'s `commercial-visuals.md`) for attention and presentation.
 
 Measure eligible-user discovery → successful first use → repeated use at a
 meaningful frequency → user/commercial outcome. Choose the review threshold
@@ -118,8 +118,8 @@ Express identity consistently in typography, imagery, tone and interaction,
 using the existing design direction or an explicitly scoped evolution. Show
 actual product outcomes and recognizable workflows; pair promises with credible
 evidence. A polished surface may signal care but cannot establish security,
-reliability or commercial uplift. Use [landing pages](landing-pages.md) for the
-hero and proof, and [commercial visuals](commercial-visuals.md) for composition.
+reliability or commercial uplift. Use landing pages (`frontend-craft`'s `landing-pages.md`) for the
+hero and proof, and commercial visuals (`frontend-craft`'s `commercial-visuals.md`) for composition.
 
 Build durable preference through familiar efficient workflows, useful history,
 integrations and collaboration when they serve the task. Evaluate expansion
@@ -138,6 +138,6 @@ rather than rejecting or trusting an entire tool category by default.
 
 For each recommendation, state the affected audience/task, observed barrier,
 proposed change, evidence and validation. Identify assumptions about strategic
-fit or economics. Reuse the [review format](review.md#commercial-findings);
+fit or economics. Reuse the review format (`frontend-craft`'s `review.md`);
 a feature inventory or new strategy document is needed only when the task
 requires it.

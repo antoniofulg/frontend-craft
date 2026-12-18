@@ -4,7 +4,7 @@ description: Plan, edit and verify video assets, from social clips, YouTube and 
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Video Craft
@@ -111,12 +111,13 @@ the `<video>` markup, loading priority, playback controls, accessibility markup,
 overlays and reduced-motion behavior. For a landing-page asset, finish with the
 delivery manifest and hand it over; do not write page code here.
 
-frontend-craft also supplies the commercial strategy: whom the offer is for, what
-to claim and how to price or position it. The offer brief and the copywriting
-guide are shared by both skills and are the common contract. A video script reads
-them for the audience, the offer and every claim, and a claim they do not support
-does not appear on screen or in audio. Without frontend-craft, use the offer
-brief on its own and ask the user for the missing commercial facts.
+`gtm-craft` supplies the commercial strategy, creative testing matrix, hook
+families and ICP qualification rules; `frontend-craft` owns web pages and
+`<video>` markup. The offer brief, copywriting and attention-triggers guides
+are shared across skills as the common contract. A video script reads them for
+the audience, the offer and every claim, and a claim they do not support does
+not appear on screen or in audio. Without `gtm-craft` or `frontend-craft`, use
+the bundled offer brief directly and ask the user for missing commercial facts.
 
 When `content-ops` is installed, it owns recurring editorial calendars,
 multi-slide carousels, context-isolated Maker-Checker / YMYL fact-checking and

@@ -1,11 +1,11 @@
 # Checkout and form completion
 
 Read when creating or reviewing checkout, purchase confirmation, lead forms or
-signup completion. Apply objective, audience and source terms from
-[commercial strategy](commercial-strategy.md); use
-[interaction and accessibility](interaction-accessibility.md) for control,
-validation and recovery contracts. Read [monetization](monetization.md) only when
-the task changes pricing, payment options or trial terms.
+signup completion. Apply objective, audience and source terms from the
+[offer brief](offer-brief.md) (or `gtm-craft`'s commercial strategy when
+installed); use [interaction and accessibility](interaction-accessibility.md)
+for control, validation and recovery contracts. Route pricing, payment-option
+or trial-term changes to `gtm-craft`'s monetization reference.
 
 ## Locate the loss before shortening the form
 
@@ -113,6 +113,6 @@ what succeeded, fulfillment/access timing and the next useful action.
 Report the affected step, observed friction or risk, proposed change and how to
 validate it using [commercial findings](review.md#commercial-findings). Measure
 completed valid orders or qualified leads with relevant refunds, errors and
-support costs. Use [experimentation](experimentation.md) when comparing variants;
+support costs. Use `gtm-craft`'s experimentation guidance when comparing variants;
 input-type folklore and another store's abandonment percentages are hypotheses,
 not forecasts for this audience.

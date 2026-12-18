@@ -78,21 +78,12 @@ pricing teardown, and a whole-journey review does not end at label legibility.
 | Marketing wording, brand voice, naturalness or stale commercial copy | [marketing copy](copywriting.md#write-edit-and-refresh-marketing-copy) |
 | Public indexing, SSR content, metadata, canonical/discovery URLs and response policies | [technical SEO and discovery](technical-seo.md) |
 | Media selection, representation, provenance, crops and delivery | [imagery](imagery.md) |
-| Commercial review or objective, audience, persuasion and growth priorities | [commercial strategy](commercial-strategy.md) |
-| Business constraint, offer, sales process and full strategic audit | [growth and sales](growth-sales.md) |
 | Commercial hierarchy, proof placement, visual comparison of plans or success feedback | [commercial visuals](commercial-visuals.md) |
 | Purchase/lead completion, perceived effort, trust or payment outcome recovery | [checkout and forms](checkout.md) |
 | Dashboard decisions, context and role-specific actions | [dashboards](dashboards.md) |
-| Feature scope, adoption and differentiation | [product strategy](product-strategy.md) |
-| Audience fit, channels and sales motion | [positioning and distribution](positioning-distribution.md) |
 | Defaults, framing, confidence, halo effect, cognitive load/fluency, peak-end, change resistance or service-recovery claims | [behavioral design](behavioral-design.md) |
 | Rendered QA of a wizard, onboarding, checkout or any flow with steps, tabs or modes | [every step of a multi-step flow](build-verification.md#every-step-of-a-multi-step-flow) |
-| Onboarding guidance and path to the first useful result, even without analytics | [activation](activation.md) |
-| Plans, trial, checkout and upgrade decisions | [monetization](monetization.md) |
-| Continued value, renewal and cancellation | [retention](retention.md) |
-| Commercial metrics, causal claims and experiment design | [experimentation](experimentation.md) |
-| Revenue/pipeline definitions, attribution, CRM quality or PQL scoring | [GTM measurement](gtm-measurement.md) |
-| Enrichment, sales handoffs, revenue workflows or GTM agents | [GTM automation](gtm-automation.md) |
+| Standalone commercial diagnosis, pricing/monetization, activation strategy, retention, paid ads, outbound, experimentation or GTM RevOps | Route to sibling skill `gtm-craft` |
 | Loading, responsiveness, shifts, measured smoothness, request delivery or production bundles | [performance](performance.md), including its optional audit procedure |
 | Skeleton fidelity and pending/ready geometry | [loading states](performance.md#skeletons-and-loading-states) |
 | Nested geometry, font features, bidi and advanced color | [visual details](visual-details.md) |
@@ -584,10 +575,11 @@ sign-off covers only the fixed items—not a fresh audit of untouched surfaces.
 ## Commercial findings
 
 For a commercial review, lead with the intended outcome, audience and inspected
-business evidence or path. Use [commercial strategy](commercial-strategy.md) when
-the objective or constraint is in question; use the specialty that owns the
-actual barrier. Present one prioritized report rather than separate visual and
-commercial verdicts. Each actionable item contains:
+business evidence or path. Use the [offer brief](offer-brief.md) or `gtm-craft`'s
+commercial strategy reference when the objective or constraint is in question;
+use the specialty that owns the actual barrier. Present one prioritized report
+rather than separate visual and commercial verdicts. Each actionable item
+contains:
 
 - **Location and evidence:** the segment, offer, channel, sales stage, element
   or step, observed problem and source;

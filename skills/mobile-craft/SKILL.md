@@ -4,7 +4,7 @@ description: Design, build and audit native iOS and Android apps, including Reac
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # Mobile Craft
@@ -58,11 +58,12 @@ not need store preflight. Reviews stay read-only unless fixes are requested.
 
 ## Ecosystem boundaries
 
-- **`frontend-craft`:** owns commercial strategy, offer briefs, pricing and
-  paywall economics, marketing copy, desktop web, mobile web/PWA and any web
-  document rendered inside an in-app WebView. `mobile-craft` owns the native
-  iOS/Android app craft, native WebView shell/bridge/OAuth handoff and
-  StoreKit/Play Billing technical UX.
+- **`gtm-craft`:** owns commercial strategy, offer briefs, pricing and paywall
+  economics, paid acquisition and funnel measurement.
+- **`frontend-craft`:** owns desktop web, mobile web/PWA, marketing/landing
+  layouts and any web document rendered inside an in-app WebView. `mobile-craft`
+  owns the native iOS/Android app craft, native WebView shell/bridge/OAuth
+  handoff and StoreKit/Play Billing technical UX.
 - **`video-craft`:** owns App Preview and Google Play promo video production.
 - **`content-ops`:** owns recurring social/editorial publishing and calendars.
 - **Stack companion skills:** when a project uses a specific framework or UI
