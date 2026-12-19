@@ -8,6 +8,33 @@ name and version. Entries without a skill name (0.24.0 and earlier) belong to
 `video-craft` uses `video-craft-vX.Y.Z`, and `content-ops` uses
 `content-ops-vX.Y.Z`.
 
+## frontend-craft 1.2.0 — 2026-12-19
+
+- **Typography reflow and control-occlusion probes (`scripts/ui-craft-probe.js`, `references/build-verification.md`, `references/visual-details.md`):**
+  added `UiProbe.typographyReflow()` (candidate detection for mid-digit wraps,
+  trailing-unit splits, unhyphenated mid-word heading breaks and collapsed
+  display word gaps under negative `letter-spacing`) and
+  `UiProbe.controlOcclusion()` (`visualViewport` clipping plus strict
+  transparent own-label radio/checkbox handling), alongside 320 px larger
+  browser font-size reflow (`16 -> 20 -> 32 px` / 200%), mid-scroll overflow and
+  sticky hand-over checks (`nav-cut`, `edge-scrap`), post-mutation contrast/
+  overflow re-checks and fresh-tab storage-isolation verification.
+- **UI microcopy, marketing copy and dashboard math (`references/ui-copy-and-localization.md`, `references/dashboards.md`, `shared/copywriting.md`):**
+  added standalone button/retry/copied-output checks, hero picture-gap and
+  two-object verb checks, causal-connective (`as`/`so`/`because`) audits,
+  filtered total reconciliation, count-versus-rate denominator explanations and
+  single-pass rounding from raw counts.
+- **Narrative continuity, anti-monotony and media finish (`references/landing-pages.md`, `references/imagery.md`):**
+  added the join test, travelling thread and hero bookend to headings scans,
+  repeated split-row diagnosis, "no toys" form controls for simple booking
+  counts, real visual-choice previews, the proof-photo swap test, soft-photo
+  full-bleed restrictions and drawn-illustration finish cues.
+- **Boundary cleanup & maintainer guardrails (`shared/manifest.json`, `AGENTS.md`):**
+  removed social-feed `attention-triggers.md` from `frontend-craft` (keeping it
+  in `gtm-craft`, `video-craft` and `content-ops` and preserving the off-feed
+  framing rule inline in `landing-pages.md`), and recorded the `1.0.0 -> 1.0.2`
+  anti-regression rules in `AGENTS.md`.
+
 ## gtm-craft 0.1.0 — 2026-12-18
 
 Initial standalone release of [`gtm-craft`](skills/gtm-craft/SKILL.md), split

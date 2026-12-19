@@ -68,8 +68,12 @@ body text needs roomy leading (about 1.4–1.6), display sizes tighten toward
 Prefer `text-wrap: balance` for short titles and `text-wrap: pretty` for
 descriptions over manual breaks. Keep display tracking no tighter than about
 −0.04em—condensed and heavy display faces tolerate far less (`0` to `−0.015em`;
-touching glyphs are a defect)—body tracking at the default and wide tracking for
-short labels only; light display weights need a face loaded for that purpose.
+touching glyphs are a defect)—and remember that CSS `letter-spacing` applies on
+both sides of a space, so negative display tracking can collapse inter-word gaps
+before individual letters touch (adjust column width or line breaks before
+tightening tracking, and inspect word separation at native zoom). Keep body
+tracking at the default and wide tracking for short labels only; light display
+weights need a face loaded for that purpose.
 Keep unit and shortcut pairs together with non-breaking spaces (`10&nbsp;MB`,
 `⌘&nbsp;K`). Avoid all-caps body text, and never justify body text without
 `hyphens: auto`. Use a single paragraph rhythm: separate paragraphs with

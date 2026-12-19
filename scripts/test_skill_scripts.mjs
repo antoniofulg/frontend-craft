@@ -757,9 +757,12 @@ test("ui probe: loads without a DOM and defines no global", () => {
     "analyzeEnvironment",
     "check",
     "classifyLayoutTransition",
+    "clipToVisualViewport",
     "evaluateFocusClip",
     "evaluateScrollContainer",
     "evaluateTextRange",
+    "evaluateTypographyReflow",
+    "isTransparentOwnLabelControl",
     "parseOutwardShadowHalo",
   ]);
 });
@@ -1638,4 +1641,132 @@ test("ui probe runtime: sweepFocus skips closed dialogs, disabled fieldsets (exc
   assert.equal(sweepWithFailure.failedCount, 1);
   assert.equal(sweepWithFailure.results[0].selector, "button#missing-ring-btn");
   assert.equal(badFocusable.focused, true);
+});
+
+test("ui probe: typographyReflow catches digit-split, trailing-unit, split-word and display word-gap without false positives", () => {
+  const flagged = uiProbe.evaluateTypographyReflow({
+    selector: "h1.hero-title",
+    text: "245.50 MB Typography Rocks",
+    isHeading: true,
+    fontSize: 48,
+    letterSpacing: -3.2,
+    wordSpacing: 0,
+    digitSpans: [{ text: "245.50", rects: [{ top: 10, height: 20, width: 30 }, { top: 36, height: 20, width: 20 }] }],
+    unitSpans: [{ text: "245.50 MB", rects: [{ top: 10, height: 20, width: 50 }, { top: 36, height: 20, width: 24 }] }],
+    wordSpans: [{ text: "Typography", rects: [{ top: 10, height: 48, width: 120 }, { top: 62, height: 48, width: 80 }] }],
+    wordGapSamples: [{ leftX: 100, rightX: 105, leftY: 10, rightY: 10, leftHeight: 46 }],
+  });
+  assert.deepEqual(
+    flagged.map((item) => item.kind),
+    ["digit-split", "trailing-unit", "split-word", "word-gap"],
+  );
+
+  // Clean single-line spans, manual/soft hyphens, RTL, ellipsis and visually-hidden text do not false-positive.
+  const clean = uiProbe.evaluateTypographyReflow({
+    selector: "h2.clean",
+    text: "1 200 MB Co-op\u00adDesign",
+    isHeading: true,
+    fontSize: 48,
+    letterSpacing: -1,
+    wordSpacing: 0,
+    digitSpans: [{ text: "1 200", rects: [{ top: 10, height: 20, width: 50 }] }],
+    unitSpans: [{ text: "200 MB", rects: [{ top: 10, height: 20, width: 64 }] }],
+    wordSpans: [
+      { text: "Co-op", rects: [{ top: 10, height: 48, width: 40 }, { top: 62, height: 48, width: 40 }] },
+      { text: "soft\u00adbreak", rects: [{ top: 10, height: 48, width: 40 }, { top: 62, height: 48, width: 40 }] },
+    ],
+    wordGapSamples: [{ leftX: 100, rightX: 114, leftY: 10, rightY: 10, leftHeight: 46 }],
+  });
+  assert.deepEqual(clean, []);
+
+  assert.deepEqual(
+    uiProbe.evaluateTypographyReflow({
+      selector: "p.ellipsized",
+      intentionalEllipsis: true,
+      digitSpans: [{ text: "9999", rects: [{ top: 0, height: 16, width: 20 }, { top: 20, height: 16, width: 20 }] }],
+    }),
+    [],
+  );
+
+  assert.deepEqual(
+    uiProbe.evaluateTypographyReflow({
+      selector: "h1.rtl",
+      isHeading: true,
+      fontSize: 48,
+      letterSpacing: -3.2,
+      direction: "rtl",
+      wordGapSamples: [{ leftX: 100, rightX: 105, leftY: 10, rightY: 10, leftHeight: 46 }],
+    }),
+    [],
+  );
+
+  // Typography findings are candidates (verdict.ok remains true); occlusion findings fail verdict.ok.
+  const candVerdict = uiProbe.check({ typography: { count: flagged.length, candidates: flagged } });
+  assert.equal(candVerdict.ok, true);
+  assert.equal(candVerdict.candidates.length, 4);
+
+  const occVerdict = uiProbe.check({
+    occlusion: {
+      ok: false,
+      covered: [{ selector: "button#buy", coveredBy: "div.sticky-banner" }],
+    },
+  });
+  assert.equal(occVerdict.ok, false);
+  assert.match(occVerdict.defaultFindings[0], /covered interactive control button#buy/);
+});
+
+test("ui probe: visualViewport clipping and transparent own-label radio/checkbox occlusion rules", () => {
+  assert.deepEqual(
+    uiProbe.clipToVisualViewport(
+      { left: 20, top: 80, right: 200, bottom: 140 },
+      { offsetLeft: 50, offsetTop: 100, width: 320, height: 400 },
+    ),
+    { left: 50, top: 100, right: 200, bottom: 140, width: 150, height: 40 },
+  );
+  assert.equal(
+    uiProbe.clipToVisualViewport(
+      { left: 0, top: 0, right: 40, bottom: 40 },
+      { offsetLeft: 100, offsetTop: 100, width: 320, height: 400 },
+    ),
+    null,
+  );
+
+  // Allowed: opacity: 0 native radio/checkbox belonging to the same label directly over the target span.
+  assert.equal(
+    uiProbe.isTransparentOwnLabelControl({
+      topIsNativeCheckOrRadio: true,
+      topOpacity: 0,
+      topIsOwnLabelControl: true,
+      nextHitInsideTarget: true,
+    }),
+    true,
+  );
+  // Disallowed: opaque cover, unrelated control, or non-matching element underneath.
+  assert.equal(
+    uiProbe.isTransparentOwnLabelControl({
+      topIsNativeCheckOrRadio: true,
+      topOpacity: 1,
+      topIsOwnLabelControl: true,
+      nextHitInsideTarget: true,
+    }),
+    false,
+  );
+  assert.equal(
+    uiProbe.isTransparentOwnLabelControl({
+      topIsNativeCheckOrRadio: true,
+      topOpacity: 0,
+      topIsOwnLabelControl: false,
+      nextHitInsideTarget: true,
+    }),
+    false,
+  );
+  assert.equal(
+    uiProbe.isTransparentOwnLabelControl({
+      topIsNativeCheckOrRadio: true,
+      topOpacity: 0,
+      topIsOwnLabelControl: true,
+      nextHitInsideTarget: false,
+    }),
+    false,
+  );
 });

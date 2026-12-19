@@ -340,22 +340,40 @@ navigation-pattern changes as redesign decisions.
      hours, and keep map links or pins faithful to the actual address
      granularity (never implying street-level precision from a city or region).
    - **Overflow, silent clipping, occlusion and stuck-hidden text:** horizontal
-     scroll (document `scrollWidth` minus viewport width); `overflow-x: hidden`
-     roots silently clipping content (`scrollWidth > clientWidth`); boxes past a
-     side edge that no ancestor clips; text cut by its own box (excluding
-     intended ellipsis and line clamps); text boxes on top of each other
-     (neither contains the other, shared area at least a quarter of the
-     smaller); containers that cut content vertically; `document.elementsFromPoint`
-     spot-checks confirming non-sticky elements, images or pseudo-elements do
-     not paint over text; large blocks of body text stuck at `opacity: 0` after
-     load and scroll; hover-induced layout shifts (bold weight or border-width
-     changes nudging neighbors); and console or page errors.
-   - **Complete text bounds on tight labels:** for tight labels (accents,
-     diacritics, times, prices, badges, long translations), compare the full
-     text `Range` rect (`UiProbe.textOverhang()`) against its line/container box
-     and neighboring lines—a midpoint check misses edge overhang. Because font
-     metrics can overhang a line box without visible clipping, inspect rendered
-     pixels at native resolution and zoom before changing line-height or layout.
+     scroll (document `scrollWidth` minus viewport width), checked not only at
+     the top and bottom but at intermediate scroll stops where lazy or revealed
+     sections can widen the page mid-scroll; `overflow-x: hidden` roots silently
+     clipping content (`scrollWidth > clientWidth`); boxes past a side edge that
+     no ancestor clips; text cut by its own box (excluding intended ellipsis and
+     line clamps); text boxes on top of each other (neither contains the other,
+     shared area at least a quarter of the smaller); containers that cut content
+     vertically; sticky hand-overs where a heading collides beneath a fixed/sticky
+     bar right after a ground switch or pinned stage release, or where an orphaned
+     strip of media sits at a viewport edge after its section copy has scrolled
+     away; control occlusion via `UiProbe.controlOcclusion()` /
+     `document.elementsFromPoint` (clipped to `visualViewport` because focus can
+     pan a phone; permitting an `opacity: 0` native `<input type="radio"|"checkbox">`
+     over its own `<label>` text span when the label span sits immediately beneath
+     it, while still flagging real opaque overlays or unrelated covering controls);
+     large blocks of body text stuck at `opacity: 0` after load and scroll;
+     hover-induced layout shifts (bold weight or border-width changes nudging
+     neighbors); and console or page errors. After an interactive control mutates
+     the page, re-check contrast and overflow in the updated state; for saved
+     flows or drafts, reopen the task in a fresh tab when validating
+     `localStorage` versus `sessionStorage` isolation.
+   - **Complete text bounds, typography reflow and large browser font sizes:**
+     for tight labels (accents, diacritics, times, prices, badges, long
+     translations), compare the full text `Range` rect (`UiProbe.textOverhang()`)
+     against its line/container box and neighboring lines—a midpoint check misses
+     edge overhang. Pair it with `UiProbe.typographyReflow()` to surface
+     multi-digit numbers splitting mid-number across lines, trailing units
+     stranded on their own line, unhyphenated heading words splitting mid-word,
+     and collapsed display word gaps under negative `letter-spacing`. At `320 px`,
+     also test larger browser default font sizes (`16 → 20 → 32 px` / 200% root)
+     to catch mid-digit breaks, clipped control labels and document widening—fix
+     by wrapping the group before shrinking text. Because font metrics can
+     overhang a line box without visible clipping, inspect rendered pixels at
+     native resolution and zoom before changing line-height or layout.
    - **Mobile content-loss, off-screen tables and wrapping:** compare visible
      non-nav content on desktop and phone (e.g. `1440px` and `375px`) so
      substantial copy is not silently hidden; check how tables expose off-screen

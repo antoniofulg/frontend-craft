@@ -4,7 +4,7 @@ description: Design, build, debug or review web interfaces, including mobile web
 license: Mixed terms; see LICENSE and licenses/
 metadata:
   author: Antonio Fulgêncio
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Frontend Craft
@@ -92,7 +92,6 @@ Reuse current evidence; follow links only when the next decision needs them.
   UI contracts and payment-outcome recovery.
 - [Offer brief](references/offer-brief.md) for ICP, trigger and proof;
   [marketing copy](references/copywriting.md) for page wording and claims;
-  [attention triggers](references/attention-triggers.md) for off-feed framing;
   [behavioral design](references/behavioral-design.md) for smart defaults,
   cognitive load, halo/peak-end limits and service recovery.
 
@@ -121,7 +120,7 @@ recheck. Don't infer propagation from an import or full coverage from a sample.
 For interactive work, make a [clean pass](references/build-verification.md#clean-verification-workflow)
 against the user's task, using [`ui-craft-probe.js`](scripts/ui-craft-probe.js)
 to check motion stepping, [whole focus rings at the edges](references/build-verification.md#scroll-geometry-and-edges),
-horizontal scroll strips and tight-label text bounds instead of trusting the eye
+horizontal scroll strips, tight-label text bounds and typography reflow instead of trusting the eye
 alone. For flows, [visit every in-scope step](references/build-verification.md#every-step-of-a-multi-step-flow)
 including branches and returns. Try to lose edits through toggles, undo and failure.
 For new screens or flows, [smoke the built bundle](references/build-verification.md#smoke-the-built-bundle)

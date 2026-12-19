@@ -35,6 +35,15 @@ same thing, means the page is explaining itself.
   `persona`, `scope`, `slug`, `heartbeat`) out of user-facing strings unless the
   audience uses those terms, and keep standard actions clear (`Save`, `Cancel`,
   `Delete`, `Continue`) instead of themed costume synonyms.
+- **Actions, retries and standalone outputs:** read each button or menu label
+  alone so it names the action and object truthfully (`"Send"` must actually
+  send, not open a draft); keep price, count and pitch outside the button label
+  unless they change the action. On retry actions, name the affected items, and
+  state explicitly when a cause or outcome is unknown rather than assuming
+  success. Read generated summaries, drafts and copy-to-clipboard outputs on
+  their own: preserve who, when, where, price terms, stated reasons and what
+  happens next, and tell the user how to use a draft and what still needs
+  confirmation.
 - **Feedback:** consolidate messages that report the same event without adding
   useful context. A toast, banner and inline status need distinct purposes to
   coexist. Preserve persistent errors and use the existing

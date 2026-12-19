@@ -1,5 +1,5 @@
 {
-  "attention-triggers.md": ["frontend-craft", "gtm-craft", "video-craft", "content-ops"],
+  "attention-triggers.md": ["gtm-craft", "video-craft", "content-ops"],
   "behavioral-design.md": ["frontend-craft", "gtm-craft"],
   "copywriting.md": ["frontend-craft", "gtm-craft", "video-craft", "content-ops"],
   "offer-brief.md": ["frontend-craft", "gtm-craft", "video-craft", "content-ops"]

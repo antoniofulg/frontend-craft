@@ -104,10 +104,11 @@ authorized, label it as such rather than claiming brand fidelity.
 
 Find the barrier in the audience's actual context: unfamiliar problems may need
 a concrete example; a comparison needs relevant tradeoffs; a purchase decision
-needs terms, risks and the next step. Use
-[attention triggers](attention-triggers.md#off-the-feed-landing-pages-and-search)
-only when choosing a framing or diagnosing why the promise is missed. Near
-material price or terms, favor comprehension over provocation.
+needs terms, risks and the next step. Off the social feed, visitors arrive with
+a question—trust and clarity beat bait: use a familiar readable structure with
+one distinctive detail tied to the product, name real documented loss only when
+it fits the problem, and keep humor or provocation away from price, terms and
+forms (route social-feed hook framing to `gtm-craft` or `content-ops`).
 
 Give the primary action clear visual priority and wording that matches its
 destination. Place proof and objection answers near the decisions they support.
@@ -217,7 +218,13 @@ subheads with three questions: is the line picturable, falsifiable, and specific
 to this business? Prefer content-stating headings over generic category labels
 (*Features*, *Our story*, *Why us*) and run a headings-only scan to expose
 repeated promises or missing answers—while keeping familiar utility labels when
-visitors scan directly for price, hours or terms.
+visitors scan directly for price, hours or terms. Strengthen the scan with three
+continuity checks on narrative pages: apply the **join test** between adjacent
+headings (if the only honest connector is *"also"* or *"and"*, the sections are
+an unordered list—reorder, merge or motivate the transition), carry **one
+concrete thread** (a real record, object or subject from the hero reappearing in
+a new state later), and **bookend the close** by answering the opening promise
+with the fact the page earned.
 
 When asked to explore messaging, offer a small set of headline/CTA alternatives
 (see the [headline menu](copywriting.md#generate-headline-alternatives))
@@ -269,6 +276,7 @@ does not by itself make a page specific; use
 | Saturated neon or single acid-red accent on pure/near-black | Polarity from the usage scene; off-black canvas, clear surface steps and calibrated accent chroma |
 | **2nd-wave broadsheet & template chrome:** hairlines + `border-radius: 0` + tiny mono labels or decorative frame chrome regardless of subject | Grid, radius and metadata density earned by the content rather than borrowed newspaper or app-chrome skins |
 | Centered hero, two equal buttons and three equal icon cards; identical section skeletons | A composition chosen from the content; section density and width that vary with each section's job |
+| Three or more consecutive identical text-and-image split rows (even swapping left/right) | Break scale midway—such as a close-up detail beside the whole or a live proof block—unless the approved brand contract calls for uniform rows |
 | Fashionable bento grids, nested cards, or thick 4 px left callout bars on cards/quotes | Tiles only for genuinely distinct content; group with space first; full hairlines or surface contrast instead of decorative edge stripes |
 | Hero stickers, "New" pills, version badges, scroll cues, avatar stacks, reflexive eyebrows, `//` kickers or decorative `01/02/03` | One job for the first viewport; announcements as plain links; structural rules and numbers only where real sequence or hierarchy exists |
 | **Micro-tells:** 1 isolated italic/colored word in headlines, `A · B · C` middle-dot strings, `WORD — fragment` labels, monospace as technical costume | Plain editorial hierarchy; structured lists/columns for metadata; monospace reserved for code, measurements or tabular data |
@@ -298,9 +306,16 @@ real primary destination; a demonstration must not impersonate checkout or submi
 customer data to an invented endpoint.
 
 Keep the result understandable with keyboard and touch, visible labels and
-feedback, and without relying on hover or motion. Supply an equivalent static
-example, explanation or reachable destination when scripting/media is unavailable;
-required disclosure and the main action remain accessible. Verify changed inputs,
+feedback, and without relying on hover or motion. Avoid **decorative toys**:
+simple booking or enquiry counts chosen by the visitor (guests, seats, tickets,
+nights) belong in a labeled `<select>` or `<input type="number">` inside the
+form rather than a standalone range slider beside the copy (reserve sliders for
+continuous pricing/calculator instruments where the distribution matters). Keep
+controls beside the result they affect, and when offering visual choices (color,
+finish, layout), preview the actual difference on each labeled button. Supply an
+equivalent static example, explanation or reachable destination when
+scripting/media is unavailable; required disclosure and the main action remain
+accessible. Verify changed inputs,
 empty/invalid values, reset, slow/error states where relevant and the fallback.
 Use [interaction and accessibility](interaction-accessibility.md) and
 [motion](motion.md) only for the behavior involved. Report an unconnected demo as

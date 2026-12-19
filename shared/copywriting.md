@@ -77,9 +77,12 @@ specifics. Every slot comes from the claim inventory.
 
 Try the name swap on each candidate: if it stays equally true with a competitor's
 name, look for a more specific fact in the supplied evidence, or flag that the
-differentiator is missing rather than inventing one. State each option's audience
-fit or tradeoff. A formula, a single "without" or a "never again" headline is
-ordinary and acceptable once; the formula does not replace a supported claim.
+differentiator is missing rather than inventing one. When pairing a hero line
+with an image or product view, add one verifiable fact the picture cannot show
+instead of narrating what is already visible; when a single verb governs two
+objects, verify it fits both naturally. State each option's audience fit or
+tradeoff. A formula, a single "without" or a "never again" headline is ordinary
+and acceptable once; the formula does not replace a supported claim.
 
 ### Decline claims with an unlock path
 
@@ -213,6 +216,9 @@ Apply four second-generation copy-slop guardrails across full drafts:
 - **Drop to plain factual register in high-scrutiny blocks:** strip rhetorical
   flourish in pricing tables, FAQs, billing disclosures and forms, where readers
   scan for exact limits, eligibility and mechanics.
+- **Audit causal connectives against evidence:** check `"as"`, `"so"` and
+  `"because"` clauses so an unverified guess or correlation is never stated as a
+  confirmed cause.
 
 When several signals cluster in one paragraph, rewrite it from the facts rather
 than patching each; synonym swaps produce new habits. Vary the fixes, since a

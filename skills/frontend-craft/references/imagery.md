@@ -14,9 +14,12 @@ and which source files can support alternate crops. Separate product evidence
 from contextual imagery, generated illustration and prototype content.
 
 Choose each asset by its job: explain a workflow, reveal a material, establish a
-place, identify a real person or support a specific claim. Inspect the image or
-clip itself, including its proposed crop; search titles and metadata cannot prove
-what is visible. A short page can legitimately use one image or typography alone.
+place, identify a real person or support a specific claim. When a photograph is
+placed to substantiate a claim or show a product, apply the **swap test**: if
+swapping it for another image requires changing zero words, it proves nothing
+(keep atmospheric editorial photography distinct from proof slots). Inspect the
+image or clip itself, including its proposed crop; search titles and metadata
+cannot prove what is visible. A short page can legitimately use one image or typography alone.
 The number and format follow the information needed, not a media quota.
 
 Use the subject's own material when it communicates the point. If it is missing,
@@ -146,8 +149,12 @@ capture; check the exported file as well as the rendered crop.
 When a diagram or illustration communicates something available media cannot,
 depict a named object, process or result from the subject. Establish a coherent
 visual vocabulary: shape, stroke/fill treatment, palette, perspective and level
-of detail. Make the main structure readable first, then add the distinguishing
-parts and smaller informative details. Inspect both the intended display size
+of detail. For drawn objects and illustrations (when the medium is illustration
+rather than photography), check **silhouette readability first**, pick one
+consistent light direction with three tonal steps (light, base and shadow) plus
+a tight contact shadow so objects do not float, and vary detail across three
+viewing scales rather than uniform single-fill shapes. Make the main structure
+readable first, then add the distinguishing parts and smaller informative details. Inspect both the intended display size
 and the mobile version; detail that becomes visual noise should be simplified.
 Polish is not a reason to invent product features, mechanisms or physical details.
 
@@ -193,7 +200,8 @@ appropriate dimensions and reserve layout space; match resolution and format to
 the displayed role. Check actual intrinsic pixel dimensions against the rendered
 slot size (and DPR) so hero photography, banners, Open Graph images and raster
 logos do not upscale blurry—`naturalWidth > 0` alone proves the file loaded, not
-that its resolution fits the slot. Give important opening media suitable loading
+that its resolution fits the slot—and never stretch a soft or out-of-focus
+photograph full-bleed (keep soft frames in small slots or replace them). Give important opening media suitable loading
 priority and defer offscreen media where appropriate. Verify decoding/loading,
 missing-media behavior, layout shifts and real crops in the supported
 environments. Use [performance](performance.md) when media affects loading or

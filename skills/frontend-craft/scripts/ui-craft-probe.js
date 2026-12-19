@@ -10,8 +10,13 @@
  *      box-shadow rings vs viewport, clipping ancestors and fixed/sticky bars).
  *   4. Scroll container hygiene (accidental vertical scroll on horizontal strips,
  *      scrollbar gutter overlap, silent overflow-x: hidden clipping).
- *   5. Tight-label text Range overhang candidates (flags font-metric / line-box
- *      overhang for native-zoom rendered-pixel inspection).
+ *   5. Tight-label text Range overhang & typography reflow candidates (flags
+ *      font-metric overhang, mid-digit line breaks, trailing-unit splits,
+ *      mid-word heading splits and collapsed display word gaps for native-zoom
+ *      inspection).
+ *   6. Control occlusion with visualViewport awareness (permits an opacity: 0
+ *      native radio/checkbox sitting directly over its own label span while
+ *      flagging opaque overlays and unrelated covering controls).
  *
  * Zero dependencies; test harness only, never imported by application source.
  *
@@ -26,6 +31,8 @@
  *   UiProbe.sweepFocus(root = 'body', { sample = 'edges', restore = true } = {})
  *   UiProbe.scrollContainers(root = 'body')
  *   UiProbe.textOverhang(root = 'body', { limit = 60 } = {})
+ *   UiProbe.typographyReflow(root = 'body', { limit = 60 } = {})
+ *   UiProbe.controlOcclusion(root = 'body', { limit = 60 } = {})
  *   UiProbe.captureRects(root = 'body')
  *   await UiProbe.stepAnimations(actionFn, { root = 'body', steps = [0, 0.25, 0.5, 0.75, 1] } = {})
  *   UiProbe.observeLayoutShifts() // returns { entries(), disconnect() }
@@ -64,6 +71,12 @@
   ].join(',');
   const DEFAULT_TOLERANCE = 0.5;
   const DEFAULT_MOVE_PX = 2;
+  const TYPOGRAPHY_SKIP_SELECTOR = 'script,style,noscript,svg,pre,code,option,textarea,[hidden],[inert],[aria-hidden="true"]';
+  const HEADING_SELECTOR = 'h1,h2,h3,[role="heading"]';
+  const MULTI_DIGIT_RE = /\d(?:[\d.,’'\u202f\u00a0]*\d)/gu;
+  const NUMBER_UNIT_RE = /\d+[ \u00a0](?:[mck]?m[²³23]?|kg|g|mg|ml|cl|dl|l|k?m|mi|ft|in|px|rem|em|vw|vh|k?W|MW|mAh|Hz|kHz|MHz|GHz|ms|s|min|hr|h|d|KB|MB|GB|TB|%|€|\$|£|R\$)(?=$|[\s,.;:)!?])/giu;
+  const CONTINUOUS_WORD_RE = /[\p{L}\p{M}]{4,}/gu;
+  const WORD_GAP_PAIR_RE = /\p{Script=Latin}[ \u00a0](?=\p{Script=Latin})/gu;
 
   const round = (value) => Math.round(value * 100) / 100;
   const px = (value) => {
@@ -449,6 +462,119 @@
     };
   }
 
+  function rectsSplitAcrossLines(rects, minLineDeltaRatio = 0.6) {
+    const visible = (rects || []).filter((r) => r && r.width > 0 && r.height > 0);
+    if (visible.length < 2) return false;
+    const first = visible[0];
+    const threshold = Math.max(2, first.height * minLineDeltaRatio);
+    return visible.some((r) => Math.abs(r.top - first.top) > threshold);
+  }
+
+  function evaluateTypographyReflow(input = {}) {
+    if (input.visuallyHidden || input.intentionalEllipsis) return [];
+    const {
+      selector = '(text)',
+      text = '',
+      isHeading = false,
+      fontSize = 16,
+      letterSpacing = 0,
+      wordSpacing = 0,
+      direction = 'ltr',
+      writingMode = 'horizontal-tb',
+      digitSpans = [],
+      unitSpans = [],
+      wordSpans = [],
+      wordGapSamples = [],
+    } = input;
+
+    const findings = [];
+    for (const span of digitSpans) {
+      if (rectsSplitAcrossLines(span.rects, 0.6)) {
+        findings.push({
+          kind: 'digit-split',
+          selector,
+          snippet: String(span.text || text).trim().slice(0, 40),
+          note: 'multi-digit number wraps across lines; wrap the surrounding group before shrinking text',
+        });
+        break;
+      }
+    }
+
+    for (const span of unitSpans) {
+      if (rectsSplitAcrossLines(span.rects, 0.55)) {
+        findings.push({
+          kind: 'trailing-unit',
+          selector,
+          snippet: String(span.text || text).trim().slice(0, 40),
+          note: 'number and unit split across lines; join with a non-breaking space',
+        });
+        break;
+      }
+    }
+
+    if (isHeading) {
+      for (const span of wordSpans) {
+        const token = String(span.text || '');
+        if (!token || /[-\u00ad\u2010]/.test(token)) continue;
+        if (rectsSplitAcrossLines(span.rects, 0.55)) {
+          findings.push({
+            kind: 'split-word',
+            selector,
+            snippet: token.slice(0, 40),
+            note: 'heading word splits mid-word; widen container, adjust break or add an explicit soft hyphen',
+          });
+          break;
+        }
+      }
+
+      // CSS letter-spacing applies on both sides of a space; negative tracking can collapse word gaps.
+      const trackingDelta = letterSpacing * 2 + wordSpacing;
+      if (fontSize >= 28 && trackingDelta < -0.1 * fontSize && direction === 'ltr' && writingMode === 'horizontal-tb') {
+        for (const sample of wordGapSamples) {
+          if (!sample || sample.leftHeight < 0.85 * fontSize) continue;
+          if (Math.abs((sample.leftY ?? 0) - (sample.rightY ?? 0)) > 1) continue;
+          const gap = (sample.rightX - sample.leftX) + letterSpacing;
+          const untightened = gap - trackingDelta;
+          if (gap < 0.07 * fontSize && untightened > 0 && gap < 0.36 * untightened) {
+            findings.push({
+              kind: 'word-gap',
+              selector,
+              snippet: String(text).trim().slice(0, 60),
+              gapPx: round(gap),
+              note: 'tight negative tracking may collapse spaces between display words; inspect at native zoom',
+            });
+            break;
+          }
+        }
+      }
+    }
+
+    return findings;
+  }
+
+  function clipToVisualViewport(rect, viewport) {
+    if (!rect || !viewport) return null;
+    const vx = viewport.offsetLeft || 0;
+    const vy = viewport.offsetTop || 0;
+    const vw = viewport.width || 0;
+    const vh = viewport.height || 0;
+    const left = Math.max(vx, rect.left);
+    const top = Math.max(vy, rect.top);
+    const right = Math.min(vx + vw, rect.right);
+    const bottom = Math.min(vy + vh, rect.bottom);
+    if (right <= left || bottom <= top) return null;
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  }
+
+  function isTransparentOwnLabelControl(info = {}) {
+    return Boolean(
+      info.topIsNativeCheckOrRadio
+      && info.topOpacity === 0
+      && info.topIsOwnLabelControl
+      && info.nextHitInsideTarget,
+    );
+  }
+
   // Classify layout movement across before -> steppedFrames -> after.
   function classifyLayoutTransition(beforeMap, steppedFrames, afterMap, options = {}) {
     const movePx = options.movePx ?? DEFAULT_MOVE_PX;
@@ -662,6 +788,14 @@
     if (report.text?.candidates?.length) {
       candidates.push(...report.text.candidates);
     }
+    if (report.typography?.candidates?.length) {
+      candidates.push(...report.typography.candidates);
+    }
+    if (report.occlusion?.covered?.length) {
+      for (const item of report.occlusion.covered) {
+        defaultFindings.push(`covered interactive control ${item.selector} (blocked by ${item.coveredBy})`);
+      }
+    }
     if (report.motion && report.motion.snappedCount > 0) {
       for (const item of report.motion.snapped || []) {
         if (item.changeKind === 'cleanup-snap') {
@@ -695,6 +829,9 @@
     evaluateFocusClip,
     evaluateScrollContainer,
     evaluateTextRange,
+    evaluateTypographyReflow,
+    clipToVisualViewport,
+    isTransparentOwnLabelControl,
     classifyLayoutTransition,
     check,
   };
@@ -1145,6 +1282,148 @@
     return { count: candidates.length, candidates };
   }
 
+  function typographyReflow(root = 'body', { limit = 60 } = {}) {
+    const rootEl = resolveRoot(root);
+    if (!rootEl) throw new Error('UiProbe.typographyReflow: root not found');
+    const candidates = [];
+    const hiddenCache = new Map();
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let node;
+    let textBudget = 2000;
+    while ((node = walker.nextNode()) && candidates.length < limit && textBudget-- > 0) {
+      const raw = node.nodeValue || '';
+      if (!raw.trim()) continue;
+      const el = node.parentElement;
+      if (!el || (typeof el.closest === 'function' && el.closest(TYPOGRAPHY_SKIP_SELECTOR))) continue;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      if (isVisuallyHidden(el, hiddenCache)) continue;
+      const intentionalEllipsis = style.textOverflow === 'ellipsis'
+        || (style.webkitLineClamp && style.webkitLineClamp !== 'none');
+      if (intentionalEllipsis) continue;
+
+      const slice = raw.slice(0, 1000);
+      const isHeading = Boolean(typeof el.closest === 'function' && el.closest(HEADING_SELECTOR));
+      const fontSize = px(style.fontSize) || 16;
+      const letterSpacing = px(style.letterSpacing);
+      const wordSpacing = px(style.wordSpacing);
+
+      const digitSpans = [];
+      if (/\d.*\d/u.test(slice)) {
+        for (const m of slice.matchAll(MULTI_DIGIT_RE)) {
+          if (m[0].length < 4 || !/^\d+(?:[.,’'\u202f\u00a0]\d+)*$/u.test(m[0])) continue;
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          digitSpans.push({ text: m[0], rects: [...range.getClientRects()] });
+          if (digitSpans.length >= 10) break;
+        }
+      }
+
+      const unitSpans = [];
+      if (/\d/u.test(slice)) {
+        for (const m of slice.matchAll(NUMBER_UNIT_RE)) {
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          unitSpans.push({ text: m[0], rects: [...range.getClientRects()] });
+          if (unitSpans.length >= 10) break;
+        }
+      }
+
+      const wordSpans = [];
+      const wordGapSamples = [];
+      if (isHeading) {
+        for (const m of slice.matchAll(CONTINUOUS_WORD_RE)) {
+          const beforeChar = m.index > 0 ? slice[m.index - 1] : '';
+          const afterChar = slice[m.index + m[0].length] || '';
+          if (/[-\u00ad\u2010]/.test(beforeChar) || /[-\u00ad\u2010]/.test(afterChar)) continue;
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          wordSpans.push({ text: m[0], rects: [...range.getClientRects()] });
+          if (wordSpans.length >= 20) break;
+        }
+
+        if (fontSize >= 28 && (letterSpacing * 2 + wordSpacing) < -0.1 * fontSize) {
+          for (const m of slice.slice(0, 200).matchAll(WORD_GAP_PAIR_RE)) {
+            const idx = m.index + m[0].length;
+            range.setStart(node, idx - 1);
+            range.collapse(true);
+            const left = range.getBoundingClientRect();
+            range.setStart(node, idx);
+            range.collapse(true);
+            const right = range.getBoundingClientRect();
+            wordGapSamples.push({
+              leftX: left.x,
+              rightX: right.x,
+              leftY: left.y,
+              rightY: right.y,
+              leftHeight: left.height,
+            });
+            break;
+          }
+        }
+      }
+
+      const found = evaluateTypographyReflow({
+        selector: describe(el),
+        text: slice,
+        isHeading,
+        fontSize,
+        letterSpacing,
+        wordSpacing,
+        direction: style.direction || 'ltr',
+        writingMode: style.writingMode || 'horizontal-tb',
+        digitSpans,
+        unitSpans,
+        wordSpans,
+        wordGapSamples,
+      });
+      for (const item of found) {
+        if (candidates.length < limit) candidates.push(item);
+      }
+    }
+    return { count: candidates.length, candidates };
+  }
+
+  function controlOcclusion(root = 'body', { limit = 60 } = {}) {
+    const rootEl = resolveRoot(root);
+    if (!rootEl) throw new Error('UiProbe.controlOcclusion: root not found');
+    const vv = window.visualViewport || { offsetLeft: 0, offsetTop: 0, width: window.innerWidth, height: window.innerHeight };
+    const covered = [];
+    const controls = [...rootEl.querySelectorAll(FOCUSABLE_SELECTOR)].filter(isVisibleFocusable);
+    for (const el of controls) {
+      if (covered.length >= limit) break;
+      const style = getComputedStyle(el);
+      if (style.pointerEvents === 'none') continue;
+      const clipped = clipToVisualViewport(el.getBoundingClientRect(), vv);
+      if (!clipped || Math.min(clipped.width, clipped.height) < 12) continue;
+      const pxMid = clipped.left + clipped.width / 2;
+      const pyMid = clipped.top + clipped.height / 2;
+      const stack = typeof document.elementsFromPoint === 'function'
+        ? document.elementsFromPoint(pxMid, pyMid)
+        : (typeof document.elementFromPoint === 'function' ? [document.elementFromPoint(pxMid, pyMid)].filter(Boolean) : []);
+      const top = stack[0];
+      if (!top || el.contains(top) || top.contains(el)) continue;
+      if (typeof top.closest === 'function' && top.closest('label')?.control === el) continue;
+      const topMatchesNative = typeof top.matches === 'function' && top.matches('input[type="radio"],input[type="checkbox"]');
+      const topOpacity = parseFloat(getComputedStyle(top).opacity || '1');
+      const ownLabelControl = typeof el.closest === 'function' ? el.closest('label')?.control : null;
+      const allowedTransparent = isTransparentOwnLabelControl({
+        topIsNativeCheckOrRadio: topMatchesNative,
+        topOpacity,
+        topIsOwnLabelControl: ownLabelControl === top,
+        nextHitInsideTarget: Boolean(stack[1] && (el.contains(stack[1]) || stack[1].contains(el))),
+      });
+      if (allowedTransparent) continue;
+      covered.push({
+        selector: describe(el),
+        coveredBy: describe(top),
+        point: { x: round(pxMid), y: round(pyMid) },
+      });
+    }
+    return { ok: covered.length === 0, checked: controls.length, coveredCount: covered.length, covered };
+  }
+
   function captureRects(root = 'body') {
     const rootEl = resolveRoot(root);
     if (!rootEl) throw new Error('UiProbe.captureRects: root not found');
@@ -1298,6 +1577,7 @@
       focus: shouldSweep ? sweepFocus(root) : focusRing(),
       scroll: scrollContainers(root),
       text: textOverhang(root),
+      typography: typographyReflow(root),
     };
     return { ...report, verdict: check(report) };
   }
@@ -1308,6 +1588,8 @@
     sweepFocus,
     scrollContainers,
     textOverhang,
+    typographyReflow,
+    controlOcclusion,
     captureRects,
     stepAnimations,
     observeLayoutShifts,

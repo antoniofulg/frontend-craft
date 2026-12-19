@@ -25,3 +25,19 @@ Before deleting, softening or making a protection harder to reach, apply
 [the handoff regression check](evals/scenarios.md#handoff-regression-check).
 Without evidence of fewer model errors **and** no regression from the change,
 keep the protection. Shorter wording with equivalent coverage is fine.
+
+Lessons recorded from the `frontend-craft` 1.0.0 -> 1.0.1/1.0.2 regressions:
+
+- **Keep task-critical protections inline at the first hop:** do not replace a
+  guardrail inside a file loaded for that task (`SKILL.md`, `review.md`,
+  `landing-pages.md`) with a cross-link to another reference; agents frequently
+  skip a second hop during execution.
+- **State observable failure criteria, not abstract summaries:** generic phrases
+  invite superficial passes (e.g. fading text while displaced controls snap);
+  keep the concrete symptom and proof required.
+- **Guard discovery triggers in `description`:** never drop active task phrases
+  from frontmatter `description` without checking `evals/trigger-queries.json`.
+- **Never compress prose to hit a line count:** the package limit is 46 KB per
+  file (`validate_package.py --audit`). Remove only genuinely out-of-scope files
+  or same-file duplicates—never cross-file safety rails without running the
+  handoff regression check.

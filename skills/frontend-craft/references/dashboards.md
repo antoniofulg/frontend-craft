@@ -76,10 +76,18 @@ encoding to the shape of the information and the decision it supports:
 
 Use precision appropriate to the decision. Compact numbers can help scanning,
 but retain units, currency and sign, and provide exact values where reconciliation,
-financial decisions or export require them. Rounding must not hide a material
-threshold crossing or make two different values appear equal. Display `—` (or an
-explicit unavailable label) when a value is unknown, missing or not yet
-computed—never render `0` as a stand-in for missing data.
+financial decisions or export require them. **Round once from available raw
+counts** rather than rounding already-rounded derived figures, and leave
+secondary figures in the chart or table instead of repeating every value in
+prose. When a user filters or excludes a group across comparable periods,
+reconcile totals cleanly and confirm that restoring the group restores the
+original totals. When counts and rates move in opposite directions, state the
+main finding and explain the denominator shift explicitly; audit causal
+connectives (`as`, `so`, `because`) in dashboard commentary so correlation is
+never phrased as a verified cause. Rounding must not hide a material threshold
+crossing or make two different values appear equal. Display `—` (or an explicit
+unavailable label) when a value is unknown, missing or not yet computed—never
+render `0` as a stand-in for missing data.
 
 ## Give every data state a useful path
 

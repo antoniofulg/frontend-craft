@@ -652,11 +652,11 @@ Never edit a generated copy. The validator fails with
 generated header, rejects a shared file that links to anything except another
 shared file or an external URL so every copy stays valid in any skill, and runs
 the hidden-content security scan (`check_hidden_content`) across skill text. To
-add a consumer, add the skill to the manifest and re-run the sync. Four skills
-(`frontend-craft`, `gtm-craft`, `video-craft` and `content-ops`) consume
-[`copywriting.md`](skills/frontend-craft/references/copywriting.md),
-[`offer-brief.md`](skills/frontend-craft/references/offer-brief.md) and
-[`attention-triggers.md`](skills/frontend-craft/references/attention-triggers.md);
+add a consumer, add the skill to the manifest and re-run the sync. Four skills (`frontend-craft`, `gtm-craft`, `video-craft` and `content-ops`) consume
+[`copywriting.md`](skills/frontend-craft/references/copywriting.md) and
+[`offer-brief.md`](skills/frontend-craft/references/offer-brief.md);
+`gtm-craft`, `video-craft` and `content-ops` share
+[`attention-triggers.md`](skills/gtm-craft/references/attention-triggers.md);
 `frontend-craft` and `gtm-craft` also share
 [`behavioral-design.md`](skills/frontend-craft/references/behavioral-design.md). Behavioral evaluation tasks and their distinct failure criteria live in
 [evals/scenarios.md](evals/scenarios.md). Static checks and successful installation

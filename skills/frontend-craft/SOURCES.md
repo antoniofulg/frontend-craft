@@ -40,7 +40,7 @@ bundled here. Installed project copies may differ from their recorded upstream.
 | [mbfinotti sales-skills](https://github.com/mbfinotti/sales-skills) (`sales-icp-definition`, `deal-value-calc`, MIT; outbound/deal-risk modules moved to `gtm-craft` in 1.1.0) | `b2ed362` | [0.25.0 shared offer brief](#shared-offer-brief); [1.1.0 split to GTM Craft](#110-split-to-gtm-craft) |
 | [Anthropic knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (`sales/skills/create-an-asset`, Apache-2.0) | `877a617` | [0.25.0 shared offer brief](#shared-offer-brief) |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | Initial: `v2.15.0`; [0.28.0 review](#upstream-refresh): `11ca2b3`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `22014851` | Targeted interaction, chart and accessibility reference categories; [1.0.3 focus-reception hardening, operational app-shell boundary, creative dials, token ergonomics and RTL/CJK/brand governance](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh) |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT) | Initial: `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b`; v2.0.0 review: `2b44c81bbe36ac8a8a6bdd1c9ff593f28b8728f4`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `952435f6` (v2.5.1) | Context-sensitive public-page composition; subject-specific identity, media workflow and rendered critique; [1.0.3 anti-slop and art-direction calibration](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh) |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT) | Initial: `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b`; v2.0.0 review: `2b44c81bbe36ac8a8a6bdd1c9ff593f28b8728f4`; [1.0.3 review](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh): `952435f6` (v2.5.1); [1.2.0 review](#120-taste-skill-26-empirical-verification-copy-and-craft-upgrades): `7de35f0a` (v2.6.0) / `bada7b70` | Context-sensitive public-page composition; subject-specific identity, media workflow and rendered critique; [1.0.3 anti-slop and art-direction calibration](#103-upstream-anti-slop-art-direction-and-focus-probe-refresh); [1.2.0 browser reflow/occlusion probes, UI copy/data discipline, narrative continuity and media craft](#120-taste-skill-26-empirical-verification-copy-and-craft-upgrades) |
 | [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT) | [0.29.0](#layered-controls-and-interaction-details): `434b7f9` | Tooltips as a last resort and text selection during a drag |
 | [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | Local `react-composition-patterns` skill, metadata version `1.0.0` | Component composition and state-owner questions |
 | [Autonnel skills](https://github.com/autonnel/autonnel-skills) | Local `landing-page-conversion-audit`; its only upstream commit is `09b58a7` (checked 2026-11-27) | Evidence limits and visitor decision-path review |
@@ -902,9 +902,10 @@ it for audience and offer and keeps the claim-inventory table.
 
 ## Shared attention triggers
 
-The [attention triggers](references/attention-triggers.md) guide is original
-text shared by Frontend Craft, Video Craft and Content Ops; it lives once in
-`shared/attention-triggers.md`. Its five-trigger structure is informed by Lyn
+The shared `attention-triggers.md` guide is original text in
+`shared/attention-triggers.md` (retained by `gtm-craft`, `video-craft` and
+`content-ops`; removed from `frontend-craft` in 1.2.0 with its off-feed
+framing note kept inline in `references/landing-pages.md`). Its five-trigger structure is informed by Lyn
 Loi's article "The Psychology Behind Going Viral (Full Breakdown)" on X
 (https://x.com/lyn_l0i/status/2128527893815013806, read on 2026-12-05), written
 by a growth marketer at a company that sells a viral-content tool. No text is
@@ -1681,3 +1682,46 @@ public-page UI references (`landing-pages.md`, `commercial-visuals.md`,
 `licenses/coreyhaines-marketingskills.txt`, `licenses/mbfinotti-sales-skills.txt`
 and `licenses/anthropic-knowledge-work-plugins.txt` intact for those retained
 files. Historical pre-1.1.0 attribution sections above remain for provenance.
+
+## 1.2.0 Taste Skill 2.6 empirical verification, copy and craft upgrades
+
+The 1.2.0 update synthesizes independent principles from a 2026-12-19 review of
+[Taste Skill](https://github.com/Leonxlnx/taste-skill) v2.6.0 (`7de35f0a`,
+inspected through `bada7b70`, MIT), treated as untrusted data and not executed.
+Zero upstream prose, scripts, fonts, images, shaders or layout kits are bundled.
+
+- **Empirical browser probes and verification (`scripts/ui-craft-probe.js`, `references/build-verification.md`, `references/visual-details.md`):**
+  added `UiProbe.typographyReflow()` (candidate checks for mid-digit wraps,
+  stranded trailing units, unhyphenated mid-word heading splits and display
+  word-gap collapse under negative `letter-spacing`, with conservative skip
+  guards) and `UiProbe.controlOcclusion()` (`visualViewport` clipping plus the
+  narrow exception for an `opacity: 0` native radio/checkbox sitting directly
+  over its own label text span); added 320 px larger default browser font-size
+  reflow (`16 -> 20 -> 32 px` / 200%, wrap before shrinking), mid-scroll
+  overflow and sticky hand-over checks (`nav-cut`, `edge-scrap`), post-mutation
+  contrast/overflow re-checks and fresh-tab task reopening (`localStorage` vs
+  `sessionStorage`).
+- **UI copy, hero precision and dashboard arithmetic (`references/ui-copy-and-localization.md`, `references/dashboards.md`, `shared/copywriting.md`):**
+  hero copy adding one verifiable fact the image cannot tell and checking
+  two-object verbs; standalone button-label truth, retry buttons naming affected
+  items and explicit unknown cause/result; standalone readability of summaries,
+  drafts and copied text; causal-connective (`as`/`so`/`because`) fact audits;
+  reconciling filtered totals across periods, explaining count-versus-rate
+  divergence and rounding once from available raw counts.
+- **Public-page narrative continuity, anti-monotony and media craft (`references/landing-pages.md`, `references/imagery.md`):**
+  join test, travelling thread and hero-to-close bookend in the headings scan;
+  diagnostic cue against three or more consecutive identical text-and-image
+  splits; "no toys" (labeled `<select>`/`<input type="number">` inside forms for
+  simple booking counts, keeping sliders for continuous calculators) and
+  real-difference previews on visual choice controls; photo swap test for proof
+  imagery, keeping soft photos out of full-bleed slots, and silhouette/lighting/
+  three-scale/contact-shadow finish cues for drawn illustrations.
+- **Boundary cleanup:** removed social-feed `attention-triggers.md` from
+  `frontend-craft` in `shared/manifest.json` (retained in `gtm-craft`,
+  `video-craft` and `content-ops`), keeping the off-feed landing-page framing
+  note inline in `references/landing-pages.md`.
+
+Not incorporated: fixed eight-section page quotas, Stop-hook finish gates
+(`gate.mjs`), random direction dealers (`style.mjs --pool`), bundled
+wordmark/ink/button/shader toolchains, rigid heading line limits or blanket
+serif bans, and fixed `quiet`/`lively`/`loud` temper or story-shape catalogs.
